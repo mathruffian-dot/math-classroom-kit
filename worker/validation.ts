@@ -424,7 +424,8 @@ export function validateActivity(input: unknown, interactive?: Interactive): Act
   out.aiAllowed = a.aiAllowed === true;
   return out;
 }
-export function validateLesson(input: unknown): Lesson {
+/** legacy：備份還原用，接受舊版允許的頁 ID（含「--」），白板筆跡另由 inkOwners 保守過濾。 */
+export function validateLesson(input: unknown, opts: { legacy?: boolean } = {}): Lesson {
   const l = record(input);
   assert(l.schemaVersion === 1, '不支援的課程版本');
   assert(
@@ -444,10 +445,13 @@ export function validateLesson(input: unknown): Lesson {
     slides: l.slides.map((input, index) => {
       const s = record(input),
         id = identifier(s.id);
+      // 「--」保留給白板鍵（頁ID--fig序號、頁ID--anim），頁 ID 不能用，否則筆跡會分不清是哪一頁
+      assert(opts.legacy || !id.includes('--'), `第 ${index + 1} 頁：投影片 ID 不能含「--」`);
       assert(!slideIds.has(id), '投影片 ID 不可重複');
       slideIds.add(id);
       const where = `第 ${index + 1} 頁`;
       try {
+        // 白名單：只複製下面列出的欄位。`pending`（學生端還沒翻到的頁）、`locked` 只由伺服器在送給學生時設定，教材裡寫了也不保留
         const slide: Lesson['slides'][number] = {
           id,
           title: str(s.title, '投影片標題', 300, 1),

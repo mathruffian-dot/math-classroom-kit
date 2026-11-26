@@ -515,6 +515,7 @@ function bumpRound(session: Session, kind: keyof NonNullable<Session['rounds']>)
 }
 /** 換頁：關閉這一頁的作答、搶答與結果顯示。 */
 function moveSlide(session: Session, index: number) {
+  session.maxSlide = Math.max(reachedSlide(session), index);
   session.slideIndex = index;
   session.activityOpen = false;
   session.photoOpen = false;
@@ -564,6 +565,7 @@ function openSession(state: State, lesson: Owned<Lesson>, cl: StoredClass, owner
     createdAt: now(),
     ended: false,
     slideIndex: 0,
+    maxSlide: 0,
     activityOpen: false,
     resultsVisible: false,
     followTeacher: true,
@@ -897,17 +899,40 @@ function lockSteps(spec: NonNullable<Lesson['slides'][number]['interactive']>) {
 function animationUnlocked(session: Session, slide: Lesson['slides'][number], index: number) {
   return slide.animation?.reveal === 'always' || !slide.activity || (session.resultsVisible && index === session.slideIndex);
 }
-/** 學生讀取 anim- 檔案：必須是自己班上進行中的課堂、而且該頁已解鎖。 */
-function studentMayLoadAnimation(state: State, user: User, file: string) {
-  return Object.values(state.sessions).some(
-    ({ session, lesson }) =>
-      session.classId === user.classId &&
-      !session.ended &&
-      lesson.slides.some(
-        (slide, i) =>
-          (slide.animation?.src === file || slide.animation?.poster === file) && animationUnlocked(session, slide, i),
-      ),
-  );
+/**
+ * 學生能看到的頁：0..maxSlide（這堂課老師翻到過的最大頁碼，只增不減）。
+ * 舊場次沒有 maxSlide 時以目前頁為準。
+ */
+function reachedSlide(session: Session): number {
+  return Math.max(session.slideIndex, session.maxSlide ?? session.slideIndex);
+}
+/**
+ * 學生讀取課本截圖、動畫：必須是自己班上進行中的課堂，而且檔案被「已翻到的頁」引用
+ * （共用的圖只要有一頁已翻到就可以讀）；anim- 檔案另外要該頁的動畫已解鎖。
+ */
+function studentMayLoadAsset(state: State, user: User, file: string) {
+  // anim- 檔案只看動畫（就算有頁把它當截圖引用，也要等動畫解鎖）
+  const anim = /\/anim-/.test(file);
+  return Object.values(state.sessions).some(({ session, lesson }) => {
+    if (session.classId !== user.classId || session.ended) return false;
+    const reached = reachedSlide(session);
+    return lesson.slides.some(
+      (slide, i) =>
+        i <= reached &&
+        (anim
+          ? (slide.animation?.src === file || slide.animation?.poster === file) && animationUnlocked(session, slide, i)
+          : !!slide.figures?.some((f) => f.src === file)),
+    );
+  });
+}
+/** 依活動 ID 找題目：學生只找已翻到的頁（還沒翻到的和不存在的一樣回「找不到」，不透露題型）。 */
+function findActivity(s: StoredSession, activityId: unknown, user: User) {
+  const limit = user.role === 'teacher' ? Infinity : reachedSlide(s.session);
+  return s.lesson.slides.find((x, i) => i <= limit && x.activity?.id === activityId)?.activity;
+}
+/** 學生端還沒翻到的頁：只留 id（頁數、進度點不變），標題、內文、截圖、互動、活動都不送。 */
+function pendingSlide(slide: Lesson['slides'][number]): Lesson['slides'][number] {
+  return { id: slide.id, title: '', body: '', pending: true };
 }
 export function sessionView(state: State, stored: StoredSession, user: User, online?: Presence): SessionView {
   const { session } = stored,
@@ -915,7 +940,13 @@ export function sessionView(state: State, stored: StoredSession, user: User, onl
     teacher = user.role === 'teacher';
   if (!teacher) {
     delete lesson.quiz; // 題庫（含答案）不送到學生端；題目經 view.quiz 依卷子送出
+    // 課程簡介與學習目標常寫到後面各頁的重點（等於提示答案）：學生端只留課程名稱
+    lesson.description = '';
+    lesson.objectives = [];
+    const reached = reachedSlide(session);
+    lesson.slides = lesson.slides.map((slide, i) => (i <= reached ? slide : pendingSlide(slide)));
     for (const [i, slide] of lesson.slides.entries()) {
+      if (slide.pending) continue;
       delete slide.notes;
       if (slide.activity && (!session.resultsVisible || i !== session.slideIndex))
         hideKeys(slide.activity);
@@ -963,16 +994,22 @@ export function sessionView(state: State, stored: StoredSession, user: User, onl
     if (latest.some((x) => x.correct !== undefined))
       correct = latest.filter((x) => x.correct).length;
   }
+  // 學生：作答與批改也只送已翻到的頁的題目（舊場次、舊備份可能有後面頁的作答）
+  const openActs = new Set(lesson.slides.flatMap((x) => (x.activity ? [x.activity.id] : [])));
   const answers = clone(
     teacher
       ? stored.answers
-      : stored.answers.filter((x) => x.userId === user.id).map((x) => studentAnswer(x, answerRevealed(session, stored.lesson, x.activityId))),
+      : stored.answers
+          .filter((x) => x.userId === user.id && openActs.has(x.activityId))
+          .map((x) => studentAnswer(x, answerRevealed(session, stored.lesson, x.activityId))),
   );
   const grades = Object.values(stored.grades || {}).filter((g) =>
-    teacher ? true : g.released && stored.answers.some((x) => x.id === g.answerId && x.userId === user.id),
+    teacher ? true : g.released && openActs.has(g.activityId) && stored.answers.some((x) => x.id === g.answerId && x.userId === user.id),
   );
+  // releaseRev（各活動發回幾次）、resultsSlide／photoSlide 是老師端開戰確認用的，會透露其他頁的活動，不送學生
+  const { releaseRev: _rev, resultsSlide: _rs, photoSlide: _ps, ...shown } = session;
   const view: SessionView = {
-    session: clone({ ...session, quiz: session.quiz && viewRun(session.quiz, teacher) }),
+    session: clone({ ...(teacher ? session : shown), quiz: session.quiz && viewRun(session.quiz, teacher) }),
     lesson,
     answers,
     aggregate: {
@@ -981,7 +1018,7 @@ export function sessionView(state: State, stored: StoredSession, user: User, onl
       total: state.classes[session.classId]?.classroom.seats || 0,
       ...(correct !== undefined ? { correct, online: onlineSeats(state, stored, online).size } : {}),
     },
-    whiteboard: clone(stored.whiteboard),
+    whiteboard: clone(teacher ? stored.whiteboard : visibleInk(stored.whiteboard, lesson)),
     grades: clone(grades),
   };
   if (teacher) {
@@ -1028,6 +1065,24 @@ export function sessionView(state: State, stored: StoredSession, user: User, onl
   const mapBank = teacher && raidBank(session.lessonId);
   if (mapBank) view.raidMap = { title: mapBank.title, ...(mapBank.section ? { section: mapBank.section } : {}), wins: clone(state.classes[session.classId]?.raidWins?.[session.lessonId] || {}) };
   return view;
+}
+/**
+ * 白板鍵可能屬於哪幾頁：和頁 ID 完全相同的那一頁，以及「頁ID--fig序號」「頁ID--anim」的那一頁。
+ * 新教材的頁 ID 不能含「--」（驗證擋住），舊資料若有歧義，兩頁都要可見才算。
+ */
+export function inkOwners(key: string, slides: Lesson['slides']): string[] {
+  const base = key.match(/^(.+)--(?:fig[0-2]|anim)$/)?.[1];
+  return [key, ...(base ? [base] : [])].filter((id) => slides.some((s) => s.id === id));
+}
+/** 學生端的白板：只送已翻到的頁（含放大截圖、動畫上的筆跡）。 */
+function visibleInk(whiteboard: StoredSession['whiteboard'], lesson: Lesson) {
+  const open = new Set(lesson.slides.filter((s) => !s.pending).map((s) => s.id));
+  return Object.fromEntries(
+    Object.entries(whiteboard).filter(([key]) => {
+      const owners = inkOwners(key, lesson.slides);
+      return owners.length > 0 && owners.every((id) => open.has(id));
+    }),
+  );
 }
 /** 補救練習的畫面資料：老師看全部；學生只看自己，答案只公布已結束的輪次。 */
 function practiceView(stored: StoredSession, user: User, now: number): SessionView['practice'] {
@@ -1500,19 +1555,31 @@ export async function handleApi(request: Request, ctx: AppContext): Promise<Resp
       // 課本截圖有著作權：只提供給已登入的師生，不公開在網站根目錄。
       assert(ctx.assets, '此環境無法讀取課本截圖', 404);
       const file = assetGet[1];
-      if (user.role !== 'teacher' && /\/anim-/.test(file))
-        assert(studentMayLoadAnimation(state, user, file), '老師公布結果後才能看動畫', 403);
+      // 學生：只能讀已翻到的頁用到的檔案（老師還沒翻到的頁、還沒公布的動畫都回 403）；老師全部可讀
+      if (user.role !== 'teacher')
+        assert(
+          studentMayLoadAsset(state, user, file),
+          /\/anim-/.test(file) ? '老師公布結果後才能看動畫' : '老師翻到這一頁後才能看這張圖',
+          403,
+        );
       // 影片要轉送 Range（iPad Safari 播放影片一定要 206 分段回應）
       const range = request.headers.get('Range');
+      // 截圖：瀏覽器每次重用前都要回來驗權（no-cache；共用 iPad 換人、換課堂都不能直接用快取），通過後可回 304
+      const etag = !range && request.headers.get('If-None-Match');
       const r = await ctx.assets.fetch(
-        new Request(new URL(`/lesson-assets/${file}`, url), range ? { headers: { Range: range } } : undefined),
+        new Request(new URL(`/lesson-assets/${file}`, url), range ? { headers: { Range: range } } : etag ? { headers: { 'If-None-Match': etag } } : undefined),
       );
+      const cache = /\/anim-/.test(file) ? 'private, no-store' : 'private, no-cache';
+      if (r.status === 304)
+        return new Response(null, { status: 304, headers: { 'Cache-Control': cache, ...(r.headers.get('ETag') ? { ETag: r.headers.get('ETag')! } : {}) } });
       assert(r.ok, '找不到課本截圖', 404);
       const headers: Record<string, string> = {
         'Content-Type': r.headers.get('Content-Type') || (file.endsWith('.mp4') ? 'video/mp4' : 'image/png'),
-        'Cache-Control': /\/anim-/.test(file) ? 'private, no-store' : 'private, max-age=86400',
+        'Cache-Control': cache,
         'Accept-Ranges': 'bytes',
       };
+      const tag = r.headers.get('ETag');
+      if (tag && cache !== 'private, no-store') headers.ETag = tag;
       for (const h of ['Content-Range', 'Content-Length']) {
         const v = r.headers.get(h);
         if (v) headers[h] = v;
@@ -1553,9 +1620,15 @@ export async function handleApi(request: Request, ctx: AppContext): Promise<Resp
     const customMatch = path.match(/^\/api\/(sessions|lessons)\/([\w-]+)\/slides\/([\w-]+)\/html$/);
     if (customMatch && method === 'GET') {
       let lesson: Lesson;
-      if (customMatch[1] === 'sessions')
-        lesson = ownedSession(state, identifier(customMatch[2]), user).lesson;
-      else {
+      if (customMatch[1] === 'sessions') {
+        const ss = ownedSession(state, identifier(customMatch[2]), user);
+        lesson = ss.lesson;
+        // 學生：老師還沒翻到的頁不送自訂 HTML
+        if (user.role !== 'teacher') {
+          const at = lesson.slides.findIndex((x) => x.id === customMatch[3]);
+          assert(at >= 0 && at <= reachedSlide(ss.session), '老師翻到這一頁後才能看', 403);
+        }
+      } else {
         requireTeacher(user);
         const owned = state.lessons[identifier(customMatch[2])];
         assert(owned && owned.ownerId === user.id, '找不到課程', 404);
@@ -2298,7 +2371,7 @@ export async function handleApi(request: Request, ctx: AppContext): Promise<Resp
         assert(user.role === 'student', '只有學生可作答', 403);
         const submissionId = identifier(body.submissionId),
           activityId = identifier(body.activityId),
-          activity = s.lesson.slides.find((slide) => slide.activity?.id === activityId)?.activity;
+          activity = findActivity(s, activityId, user);
         assert(activity, '找不到活動', 404);
         const value = validateAnswer(activity, body.value);
         if (activity.type === 'numeric' && typeof value === 'object' && !Array.isArray(value))
@@ -2436,7 +2509,7 @@ export async function handleApi(request: Request, ctx: AppContext): Promise<Resp
         const imageId = identifier(body.imageId);
         const meta = state.images[imageId];
         assert(meta && meta.ownerId === user.id && meta.sessionId === session.id, '找不到這張照片', 404);
-        const activity = s.lesson.slides.find((x) => x.activity?.id === body.activityId)?.activity;
+        const activity = findActivity(s, body.activityId, user);
         assert(activity && (activity.type === 'canvas' || activity.photoWork), '找不到題目', 404);
         if (activity.type === 'numeric') assert(session.photoOpen, '老師還沒派發拍照題，請直接輸入答案', 409);
         assert(!activity.sensitive, '此題標記為敏感題，不傳送至 AI', 403);
@@ -2969,7 +3042,7 @@ function restoreBackup(input: unknown, state: State, user: User): void {
   // 先在副本上完整驗證，任何錯誤都不會留下部分匯入的資料。
   const draft = clone(state);
   for (const input of b.lessons) {
-    const lesson = validateLesson(input);
+    const lesson = validateLesson(input, { legacy: true });
     assert(
       !draft.lessons[lesson.id] || draft.lessons[lesson.id].ownerId === user.id,
       '備份課程 ID 與其他教師衝突',
@@ -3012,7 +3085,7 @@ function restoreBackup(input: unknown, state: State, user: User): void {
       assert(draft.sessions[oldId].ownerId === user.id, '備份課堂 ID 與其他教師衝突', 403);
       continue;
     }
-    const lesson = validateLesson(bs.lesson),
+    const lesson = validateLesson(bs.lesson, { legacy: true }),
       cl = draft.classes[classId];
     const session: Session = {
       id: oldId,
@@ -3023,6 +3096,8 @@ function restoreBackup(input: unknown, state: State, user: User): void {
       createdAt: str(old.createdAt, '日期', 40, 1),
       ended: true,
       slideIndex: integer(old.slideIndex, 0, lesson.slides.length - 1),
+      // 舊備份沒有 maxSlide：學生端只看得到結束時的那一頁以前
+      ...(old.maxSlide !== undefined ? { maxSlide: integer(old.maxSlide, 0, lesson.slides.length - 1) } : {}),
       activityOpen: false,
       resultsVisible: false,
       followTeacher: true,
@@ -3094,10 +3169,8 @@ function restoreBackup(input: unknown, state: State, user: User): void {
       }
     const whiteboard: Record<string, Stroke[]> = {};
     for (const [key, value] of Object.entries(record(bs.whiteboard || {}))) {
-      assert(
-        lesson.slides.some((s) => s.id === key),
-        '備份白板含未知頁面',
-      );
+      // 「頁ID--fig序號」「頁ID--anim」是放大截圖、播放動畫時的筆跡
+      assert(inkOwners(key, lesson.slides).length > 0, '備份白板含未知頁面');
       whiteboard[identifier(key)] = validateStrokes(value);
     }
     draft.sessions[oldId] = {

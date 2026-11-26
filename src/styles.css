@@ -1893,6 +1893,11 @@ input[type='range']::-moz-range-thumb {
 .slide-dots .live:not(.active) span {
   box-shadow: 0 0 0 3px #ff7a4566;
 }
+/* 學生端：老師還沒翻到的頁（只有佔位） */
+.slide-dots .pending span {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px #cfd5e6;
+}
 
 /* 互動面板 */
 .panel-col {

@@ -14,7 +14,7 @@ const homeworkFixture={name:'homework-fixture',setup(b){b.onResolve({filter:/hom
 await build({entryPoints:[resolve('worker/app.ts'),resolve('worker/storage.ts'),resolve('worker/index.ts'),resolve('worker/ai.ts'),resolve('worker/validation.ts'),resolve('shared/expr.ts'),resolve('shared/practice.ts'),resolve('shared/quiz.ts'),resolve('shared/raid.ts'),resolve('shared/make.ts'),resolve('shared/duel.ts'),resolve('shared/homework-step.ts'),resolve('worker/photos.ts'),resolve('worker/homework.ts')],outdir:dir,bundle:true,platform:'node',format:'esm',outExtension:{'.js':'.mjs'},logLevel:'silent',plugins:[homeworkFixture]});
 // 真的題庫（content/homework.generated.json，npm test 先跑 lessons 產生）：檢查魔王戰、步驟格鬥的題型對應
 await build({entryPoints:[resolve('worker/homework.ts')],outdir:join(dir,'real'),bundle:true,platform:'node',format:'esm',outExtension:{'.js':'.mjs'},logLevel:'silent'});
-const {handleApi,liveTicket,liveView,drainHomework}=await import(pathToFileURL(join(dir,'worker','app.mjs')).href);
+const {handleApi,liveTicket,liveView,drainHomework,inkOwners}=await import(pathToFileURL(join(dir,'worker','app.mjs')).href);
 const stepLib=await import(pathToFileURL(join(dir,'shared','homework-step.mjs')).href);
 const hwLib=await import(pathToFileURL(join(dir,'worker','homework.mjs')).href);
 const hwReal=await import(pathToFileURL(join(dir,'real','homework.mjs')).href);
@@ -105,6 +105,10 @@ test('animations stay locked for students until results are shown on that slide;
   const session=(await f.call('/api/sessions','POST',{lessonId:lesson.id,classId:dashboard.classes[0].id})).body.session;
   await f.call('/api/login','POST',{role:'student',classCode:'DEMO801',seat:1,code:'DEMO01'},'student');
   const url=`/api/assets/lessons/${anim.src}`;
+  // 老師還沒翻到：整頁是佔位；翻到了但還沒公布結果：動畫仍鎖住
+  assert.equal((await f.call(`/api/sessions/${session.id}`,'GET',null,'student')).body.lesson.slides[index].pending,true);
+  assert.equal((await f.call(url,'GET',null,'student')).status,403);
+  await f.call(`/api/sessions/${session.id}/control`,'POST',{action:'slide',index});
   let view=(await f.call(`/api/sessions/${session.id}`,'GET',null,'student')).body;
   assert.deepEqual(Object.keys(view.lesson.slides[index].animation).sort(),['caption','locked','seconds','src'].filter(k=>k!=='seconds'||anim.seconds).sort());
   assert.equal(view.lesson.slides[index].animation.src,'');
@@ -3479,4 +3483,117 @@ test('page commands with expectSlide run only on that slide; whiteboard writes r
   // 不帶 writeId（舊版前端）照舊覆寫
   assert.equal((await f.call(`/api/sessions/${session.id}/whiteboard`,'PUT',{slideId,strokes:[A]})).status,200);
   assert.equal(f.data.sessions[session.id].whiteboard[slideId].length,1);
+});
+
+test('students only get slides the teacher has reached (0..maxSlide); later pages are placeholders and their assets are 403',async()=>{
+  // 和 Cloudflare 靜態資產一樣：帶 ETag，If-None-Match 對得上就回 304
+  const assets={async fetch(req){return req.headers.get('If-None-Match')==='"v1"'?new Response(null,{status:304,headers:{ETag:'"v1"'}}):new Response(Uint8Array.from([1,2,3]),{status:200,headers:{'Content-Type':'image/png',ETag:'"v1"'}});}};
+  const f=fixture({APP_MODE:'demo'},assets);assert.equal((await f.call('/api/login','POST',TEACHER)).status,200);
+  const dashboard=(await f.call('/api/dashboard')).body,base=dashboard.lessons[0],cl=dashboard.classes[0];
+  const fig=(src)=>({src,alt:'課本'});
+  const lesson={...base,id:'reach-lesson',title:'翻到才送',description:'SECRET-DESC',objectives:['SECRET-OBJ'],slides:[
+    {id:'p0',title:'第一頁',body:'',figures:[fig('reach/shared.png')]},
+    {id:'p1',title:'第二頁',body:''},
+    {id:'p2',title:'SECRET-TITLE',body:'SECRET-BODY',phase:'工作範例',figures:[fig('reach/p2.png')],activity:{id:'q2',type:'single',prompt:'SECRET-PROMPT',options:['甲','乙'],correct:[0]}},
+    {id:'p3',title:'SECRET-T3',body:'SECRET-B3',figures:[fig('reach/shared.png'),fig('reach/p3.png')],customHtml:'<p>SECRET-HTML</p>'},
+  ]};
+  delete lesson.quiz;delete lesson.unitQuiz;
+  const put=await f.call("/api/lessons/reach-lesson","PUT",{lesson});assert.equal(put.status,200,JSON.stringify(put.body));
+  const session=(await f.call('/api/sessions','POST',{lessonId:'reach-lesson',classId:cl.id})).body.session;
+  assert.equal(session.maxSlide,0);
+  // 沒登入：讀不到
+  assert.equal((await f.call('/api/assets/lessons/reach/shared.png','GET',null,'nobody')).status,401);
+  await f.call('/api/login','POST',{role:'student',classCode:'DEMO801',seat:1,code:'DEMO01'},'student');
+  const asset=(file,who='student')=>f.call(`/api/assets/lessons/reach/${file}`,'GET',null,who).then(r=>r.status);
+  let view=(await f.call(`/api/sessions/${session.id}`,'GET',null,'student')).body;
+  assert.equal(view.lesson.slides.length,4,'頁數不變（進度點不會壞）');
+  assert.deepEqual(view.lesson.slides[2],{id:'p2',title:'',body:'',pending:true});
+  assert.deepEqual(view.lesson.slides[3],{id:'p3',title:'',body:'',pending:true});
+  assert.equal(view.lesson.description,'');assert.deepEqual(view.lesson.objectives,[]);assert.equal(view.lesson.title,'翻到才送');
+  assert(!/SECRET/.test(JSON.stringify(view)),'學生端的資料不含還沒翻到的頁的任何內容');
+  // /api/student/session、即時推送（liveView）都一樣
+  assert(!/SECRET/.test(JSON.stringify((await f.call('/api/student/session','GET',null,'student')).body)));
+  const ticket=await liveTicket(new Request('http://localhost/api/live',{headers:{Cookie:f.cookie('student'),Origin:'http://localhost'}}),f.data);
+  const live=JSON.parse(JSON.stringify(liveView(f.data,ticket)));
+  assert(!/SECRET/.test(JSON.stringify(live)));assert.equal(live.lesson.slides[2].pending,true);
+  // 還沒翻到的題目：作答、辨識都和不存在的題目一樣回「找不到」（不透露題型、選項範圍）
+  const unknown=await f.call(`/api/sessions/${session.id}/answers`,'POST',{submissionId:'x1',activityId:'nope',value:'bad'},'student');
+  const early=await f.call(`/api/sessions/${session.id}/answers`,'POST',{submissionId:'x2',activityId:'q2',value:'bad'},'student');
+  assert.equal(early.status,404);assert.deepEqual(early.body,unknown.body);
+  assert.equal((await f.call(`/api/sessions/${session.id}/ocr-work`,'POST',{imageId:'img',activityId:'q2'},'student')).status,404);
+  // 截圖每次重用前都要回伺服器驗權
+  const first=await f.call('/api/assets/lessons/reach/shared.png','GET',null,'student');
+  assert.equal(first.headers.get('Cache-Control'),'private, no-cache');assert.equal(first.headers.get('ETag'),'"v1"');
+  const cond=(file,who='student')=>f.call(`/api/assets/lessons/reach/${file}`,'GET',null,who,'http://localhost',{'If-None-Match':'"v1"'}).then(r=>r.status);
+  assert.equal(await cond('shared.png'),304,'驗權通過才回 304');
+  assert.equal(await cond('p2.png'),403,'快取驗證也要先驗權');
+  assert.equal(await asset('shared.png'),200,'第 1 頁用到的共用圖');
+  assert.equal(await asset('p2.png'),403);assert.equal(await asset('p3.png'),403);
+  assert.equal(await asset('unused.png'),403,'沒有任何頁引用的檔案也不給學生');
+  assert.equal((await f.call(`/api/sessions/${session.id}/slides/p3/html`,'GET',null,'student')).status,403);
+  // 老師：全部看得到、全部讀得到
+  const tv=(await f.call(`/api/sessions/${session.id}`)).body;
+  assert.equal(tv.lesson.slides[2].title,'SECRET-TITLE');assert.equal(tv.lesson.description,'SECRET-DESC');
+  for(const file of ['shared.png','p2.png','p3.png','unused.png'])assert.equal(await asset(file,'teacher'),200,file);
+  assert.equal((await f.call(`/api/sessions/${session.id}/slides/p3/html`)).status,200);
+  // 老師在第 3 頁畫的筆跡（還沒翻到）不送給學生
+  assert.equal((await f.call(`/api/sessions/${session.id}/whiteboard`,'PUT',{slideId:'p3--fig1',strokes:[]})).status,200);
+  assert.equal((await f.call(`/api/sessions/${session.id}/whiteboard`,'PUT',{slideId:'p0',strokes:[]})).status,200);
+  view=(await f.call(`/api/sessions/${session.id}`,'GET',null,'student')).body;
+  assert.deepEqual(Object.keys(view.whiteboard),['p0']);
+  // 老師翻到第 3 頁（index 2）：學生拿得到這一頁，第 4 頁還是佔位
+  await f.call(`/api/sessions/${session.id}/control`,'POST',{action:'slide',index:2});
+  view=(await f.call(`/api/sessions/${session.id}`,'GET',null,'student')).body;
+  assert.equal(view.session.maxSlide,2);
+  assert.equal(view.lesson.slides[2].title,'SECRET-TITLE');assert.equal(view.lesson.slides[2].body,'SECRET-BODY');
+  assert.deepEqual(view.lesson.slides[2].figures,[fig('reach/p2.png')]);
+  assert.equal(view.lesson.slides[2].activity.prompt,'SECRET-PROMPT');assert(!('correct'in view.lesson.slides[2].activity),'答案仍然要等公布');
+  assert.equal(view.lesson.slides[3].pending,true);
+  assert.equal(await asset('p2.png'),200);assert.equal(await asset('p3.png'),403);
+  // 在第 3 頁作答、老師發回批改（之後用來測舊場次的過濾）
+  await f.call(`/api/sessions/${session.id}/control`,'POST',{action:'activity',value:true});
+  assert.equal((await f.call(`/api/sessions/${session.id}/answers`,'POST',{submissionId:'a2',activityId:'q2',value:0},'student')).status,200);
+  // 老師往回翻：已經翻過的頁不收回
+  await f.call(`/api/sessions/${session.id}/control`,'POST',{action:'slide',index:0});
+  view=(await f.call(`/api/sessions/${session.id}`,'GET',null,'student')).body;
+  assert.equal(view.session.slideIndex,0);assert.equal(view.session.maxSlide,2);
+  assert.equal(view.lesson.slides[2].title,'SECRET-TITLE');assert.equal(view.lesson.slides[3].pending,true);
+  assert.equal(await asset('p2.png'),200);
+  assert.equal(view.answers.length,1);
+  // 舊場次（部署前開的課，沒有 maxSlide）：只看得到目前頁以前，後面頁的作答、批改、releaseRev 也不送
+  const stored=f.data.sessions[session.id];
+  stored.session.releaseRev={q2:1};const keep=stored.session.maxSlide;delete stored.session.maxSlide;
+  const old=(await f.call(`/api/sessions/${session.id}`,'GET',null,'student')).body;
+  assert.equal(old.lesson.slides[2].pending,true);assert.deepEqual(old.answers,[]);assert(!('releaseRev'in old.session));
+  assert.equal(await asset('p2.png'),403);
+  assert.deepEqual((await f.call(`/api/sessions/${session.id}`)).body.session.releaseRev,{q2:1},'老師端照常');
+  f.data.sessions[session.id].session.maxSlide=keep;
+  await f.call(`/api/sessions/${session.id}/control`,'POST',{action:'slide',index:3});
+  view=(await f.call(`/api/sessions/${session.id}`,'GET',null,'student')).body;
+  assert(view.lesson.slides.every(s=>!s.pending));assert.equal(await asset('p3.png'),200);
+  assert.equal((await f.call(`/api/sessions/${session.id}/slides/p3/html`,'GET',null,'student')).status,200);
+  assert.deepEqual(Object.keys(view.whiteboard).sort(),['p0','p3--fig1']);
+  // 別班的學生：讀不到（即使是共用圖）
+  const other=(await f.call('/api/classes','POST',{name:'別班',seats:3})).body.classroom;
+  assert.equal((await f.call('/api/login','POST',{role:'student',classCode:other.code,seat:1},'other')).status,200);
+  assert.equal(await asset('shared.png','other'),403);
+  // 翻回第 1 頁再結束（備份要分別保留 slideIndex 與 maxSlide）
+  await f.call(`/api/sessions/${session.id}/control`,'POST',{action:'slide',index:0});
+  // 課堂結束：學生讀不到課本截圖；老師照常
+  await f.call(`/api/sessions/${session.id}/control`,'POST',{action:'end'});
+  assert.equal(await asset('shared.png'),403);assert.equal(await asset('p3.png','teacher'),200);
+  // 備份還原保留 maxSlide 與放大截圖的筆跡（翻到後頁、翻回、備份、還原、讀回）
+  const backup=(await f.call('/api/backup')).body;
+  assert.equal(backup.sessions.find(s=>s.session.id===session.id).session.maxSlide,3);
+  await f.call(`/api/sessions/${session.id}`,'DELETE');
+  const restored=await f.call('/api/restore','POST',{backup});assert.equal(restored.status,200,JSON.stringify(restored.body));
+  const back=(await f.call(`/api/sessions/${session.id}`)).body;
+  assert.equal(back.session.maxSlide,3);assert.equal(back.session.slideIndex,0);assert.deepEqual(Object.keys(back.whiteboard).sort(),['p0','p3--fig1']);
+  // 教材裡寫了 pending 也不會保留（只由伺服器設定）
+  assert(!('pending'in validateLesson({...lesson,slides:[{...lesson.slides[1],pending:true}]}).slides[0]));
+  // 「--」保留給白板鍵：頁 ID 不能含「--」（否則 p0--fig0 分不清是哪一頁的筆跡）
+  assert.throws(()=>validateLesson({...lesson,slides:[lesson.slides[0],{...lesson.slides[1],id:'p0--fig0'}]}),/--/);
+  assert.equal(validateLesson({...lesson,slides:[lesson.slides[0],{...lesson.slides[1],id:'p0--fig0'}]},{legacy:true}).slides[1].id,'p0--fig0','備份還原接受舊版允許的頁 ID');
+  assert.deepEqual(inkOwners('p0--fig0',[{id:'p0'},{id:'p0--fig0'}]),['p0--fig0','p0'],'舊資料有歧義時兩頁都算');
+  assert.deepEqual(inkOwners('p0--anim',[{id:'p0'}]),['p0']);assert.deepEqual(inkOwners('zz--fig1',[{id:'p0'}]),[]);
 });

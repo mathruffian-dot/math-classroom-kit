@@ -246,6 +246,11 @@ export interface Slide {
   notes?: string;
   source?: string;
   customHtml?: string;
+  /**
+   * 只由伺服器設定（學生端）：老師還沒翻到的頁。只留 id，title／body 是空字串，
+   * 其餘欄位（截圖、互動、動畫、活動…）都不送；教材裡寫了也會被驗證拿掉。
+   */
+  pending?: true;
 }
 export interface Lesson {
   schemaVersion: 1;
@@ -606,6 +611,12 @@ export interface Session {
   /** 結束時間（毫秒時間戳）；結束超過 1 小時的課堂會封存，不在每次讀取時載入。 */
   endedAt?: number;
   slideIndex: number;
+  /**
+   * 這堂課老師翻到過的最大頁碼（換頁時更新，只增不減；老師往回翻也不收回）。
+   * 學生只拿得到 0..maxSlide 的頁，後面的頁是 `pending` 佔位，課本截圖、動畫、自訂 HTML 也回 403。
+   * 舊場次沒有這個欄位時以 slideIndex 為準。
+   */
+  maxSlide?: number;
   activityOpen: boolean;
   resultsVisible: boolean;
   followTeacher: boolean;
