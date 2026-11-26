@@ -1,5 +1,5 @@
 import './styles.css';
-import { api, download, escape as esc, serverTime, syncClock } from './api';
+import { api, download, escape as esc, NETWORK_ERROR, serverTime, syncClock } from './api';
 import { practiceStatus, practiceTotal, type PracticeStatus } from '../shared/practice';
 import { betSummary, botScore, decide, matchOver, quizDeadline, quizLocked, quizOver } from '../shared/quiz';
 import { makeBack, makeCheck, makeText } from '../shared/make';
@@ -38,6 +38,7 @@ import type {
   Grade,
   CanvasAnswer,
   Classroom,
+  Stroke,
   TextMark,
 } from '../shared/types';
 import { parseNumberAnswer, type Vars } from '../shared/expr';
@@ -153,9 +154,15 @@ function modal(title: string, body: string, size: '' | 'wide' | 'full' = '') {
     `<div class="modal-backdrop"><section class="modal ${size}" role="dialog" aria-modal="true" aria-labelledby="modal-title"><header><h2 id="modal-title">${title}</h2>${btn('關閉', 'close-modal', 'icon-btn', 'close', 'aria-label="關閉對話框"')}</header><div class="modal-body">${body}</div></section></div>`;
   document.querySelector<HTMLElement>('.modal input, .modal textarea, .modal select, .modal button')?.focus();
 }
+/** 對話框開著時換頁失敗退回：先不重畫，關掉對話框後補畫，畫面才和目前的頁一致。 */
+let renderStale = false;
 function closeModal() {
   document.querySelector('#modal-root')!.innerHTML = '';
   modalReturnFocus?.focus();
+  if (renderStale) {
+    renderStale = false;
+    if (view && user?.role === 'teacher' && /^\/(session|screen)\//.test(currentRoute)) renderSession();
+  }
 }
 function navigate(path: string) {
   if (location.hash === `#${path}`) void renderRoute();
@@ -449,7 +456,7 @@ function figuresHtml(slide: Slide) {
   return `<div class="textbook-figs">${animationHtml(slide)}${videosHtml(slide)}${(slide.figures || [])
     .map(
       (f, i) =>
-        `<figure class="textbook-fig"><button type="button" data-action="zoom-figure" data-index="${i}" data-src="${esc(f.src)}" data-alt="${esc(f.alt)}" aria-label="放大課本截圖：${esc(f.alt)}"><img src="/api/assets/lessons/${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy"></button>${f.caption ? `<figcaption>${md(f.caption)}</figcaption>` : ''}</figure>`,
+        `<figure class="textbook-fig"><button type="button" data-action="zoom-figure" data-index="${i}" data-src="${esc(f.src)}" data-alt="${esc(f.alt)}" aria-label="放大課本截圖：${esc(f.alt)}"><img src="/api/assets/lessons/${esc(f.src)}" alt="${esc(f.alt)}"></button>${f.caption ? `<figcaption>${md(f.caption)}</figcaption>` : ''}</figure>`,
     )
     .join('')}</div>`;
 }
@@ -1096,6 +1103,9 @@ const SETTLE_MS = 450;
 const SETTLE_ACTIONS = new Set(['choose', 'scale', 'quiz-choose', 'quiz-conf', 'make-key', 'raid-answer', 'raid-pick', 'duel-rule', 'duel-tile']);
 function renderSession() {
   if (!view || !user) return;
+  // 拆掉白板前：收尾還沒抬筆的一筆，把還沒存的筆跡同步交給存檔佇列（新白板讀得到）
+  board?.commit();
+  void board?.flush();
   board?.destroy();
   board = null;
   viz?.destroy();
@@ -1109,7 +1119,7 @@ function renderSession() {
   const own = a ? currentStudentAnswer(a) : undefined;
   if (own && !editing && a?.type !== 'canvas' && a?.type !== 'manipulate') draft = own.value;
   const total = view.lesson.slides.length;
-  app.className = `classroom ${teacher ? 'teacher-room' : 'student-room'} ${screen ? 'big-screen' : ''} ${needsPanelFocus() ? 'show-panel' : ''} ${!teacher && a && s.activityOpen && (!own || editing) ? 'answering' : ''} ${!teacher && view.cross && s.cross ? 'xl-on' : ''}`;
+  app.className = `classroom ${teacher ? 'teacher-room' : 'student-room'} ${screen ? 'big-screen' : ''} ${needsPanelFocus() ? 'show-panel' : ''} ${!teacher && a && s.activityOpen && (!own || editing) ? 'answering' : ''} ${!teacher && view.cross && s.cross ? 'xl-on' : ''} ${teacher && livePending()?.sessionId === s.id ? 'slide-syncing' : ''}`;
   const panel = teacher ? teacherPanel(a, screen) : studentPanel(a, index);
   // 重畫時（例如按「公布結果」）保留動畫的播放位置
   const oldVideo = document.querySelector<HTMLVideoElement>('.anim-focus video');
@@ -1168,7 +1178,8 @@ function renderSession() {
     stage,
     view.whiteboard[inkKey] || [],
     async (strokes) => {
-      await api(`/sessions/${s.id}/whiteboard`, 'PUT', { slideId: inkKey, strokes });
+      // 不等存完：送進同一頁共用的存檔佇列（換頁不用等，筆跡也不會因為舊頁白板被拆掉而遺失）
+      saveInk(s.id, inkKey, strokes);
     },
     (m) => toast(m, true),
   );
@@ -1180,6 +1191,24 @@ function renderSession() {
   if (frame && slide.customHtml)
     frame.src = `/api/sessions/${encodeURIComponent(s.id)}/slides/${encodeURIComponent(slide.id)}/html`;
   mountRedpens();
+  if (teacher) markSlideSyncing();
+  preloadNeighbors(index);
+}
+/** 預載前後各一頁的課本截圖（只有 figures；動畫、影片不預載），換頁時圖已經在快取裡。 */
+const preloaded = new Map<string, HTMLImageElement>();
+function preloadNeighbors(index: number) {
+  const slides = view?.lesson.slides || [];
+  for (const i of [index + 1, index - 1])
+    for (const f of slides[i]?.figures || []) {
+      const src = `/api/assets/lessons/${f.src}`;
+      if (preloaded.has(src) || /(^|\/)anim-|\.mp4$/i.test(f.src)) continue;
+      const img = new Image();
+      img.decoding = 'async';
+      img.onerror = () => preloaded.delete(src); // 抓失敗（例如短暫斷線）下次經過再試
+      img.src = src;
+      preloaded.set(src, img);
+      if (preloaded.size > 60) preloaded.delete(preloaded.keys().next().value!);
+    }
 }
 function mountRedpens() {
   document.querySelectorAll<HTMLElement>('.redpen-host[data-image]').forEach((host) => {
@@ -2516,6 +2545,7 @@ function refreshPanelParts() {
   // 投影講解開著：新的作答與批改即時更新
   const wall = document.querySelector('.modal[data-wall] .modal-body');
   if (wall) wall.innerHTML = workWallHtml(a, wallFocus);
+  markSlideSyncing();
 }
 function openGrade(answerId: string) {
   if (!view) return;
@@ -2705,6 +2735,8 @@ async function applyViewNow(next: SessionView | { session: null }, route: string
     }
     const n = next as SessionView;
     if (view && n.session.id === view.session.id && n.session.revision < view.session.revision) return;
+    syncPendingSlide(n);
+    keepLocalInk(n);
     if (!view) {
       // 學生在等待畫面時，老師開始上課：直接進入課堂。
       view = n;
@@ -2719,6 +2751,9 @@ async function applyViewNow(next: SessionView | { session: null }, route: string
     const busy = document.querySelector('.sketch-overlay') || document.querySelector('.modal');
     if (viewSignature(n) !== viewSignature(view)) {
       await board?.flush();
+      // 等待期間老師可能又換了頁、或換頁已經送完：重新對一次
+      syncPendingSlide(n);
+      keepLocalInk(n);
       const changedSlide = n.session.slideIndex !== view.session.slideIndex;
       const changed = n.session.slideIndex !== view.session.slideIndex;
       // 輪詢可能跳過中間狀態（換頁＋開放作答發生在同一個間隔內），換頁時也視為新開放。
@@ -2757,6 +2792,7 @@ async function applyViewNow(next: SessionView | { session: null }, route: string
       }
       if (user.role === 'student' && n.practice?.entries.length && !view.practice?.entries.length) studentTab = 'answer';
       if (!busy) renderSession();
+      else if (user.role === 'teacher') renderStale = true; // 老師：關掉對話框後補畫
     } else {
       const gradesChanged = gradesSignature(n) !== gradesSignature(view);
       const answersChanged = n.answers.length !== view.answers.length;
@@ -2813,6 +2849,7 @@ async function applyViewNow(next: SessionView | { session: null }, route: string
       const idx = user.role === 'teacher' || n.session.followTeacher ? n.session.slideIndex : studentSlide;
       const sid = n.lesson.slides[idx]?.id;
       board?.setRemote((sid && n.whiteboard[boardKey(sid)]) || []);
+      if (user.role === 'teacher') markSlideSyncing();
     }
     if (view) cheerIfCorrect(view);
     autoGradeCheck();
@@ -2882,13 +2919,24 @@ async function renderRoute() {
   const sessionId = /^\/(?:session|screen)\/([\w-]+)/.exec(currentRoute)?.[1];
   if (!(user?.role === 'student' || (sessionId && sessionId === liveKey))) disconnectLive();
   if (!sessionId) clearDanmakuLayer();
-  await board?.flush().catch((e) => toast(e.message, true));
-  board?.destroy();
-  board = null;
-  viz?.destroy();
-  viz = null;
-  previewViz?.destroy();
-  previewViz = null;
+  const leaving = user?.role === 'teacher' && view && view.session.id !== sessionId ? view.session.id : '';
+  // 只拆這一次離開時的白板與視覺化：等存檔期間老師可能又切回課堂（新的路由工作會建立新的白板）
+  const oldBoard = board,
+    oldViz = viz,
+    oldPreview = previewViz;
+  oldBoard?.commit();
+  oldBoard?.setTool('cursor'); // 等存檔期間舊白板不再接受書寫（拆掉時才不會漏掉新的一筆）
+  await oldBoard?.flush().catch((e) => toast(e.message, true));
+  // 老師離開這一堂課（不是切一般／大屏）：等這一堂的白板筆跡真的存到再換畫面，免得接著關掉分頁就遺失
+  if (leaving && !(await inkSettled(10_000, leaving))) toast('有白板筆跡還沒存到伺服器，請先不要關掉這個分頁；網路恢復後回到課堂再畫一筆就會重新存檔。', true);
+  // 等待期間又換了路由：交給新的路由工作，這裡什麼都不動
+  if (version !== routeVersion) return;
+  oldBoard?.destroy();
+  if (board === oldBoard) board = null;
+  oldViz?.destroy();
+  if (viz === oldViz) viz = null;
+  oldPreview?.destroy();
+  if (previewViz === oldPreview) previewViz = null;
   if (currentRoute.startsWith('/hw/')) {
     // 學生掃作業卷 QR code：不用登入
     disconnectLive();
@@ -2908,8 +2956,15 @@ async function renderRoute() {
       return;
     }
     if (currentRoute.startsWith('/session/') || currentRoute.startsWith('/screen/')) {
-      view = await api<SessionView>(`/sessions/${currentRoute.split('/')[2]}`);
+      let loaded = await api<SessionView>(`/sessions/${currentRoute.split('/')[2]}`);
       if (version !== routeVersion) return;
+      // 讀取期間已經收到這一堂更新的畫面（推送、換頁回應）：用比較新的那一份
+      const known = slideServers.get(loaded.session.id);
+      if (known && known.rev > loaded.session.revision) loaded = known.view;
+      // 一般／大屏切換、重新進入：還在送的換頁與還沒存好的白板筆跡要接著用
+      syncPendingSlide(loaded);
+      keepLocalInk(loaded);
+      view = loaded;
       renderSession();
       connectLive();
       schedulePoll(refreshSession);
@@ -3159,6 +3214,20 @@ async function action(el: HTMLElement) {
     case 'login-tab':
       return landing(el.dataset.role);
     case 'logout':
+      // 老師：白板筆跡要真的存到伺服器才登出（登出後重試會被拒絕）
+      if (user?.role === 'teacher') {
+        await board?.flush();
+        // 已經按下的換頁先送完（登出後就送不出去了）
+        while (slideSending) await slideSending;
+        if (el.dataset.force) {
+          inkQueue.clear();
+          closeModal();
+        } else if (!(await inkSettled(10_000)))
+          return modal(
+            '白板筆跡還沒存到伺服器',
+            `<p>有白板筆跡還沒存到伺服器（網路不穩，或課堂已經刪除）。現在登出，這些筆跡會遺失。</p><p>建議先確認網路，回到課堂再畫一筆讓它重新存檔。</p>${btn('仍要登出', 'logout', 'danger-fill', 'logout', 'data-force="1"')}`,
+          );
+      }
       // 先作廢作業頁與作業清單：登出請求還在等回覆時，晚到的作業回覆也不會畫出來
       clearStudentHomework();
       disconnectLive();
@@ -3275,8 +3344,14 @@ async function action(el: HTMLElement) {
       return;
     }
     case 'backup': {
+      while (slideSending) await slideSending; // 已經按下的換頁先送完，備份才是老師看到的頁
+      const notes: string[] = [];
+      if (!(await inkSettled(10_000))) notes.push('有白板筆跡還沒存到伺服器，這份備份不含那些筆跡。');
+      for (const f of slideFailures.values())
+        notes.push(`有一堂課最後的換頁（第 ${f.wanted + 1} 頁）沒有送到伺服器，備份裡是${f.confirmed === null ? '伺服器上的頁' : `第 ${f.confirmed + 1} 頁`}。`);
       const b = await api('/backup');
       download('classroom-backup.json', JSON.stringify(b, null, 2));
+      if (notes.length) return toast(`備份已下載，但：${notes.join('')}`, true);
       return toast('備份已下載（含課堂作答與分數，不含回家作業與照片），請妥善保存。');
     }
     case 'restore':
@@ -3284,6 +3359,7 @@ async function action(el: HTMLElement) {
     case 'restore-file':
       return chooseFile(async (backup) => {
         await api('/restore', 'POST', { backup });
+        forgetSession(); // 還原會沿用課堂 ID、revision 重新計算：之前記下的畫面都不能再用
         closeModal();
         toast('備份已匯入');
         await renderRoute();
@@ -3298,6 +3374,8 @@ async function action(el: HTMLElement) {
       return modal('刪除這次課堂？', `<p>作答、批改與作答照片都會刪除。請先確認已備份。</p>${btn('確認刪除', 'confirm-delete', 'danger-fill', 'trash', `data-id="${id}"`)}`);
     case 'confirm-delete':
       await api(`/sessions/${id}`, 'DELETE');
+      dropInk(id!);
+      forgetSession(id!);
       closeModal();
       await renderRoute();
       return toast('課堂紀錄已刪除');
@@ -3422,7 +3500,7 @@ async function action(el: HTMLElement) {
       const current = user!.role === 'teacher' || s.followTeacher ? s.slideIndex : studentSlide;
       const index = act === 'go-slide' ? Number(el.dataset.index) : current + (act === 'next-slide' ? 1 : -1);
       if (index < 0 || index >= view.lesson.slides.length) return;
-      if (user!.role === 'teacher') return control('slide', { index });
+      if (user!.role === 'teacher') return teacherMoveSlide(index);
       if (!s.followTeacher) {
         studentSlide = index;
         draft = [];
@@ -3884,14 +3962,264 @@ async function raidGameError(e: unknown, rv: number, opts?: RaidGameOpts): Promi
   await loadDashboard(() => rv === routeVersion && currentRoute === '/games' && (!opts || raidCurrent(opts, rv)));
   if (rv === routeVersion && currentRoute === '/games' && (!opts || raidCurrent(opts, rv))) await renderGames(opts ? () => raidCurrent(opts, rv) : undefined);
 }
+/*
+ * 老師換頁：先在本機換頁（樂觀更新），換頁請求在背景送出，老師不用等兩次來回。
+ * - 連點多下：每下都從本機已經換好的頁往前算；同一時間只送一個請求，送完若老師又換了頁就再送最新的那一頁，
+ *   直到沒有待送的換頁才結束。
+ * - 伺服器的畫面另外依課堂記在 slideServers（每堂 revision 最大的一份），樂觀的頁只用來顯示；
+ *   等待中來的推送／輪詢／其他指令回應照常套用，只是畫面保留待確認的頁。
+ * - 換頁送完（成功、失敗或逾時：api 的 30 秒）：回到伺服器最新確認的狀態；失敗時顯示網路錯誤。
+ * - 待確認的換頁綁定當時的路由（routeVersion），離開課堂後的回應不會把課堂畫面畫回來。
+ */
+type SlideFields = Pick<SessionView['session'], 'slideIndex' | 'activityOpen' | 'photoOpen' | 'activityDeadline' | 'practice' | 'resultsVisible' | 'buzzOpen' | 'buzzWinner'>;
+const SLIDE_KEYS: (keyof SlideFields)[] = ['slideIndex', 'activityOpen', 'photoOpen', 'activityDeadline', 'practice', 'resultsVisible', 'buzzOpen', 'buzzWinner'];
+const pickSlideFields = (s: SessionView['session']) => Object.fromEntries(SLIDE_KEYS.map((k) => [k, s[k]])) as SlideFields;
+/** 本機鏡像 worker/app.ts 的 moveSlide：換頁會關閉作答、拍照、限時、補救練習、公布結果、搶答。 */
+function mirrorMoveSlide(s: SessionView['session'], index: number) {
+  Object.assign(s, { slideIndex: index, activityOpen: false, photoOpen: false, activityDeadline: null, practice: null, resultsVisible: false, buzzOpen: false, buzzWinner: null } satisfies SlideFields);
+}
+let slideSeq = 0;
+type SlidePending = { sessionId: string; index: number; seq: number };
+/** 每一堂課各自的待送換頁（離開課堂、進別堂課時，這一堂最後一次點的頁照樣送出）。 */
+const slidePendings = new Map<string, SlidePending>();
+/** 目前所在的課堂（一般或大屏畫面都算同一堂）；不在課堂畫面時是空字串。 */
+const roomId = () => /^\/(?:session|screen)\/([\w-]+)/.exec(currentRoute)?.[1] ?? '';
+let slideSending: Promise<void> | null = null;
+/** 伺服器最新（revision 最大）的一份畫面與它原本的換頁欄位。 */
+const slideServers = new Map<string, { rev: number; fields: SlideFields; view: SessionView }>();
+/** 每堂課的版本：刪除課堂後加 1，刪除前送出的換頁請求回來時整份丟掉。 */
+const slideEpochs = new Map<string, number>();
+/** 每堂課最後一次換頁失敗（老師想去的頁與伺服器確認的頁）；那一堂之後換頁成功就清掉。下載備份時提醒。 */
+const slideFailures = new Map<string, { wanted: number; confirmed: number | null }>();
+/** 每一份伺服器畫面原本的換頁欄位（覆蓋成待確認的頁之前）。 */
+const rawSlide = new WeakMap<object, SlideFields>();
+const livePending = () => slidePendings.get(roomId()) ?? null;
+/** 課堂刪除後：這一堂記下的畫面、待送換頁都作廢，刪除前送出的回應也不再記；還原備份（不給 id）：只清記下的畫面。 */
+function forgetSession(id?: string) {
+  if (!id) return slideServers.clear(); // 還原備份：只清記下的畫面（匯入不會蓋掉現有課堂，進行中的換頁照送）
+  slideServers.delete(id);
+  slidePendings.delete(id);
+  slideFailures.delete(id);
+  slideEpochs.set(id, (slideEpochs.get(id) ?? 0) + 1);
+}
+function recordServer(n: SessionView) {
+  let raw = rawSlide.get(n.session);
+  if (!raw) {
+    raw = pickSlideFields(n.session);
+    rawSlide.set(n.session, raw);
+    const cur = slideServers.get(n.session.id);
+    if (!cur || n.session.revision >= cur.rev) slideServers.set(n.session.id, { rev: n.session.revision, fields: raw, view: n });
+  }
+  return raw;
+}
+/** 伺服器畫面進來時（推送、輪詢、指令回應）：有待確認的換頁就保留那一頁，沒有就用伺服器原本的值。 */
+function syncPendingSlide(n: SessionView) {
+  const raw = recordServer(n);
+  const p = livePending();
+  if (p && p.sessionId === n.session.id && raw.slideIndex !== p.index) mirrorMoveSlide(n.session, p.index);
+  else Object.assign(n.session, raw);
+}
+/** 換頁送出中：作答數、統計、座位表、作答清單、補救練習還是上一頁的資料，標成同步中、不能操作（滑鼠、鍵盤都不行）。 */
+function markSlideSyncing() {
+  const on = !!view && livePending()?.sessionId === view.session.id;
+  app.classList.toggle('slide-syncing', on);
+  for (const el of document.querySelectorAll<HTMLElement>('#aggregate, #seat-map, #responses, #practice-board, #grading-bar, .draw-filter')) el.inert = on;
+  const count = document.querySelector<HTMLElement>('#answer-count');
+  if (count && on) count.textContent = '同步中…';
+}
+/** 換頁確認後：依這一頁的正式資料重畫作答統計、座位表、作答清單、補救練習。 */
+function refreshSlideData() {
+  markSlideSyncing();
+  if (!view || user?.role !== 'teacher') return;
+  const count = document.querySelector('#answer-count');
+  if (count) count.textContent = `${view.aggregate.submitted} / ${view.aggregate.total}`;
+  const agg = document.querySelector('#aggregate');
+  if (agg) agg.innerHTML = aggregateHtml(view);
+  const seatMap = document.querySelector('#seat-map');
+  if (seatMap) seatMap.innerHTML = seatMapInner();
+  const filter = document.querySelector('.draw-filter');
+  if (filter) filter.outerHTML = drawFilterBar();
+  refreshPanelParts();
+}
+/** 換頁送完：畫面回到伺服器最新確認的狀態（有更新的完整畫面就整份套用，否則還原換頁欄位），再重畫這一頁的作答資料。 */
+function finishSlideSync() {
+  if (!view || user?.role !== 'teacher') return markSlideSyncing();
+  const srv = slideServers.get(view.session.id) ?? null;
+  if (srv && srv.view !== view && srv.rev > view.session.revision) {
+    const route = currentRoute;
+    void applyView(srv.view, route).then(() => {
+      if (route === currentRoute && !livePending()) refreshSlideData();
+    });
+    return; // 對話框開著時 applyViewNow 會記下關掉後補畫
+  }
+  const f = srv?.fields ?? rawSlide.get(view.session);
+  const s = view.session;
+  if (f && !SLIDE_KEYS.every((k) => JSON.stringify(s[k] ?? null) === JSON.stringify(f[k] ?? null))) {
+    if (f.slideIndex !== s.slideIndex) {
+      draft = [];
+      editing = false;
+    }
+    Object.assign(s, f);
+    if (document.querySelector('.modal')) renderStale = true;
+    else return renderSession();
+  }
+  refreshSlideData();
+}
+function teacherMoveSlide(index: number) {
+  if (!view) return;
+  const s = view.session;
+  recordServer(view);
+  let p = slidePendings.get(s.id);
+  if (!p) slidePendings.set(s.id, (p = { sessionId: s.id, index, seq: 0 }));
+  p.index = index;
+  p.seq = ++slideSeq;
+  mirrorMoveSlide(s, index);
+  draft = [];
+  editing = false;
+  renderSession(); // 會先把舊頁白板的待存筆跡交給存檔佇列
+  slideSending ??= sendSlides().finally(() => (slideSending = null));
+}
+async function sendSlides() {
+  for (;;) {
+    const p = slidePendings.values().next().value as SlidePending | undefined;
+    if (!p) return;
+    const { seq, index, sessionId } = p;
+    const epoch = slideEpochs.get(sessionId) ?? 0;
+    // 還在這一堂課的畫面（一般、大屏都算）、課堂沒有被刪掉，才套用、記下回應或退回
+    const valid = () => (slideEpochs.get(sessionId) ?? 0) === epoch;
+    const mine = () => valid() && roomId() === sessionId && view?.session.id === sessionId;
+    try {
+      const next = await api<SessionView>(`/sessions/${sessionId}/control`, 'POST', { action: 'slide', index });
+      // 回應本文讀壞了（例如傳到一半斷線）：當成失敗處理，不要先清掉待送的換頁
+      if (next?.session?.id !== sessionId || typeof next.session.revision !== 'number') throw new Error(NETWORK_ERROR);
+      if (slidePendings.get(sessionId) !== p || p.seq !== seq) {
+        // 等待期間老師又換了頁：這一份不套用（記下來，之後換頁失敗時可以整份套用），再送最新那一頁
+        if (next.session.id === sessionId && valid()) recordServer(next);
+        continue;
+      }
+      slidePendings.delete(sessionId);
+      slideFailures.delete(sessionId);
+      // 不論還在不在這一堂的畫面都記下來：重新進入時的初次 GET 比它舊就用它
+      if (next.session.id === sessionId && valid()) recordServer(next);
+      if (mine()) {
+        await applyView(next, currentRoute);
+        if (mine() && !livePending()) finishSlideSync();
+      }
+    } catch (e) {
+      if (slidePendings.get(sessionId) !== p || p.seq !== seq) continue;
+      slidePendings.delete(sessionId);
+      if (!valid()) continue;
+      slideFailures.set(sessionId, { wanted: index, confirmed: slideServers.get(sessionId)?.fields.slideIndex ?? null });
+      if (mine()) finishSlideSync();
+      // 已經離開這一堂也要說：老師最後點的頁沒有送到
+      toast(mine() ? (e as Error).message : `換頁沒有送到伺服器（第 ${index + 1} 頁）：${(e as Error).message}`, true);
+    }
+  }
+}
+/** 老師剛送出的白板筆跡：同一頁共用一個存檔佇列（不論是哪一個白板物件送的），一次只送一個、送最新的；失敗自動重試。 */
+type InkEntry = { sessionId: string; key: string; strokes: Stroke[]; writeId: string; seq: number; savedSeq: number; savedRev: number; sending: boolean; done: number; fails: number; dead: boolean };
+const inkQueue = new Map<string, InkEntry>();
+function saveInk(sessionId: string, key: string, strokes: Stroke[]) {
+  const id = `${sessionId}|${key}`;
+  let e = inkQueue.get(id);
+  if (!e) inkQueue.set(id, (e = { sessionId, key, strokes, writeId: '', seq: 0, savedSeq: 0, savedRev: 0, sending: false, done: 0, fails: 0, dead: false }));
+  e.strokes = strokes;
+  e.writeId = crypto.randomUUID(); // 每一份筆跡一個 ID：重送同一份時伺服器不會再覆寫
+  e.seq++;
+  e.fails = 0;
+  e.dead = false;
+  if (view?.session.id === sessionId) view.whiteboard[key] = strokes;
+  if (!e.sending) void pumpInk(e);
+}
+async function pumpInk(e: InkEntry) {
+  const id = `${e.sessionId}|${e.key}`;
+  e.sending = true;
+  try {
+    // 每次送之前確認這一份還在佇列裡（老師選了「仍要登出」捨棄、課堂刪除之後不再送）
+    while (e.savedSeq !== e.seq && inkQueue.get(id) === e) {
+      const seq = e.seq;
+      try {
+        const r = await api<{ revision?: number }>(`/sessions/${e.sessionId}/whiteboard`, 'PUT', { slideId: e.key, strokes: e.strokes, writeId: e.writeId });
+        e.savedSeq = seq;
+        e.savedRev = typeof r?.revision === 'number' ? r.revision : 0;
+        e.done = Date.now();
+        e.fails = 0;
+      } catch (err) {
+        const status = (err as { status?: number }).status ?? 0;
+        // 4xx（課堂刪了、登入到期、頁面不存在）重試也沒用；網路問題、伺服器錯誤最多重試 8 次。
+        // 停止重試時仍保留最新的筆跡（畫面上照樣看得到），老師再畫一筆就會再送
+        if (inkQueue.get(id) !== e) return;
+        // 失敗的是舊的一份、已經有更新的一份：直接送新的
+        if (e.seq !== seq && status >= 400 && status < 500 && status !== 429) continue;
+        if ((status >= 400 && status < 500 && status !== 429) || e.fails >= 8) {
+          toast(`白板筆跡沒有存到：${(err as Error).message}`, true);
+          // 停止自動重試，但保留筆跡（畫面照樣看得到；再畫一筆就會再送；登出、備份、自動更新都會提醒）
+          e.dead = true;
+          return;
+        }
+        if (e.fails++ === 0) toast(`白板筆跡還沒存到，會自動重試：${(err as Error).message}`, true);
+        await new Promise((r) => setTimeout(r, Math.min(30_000, 2000 * 2 ** (e.fails - 1))));
+      }
+    }
+  } finally {
+    e.sending = false;
+  }
+}
+const inkUnsaved = (sessionId?: string) => [...inkQueue.values()].some((e) => e.savedSeq !== e.seq && (!sessionId || e.sessionId === sessionId));
+/** 等白板存檔佇列送完（最多 ms 毫秒；給 sessionId 只看那一堂）；回傳是不是都存到了（放棄重試的也算沒存到）。 */
+async function inkSettled(ms: number, sessionId?: string) {
+  const until = Date.now() + ms;
+  while ([...inkQueue.values()].some((e) => e.sending && (!sessionId || e.sessionId === sessionId)) && Date.now() < until) await new Promise((r) => setTimeout(r, 100));
+  return !inkUnsaved(sessionId);
+}
+function dropInk(sessionId: string) {
+  for (const [id, e] of inkQueue) if (e.sessionId === sessionId) inkQueue.delete(id);
+}
+/**
+ * 伺服器畫面還沒帶到剛送出的筆跡時保留本機的（換回這一頁不會看到筆跡消失）。
+ * 存好之後，revision 不小於存檔回應的畫面一定已經包含這次的筆跡（或更新的），就以伺服器為準。
+ */
+function keepLocalInk(n: SessionView) {
+  for (const [id, e] of inkQueue) {
+    const saved = e.savedSeq === e.seq && !e.sending;
+    const current = saved && (e.savedRev ? n.session.revision >= e.savedRev : JSON.stringify(n.whiteboard[e.key] || []) === JSON.stringify(e.strokes) || Date.now() - e.done > 10_000);
+    if (e.sessionId !== n.session.id) {
+      if (saved) inkQueue.delete(id);
+    } else if (current) inkQueue.delete(id);
+    else n.whiteboard[e.key] = e.strokes;
+  }
+}
+/** 依目前這一頁的指令（伺服器用課堂目前的頁）：送出時帶 expectSlide，伺服器的頁不同就不執行。 */
+const PAGE_ACTIONS = new Set(['activity', 'extend', 'results', 'photo', 'practice-start', 'practice-end', 'buzz-open', 'buzz-reset']);
+/** 抽籤：依作答狀況（未作答／答對／答錯）才看目前這一題；「全部」是整班。 */
+const pageAction = (name: string, extra: Record<string, unknown>) => PAGE_ACTIONS.has(name) || (name === 'draw' && !!extra.filter && extra.filter !== 'all');
+/**
+ * 老師的課堂指令。按下當時就固定是哪一堂課；有這一堂課的換頁還在送，就等它送完再送。
+ * 依頁的指令另外要停在按下時的那一頁（沒有又換頁、沒有失敗退回）才送，並帶 expectSlide 給伺服器核對；
+ * 不送時丟出錯誤（不會接著顯示成功訊息）。其他指令（結束課堂、彈幕等）照常送出。
+ */
 async function control(actionName: string, extra: Record<string, unknown> = {}) {
   if (!view) return;
+  const sessionId = view.session.id,
+    page = pageAction(actionName, extra),
+    expectSlide = view.session.slideIndex;
+  const p = livePending();
+  const want = p && p.sessionId === sessionId ? { seq: p.seq, index: p.index } : null;
+  if (want && slideSending) await slideSending;
+  if (roomId() !== sessionId || view?.session.id !== sessionId) throw new Error('畫面已經切換，這個指令沒有送出。');
+  if (page && want && (slideSeq !== want.seq || view.session.slideIndex !== want.index || livePending()))
+    throw new Error('換頁沒有完成，這個指令沒有送出。請確認目前的頁面後再按一次。');
   await board?.flush();
-  view = await api<SessionView>(`/sessions/${view.session.id}/control`, 'POST', { action: actionName, ...extra });
-  if (actionName === 'slide') {
-    draft = [];
-    editing = false;
-  }
+  // 結束課堂：這一堂的白板筆跡要真的存到伺服器才結束（老師結束後可能直接關掉分頁）
+  if (actionName === 'end' && !(await inkSettled(15_000, sessionId))) throw new Error('白板筆跡還沒存到伺服器，課堂沒有結束。請確認網路後再按一次。');
+  const next = await api<SessionView>(`/sessions/${sessionId}/control`, 'POST', { action: actionName, ...extra, ...(page ? { expectSlide } : {}) });
+  if (roomId() !== sessionId || view?.session.id !== sessionId) return;
+  // 比目前畫面舊的回應不套用（目前畫面的 revision 比較大，一定已經包含這個指令的結果）
+  if (next.session.revision >= view.session.revision) {
+    syncPendingSlide(next);
+    keepLocalInk(next);
+    view = next;
+  } else recordServer(next);
   renderSession();
 }
 document.addEventListener('click', (e) => {
@@ -4205,7 +4533,14 @@ async function checkNewVersion() {
   if (pendingReload && !typing && !unsavedWork() && !document.hidden) location.reload();
 }
 /** 學生手上有還沒送出的東西：重新載入會不見，先不要自動更新。 */
+// 老師關掉分頁、重新整理時：還有白板筆跡沒存到、或換頁還沒送出，請瀏覽器先問一下
+window.addEventListener('beforeunload', (e) => {
+  if (user?.role !== 'teacher' || (!inkUnsaved() && !slidePendings.size)) return;
+  e.preventDefault();
+  e.returnValue = '';
+});
 function unsavedWork() {
+  if (user?.role === 'teacher' && (inkUnsaved() || slidePendings.size > 0)) return true;
   if (user?.role !== 'student' || !view) return !!document.querySelector('.modal');
   const a = view.lesson.slides[view.session.slideIndex]?.activity;
   const typed = Array.isArray(draft) ? (draft as unknown[]).some((x) => x !== undefined && x !== '') : draft !== undefined && draft !== '';

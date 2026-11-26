@@ -5861,3 +5861,14 @@ button.link {
   color: var(--muted);
 }
 .waiting-room main { overflow: auto; }
+
+/* 老師換頁送出中：作答統計、座位表、作答清單還是上一頁的資料，先淡化、不能點，等伺服器確認新的一頁 */
+.slide-syncing #answer-count,
+.slide-syncing #aggregate,
+.slide-syncing #seat-map,
+.slide-syncing #responses,
+.slide-syncing #practice-board {
+  opacity: 0.35;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}

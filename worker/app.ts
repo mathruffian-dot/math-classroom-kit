@@ -136,6 +136,8 @@ export interface StoredSession extends QuizStore, RaidStore, DuelStore, CrossSto
   lesson: Lesson;
   answers: Answer[];
   whiteboard: Record<string, Stroke[]>;
+  /** 每一頁白板最近 50 次寫入的 ID 與寫入後的 revision：同一份筆跡重送（上次回應沒收到）時不再覆寫。 */
+  inkWrites?: Record<string, { id: string; revision: number }[]>;
   seen: Record<string, string>;
   grades?: Record<string, Grade>;
   /** 補救練習紀錄：題目 ID → 座號 → 開始時間與每輪作答。 */
@@ -1795,6 +1797,9 @@ export async function handleApi(request: Request, ctx: AppContext): Promise<Resp
         const crossDueBefore = crossDue(s);
         // 對戰時間已到、還沒結算：先走結算（記結束時間、勝負、場次紀錄），再處理這個指令
         if (session.cross) settleCrossSession(state, session.id, Date.now());
+        // 依目前這一頁的指令（開放作答、公布結果等）可以帶 expectSlide：老師畫面上的頁和課堂目前的頁不同就不執行
+        if (body.expectSlide !== undefined)
+          assert(integer(body.expectSlide, 0, s.lesson.slides.length - 1) === session.slideIndex, '老師畫面上的頁和課堂目前的頁不同，這個指令沒有執行。請確認目前的頁面後再按一次。', 409);
         switch (body.action) {
           case 'slide':
             moveSlide(session, integer(body.index, 0, s.lesson.slides.length - 1));
@@ -2733,9 +2738,19 @@ export async function handleApi(request: Request, ctx: AppContext): Promise<Resp
           '找不到頁面',
           404,
         );
+        // writeId：同一份筆跡的重送（上次已寫入、只是回應沒收到）直接回傳上次的結果，不覆寫之後別的視窗寫的筆跡
+        const writeId = body.writeId === undefined ? '' : identifier(body.writeId);
+        const seen = writeId ? s.inkWrites?.[id]?.find((w) => w.id === writeId) : undefined;
+        if (seen) return json({ ok: true, revision: seen.revision });
         s.whiteboard[id] = validateStrokes(body.strokes);
         session.revision++;
-        return save({ ok: true });
+        if (writeId) {
+          const list = ((s.inkWrites ||= {})[id] ||= []);
+          list.push({ id: writeId, revision: session.revision });
+          if (list.length > 50) list.splice(0, list.length - 50);
+        }
+        // revision：老師端用來判斷之後的畫面是不是已經包含這次存的筆跡
+        return save({ ok: true, revision: session.revision });
       }
       if (action === 'export' && method === 'GET') {
         requireTeacher(user);
