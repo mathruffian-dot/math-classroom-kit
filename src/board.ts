@@ -239,9 +239,17 @@ export class Whiteboard {
     const snapshot = structuredClone(this.strokes);
     this.pending = false;
     this.inFlight++;
+    // save 同步呼叫（快照當下就交出去）：拆掉白板、馬上建新白板時，新白板讀得到這份筆跡；
+    // 存檔的先後順序由呼叫端的佇列負責
+    let saved: Promise<void>;
+    try {
+      saved = this.save(snapshot);
+    } catch (e) {
+      saved = Promise.reject(e);
+    }
     this.sending = this.sending
       .catch(() => {})
-      .then(() => this.save(snapshot))
+      .then(() => saved)
       .catch((e) => {
         this.pending = true;
         throw e;
@@ -342,6 +350,10 @@ export class Whiteboard {
       return this.paint();
     this.trace({ ...s, points: s.points }, this.painted - 1);
     this.painted = s.points.length;
+  }
+  /** 拆掉白板前：還沒抬筆的這一筆也算完成（之後 flush 才會帶到）。 */
+  commit() {
+    if (this.pointerId !== null) this.finish();
   }
   destroy() {
     clearTimeout(this.timer);

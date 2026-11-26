@@ -3451,3 +3451,32 @@ test('R2 round 10: an old correction sheet first graded by the teacher (jobAt, n
   r2b.get=get;
   assert.equal(storedHw(g.f,other.id).sheets['2'].submissions,1);
 });
+
+test('page commands with expectSlide run only on that slide; whiteboard writes return the revision and a resent writeId never overwrites a newer write',async()=>{
+  const {f,lesson,session}=await setup();
+  const index=lesson.slides.findIndex(s=>s.activity);
+  await f.call(`/api/sessions/${session.id}/control`,'POST',{action:'slide',index});
+  // 老師畫面上的頁和課堂目前的頁不同：409、狀態不變
+  const wrong=await f.call(`/api/sessions/${session.id}/control`,'POST',{action:'results',value:true,expectSlide:index+1});
+  assert.equal(wrong.status,409);
+  assert.equal(f.data.sessions[session.id].session.resultsVisible,false);
+  const ok=await f.call(`/api/sessions/${session.id}/control`,'POST',{action:'results',value:true,expectSlide:index});
+  assert.equal(ok.status,200);assert.equal(ok.body.session.resultsVisible,true);
+  // 沒帶 expectSlide：照舊
+  assert.equal((await f.call(`/api/sessions/${session.id}/control`,'POST',{action:'results',value:false})).status,200);
+  assert.equal((await f.call(`/api/sessions/${session.id}/control`,'POST',{action:'results',value:true,expectSlide:'x'})).status,400);
+  const slideId=lesson.slides[0].id;
+  const A={id:'a',color:'#e11d48',width:3,points:[{x:0.1,y:0.1},{x:0.2,y:0.2}]},B={...A,id:'b'};
+  const first=await f.call(`/api/sessions/${session.id}/whiteboard`,'PUT',{slideId,strokes:[A],writeId:'w1'});
+  assert.equal(first.status,200);assert.equal(first.body.revision,f.data.sessions[session.id].session.revision);
+  // 別的視窗寫了 [A,B]；第一份重送（同一個 writeId）回傳上次的 revision，不覆寫
+  await f.call(`/api/sessions/${session.id}/whiteboard`,'PUT',{slideId,strokes:[A,B],writeId:'w2'});
+  const rev=f.data.sessions[session.id].session.revision;
+  const resent=await f.call(`/api/sessions/${session.id}/whiteboard`,'PUT',{slideId,strokes:[A],writeId:'w1'});
+  assert.equal(resent.status,200);assert.equal(resent.body.revision,first.body.revision);
+  assert.equal(f.data.sessions[session.id].whiteboard[slideId].length,2);
+  assert.equal(f.data.sessions[session.id].session.revision,rev);
+  // 不帶 writeId（舊版前端）照舊覆寫
+  assert.equal((await f.call(`/api/sessions/${session.id}/whiteboard`,'PUT',{slideId,strokes:[A]})).status,200);
+  assert.equal(f.data.sessions[session.id].whiteboard[slideId].length,1);
+});
