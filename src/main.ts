@@ -54,6 +54,8 @@ import { crossDuelGameCardHtml, renderCrossDuel } from './cross-duel';
 import { crossAct, crossBoardHtml, crossCardHtml, crossEnsureScope, crossCardKey, crossFocusChanged, crossFocusValue, crossLiveGameCardHtml, crossLocal, crossPanelHtml, crossPanelKey, fetchNext, initCrossLive, maybeSettle, mergeCrossPush, resetCrossLocal, updateCrossBoard, updateCrossCard } from './cross-live';
 import { crossFocusById, isCrossFocus, type CrossFocusId } from '../shared/game-focus';
 import { homeworkAction, initHomeworkUi, leaveStudentSheet, openPlan, renderHomeworkDetail, renderHomeworkList, renderLearning, renderStudentSheet, studentHomeworkHtml } from './homework';
+import { initWorkshopUi, leaveStudentWorkshop, leaveWorkshop, workshopRouteChanged, renderStudentWorkshop, renderWorkshop, resetWorkshop, studentWorkshopHtml, workshopAction } from './workshop';
+import './workshop.css';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 const BRAND = '數感課堂';
@@ -185,6 +187,7 @@ const NAV: [string, string, string][] = [
   ['records', 'chart', '紀錄'],
   ['learning', 'target', '學習'],
   ['homework', 'pen', '作業'],
+  ['workshop', 'bolt', '練功坊'],
   ['games', 'dice', '遊戲區'],
   ['settings', 'settings', '設定'],
 ];
@@ -1613,6 +1616,7 @@ initRaidUi({ esc, md, btn, icon, figure: (svg) => quizFigure(svg), serverTime, r
 // 魔王戰學生的操作（src/raid-act.ts）：回應晚到時以較新的狀態為準
 initRaidAct({ api, view: () => view, route: () => routeVersion, refresh: () => refreshRaid(), resync: () => void refreshSession(), toast: (m) => toast(m), playCorrect });
 initHomeworkUi({ toast, modal, closeModal, navigate, shell, classes: () => dashboard?.classes || [] });
+initWorkshopUi({ toast, modal, closeModal, navigate, shell, classes: () => dashboard?.classes || [], brand: () => brand(), userId: () => user?.id || '' });
 initDuelUi({ esc, btn, icon, serverTime });
 /* ───────────── 根式步驟格鬥 ───────────── */
 /** 學生作答回應的 revision：比它舊的推送不蓋掉本機的題目。 */
@@ -2622,7 +2626,10 @@ function pollDelay() {
 let lastRosterRefresh = 0;
 function schedulePoll(fn: () => Promise<void>) {
   clearTimeout(poll);
+  // 這一輪輪詢屬於哪一次換頁：換過頁就不再執行、不再重排（在途的回來也一樣）
+  const version = routeVersion;
   const tick = async () => {
+    if (version !== routeVersion) return;
     // 開放作答時每 6 秒補一次（即時連線若無聲斷掉，作答名單也不會落後太久）
     const every = view?.session.activityOpen ? 6000 : 30000;
     const roster = user?.role === 'teacher' && !!view && Date.now() - lastRosterRefresh > every;
@@ -2630,6 +2637,7 @@ function schedulePoll(fn: () => Promise<void>) {
       lastRosterRefresh = Date.now();
       await fn().catch(() => {});
     }
+    if (version !== routeVersion) return;
     poll = setTimeout(tick, pollDelay());
   };
   poll = setTimeout(tick, pollDelay());
@@ -2751,6 +2759,8 @@ function applyView(next: SessionView | { session: null }, route: string): Promis
 }
 async function applyViewNow(next: SessionView | { session: null }, route: string) {
   if (!user || route !== currentRoute) return;
+  // 學生在練功坊作答：課堂畫面不蓋過去（進練功坊時已關掉即時連線，這裡再擋一次晚到的推送）
+  if (user.role === 'student' && currentRoute.startsWith('/workshop')) return;
   {
     if (!next.session) {
       if (user.role === 'student') {
@@ -2777,6 +2787,8 @@ async function applyViewNow(next: SessionView | { session: null }, route: string
     const busy = document.querySelector('.sketch-overlay') || document.querySelector('.modal');
     if (viewSignature(n) !== viewSignature(view)) {
       await board?.flush();
+      // 等白板存檔期間換了頁（例如學生點進練功坊）：不畫課堂
+      if (route !== currentRoute || (user?.role === 'student' && currentRoute.startsWith('/workshop'))) return;
       // 等待期間老師可能又換了頁、或換頁已經送完：重新對一次
       syncPendingSlide(n);
       keepLocalInk(n);
@@ -2898,6 +2910,9 @@ let homeworkHtml = { who: '', at: 0, html: '' };
 const homeworkOwner = () => (user?.role === 'student' ? `${user.id}:${user.classId}:${user.seat}` : '');
 function clearStudentHomework() {
   homeworkHtml = { who: '', at: 0, html: '' };
+  workshopListHtml = { who: '', at: 0, html: '' };
+  // 練功坊：學生作答狀態、老師端的題庫／成績／組卷籃都清掉（共用 iPad 換人）
+  resetWorkshop();
   // 打開中的作業頁（QR code 連結）也一起作廢：計時器、在途請求、畫面上的照片網址
   leaveStudentSheet();
 }
@@ -2914,13 +2929,32 @@ async function showStudentHomework() {
   const main = document.querySelector('.waiting-room main');
   if (main && homeworkHtml.who === who && homeworkHtml.html && !main.querySelector('.hw-mine')) main.insertAdjacentHTML('beforeend', homeworkHtml.html);
 }
+/** 等待室下方的練功坊清單（回家作業下面；同一位同學 30 秒內不重抓）。 */
+let workshopListHtml = { who: '', at: 0, html: '' };
+async function showStudentWorkshop() {
+  const who = homeworkOwner();
+  if (!who) return;
+  if (workshopListHtml.who !== who || Date.now() - workshopListHtml.at > 30_000) {
+    const html = await studentWorkshopHtml();
+    if (homeworkOwner() !== who) return;
+    workshopListHtml = { who, at: Date.now(), html };
+  }
+  const main = document.querySelector('.waiting-room main');
+  if (!main || workshopListHtml.who !== who || !workshopListHtml.html || main.querySelector('.ws-mine')) return;
+  // 在回家作業清單之後才呼叫，所以排在它下面
+  main.insertAdjacentHTML('beforeend', workshopListHtml.html);
+}
 function studentWaiting() {
   app.className = 'waiting-room';
   app.innerHTML = `<header>${brand()}${btn('登出', 'logout', 'quiet', 'logout')}</header><main><div class="waiting-graph" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h1>你已入座，<br>等老師開始上課。</h1><p>${esc(user?.name)}・畫面會自動更新。</p></main>`;
-  void showStudentHomework();
+  // 先作業、後練功坊（練功坊在回家作業下方）
+  void showStudentHomework().finally(() => void showStudentWorkshop());
 }
 async function loadStudent() {
+  const route = currentRoute;
   const result = await api<SessionView | { session: null }>('/student/session');
+  // 等回覆期間學生點進了練功坊（或換頁）：不畫課堂、不重連
+  if (route !== currentRoute || currentRoute.startsWith('/workshop/')) return;
   if (result.session) {
     view = result as SessionView;
     studentSlide = view.session.slideIndex;
@@ -2932,7 +2966,15 @@ async function loadStudent() {
   connectLive();
   schedulePoll(async () => {
     if (view) await refreshSession();
-    else await applyView(await api<SessionView | { session: null }>('/student/session'), currentRoute);
+    else {
+      // 用「發出請求時」的路由：等回覆期間換了頁（例如點進練功坊），applyView 就不會畫
+      const route = currentRoute,
+        version = routeVersion;
+      const next = await api<SessionView | { session: null }>('/student/session');
+      // 等回覆期間換過頁（即使又回到同一頁）：這份舊回覆不套用
+      if (version !== routeVersion) return;
+      await applyView(next, route);
+    }
   });
 }
 async function renderRoute() {
@@ -2943,6 +2985,10 @@ async function renderRoute() {
   clearTimeout(poll);
   // 離開作業頁（QR code 連結）：停掉輪詢、中止在途請求，晚到的回覆不會畫回來
   if (!currentRoute.startsWith('/hw/')) leaveStudentSheet();
+  // 練功坊：每次換頁就先作廢老師端在途的回覆；離開練功坊再停掉學生作答的倒數
+  workshopRouteChanged();
+  if (!currentRoute.startsWith('/workshop')) leaveWorkshop();
+  else if (!currentRoute.startsWith('/workshop/')) leaveStudentWorkshop();
   // 離開課堂畫面就關閉即時連線；同一堂課切換一般／大屏則沿用。
   const sessionId = /^\/(?:session|screen)\/([\w-]+)/.exec(currentRoute)?.[1];
   if (!(user?.role === 'student' || (sessionId && sessionId === liveKey))) disconnectLive();
@@ -2980,6 +3026,15 @@ async function renderRoute() {
   }
   try {
     if (user.role === 'student') {
+      // 練功坊作答：關掉課堂的即時連線與輪詢（課堂推送不蓋過作答畫面）
+      if (currentRoute.startsWith('/workshop/')) {
+        disconnectLive();
+        await renderStudentWorkshop(app, currentRoute);
+        return;
+      }
+      leaveStudentWorkshop();
+      // 從練功坊回來：清單重抓（狀態、分數可能剛變）
+      workshopListHtml.at = 0;
       await loadStudent();
       return;
     }
@@ -3016,6 +3071,7 @@ async function renderRoute() {
     else if (currentRoute === '/records') renderRecords();
     else if (currentRoute === '/learning') await renderLearning();
     else if (currentRoute === '/homework') await renderHomeworkList();
+    else if (currentRoute === '/workshop' || currentRoute.startsWith('/workshop/')) await renderWorkshop(currentRoute);
     else if (currentRoute.startsWith('/homework/')) await renderHomeworkDetail(currentRoute.split('/')[2]);
     else if (currentRoute === '/settings') await renderSettings();
     else if (currentRoute === '/generate') renderGenerate();
@@ -3202,6 +3258,7 @@ async function action(el: HTMLElement) {
   const act = el.dataset.action,
     id = el.dataset.id;
   if (/^(hw|learn)-/.test(act || '') && (await homeworkAction(el))) return;
+  if (act?.startsWith('ws-') && (await workshopAction(el))) return;
   if (act?.startsWith('xl-') && (await crossAction(act, el))) return;
   switch (act) {
     case 'game-raid': {

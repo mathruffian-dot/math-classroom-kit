@@ -1142,3 +1142,170 @@ export interface HomeworkSheetView {
   /** 送出過幾次（一般上傳時帶回 round）。 */
   round?: number;
 }
+
+/* ───────────── 數感練功坊（題庫練習；資料存 D1，見 docs/PRACTICE.md） ───────────── */
+export type BankSource = '會考' | '翰林' | '科資' | '自編';
+export type BankQType = 'choice' | 'essay';
+/** 題庫一題（老師端）。學生端在交卷前只拿得到 WorkshopPaperItem。 */
+export interface BankQuestion {
+  id: string;
+  source: BankSource;
+  sourceSet: string;
+  sourceNote: string;
+  year: number | null;
+  num: number;
+  book: string;
+  chapter: string;
+  section: string;
+  topic: string;
+  perf: string[];
+  codes: string[];
+  difficulty: string;
+  qtype: BankQType;
+  stem: string;
+  options: string[];
+  answer: string;
+  answerRich: string;
+  solution: string;
+  steps: string[];
+  trap: string;
+  /** 題目圖網址（/api/practice/images/…，登入後才讀得到）。 */
+  image: string;
+  solutionImage?: string;
+}
+export interface BankFilter {
+  book?: string;
+  chapter?: string;
+  /** 學習表現或學習內容代碼。 */
+  code?: string;
+  source?: string;
+  sourceSet?: string;
+  year?: number;
+  difficulty?: string;
+  qtype?: BankQType;
+  q?: string;
+}
+export interface BankFacets {
+  total: number;
+  books: { book: string; chapters: string[] }[];
+  sources: { source: string; sets: string[] }[];
+  years: number[];
+  codes: { code: string; text: string }[];
+  difficulties: string[];
+}
+export interface WorkshopExamItem {
+  position: number;
+  questionId: string;
+  points: number;
+}
+export interface WorkshopExam {
+  id: string;
+  title: string;
+  note: string;
+  createdAt: number;
+  updatedAt: number;
+  items: WorkshopExamItem[];
+  /** 已經派出去的次數（派過就不能改題目）。 */
+  assigned: number;
+}
+export type WorkshopReveal = 'submit' | 'due';
+export interface WorkshopAssignment {
+  id: string;
+  examId: string;
+  classId: string;
+  className: string;
+  title: string;
+  opensAt: number;
+  dueAt: number;
+  reveal: WorkshopReveal;
+  createdAt: number;
+  questionCount: number;
+  /** 老師端：已交卷人數、作答中人數、全班座號數。 */
+  submitted?: number;
+  started?: number;
+  seats?: number;
+  /** 班級已經刪掉（老師端顯示，只能刪除）。 */
+  classMissing?: boolean;
+}
+/** 學生端作答畫面的一題：沒有答案、詳解。 */
+export interface WorkshopPaperItem {
+  position: number;
+  questionId: string;
+  qtype: BankQType;
+  options: string[];
+  points: number;
+  image: string;
+}
+export type WorkshopStatus = 'upcoming' | 'open' | 'started' | 'submitted' | 'closed';
+/** 學生端清單的一份卷。 */
+export interface WorkshopStudentItem {
+  id: string;
+  title: string;
+  opensAt: number;
+  dueAt: number;
+  questionCount: number;
+  status: WorkshopStatus;
+  score?: number;
+  maxScore?: number;
+  correct?: number;
+  total?: number;
+}
+export interface WorkshopResultItem {
+  position: number;
+  questionId: string;
+  answer: string;
+  isCorrect: boolean | null;
+  points: number;
+  earned: number | null;
+  status: 'auto' | 'pending' | 'reviewed';
+  /** 公布後才有。 */
+  correctAnswer?: string;
+  solution?: string;
+  steps?: string[];
+  trap?: string;
+  solutionImage?: string;
+  topic?: string;
+  /** 交卷之後題庫修正過這一題（詳解是修正後的版本）。 */
+  revised?: boolean;
+}
+/** 學生打開一份卷：作答中（paper＋answers）或交卷後（result）。 */
+export interface WorkshopStudentView {
+  assignment: WorkshopStudentItem & { reveal: WorkshopReveal };
+  serverNow: number;
+  paper: WorkshopPaperItem[];
+  /** 作答中暫存的答案：題號 → 選項。 */
+  answers: Record<string, string>;
+  /** 這份作答的 ID：暫存、交卷時帶回（換人、舊畫面的請求不會寫進別份作答）。 */
+  attemptId?: string;
+  startedAt?: number;
+  submittedAt?: number;
+  autoSubmitted?: boolean;
+  /** 交卷後才有；詳解依 reveal 規則（交卷後或截止後）。 */
+  result?: {
+    score: number;
+    maxScore: number;
+    correct: number;
+    total: number;
+    revealed: boolean;
+    items: WorkshopResultItem[];
+  };
+}
+/** 老師成績頁。 */
+export interface WorkshopGrades {
+  assignment: WorkshopAssignment;
+  items: (WorkshopExamItem & { answer: string; topic: string; correctRate: number | null; answered: number; picks: Record<string, number> })[];
+  students: {
+    seat: number;
+    status: 'none' | 'started' | 'submitted';
+    startedAt?: number;
+    submittedAt?: number;
+    autoSubmitted?: boolean;
+    score?: number;
+    maxScore?: number;
+    correct?: number;
+    /** 題號 → 學生答案；交卷後才有。 */
+    answers?: Record<string, string>;
+    marks?: Record<string, boolean | null>;
+  }[];
+  average: number | null;
+}

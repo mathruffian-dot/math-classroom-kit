@@ -25,6 +25,16 @@
 - 下面標「未發布」的 2026-11-18～11-24 各項（十字交乘、PK 觀眾修正、遊戲區、八上 3-2、照片改存 R2）都隨這次部署上線。
 - 照片 bucket `math-classroom-photos` 已建立並確認私人（r2.dev 關閉、沒有自訂網域）；部署改用專用的 `math-classroom` wrangler profile（mathruffian 帳號）。
 
+## 未發布 — 2026-11-26（數感練功坊 第一階段：選擇題全流程）
+
+- **數感練功坊**（取代 math809 作答站）：老師側欄新增「練功坊」後台——題庫依來源／卷別／年度／冊別／章節／108 課綱代碼／難度／題型／關鍵字篩選，看題目圖與詳解；勾選或依條件隨機抽題組卷、每題配分；考卷列印（題目卷、解答卷）；派給一或多個班、設開放與截止時間、詳解公布時機（交卷後或截止後）；成績頁看全班分數、逐題答對率與選項分布、讓某位同學重新作答、匯出 CSV。學生在等待室（回家作業下方）看到派給自己班的卷，一次一題作答、點了就自動存、可中途離開再接續、交卷自動批改、看對錯與詳解；截止後沒交的由系統用暫存答案收卷。說明見 `docs/PRACTICE.md`。
+- **資料存 Cloudflare D1**（`math-classroom-db`，綁定 `DB`，`migrations/0001_practice.sql`）：題目、考卷、派卷、作答、暫存、逐題結果。不放 Durable Object 快照；`/api/practice/*` 由 Worker 直接處理（`worker/workshop.ts`），不進課堂佇列。身分照樣問 Durable Object（`/api/practice/_whoami`）。題目圖存 R2 `<站名>/bank/`，只能登入後經 Worker 讀。
+- **題庫匯入** `scripts/bank-sync.mjs`：讀 809 題庫全部 `questions_*.json`（705 題：選擇 644、非選 61；會考 358、翰林 216、科資 47、自編 84），會考選擇題逐題比對 `official_answers.json`（332 題一致，不一致就報錯不寫入），先傳圖再寫 D1、只傳改過的，匯入後回讀核對。`npm run dev` 自動套用本機 D1 migrations。
+- 答案保密：交卷前學生端只拿到題號、選項代號、配分、圖片網址；詳解圖要交卷且已公布。0 分是合法分數；座號去前導零。
+- 測試：`tests/workshop.test.mjs`（新，node:sqlite 模擬 D1）、`tests/backend.test.mjs`（`_whoami`）、`tests/e2e/workshop.spec.ts`（新，獨立師生 context，iPad／手機不捲動）；測試題庫 `tests/fixtures/practice-bank/`（自編假題目）。
+- 非選題：可匯入、可在題庫看，第二階段才能出卷與批改（一律老師覆核才發回）。
+- 雲端 D1 `math-classroom-db` 已建立並套用 migrations（空表）；2026-11-27 已匯入題庫（705 題、729 張圖，回讀核對一致），見 `docs/PRACTICE.md`〈上線前步驟〉。
+
 
 ## 未發布 — 2026-11-24（遊戲區；八上 3-2 課程；照片改存 R2）
 

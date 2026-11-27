@@ -45,6 +45,8 @@
 | 課程、班級、課堂、作答、批改 | Durable Object（SQLite），以 64 KiB 分塊保存的快照 | 是 |
 | 學生作答照片／畫布圖、回家作業照片 | R2 bucket `math-classroom-photos`，每張一個物件（2026-11-24 之前的照片在 Durable Object） | 否（太大） |
 | 教師密碼雜湊、AI key | Durable Object 的 vault | 否 |
+| 練功坊：題庫、考卷、派卷、作答 | D1 `math-classroom-db`（綁定 `DB`） | 否（D1 Time Travel；CSV） |
+| 練功坊題目圖 | R2 `math-classroom-photos` 的 `<站名>/bank/` | 否 |
 | 課本截圖 | 部署的靜態資產，需登入才能讀取 | 否 |
 
 ## 免費額度與費用
@@ -104,6 +106,17 @@
 - `wrangler.jsonc` 固定了 `account_id`（數感課堂的帳號）：不管用預設登入或哪一個 profile，登入的帳號沒有這個 account 的權限時，部署、建 bucket 都會直接失敗，不會跑到別的帳號（`school` profile 是另一個帳號，不要用）。
 - 每一套站（`APP_INSTANCE`）在 bucket 裡有自己的資料夾（站名經過 `encodeURIComponent`，不同站名不會撞在一起）。另一個 Worker 要共用這個 bucket 時，`APP_INSTANCE` 一定要不同；最穩的是每個部署用自己的 bucket。
 - 清理記下「這次嘗試的時間」：失敗也是隔天才再試；清理失敗不影響首頁與設定頁。
+
+## 數感練功坊：D1（2026-11-26 起）
+
+練功坊的資料存在 D1 `math-classroom-db`（`wrangler.jsonc` 的 `d1_databases`，頂層與 `env.production` 各一份）。第一次上線（要老師同意）：
+
+1. ~~建 D1~~：數感課堂這一套站的 D1 已在 2026-11-26 建好（`math-classroom-db`，`edc6f797-960a-4de4-bee7-6bcb8fed3bdb`，已寫進 `wrangler.jsonc` 兩處），不要重建。自己另外部署一套時才需要：`npx wrangler d1 create <名稱>`，把印出的 `database_id` 換進 `wrangler.jsonc` 兩處（免費方案一個帳號最多 10 個 D1）。
+2. `npx wrangler d1 migrations apply math-classroom-db --remote`（2026-11-26 已套用 0001、0002；有新的 migration 檔才要再跑）
+3. `node scripts/bank-sync.mjs --remote --yes`（題庫寫 D1、題目圖傳 R2；只傳改過的）
+4. `npm run deploy`
+
+之後題庫改了只要重跑第 3 步；資料表改了先加新的 migration 檔再跑第 2 步。說明見 [PRACTICE.md](PRACTICE.md)。
 
 ## 選用：回家作業照片存到 Supabase Storage
 

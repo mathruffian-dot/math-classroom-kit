@@ -11,6 +11,7 @@
   - 兩層都可平行批改、多次投票、轉寫手寫內容，信心不足的作答會提醒教師覆核。
 - **數學排版**：根號、分數、指數以 KaTeX 排成課本樣式；學生輸入的答案也會即時顯示成數學式。
 - **課本截圖**：例題與隨堂可附上課本截圖（只截重點），只提供給已登入的師生。
+- **數感練功坊**：老師從會考／模擬考題庫篩選、組卷、派卷，學生作答、交卷自動批改、看詳解，老師看成績與逐題答對率。資料存 Cloudflare D1，見 [docs/PRACTICE.md](docs/PRACTICE.md)。
 
 本專案從 [health-classroom-kit](https://github.com/mathruffian-dot/health-classroom-kit) 延伸而來，沿用它的安全設計：同網域 API、Durable Object 序列化、學生資料不外流。
 
@@ -56,7 +57,7 @@ npm run dev
 
 5. 在「設定 → AI 批改」輸入 API key。預設為 OpenAI `gpt-6-luna`，也可改用 Gemini、Claude 或其他 OpenAI 相容 API。
 
-**資料存放位置**：課堂資料與 API key 存在 Cloudflare Durable Object；作答照片與回家作業照片存在 Cloudflare R2（2026-11-24 起，之前的照片仍在 Durable Object，照樣讀得到）。詳見 [部署指南](docs/DEPLOYMENT.md)，含免費額度與費用估算。
+**資料存放位置**：課堂資料與 API key 存在 Cloudflare Durable Object；練功坊（題庫、考卷、派卷、作答）存在 Cloudflare D1，題目圖存在 R2（上線前要先建 D1、匯入題庫，見 [docs/PRACTICE.md](docs/PRACTICE.md)〈上線前步驟〉）；作答照片與回家作業照片存在 Cloudflare R2（2026-11-24 起，之前的照片仍在 Durable Object，照樣讀得到）。詳見 [部署指南](docs/DEPLOYMENT.md)，含免費額度與費用估算。
 
 ## 教材怎麼做
 
@@ -147,11 +148,13 @@ PW_CHANNEL=msedge npm run test:e2e
 ```
 
 - `npm run check`：課程驗證、TypeScript 型別檢查、單元測試與建置。
+- 練功坊的本機題庫：`node scripts/bank-sync.mjs --local`（從 `../2026數學809/會考題庫` 匯入本機 D1／R2；`npm run dev` 會自動套用 D1 migrations）。
 - `npm run test:e2e`：用獨立的師生瀏覽器跑完整課堂流程，並檢查每份課程在投影機、iPad、手機上都不用捲動頁面。若已安裝 Edge，加上 `PW_CHANNEL=msedge` 就不必另外下載瀏覽器。
 
 ## 文件
 
 - [教材格式與認知科學設計](docs/AUTHORING.md)
+- [數感練功坊（題庫練習）](docs/PRACTICE.md)
 - [部署](docs/DEPLOYMENT.md)
 - [架構](docs/ARCHITECTURE.md)
 - [安全](docs/SECURITY.md)

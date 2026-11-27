@@ -15,6 +15,10 @@ v0.1 的正式資料存於 `classroom_state` JSON payload，透過 atomic compar
 
 將來需要大量班級、細粒度 SQL 報表、原生 Realtime 或多租戶時，應把資料正規化為獨立表、逐表設計 RLS、轉換資料並重新驗證。不要直接開放 `classroom_state.payload` 給學生訂閱。
 
+## 數感練功坊（D1）
+
+練功坊（題庫、考卷、派卷、作答）存在 Cloudflare D1（`DB` 綁定，`migrations/`），由 Worker 的 `worker/workshop.ts` 直接處理，不經過課堂的 Durable Object 佇列、也不進 8 MiB 的快照。身分仍由 Durable Object 判斷：Worker 帶 cookie 問 `/api/practice/_whoami`（外部的 `/api/practice/*` 全被 Worker 先接走，打不到這個內部路徑）。題目圖在 R2 的 `<站名>/bank/`。細節見 [PRACTICE.md](PRACTICE.md)。
+
 ## 資料生命週期
 
 1. 教師保存 `Lesson`，經後端驗證與重設 `updatedAt`。
@@ -58,6 +62,7 @@ v0.1 的正式資料存於 `classroom_state` JSON payload，透過 atomic compar
 | `POST /api/restore` | 教師 | `{backup}` 驗證並還原 |
 | `POST /api/ai` | 教師 | `lesson-review`／`response-summary` |
 | `GET /api/realtime?sessionId=...` | 有權限使用者 | 本版回傳 polling transport 與 2,000ms 間隔 |
+| `/api/practice/*` | 老師／學生 | 數感練功坊（Worker＋D1，不進 Durable Object 佇列），見 [PRACTICE.md](PRACTICE.md) |
 
 控制 action：`slide`、`activity`、`results`、`draw`、`buzz-open`、`buzz-reset`、`mode`、`end`。`draw` 只抽**上線**的學生：有即時連線（WebSocket，每 45 秒 ping、100 秒內有效），或 45 秒內有輪詢／作答；連線關閉後沒再出現就算離線。老師端的 `roster` 帶每個座號的 `online`、`answered`（目前這一頁），用來顯示座位表。`slide` 帶 `index`，同時更新 `maxSlide`；布林切換使用 `value`。端點即使從開發者工具直接呼叫，也必須由後端檢查角色和場次權限。
 
