@@ -11,7 +11,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from sympy import symbols  # noqa: E402
 
-from quizlib import export, raw, slot, statement, value  # noqa: E402
+from areafig import split_square  # noqa: E402
+from quizlib import export, raw, slot, statement, value, with_figure  # noqa: E402
 
 x, a, b, y = symbols('x a b y')
 
@@ -75,9 +76,11 @@ def letters(p, q):
 
 def area(A, B):
     two = 2 * A * B
-    return value(rf'邊長 $a+b$ 的正方形切成四塊，$a={A}$、$b={B}$。兩塊長方形 $ab$ 合計的面積是？', two,
+    # 附圖：邊長 a＋b 的正方形切成四塊，只標 a、b（不標各塊面積，免得洩答）
+    return with_figure(value(rf'如圖，邊長 $a+b$ 的正方形切成四塊，$a={A}$、$b={B}$。兩塊長方形 $ab$ 合計的面積是？', two,
                  [opt(str(two), two), opt(str(A * B), A * B), opt(str((A + B) ** 2), (A + B) ** 2), opt(str(A * A + B * B), A * A + B * B)],
-                 rf'兩塊長方形各是 $ab={A}\times {B}={A * B}$，合計 $2ab={two}$。整個正方形是 $(a+b)^2={(A + B) ** 2}$。')
+                 rf'兩塊長方形各是 $ab={A}\times {B}={A * B}$，合計 $2ab={two}$。整個正方形是 $(a+b)^2={(A + B) ** 2}$。'),
+                       split_square('a', 'b', A / (A + B), note='示意圖，不按比例'))
 
 
 def side(p, q):

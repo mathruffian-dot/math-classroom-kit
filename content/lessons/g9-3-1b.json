@@ -3748,6 +3748,204 @@
       "title": "證明兩線段相等，怎麼找方向？",
       "body": "用今天例 2 的想法，做一題新的。",
       "source": "對應課本 3-1 p.136–137（自編出場券）",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                1.2,
+                9.8
+              ],
+              [
+                1.2,
+                1.4
+              ],
+              [
+                9.6,
+                1.4
+              ],
+              [
+                9.6,
+                9.8
+              ]
+            ],
+            "fill": "rgba(255,201,60,.24)",
+            "color": "#1f2a56",
+            "width": 2
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1.2,
+                9.8
+              ],
+              [
+                4.39,
+                1.4
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 2.6
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1.2,
+                1.4
+              ],
+              [
+                9.6,
+                4.59
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 2.6
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                2.7,
+                1.1
+              ],
+              [
+                2.7,
+                1.7
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                2.9,
+                1.1
+              ],
+              [
+                2.9,
+                1.7
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                9.9,
+                2.9
+              ],
+              [
+                9.3,
+                2.9
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                9.9,
+                3.1
+              ],
+              [
+                9.3,
+                3.1
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8
+          },
+          {
+            "type": "text",
+            "x": 0.75,
+            "y": 10.15,
+            "text": "P",
+            "size": 16,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 0.75,
+            "y": 1.05,
+            "text": "Q",
+            "size": 16,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 10.05,
+            "y": 1.05,
+            "text": "R",
+            "size": 16,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 10.05,
+            "y": 10.15,
+            "text": "S",
+            "size": 16,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 4.39,
+            "y": 0.8,
+            "text": "T",
+            "size": 16,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 10.1,
+            "y": 4.59,
+            "text": "U",
+            "size": 16,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 14.6,
+            "y": 8.8,
+            "text": "正方形 $PQRS$",
+            "size": 17,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 14.6,
+            "y": 7.300000000000001,
+            "text": "已知：$\\overline{QT}=\\overline{RU}$",
+            "size": 17,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 14.6,
+            "y": 5.800000000000001,
+            "text": "要證：$\\overline{PT}=\\overline{QU}$",
+            "size": 17,
+            "color": "#1f2a56"
+          }
+        ],
+        "caption": "示意圖：只畫出題目給的條件"
+      },
       "activity": {
         "id": "b-exit-q",
         "type": "short",

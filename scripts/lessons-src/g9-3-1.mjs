@@ -16,6 +16,15 @@ const { pt, lerp, foot, meet, polar, poly, shade, line, hi, tick, right, ang, na
 const { RED, BLUE, ORANGE, TEAL, VIOLET, INK, fBLUE, fORANGE, fTEAL, fYELLOW, fVIOLET, fPINK } = P;
 const { OL, AN, TR, CONG, SIM, PAR } = P;
 const S = String.raw;
+/** 出場券等作答頁的示意圖：沒有步驟（學生端作答時步驟會鎖住、圖變暗），整張圖一直清楚顯示。 */
+const staticFig = ({ figure, lines, x = 14.6, top = 8.8, gap = 1.5, size = 17, caption }) => ({
+  view: VIEW,
+  shapes: [
+    ...figure.flat(3),
+    ...lines.map((l, i) => ({ type: 'text', x, y: top - i * gap, text: l.text, size, color: INK })),
+  ],
+  ...(caption ? { caption } : {}),
+});
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const fig = (file, alt) => ({ src: `g9-3-1/${file}.png`, alt });
 const src = (p) => `對應課本 3-1 p.${p}（題目同課本）`;
@@ -445,6 +454,27 @@ const lessonA = (() => {
         title: '證明的每一行，憑什麼？',
         body: '用自己的話回答。',
         source: '對應課本 3-1 p.132–135、p.145 重點整理 1（自編出場券）',
+        // 老師 2026-11-27：幾何的出場券要附圖。只畫題目給的條件（PQ＝PS、PR 平分 ∠QPS），不標理由
+        interactive: (() => {
+          const P0 = pt(4.8, 9.6), Q0 = pt(1.4, 1.6), S0 = pt(8.2, 1.6), R0 = pt(4.8, 1.6);
+          return staticFig({
+            figure: [
+              poly([P0, Q0, S0], fYELLOW),
+              line(P0, R0),
+              tick(P0, Q0, 1),
+              tick(P0, S0, 1),
+              ang(Q0, P0, R0, '', RED),
+              ang(R0, P0, S0, '', RED),
+              names({ P: [P0, 0, 0.5], Q: [Q0, -0.45, -0.3], S: [S0, 0.45, -0.3], R: [R0, 0, -0.6] }),
+            ],
+            lines: [{ text: S`已知：$\overline{PQ}=\overline{PS}$`, step: 0 }, { text: S`$\overline{PR}$ 平分 $\angle QPS$`, step: 0 }],
+            caption: '示意圖：只畫出題目給的條件',
+            top: 8.6,
+            x: 14.6,
+            gap: 1.5,
+            size: 17,
+          });
+        })(),
         activity: short(
           'a-exit-q',
           '題目給：PQ＝PS，PR 平分 ∠QPS。小翊寫「在 △PQR 和 △PSR 中，PQ＝PS（　）、∠QPR＝∠SPR（　）、PR＝PR（　），∴ △PQR≅△PSR（SAS）」。① 依序寫出三個括號裡的理由 ② 有人在 PR＝PR 後面寫「量出來一樣長」，為什麼不行？',
@@ -780,6 +810,27 @@ const lessonB = (() => {
         title: '證明兩線段相等，怎麼找方向？',
         body: '用今天例 2 的想法，做一題新的。',
         source: '對應課本 3-1 p.136–137（自編出場券）',
+        // 老師 2026-11-27：幾何的出場券要附圖。只畫題目給的條件與要證的兩條線段，不塗哪兩個三角形
+        interactive: (() => {
+          const P0 = pt(1.2, 9.8), Q0 = pt(1.2, 1.4), R0 = pt(9.6, 1.4), S0 = pt(9.6, 9.8);
+          const T0 = lerp(Q0, R0, 0.38), U0 = lerp(R0, S0, 0.38);
+          return staticFig({
+            figure: [
+              poly([P0, Q0, R0, S0], fYELLOW),
+              line(P0, T0, { color: BLUE, width: 2.6 }),
+              line(Q0, U0, { color: ORANGE, width: 2.6 }),
+              tick(Q0, T0, 2),
+              tick(R0, U0, 2),
+              names({ P: [P0, -0.45, 0.35], Q: [Q0, -0.45, -0.35], R: [R0, 0.45, -0.35], S: [S0, 0.45, 0.35], T: [T0, 0, -0.6], U: [U0, 0.5, 0] }),
+            ],
+            lines: [{ text: S`正方形 $PQRS$`, step: 0 }, { text: S`已知：$\overline{QT}=\overline{RU}$`, step: 0 }, { text: S`要證：$\overline{PT}=\overline{QU}$`, step: 0 }],
+            caption: '示意圖：只畫出題目給的條件',
+            top: 8.8,
+            x: 14.6,
+            gap: 1.5,
+            size: 17,
+          });
+        })(),
         activity: short(
           'b-exit-q',
           '正方形 PQRS 中，T、U 分別在 QR、RS 上，而且 QT＝RU。要證明 PT＝QU，你會先找哪兩個三角形？說明為什麼選它們，並寫出三組條件、理由和全等性質。',
