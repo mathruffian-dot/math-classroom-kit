@@ -13,7 +13,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from sympy import Rational, expand, nsimplify, sqrt  # noqa: E402
 
-from quizlib import export, slot, statement, value  # noqa: E402
+from areafig import split_square  # noqa: E402
+from quizlib import export, slot, statement, value, with_figure  # noqa: E402
 
 _s = importlib.util.spec_from_file_location('g842lib', HERE / 'g8-4-2lib.py')
 L = importlib.util.module_from_spec(_s)
@@ -73,9 +74,12 @@ def side(k_add, area):
     rs = roots(e)
     want = rs[-1]
     assert want > 0 and rs[0] < 0
-    return value(rf'一個正方形的邊長是 $x$ 公分，每一邊增加 ${k_add}$ 公分後，面積變成 ${area}$ 平方公分。$x$ 是多少？', want,
+    # 附圖：原來的正方形（藍，邊長 x）每邊加長 k_add；只標 x、k_add 與題目給的面積。
+    # 比例固定（不照實際長度畫），免得量圖就猜出 x
+    return with_figure(value(rf'如圖，一個正方形的邊長是 $x$ 公分，每一邊增加 ${k_add}$ 公分後，面積變成 ${area}$ 平方公分。$x$ 是多少？', want,
                  npick(want, [rs[0], sqrt(area), sqrt(area) + k_add, R(area, 1) - k_add]),
-                 rf'$(x+{k_add})^2={area}$，$x+{k_add}=\pm{L.sqrt_tex(area)}$，$x=-{k_add}\pm{L.sqrt_tex(area)}$；邊長是正數，所以 $x={rt(want)}$。')
+                 rf'$(x+{k_add})^2={area}$，$x+{k_add}=\pm{L.sqrt_tex(area)}$，$x=-{k_add}\pm{L.sqrt_tex(area)}$；邊長是正數，所以 $x={rt(want)}$。'),
+                       split_square('x', str(k_add), 0.68, note=f'加長後的大正方形面積是 {area}'))
 
 
 SLOTS = [

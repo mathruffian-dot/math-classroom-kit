@@ -115,8 +115,10 @@ let touchTap: {
   at: number;
 } | null = null;
 const pendingPrefix = 'mathkit.pending.';
+const prefMemory = new Map<string, unknown>();
 const prefs = {
   get<T>(key: string, fallback: T): T {
+    if (prefMemory.has(key)) return prefMemory.get(key) as T;
     try {
       const v = localStorage.getItem(`mathkit.pref.${key}`);
       return v === null ? fallback : (JSON.parse(v) as T);
@@ -127,7 +129,10 @@ const prefs = {
   set(key: string, value: unknown) {
     try {
       localStorage.setItem(`mathkit.pref.${key}`, JSON.stringify(value));
-    } catch {}
+      prefMemory.delete(key);
+    } catch {
+      prefMemory.set(key, value); // 寫不進 localStorage（隱私模式、配額滿）：這一頁還是照選的顯示
+    }
   },
 };
 const TYPE_LABEL: Record<Activity['type'], string> = {
@@ -217,17 +222,86 @@ function lessonThumb(l: Lesson) {
     .map((p) => `<i title="${esc(p)}"></i>`)
     .join('')}</div>` : ''}</div>`;
 }
+/* ───── 我的課程：先選年級、再選單元（老師 2026-11-27：單元太多要分類） ───── */
+interface CourseInfo {
+  grade: string; // '7'、'8'、'9'、'other'
+  unit: string; // 單元鍵，例如 '8:3-1'；沒有單元的是 'other'
+  unitName: string; // 「3-1 證明與推理」
+  order: number[];
+}
+const COURSE_GRADE_NAME: Record<string, string> = { '7': '七年級', '8': '八年級', '9': '九年級', other: '其他' };
+/** 年級看課程 ID（g7／g8／g9 開頭的專案教材）；單元看課程名稱開頭的編號（「3-1 證明與推理（2）…」、「5 統計資料處理（1）…」）。自建課程放「其他」。 */
+function courseInfo(l: Lesson, catalog: string[] | undefined): CourseInfo {
+  const g = /^g([789])-/.exec(l.id)?.[1];
+  if (!g || !catalog?.includes(l.id)) return { grade: 'other', unit: 'other', unitName: '其他課程', order: [999, 0] };
+  // 編號後面要接空白或括號才算單元編號（「3D 幾何」不是第 3 章）
+  const m = /^\s*(\d+)(?:-(\d+))?(?=[\s（(]|$)\s*([^（(\s][^（(]*)?/.exec(l.title);
+  if (!m) return { grade: g, unit: `${g}:other`, unitName: '其他', order: [999, 0] };
+  const code = m[2] ? `${m[1]}-${m[2]}` : m[1];
+  const name = (m[3] || '').trim();
+  return { grade: g, unit: `${g}:${code}`, unitName: `${code} ${name}`.trim(), order: [Number(m[1]), Number(m[2] || 0)] };
+}
+let courseSearch = '';
+function courseGrade() {
+  return prefs.get<string>('courseGrade', 'all');
+}
+function courseUnit() {
+  return prefs.get<string>('courseUnit', 'all');
+}
+function courseCard(l: Lesson, d: NonNullable<typeof dashboard>) {
+  return `<article class="course-card" data-testid="lesson-card">${lessonThumb(l)}<div class="course-details">${d.catalog?.includes(l.id) ? tag(`${icon('book')}專案教材`, 'green') : ''}<h3>${md(l.title)}</h3><p>${md(l.description)}</p><div class="course-meta">${icon('clock')}${l.duration} 分鐘</div><div class="course-actions">${btn('開始上課', 'start', 'primary', 'play', `data-id="${esc(l.id)}"`)}${btn('編輯', 'edit', 'secondary', 'pen', `data-id="${esc(l.id)}"`)}</div></div></article>`;
+}
+/** 目前有效的年級與單元：從這份課程清單算一次，篩選列和清單共用（記住的年級、單元不在清單裡就當作「全部」）。 */
+function courseSelection(d: NonNullable<typeof dashboard>) {
+  const infos = d.lessons.map((l) => ({ l, x: courseInfo(l, d.catalog) }));
+  const grades = ['7', '8', '9', 'other'].filter((g) => infos.some(({ x }) => x.grade === g));
+  const saved = courseGrade();
+  const grade = saved !== 'all' && grades.includes(saved) ? saved : 'all';
+  const units = new Map<string, { name: string; order: number[]; n: number }>();
+  for (const { x } of infos) if (x.grade === grade) units.set(x.unit, { name: x.unitName, order: x.order, n: (units.get(x.unit)?.n || 0) + 1 });
+  const unit = grade !== 'all' && grade !== 'other' && units.has(courseUnit()) ? courseUnit() : 'all';
+  return { infos, grades, grade, units, unit };
+}
+/** 搜尋比對用的文字：去掉排版記號、全形轉半形、不分大小寫。 */
+const searchText = (t: string) => plain(t).normalize('NFKC').replace(/\^/g, '').toLowerCase();
+/** 篩選列：年級、單元（選了年級才出現）、搜尋。 */
+function courseFilterHtml(d: NonNullable<typeof dashboard>) {
+  const { grades, grade, units, unit } = courseSelection(d);
+  const searching = !!courseSearch.trim();
+  const gradeBtn = (g: string, name: string) =>
+    `<button type="button" class="chip ${grade === g ? 'selected' : ''}" data-action="course-grade" data-grade="${esc(g)}" aria-pressed="${grade === g}" data-testid="course-grade-${esc(g)}">${esc(name)}</button>`;
+  const unitBtns =
+    grade === 'all' || grade === 'other'
+      ? ''
+      : `<div class="course-units" role="group" aria-label="單元">${[`<button type="button" class="chip ${unit === 'all' ? 'selected' : ''}" data-action="course-unit" data-unit="all" aria-pressed="${unit === 'all'}">全部單元</button>`, ...[...units.entries()].sort((a, b) => a[1].order[0] - b[1].order[0] || a[1].order[1] - b[1].order[1]).map(([k, u]) => `<button type="button" class="chip ${unit === k ? 'selected' : ''}" data-action="course-unit" data-unit="${esc(k)}" aria-pressed="${unit === k}" data-testid="course-unit-${esc(k.replace(':', '-'))}">${esc(u.name)}<small>${u.n} 堂</small></button>`)].join('')}</div>`;
+  return `<section class="course-filter" data-testid="course-filter"><div class="course-grades" role="group" aria-label="年級">${gradeBtn('all', '全部')}${grades.map((g) => gradeBtn(g, COURSE_GRADE_NAME[g])).join('')}</div>${unitBtns}<label class="course-search">${icon('eye')}<input type="search" id="course-search" value="${esc(courseSearch)}" placeholder="搜尋課程名稱或說明" aria-label="搜尋課程" data-testid="course-search"></label><p class="muted small-text course-search-note" id="course-search-note" ${searching ? '' : 'hidden'}>搜尋全部年級的課程（年級、單元的選擇先不套用）</p></section>`;
+}
+/** 課程清單：依年級、單元分組，同一單元依課程 ID（a、b、c…）排；有搜尋字時跨年級找。 */
+function courseListHtml(d: NonNullable<typeof dashboard>) {
+  const q = searchText(courseSearch.trim());
+  const { infos, grade, unit } = courseSelection(d);
+  const rows = infos.filter(({ l, x }) => (q ? searchText(`${l.title} ${l.description}`).includes(q) : (grade === 'all' || x.grade === grade) && (unit === 'all' || x.unit === unit)));
+  const gradeRank = (g: string) => (g === 'other' ? 99 : Number(g));
+  rows.sort((a, b) => gradeRank(a.x.grade) - gradeRank(b.x.grade) || a.x.order[0] - b.x.order[0] || a.x.order[1] - b.x.order[1] || (a.x.grade === 'other' ? 0 : a.l.id.localeCompare(b.l.id)));
+  const groups: { key: string; title: string; items: Lesson[] }[] = [];
+  for (const { l, x } of rows) {
+    const key = `${x.grade}|${x.unit}`;
+    if (groups[groups.length - 1]?.key !== key) groups.push({ key, title: x.grade === 'other' ? '其他課程（自建、匯入、範例）' : `${COURSE_GRADE_NAME[x.grade]} ${x.unitName}`, items: [] });
+    groups[groups.length - 1].items.push(l);
+  }
+  const empty = q ? `<p class="empty-state" data-testid="course-empty">找不到「${esc(courseSearch.trim())}」的課程。</p>` : '';
+  return `${groups.map((g) => `<section class="course-unit"><h2 class="course-unit-title">${esc(g.title)}<small>${g.items.length} 堂</small></h2><div class="course-grid">${g.items.map((l) => courseCard(l, d)).join('')}</div></section>`).join('') || empty}<div class="course-grid"><div class="new-course-card">${icon('book')}<strong>新教材請由 agent 在專案裡製作</strong><span>在 content/lessons/ 新增 JSON（見 docs/AUTHORING.md），執行 npm run lessons 驗證後啟動或部署，就會出現在這裡並標示「專案教材」。</span>${btn('AI 快速草稿（實驗）', 'go-generate', 'quiet', 'wand')}</div></div>`;
+}
+function renderCourseList() {
+  const host = document.querySelector('#course-list');
+  if (host && dashboard) host.innerHTML = courseListHtml(dashboard);
+  const note = document.querySelector<HTMLElement>('#course-search-note');
+  if (note) note.hidden = !courseSearch.trim();
+}
 function renderDashboard() {
   const d = dashboard!;
   const active = d.sessions.filter((s) => !s.ended);
-  const body = `${active.length ? `<section class="active-sessions"><span class="live-dot"></span><strong>進行中的課堂</strong>${active.slice(0, 3).map((s) => btn(`${esc(s.className)}・${esc(s.title)}`, 'resume', 'secondary', 'play', `data-id="${esc(s.id)}"`)).join('')}</section>` : ''}<div class="course-grid">${d.lessons
-    .map(
-      (l) =>
-        `<article class="course-card" data-testid="lesson-card">${lessonThumb(l)}<div class="course-details">${d.catalog?.includes(l.id) ? tag(`${icon('book')}專案教材`, 'green') : ''}<h3>${md(l.title)}</h3><p>${md(l.description)}</p><div class="course-meta">${icon('clock')}${l.duration} 分鐘</div><div class="course-actions">${btn('開始上課', 'start', 'primary', 'play', `data-id="${esc(l.id)}"`)}${btn('編輯', 'edit', 'secondary', 'pen', `data-id="${esc(l.id)}"`)}</div></div></article>`,
-    )
-    .join(
-      '',
-    )}<div class="new-course-card">${icon('book')}<strong>新教材請由 agent 在專案裡製作</strong><span>在 content/lessons/ 新增 JSON（見 docs/AUTHORING.md），執行 npm run lessons 驗證後啟動或部署，就會出現在這裡並標示「專案教材」。</span>${btn('AI 快速草稿（實驗）', 'go-generate', 'quiet', 'wand')}</div></div>`;
+  const body = `${active.length ? `<section class="active-sessions"><span class="live-dot"></span><strong>進行中的課堂</strong>${active.slice(0, 3).map((s) => btn(`${esc(s.className)}・${esc(s.title)}`, 'resume', 'secondary', 'play', `data-id="${esc(s.id)}"`)).join('')}</section>` : ''}${courseFilterHtml(d)}<div id="course-list">${courseListHtml(d)}</div>`;
   shell(
     'dashboard',
     '我的課程',
@@ -1073,6 +1147,21 @@ function needsPanelFocus() {
 }
 /** 學生端整頁重畫（老師加時、開彈幕、時間到…）時保留的狀態：面板捲動位置、正在輸入的答案框與游標、鍵盤。 */
 const KEEP_SCROLL = ['.panel-col .panel-scroll', '.panel-col', '#slide-stage', '.stage-col'];
+/** 測驗卡兩個捲動區的位置（題目區、作答區），記著是哪一題；同一題重畫後放回去。 */
+const QUIZ_SCROLL = ['.quiz-q-body', '.quiz-q-answers'];
+function saveQuizScroll() {
+  const card = document.querySelector<HTMLElement>('#student-answer');
+  if (!card?.dataset.quizQ) return null;
+  return { q: card.dataset.quizQ, tops: QUIZ_SCROLL.map((sel) => card.querySelector<HTMLElement>(sel)?.scrollTop ?? 0) };
+}
+function restoreQuizScroll(k: ReturnType<typeof saveQuizScroll>) {
+  const card = document.querySelector<HTMLElement>('#student-answer');
+  if (!k || !card || card.dataset.quizQ !== k.q) return;
+  QUIZ_SCROLL.forEach((sel, i) => {
+    const el = card.querySelector<HTMLElement>(sel);
+    if (el && k.tops[i]) el.scrollTop = k.tops[i];
+  });
+}
 let keepKey = '',
   rerenderedAt = 0;
 function keepStudentUi(key: string) {
@@ -1146,7 +1235,8 @@ function renderSession() {
   const own = a ? currentStudentAnswer(a) : undefined;
   if (own && !editing && a?.type !== 'canvas' && a?.type !== 'manipulate') draft = own.value;
   const total = view.lesson.slides.length;
-  app.className = `classroom ${teacher ? 'teacher-room' : 'student-room'} ${screen ? 'big-screen' : ''} ${needsPanelFocus() ? 'show-panel' : ''} ${!teacher && a && s.activityOpen && (!own || editing) ? 'answering' : ''} ${!teacher && view.cross && s.cross ? 'xl-on' : ''} ${teacher && livePending()?.sessionId === s.id ? 'slide-syncing' : ''}`;
+  const hadQuizFocus = !teacher && app.classList.contains('quiz-focus');
+  app.className = `classroom ${teacher ? 'teacher-room' : 'student-room'} ${hadQuizFocus ? 'quiz-focus' : ''} ${screen ? 'big-screen' : ''} ${needsPanelFocus() ? 'show-panel' : ''} ${!teacher && a && s.activityOpen && (!own || editing) ? 'answering' : ''} ${!teacher && view.cross && s.cross ? 'xl-on' : ''} ${teacher && livePending()?.sessionId === s.id ? 'slide-syncing' : ''}`;
   const panel = teacher ? teacherPanel(a, screen) : studentPanel(a, index);
   // 重畫時（例如按「公布結果」）保留動畫的播放位置
   const oldVideo = document.querySelector<HTMLVideoElement>('.anim-focus video');
@@ -1155,10 +1245,14 @@ function renderSession() {
     : null;
   // 同一頁、同一題重畫：記下捲動位置與正在輸入的格子，畫完放回去
   const keep = teacher ? null : keepStudentUi(`${s.id}:${index}:${a?.id ?? ''}:${studentTab}:${editing}`);
+  const quizKeep = teacher ? null : saveQuizScroll();
   app.innerHTML = `<header class="room-bar"><div class="room-identity">${teacher ? btn('返回', 'dashboard', 'icon-btn', 'back', 'aria-label="返回課程"') : `<span class="brand-mark small">${icon('sigma')}</span>`}<div><strong>${esc(teacher ? s.title : `${s.className}・${user.seat} 號`)}</strong><small>${teacher ? esc(s.className) : esc(view.lesson.title)}</small></div></div><div class="room-progress" aria-label="第 ${index + 1} 頁，共 ${total} 頁"><span>${index + 1}</span>/<span>${total}</span></div><div class="room-actions"><span id="sync-status" class="sync-status"><i></i>已連線</span>${teacher ? `${btn(screen ? '一般' : '大屏', 'screen', 'quiet', 'screen', 'title="切換大屏授課"')}` : ''}${btn('', 'fullscreen', 'icon-btn', 'expand', 'aria-label="全螢幕" title="全螢幕"')}${!teacher && s.danmakuOpen && !s.ended ? btn('彈幕', 'danmaku-bar', `quiet danmaku-btn ${danmakuBar ? 'selected' : ''}`, 'spark', 'data-testid="danmaku-open"') : ''}${teacher ? '' : btn('', 'logout', 'icon-btn', 'logout', 'aria-label="登出" title="登出"')}</div></header><div class="room-main"><main class="stage-col"><article class="slide-stage" data-testid="session-slide" id="slide-stage">${slideMarkup(slide, index, total)}<div id="quiz-board-host">${teacher ? quizBoardHtml() : ''}</div><div id="raid-board-host">${showRaidBoard() ? raidBoardHtml(view.raid!, s.lessonId) : showRaidMap() ? raidMapHtml(view.raidMap!, s.lessonId) : ''}</div><div id="class-goal-host">${teacher ? classGoalHtml(view) : ''}</div><div id="duel-board-host">${showDuelBoard() ? duelBoardHtml(view.duel!) : ''}</div><div id="cross-live-host">${teacher && view.cross && s.cross ? crossBoardHtml() : ''}</div></article><nav class="slide-nav" aria-label="翻頁與白板工具">${btn('', 'prev-slide', 'icon-btn nav-btn', 'prev', `aria-label="上一頁" ${index === 0 || (!teacher && s.followTeacher) ? 'disabled' : ''}`)}${teacher ? toolbar() : ''}<div class="slide-dots">${view.lesson.slides.map((sl, i) => `<button class="${i === index ? 'active' : ''} ${sl.activity ? 'has-q' : ''} ${i === s.slideIndex && !teacher ? 'live' : ''} ${sl.pending ? 'pending' : ''}" data-action="go-slide" data-index="${i}" aria-label="第 ${i + 1} 頁${sl.phase ? `・${esc(sl.phase)}` : ''}${sl.pending ? '（老師還沒翻到）' : ''}" title="${esc(sl.pending ? '老師還沒翻到' : sl.phase || sl.title)}" ${!teacher && (s.followTeacher || i > reached) ? 'disabled' : ''}><span></span></button>`).join('')}</div>${btn('', 'next-slide', 'icon-btn nav-btn primary', 'next', `aria-label="下一頁" data-testid="next-slide" ${index === total - 1 || (!teacher && (s.followTeacher || index >= reached)) ? 'disabled' : ''}`)}</nav></main><aside class="panel-col" aria-label="${teacher ? '課堂互動' : '作答區'}">${panel}</aside></div>${teacher ? '' : `<nav class="phone-tabs" aria-label="切換"><button class="${studentTab === 'slide' ? 'selected' : ''}" data-action="student-tab" data-tab="slide">${icon('book')}教材</button><button class="${studentTab === 'answer' ? 'selected' : ''}" data-action="student-tab" data-tab="answer">${icon('pen')}作答${a && s.activityOpen && (!own || editing) ? '<i class="badge-dot"></i>' : ''}</button></nav>`}<div id="buzz-root"></div><div id="danmaku-root">${teacher ? '' : danmakuStudentHtml()}</div>${teacher ? '' : keypadHtml()}`;
   const stage = document.querySelector<HTMLElement>('#slide-stage')!;
   renderBuzzLayer();
   if (!teacher) mountHandPad();
+  applyQuizFocus();
+  // 先放回測驗卡的捲動，再比對按鈕位置（否則捲動還沒放回就判定按鈕跳動、擋掉第一下點擊）
+  restoreQuizScroll(quizKeep);
   if (keep) restoreStudentUi(keep);
   if (teacher) syncDanmaku(view.danmaku, s.danmakuClearedAt, serverTime());
   if (
@@ -1286,16 +1380,17 @@ function teacherPanel(a: Activity | undefined, screen: boolean) {
   // 步驟格鬥在課後檢核頁前面那一頁；進行中時其他頁也留著控制區
   const onDuelPage = !!view!.lesson.slides[s.slideIndex]?.duelPage;
   const duelSection = onDuelPage || s.duel ? `<section class="quiz-tools duel-tools" id="duel-panel">${duelPanel()}</section>` : '';
-  // 十字交乘對戰：十字交乘對戰頁、或老師工具列按「十字交乘對戰」打開；進行中一直留著控制區
+  // 十字交乘對戰：只在八上 3-2 的十字交乘對戰頁（或遊戲區開的場次）出現；進行中一直留著控制區。
+  // 老師 2026-11-27：右方工具列不放十字交乘對戰（每一課都看得到，太擠）
   const onCrossPage = !!view!.lesson.slides[s.slideIndex]?.crossPage;
-  const crossSection = s.cross || crossPanelOpen || onCrossPage ? `<section class="quiz-tools xl-tools" id="cross-panel" data-testid="xl-panel">${crossPanel()}</section>` : '';
+  const crossSection = s.cross || onCrossPage ? `<section class="quiz-tools xl-tools" id="cross-panel" data-testid="xl-panel">${crossPanel()}</section>` : '';
   // 間隔複習：課堂一開始（第一頁）先做上一課全班錯最多的題型
   const sp = view!.spaced;
   const spacedSection =
     s.slideIndex === 0 && sp && !s.quiz && !s.pkLobby && !s.raid && !s.ended
       ? `<section class="quiz-tools spaced-tools" data-testid="spaced-panel"><header><strong>${icon('target')}間隔複習（約 3 分鐘）</strong></header><p class="muted small-text">上一課〈${esc(sp.title)}〉全班錯最多的 ${sp.topics.length} 個題型：${sp.topics.map(esc).join('、')}。每題換數字，答完馬上看到對錯與解析。</p>${btn('派間隔複習', 'quiz-spaced', 'primary', 'target', 'data-testid="quiz-spaced"')}</section>`
       : '';
-  return `<div class="panel-scroll">${spacedSection}${crossSection}${duelSection}${raidSection}${quizSection}${onQuizPage || onRaidPage || onDuelPage || onCrossPage ? '' : activity}<section class="seat-map" id="seat-map" data-testid="seat-map">${seatMapInner()}</section>${gradable && !screen ? gradingBar(a!) : ''}<section class="class-tools">${screen && a ? drawFilterBar() : ''}<div class="tool-row">${btn(drawLabel(a), 'draw', 'secondary', 'dice', 'data-testid="draw-seat"')}${btn('搶答', 'buzz-open', 'secondary', 'bolt', 'data-testid="buzz-open"')}${btn('十字交乘對戰', 'xl-panel', `secondary ${s.cross || crossPanelOpen ? 'selected' : ''}`, 'grid', `data-testid="xl-panel-open" ${s.ended ? 'disabled' : ''}`)}</div><div id="danmaku-tools">${danmakuTools()}</div><div id="class-events">${eventsHtml()}</div></section>${screen ? '' : `<section class="room-options">${btn(s.followTeacher ? '同步翻頁中' : '學生自主瀏覽', 'toggle-follow', 'quiet', s.followTeacher ? 'screen' : 'book', s.ended ? 'disabled' : '')}${btn('學生加入', 'join-info', 'quiet', 'users')}${btn('派發作業', 'hw-plan-session', 'quiet', 'pen', 'data-testid="hw-plan-open"')}${btn('結束課堂', 'end-session', 'quiet danger', 'logout', s.ended ? 'disabled' : '')}</section>${view!.lesson.slides[s.slideIndex]?.notes ? `<details class="teacher-notes"><summary>教師備註（學生看不到）</summary><p>${esc(view!.lesson.slides[s.slideIndex].notes)}</p></details>` : ''}`}</div>`;
+  return `<div class="panel-scroll">${spacedSection}${crossSection}${duelSection}${raidSection}${quizSection}${onQuizPage || onRaidPage || onDuelPage || onCrossPage ? '' : activity}<section class="seat-map" id="seat-map" data-testid="seat-map">${seatMapInner()}</section>${gradable && !screen ? gradingBar(a!) : ''}<section class="class-tools">${screen && a ? drawFilterBar() : ''}<div class="tool-row">${btn(drawLabel(a), 'draw', 'secondary', 'dice', 'data-testid="draw-seat"')}${btn('搶答', 'buzz-open', 'secondary', 'bolt', 'data-testid="buzz-open"')}</div><div id="danmaku-tools">${danmakuTools()}</div><div id="class-events">${eventsHtml()}</div></section>${screen ? '' : `<section class="room-options">${btn(s.followTeacher ? '同步翻頁中' : '學生自主瀏覽', 'toggle-follow', 'quiet', s.followTeacher ? 'screen' : 'book', s.ended ? 'disabled' : '')}${btn('學生加入', 'join-info', 'quiet', 'users')}${btn('派發作業', 'hw-plan-session', 'quiet', 'pen', 'data-testid="hw-plan-open"')}${btn('結束課堂', 'end-session', 'quiet danger', 'logout', s.ended ? 'disabled' : '')}</section>${view!.lesson.slides[s.slideIndex]?.notes ? `<details class="teacher-notes"><summary>教師備註（學生看不到）</summary><p>${esc(view!.lesson.slides[s.slideIndex].notes)}</p></details>` : ''}`}</div>`;
 }
 /* ───────────── 作答限時與補救練習 ───────────── */
 const TIME_LIMITS: [number, string][] = [
@@ -1609,7 +1704,45 @@ function pkTakenSeats(l: PkLobby) {
 }
 /** 幾何題附圖：SVG 以圖片顯示（不會執行任何程式）。 */
 function quizFigure(svg: string | undefined, cls = '') {
-  return svg ? `<img class="quiz-figure ${cls}" alt="題目附圖" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}">` : '';
+  if (!svg) return '';
+  // 先依 viewBox 預留圖的長寬比，圖載入前後版面不跳
+  const root = /^\s*<svg\b[^>]*>/i.exec(svg)?.[0] || '';
+  const attr = (name: string) => new RegExp(`\\s${name}\\s*=\\s*(["'])([^"']*)\\1`, 'i').exec(root)?.[2];
+  const vb = attr('viewBox')?.trim().split(/[\s,]+/).map(Number);
+  const [w, h] = vb?.length === 4 ? [vb[2], vb[3]] : [Number(attr('width')), Number(attr('height'))];
+  const ok = Number.isFinite(w) && Number.isFinite(h) && w > 0 && h > 0;
+  const size = ok ? ` width="${Math.max(1, Math.round(w))}" height="${Math.max(1, Math.round(h))}" style="aspect-ratio:${w} / ${h}"` : '';
+  return `<img class="quiz-figure ${cls}" alt="題目附圖"${size} decoding="sync" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}">`;
+}
+/** 學生端課後檢核、單元總測驗的「全畫面作答」：預設開啟，老師簡報縮到左側窄欄、右側作答區放大。 */
+function quizFocusOn() {
+  return prefs.get('quizFocus', true);
+}
+function quizFocusToggle() {
+  const on = quizFocusOn();
+  return btn(on ? '顯示簡報' : '全畫面作答', 'quiz-focus', 'quiet quiz-focus-btn', on ? 'screen' : 'expand', `data-testid="quiz-focus-toggle" aria-pressed="${on}" title="${on ? '把老師的簡報放大回來' : '作答區放大，老師的簡報縮到左側'}"`);
+}
+/** 題目讀到哪裡：題目區頂端往下捲了多少（全畫面時看題目區自己的捲動，一般版面看整個面板）。 */
+function quizReadOffset() {
+  const body = document.querySelector<HTMLElement>('#student-answer .quiz-q-body');
+  const panel = document.querySelector<HTMLElement>('.panel-col .panel-scroll');
+  if (!body || !panel) return 0;
+  return body.scrollTop + Math.max(0, panel.getBoundingClientRect().top - body.getBoundingClientRect().top);
+}
+function quizSetReadOffset(offset: number) {
+  const body = document.querySelector<HTMLElement>('#student-answer .quiz-q-body');
+  const panel = document.querySelector<HTMLElement>('.panel-col .panel-scroll');
+  if (!body || !panel || offset <= 0) return;
+  if (body.scrollHeight > body.clientHeight + 1) body.scrollTop = offset;
+  else panel.scrollTop += body.getBoundingClientRect().top - panel.getBoundingClientRect().top + offset;
+}
+/** 依目前的作答卡切換全畫面作答（只在學生端、正在作答題目時）。 */
+function applyQuizFocus() {
+  if (user?.role !== 'student') return;
+  const app = document.querySelector('.classroom');
+  if (!app) return;
+  const on = quizFocusOn() && !!document.querySelector('#student-answer [data-quiz-answering]');
+  app.classList.toggle('quiz-focus', on);
 }
 /* ───────────── 魔王戰 ───────────── */
 initRaidUi({ esc, md, btn, icon, figure: (svg) => quizFigure(svg), serverTime, route: () => routeVersion });
@@ -1688,8 +1821,7 @@ setInterval(() => {
 }, 250);
 /* ───────────── 十字交乘・全班連線對戰 ───────────── */
 initCrossLive({ esc, btn, icon, tex, serverTime, api: (path, method, body) => api(path, method, body), view: () => view, route: () => routeVersion, toast: (m, e) => toast(m, e), resync: () => void refreshSession(), playCorrect });
-let crossPanelOpen = false,
-  crossPanelKeyNow = '';
+let crossPanelKeyNow = '';
 /** 十字交乘對戰頁上老師改選、還沒開戰的重點（課堂 ID:頁面 ID → 重點）。 */
 const crossPageFocus = new Map<string, CrossFocusId>();
 function crossPanel() {
@@ -1756,10 +1888,6 @@ async function crossAction(act: string, el: HTMLElement): Promise<boolean> {
       navigate(`/session/${id}`);
       return true;
     }
-    case 'xl-panel':
-      crossPanelOpen = !crossPanelOpen;
-      renderSession();
-      return true;
     case 'xl-start': {
       const { focus, escalate } = crossFocusValue('xl-focus'),
         seconds = Number(val<HTMLSelectElement>('xl-seconds')?.value || 0),
@@ -1783,7 +1911,6 @@ async function crossAction(act: string, el: HTMLElement): Promise<boolean> {
     case 'xl-end':
     case 'xl-reset':
     case 'xl-close':
-      if (act === 'xl-close') crossPanelOpen = false;
       await control(act.replace('xl-', 'cross-'));
       return true;
   }
@@ -2024,7 +2151,7 @@ function quizCard(): string {
       const right = mine.correct.filter((x) => x === true).length;
       return `<section class="quiz-card" data-testid="quiz-card"><h2>${glyph}${title}</h2>${progress}${result}<p class="quiz-summary" data-testid="quiz-summary">答對 ${right}／${n} 題${pk && quizScoreOf(q, me).timeMs !== null ? `，用時 ${secText(quizScoreOf(q, me).timeMs)}` : ''}</p>${review()}</section>`;
     }
-    return `<section class="quiz-card" data-testid="quiz-card"><h2>${glyph}${title}　${countdown(quizDeadline(q.run))}</h2>${progress}${quizFlash ? `<div class="quiz-flash">${quizFlash}</div>` : ''}<p class="mini-label">第 ${next + 1}／${n} 題・${esc(q.questions[next].topic)}</p><div class="quiz-stem">${md(q.questions[next].stem)}</div>${quizFigure(q.questions[next].figure)}${options(next, null)}</section>`;
+    return `<section class="quiz-card" data-testid="quiz-card" data-quiz-answering><div class="quiz-q-head"><h2>${glyph}${title}　${countdown(quizDeadline(q.run))}${quizFocusToggle()}</h2>${progress}<p class="mini-label">第 ${next + 1}／${n} 題・${esc(q.questions[next].topic)}</p></div><div class="quiz-q-body" data-testid="quiz-q-body">${quizFlash ? `<div class="quiz-flash">${quizFlash}</div>` : ''}<div class="quiz-stem">${md(q.questions[next].stem)}</div>${quizFigure(q.questions[next].figure)}</div><div class="quiz-q-answers">${options(next, null)}</div></section>`;
   }
   // 全班測驗
   if (mine.done !== undefined || over) {
@@ -2049,7 +2176,7 @@ function quizCard(): string {
   const c = mine.conf?.[quizIndex] ?? null;
   const ask = mine.answers[quizIndex] !== null && c === null;
   const conf = `<div class="conf-row ${ask ? 'ask' : ''}" data-testid="conf-row"><span>${ask ? '選一下：這題你有多少把握？' : '這題你有多少把握？'}</span><button type="button" class="conf-btn ${c === 1 ? 'selected' : ''}" data-action="quiz-conf" data-q="${quizIndex}" data-conf="1" data-testid="conf-sure">有把握<small>對 +3／錯 −2</small></button><button type="button" class="conf-btn ${c === 0 ? 'selected' : ''}" data-action="quiz-conf" data-q="${quizIndex}" data-conf="0" data-testid="conf-unsure">不太確定<small>對 +1／錯 0</small></button></div>`;
-  return `<section class="quiz-card" data-testid="quiz-card"><h2>${icon('target')}${esc(q.title)}　${countdown(quizDeadline(q.run))}</h2><div class="quiz-dots">${dots}</div><p class="mini-label">第 ${quizIndex + 1}／${n} 題・${esc(q.questions[quizIndex].topic)}</p><div class="quiz-stem">${md(q.questions[quizIndex].stem)}</div>${quizFigure(q.questions[quizIndex].figure)}${options(quizIndex, mine.answers[quizIndex])}${conf}<div class="tool-row">${btn('上一題', 'quiz-go', 'quiet', 'prev', `data-q="${quizIndex - 1}" ${quizIndex ? '' : 'disabled'}`)}${btn('下一題', 'quiz-go', 'quiet', 'next', `data-q="${quizIndex + 1}" ${quizIndex < n - 1 ? '' : 'disabled'}`)}</div>${btn(left ? `交卷（還有 ${left} 題沒作答）` : '交卷', 'quiz-submit', 'primary full', 'check', 'data-testid="quiz-submit"')}</section>`;
+  return `<section class="quiz-card" data-testid="quiz-card" data-quiz-answering><div class="quiz-q-head"><h2>${icon('target')}${esc(q.title)}　${countdown(quizDeadline(q.run))}${quizFocusToggle()}</h2><div class="quiz-dots">${dots}</div><p class="mini-label">第 ${quizIndex + 1}／${n} 題・${esc(q.questions[quizIndex].topic)}</p></div><div class="quiz-q-body" data-testid="quiz-q-body"><div class="quiz-stem">${md(q.questions[quizIndex].stem)}</div>${quizFigure(q.questions[quizIndex].figure)}</div><div class="quiz-q-answers">${options(quizIndex, mine.answers[quizIndex])}${conf}<div class="tool-row">${btn('上一題', 'quiz-go', 'quiet', 'prev', `data-q="${quizIndex - 1}" ${quizIndex ? '' : 'disabled'}`)}${btn('下一題', 'quiz-go', 'quiet', 'next', `data-q="${quizIndex + 1}" ${quizIndex < n - 1 ? '' : 'disabled'}`)}</div>${btn(left ? `交卷（還有 ${left} 題沒作答）` : '交卷', 'quiz-submit', 'primary full', 'check', 'data-testid="quiz-submit"')}</div></section>`;
 }
 function pkProgressText(q: QuizView, me: number, opp: number) {
   const a = quizScoreOf(q, me),
@@ -2058,6 +2185,10 @@ function pkProgressText(q: QuizView, me: number, opp: number) {
 }
 /** 測驗狀態變了（開始倒數結束、時間到、新的作答）：重畫面板與大螢幕。 */
 function refreshQuiz() {
+  refreshQuizCard();
+  applyQuizFocus();
+}
+function refreshQuizCard() {
   if (!view) return;
   if (user?.role === 'teacher') {
     const panel = document.querySelector('#quiz-panel');
@@ -2080,9 +2211,12 @@ function refreshQuiz() {
     return;
   }
   const newQuestion = card.dataset.quizQ !== q;
+  // 同一題（選了答案、把握）：題目區與作答區的捲動位置留著，不要跳回頂端
+  const kept = newQuestion ? null : saveQuizScroll();
   card.innerHTML = html;
   card.dataset.quizKey = key;
   card.dataset.quizQ = q;
+  restoreQuizScroll(kept);
   // PK、錯題練習換到下一題：從題幹開頭看起一次（只在題目換了的時候）
   const scroller = card.closest<HTMLElement>('.panel-scroll');
   if (newQuestion && view.quiz.run.mode !== 'class' && scroller?.scrollTop) scroller.scrollTop = 0;
@@ -3337,6 +3471,15 @@ async function action(el: HTMLElement) {
       return navigate('/dashboard');
     case 'dashboard':
       return navigate('/dashboard');
+    case 'course-grade':
+      prefs.set('courseGrade', el.dataset.grade || 'all');
+      prefs.set('courseUnit', 'all');
+      courseSearch = '';
+      return renderDashboard();
+    case 'course-unit':
+      prefs.set('courseUnit', el.dataset.unit || 'all');
+      courseSearch = '';
+      return renderDashboard();
     case 'go-generate':
       return navigate('/generate');
     case 'edit':
@@ -3692,6 +3835,15 @@ async function action(el: HTMLElement) {
     case 'quiz-go':
       quizIndex = Number(el.dataset.q);
       return refreshQuiz();
+    case 'quiz-focus': {
+      const offset = quizReadOffset();
+      prefs.set('quizFocus', !quizFocusOn());
+      const card = document.querySelector<HTMLElement>('#student-answer');
+      if (card) delete card.dataset.quizKey; // 按鈕文字換了：整張重畫
+      refreshQuiz();
+      quizSetReadOffset(offset);
+      return;
+    }
     case 'quiz-choose': {
       const q = view.quiz;
       if (!q || quizPendingFor(q)) return;
@@ -4373,6 +4525,11 @@ document.addEventListener('beforeinput', (e) => {
   el.dispatchEvent(new Event('input', { bubbles: true }));
 });
 document.addEventListener('input', (e) => {
+  if ((e.target as HTMLElement).id === 'course-search') {
+    courseSearch = (e.target as HTMLInputElement).value;
+    renderCourseList();
+    return;
+  }
   const el = e.target as HTMLInputElement;
   if (el.id === 'short-answer' || el.id === 'numeric-answer') draft = el.value;
   if (el.id === 'practice-answer') practiceDraft.value = el.value;

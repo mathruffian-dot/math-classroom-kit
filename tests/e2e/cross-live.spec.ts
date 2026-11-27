@@ -42,8 +42,16 @@ async function teacherLogin(page: Page) {
   const cl = (await (await page.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   await page.request.patch(`/api/classes/${cl.id}`, { headers: { Origin: baseURL }, data: { requireCode: false } });
 }
+/** 老師翻到這一課的十字交乘對戰頁：右邊出現開戰面板。 */
+async function openCrossPage(page: Page) {
+  const id = page.url().split('/session/')[1];
+  const slides = (await (await page.request.get(`/api/sessions/${id}`)).json()).lesson.slides;
+  await page.locator('.slide-dots button').nth(slides.findIndex((x: { crossPage?: unknown }) => x.crossPage)).click();
+  await expect(page.getByTestId('xl-panel')).toBeVisible();
+}
 async function startSession(page: Page, context: BrowserContext) {
-  await page.getByTestId('lesson-card').first().getByRole('button', { name: '開始上課' }).click();
+  // 十字交乘對戰只在八上 3-2 的十字交乘對戰頁（老師 2026-11-27：右方工具列不再有十字交乘對戰）
+  await page.getByTestId('lesson-card').filter({ hasText: '3-2 利用十字交乘法因式分解（1）' }).getByRole('button', { name: '開始上課' }).click();
   await page.locator('#start-form select').selectOption('demo-class');
   await page.locator('#start-form').getByRole('button', { name: '開始上課' }).click();
   await expect(page.getByTestId('session-slide')).toBeVisible();
@@ -132,8 +140,8 @@ test('live cross battle: teacher starts with tug-of-war, two iPads get different
   const A = await student(browser, 31);
   const B = await student(browser, 32);
 
-  // 老師工具列 → 十字交乘對戰 →「x² 係數為 1」＋自動進到下一個重點、紅藍拔河、門檻 800 → 開始
-  await tp.getByTestId('xl-panel-open').click();
+  // 十字交乘對戰頁 →「x² 係數為 1」＋自動進到下一個重點、紅藍拔河、門檻 800 → 開始
+  await openCrossPage(tp);
   await expect(tp.getByTestId('xl-panel')).toBeVisible();
   await tp.getByTestId('xl-focus-a1').click();
   await tp.getByTestId('xl-focus-escalate').check();
@@ -284,7 +292,7 @@ test('submit failure removes the pending state and unlocks; a late response for 
   await teacherLogin(tp);
   const id = await startSession(tp, teacher.context);
   const A = await student(browser, 33);
-  await tp.getByTestId('xl-panel-open').click();
+  await openCrossPage(tp);
   await tp.getByTestId('xl-team').uncheck();
   await tp.getByTestId('xl-start').click();
   await expect(A.page.getByTestId('xl-poly')).toBeVisible();
@@ -593,7 +601,7 @@ test('live start dialog: focus choices with examples; students get items of the 
   const A = await student(browser, 36);
   const B = await student(browser, 37);
 
-  await tp.getByTestId('xl-panel-open').click();
+  await openCrossPage(tp);
   const dialog = tp.getByTestId('xl-panel');
   await expect(dialog).toBeVisible();
   // 四個重點，各有名稱與一行例子（KaTeX），沒有 L 數字；預設不自動前進
@@ -661,8 +669,7 @@ test('live start dialog: focus choices with examples; students get items of the 
 
   // 換成混合（結束這一場 → 關閉 → 選混合 → 開始）：兩位同學各答 3 題，三種重點都會出現
   await tp.getByTestId('xl-end').click();
-  await tp.getByTestId('xl-close').click();
-  await tp.getByTestId('xl-panel-open').click();
+  await tp.getByTestId('xl-close').click(); // 關掉這一場：還在對戰頁，面板回到開戰選項
   await tp.getByTestId('xl-focus-mix').click();
   await tp.getByTestId('xl-start').click();
   await expect(tp.getByTestId('xl-panel-status')).toContainText('重點：混合');
@@ -683,7 +690,7 @@ test('live start dialog: focus choices with examples; students get items of the 
 
 /** 老師開一場（關掉拔河）；focus：重點 */
 async function startBattle(tp: Page, focus: string) {
-  await tp.getByTestId('xl-panel-open').click();
+  await openCrossPage(tp);
   await tp.getByTestId('xl-team').uncheck();
   await tp.getByTestId(`xl-focus-${focus}`).click();
   await tp.getByTestId('xl-start').click();

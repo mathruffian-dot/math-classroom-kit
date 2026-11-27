@@ -5877,3 +5877,176 @@ button.link {
   pointer-events: none;
   transition: opacity 0.15s;
 }
+
+/* ───── 學生端課後檢核／單元總測驗：全畫面作答 ─────
+   老師簡報縮到左側窄欄、右側作答區放大；作答卡高度固定，題目（題幹＋附圖）在自己的區塊內捲動，
+   選項固定在下方，換題、附圖載入、選答案時版面不跳。 */
+.quiz-focus-btn {
+  margin-left: auto;
+  font-size: 14px;
+}
+.quiz-figure[width] {
+  height: auto;
+}
+.quiz-q-head,
+.quiz-q-body,
+.quiz-q-answers {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+/* 手機（≤760px）本來就只顯示作答區、整張捲動，不用全畫面作答；附圖仍預留長寬比 */
+@media (max-width: 760px) {
+  .quiz-focus-btn {
+    display: none;
+  }
+}
+@media (min-width: 761px) {
+  .student-room.quiz-focus .room-main {
+    grid-template-columns: clamp(200px, 24vw, 320px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .student-room.quiz-focus #class-events {
+    display: none;
+  }
+  .student-room.quiz-focus .quiz-figure {
+    max-width: min(100%, 560px);
+    max-height: none;
+  }
+  /* 作答區夠寬（筆電、iPad 橫向）：題目在左、作答在右 */
+  @container panel (min-width: 760px) {
+    .student-room.quiz-focus .quiz-card[data-quiz-answering] {
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+      align-items: start;
+    }
+    .student-room.quiz-focus .quiz-q-head {
+      grid-column: 1 / -1;
+    }
+  }
+  /* 上下排（iPad 直向）：選項兩欄，省高度 */
+  @container panel (min-width: 520px) and (max-width: 759.98px) {
+    .student-room.quiz-focus .quiz-options {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}
+/* 畫面夠高時，作答卡固定在面板內：題目區、作答區各自捲動，平常整個面板不用捲，換題時選項與交卷鈕不跳
+   （內容真的放不下時面板仍可捲動，什麼都捲得到）。
+   太矮（橫向手機、分割視窗）就維持整張作答卡一起捲動，題幹、選項與交卷都捲得到。 */
+@media (min-width: 761px) and (min-height: 560px) {
+  .student-room.quiz-focus #student-answer {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .student-room.quiz-focus .quiz-card[data-quiz-answering] {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: auto minmax(min(180px, 40cqh), 1fr) auto; /* 題目區那一列至少留一段高度：放不下時改由面板捲動，題幹和作答區不重疊 */
+  }
+  .student-room.quiz-focus .quiz-q-body,
+  .student-room.quiz-focus .quiz-q-answers {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    align-content: start;
+  }
+  /* 題目區至少留一段高度：題號很多、名稱很長、選項很長時，作答卡會超出面板，改由面板捲動，題幹不會被擠成 0 */
+  .student-room.quiz-focus .quiz-q-body {
+    padding-right: 4px;
+    min-height: min(180px, 40cqh);
+  }
+  .student-room.quiz-focus .quiz-q-answers {
+    max-height: 55cqh;
+  }
+  @container panel (min-width: 760px) {
+    .student-room.quiz-focus .quiz-card[data-quiz-answering] {
+      grid-template-rows: auto minmax(min(180px, 40cqh), 1fr);
+      align-items: stretch;
+    }
+    .student-room.quiz-focus .quiz-q-answers {
+      max-height: none;
+      display: flex;
+      flex-direction: column;
+    }
+    /* 換題、交卷固定在右欄底部（選項長短不影響位置） */
+    .student-room.quiz-focus .quiz-q-answers > .tool-row {
+      margin-top: auto;
+    }
+  }
+}
+
+/* ───── 我的課程：年級、單元篩選 ───── */
+.course-filter {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.course-grades,
+.course-units {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.course-filter .chip {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+}
+.course-units .chip {
+  font-weight: 600;
+  padding: 6px 12px;
+}
+.course-filter .chip small {
+  color: var(--muted);
+  font-weight: 500;
+}
+.course-filter .chip.selected {
+  background: var(--ink, #1f2a4d);
+  border-color: var(--ink, #1f2a4d);
+  color: #fff;
+}
+.course-filter .chip.selected small {
+  color: #ffffffcc;
+}
+.course-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 420px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  padding: 6px 12px;
+}
+.course-search input {
+  border: 0;
+  outline: 0;
+  flex: 1;
+  font: inherit;
+  background: transparent;
+}
+.course-unit + .course-unit,
+.course-unit + .course-grid {
+  margin-top: 22px;
+}
+.course-unit-title {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+.course-unit-title small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
