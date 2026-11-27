@@ -1,0 +1,2079 @@
+{
+  "schemaVersion": 1,
+  "id": "g8-1-3e",
+  "title": "1-3 多項式的乘除（5）商式有分數、缺項補零",
+  "description": "用直式除法處理商式係數是分數、被除式缺項的情形，寫出商式與餘式。例題與隨堂皆附課本截圖。",
+  "subject": "數學・八年級 1-3",
+  "duration": 45,
+  "objectives": [
+    "能在直式除法中求出係數是分數的商式",
+    "能在被除式缺項時補 0 再做直式除法",
+    "能說明商的係數怎麼求、什麼時候要補 0"
+  ],
+  "slides": [
+    {
+      "id": "e-recall",
+      "phase": "提取練習",
+      "eyebrow": "02 / 先想起 1-3(3)(4)",
+      "title": "分數與直式除法",
+      "body": "今天的商式會出現分數。先複習分數的計算和上一堂的直式除法。",
+      "source": "自編提取練習（複習七上分數運算、1-3(3)(4) 乘除互逆與直式除法）",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 2.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "text": "$2x\\div(4x)=\\dfrac{2}{4}=\\dfrac{1}{2}$",
+            "size": 26,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "text": "$5-\\dfrac{1}{3}=\\dfrac{15}{3}-\\dfrac{1}{3}=\\dfrac{14}{3}$",
+            "size": 24,
+            "color": "#5a3fd6",
+            "step": 1,
+            "focus": [
+              1
+            ]
+          }
+        ],
+        "steps": [
+          "係數除不盡：寫成分數",
+          "整數減分數：通分"
+        ]
+      },
+      "activity": {
+        "id": "e-recall-q",
+        "type": "numeric",
+        "prompt": "暖身：直接寫出答案（分數寫成 a/b）",
+        "items": [
+          {
+            "prompt": "$2x\\div(5x)=\\square$",
+            "answer": "2/5"
+          },
+          {
+            "prompt": "$1-\\dfrac{9}{4}=\\square$",
+            "answer": "-5/4"
+          },
+          {
+            "prompt": "$(2x^2-3x+4)\\div x$ 的餘式",
+            "answer": "4"
+          }
+        ],
+        "explanation": "(1) $\\dfrac{2x}{5x}=\\dfrac{2}{5}$。(2) $\\dfrac{4}{4}-\\dfrac{9}{4}=-\\dfrac{5}{4}$。(3) 商式 $2x-3$，餘式 $4$。"
+      },
+      "notes": "提取練習約 3 分鐘。第 2 題是課本 p.44 教學眉批提醒的常見錯誤（相減時看不到減號）。"
+    },
+    {
+      "id": "e-predict",
+      "phase": "預測",
+      "eyebrow": "03 / 先猜再動手",
+      "title": "沒有 x 項的被除式",
+      "body": "(x²＋4) ÷ (x＋2) 的餘式是多少？先猜，等一下學會缺項補 0 再回來驗證。",
+      "source": "自編預測題，對應課本 1-3 p.44 缺項補零",
+      "visual": "cards",
+      "activity": {
+        "id": "e-predict-q",
+        "type": "single",
+        "prompt": "$(x^2+4)\\div(x+2)$ 的餘式是多少？",
+        "options": [
+          "$0$",
+          "$4$",
+          "$8$",
+          "$-4$"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "寫成 $x^2+0x+4$：商 $x$，減去 $x^2+2x$ 得 $-2x+4$；商 $-2$，減去 $-2x-4$ 得 $8$。商式 $x-2$，餘式 $8$。"
+      },
+      "notes": "先看票數、口頭報各選項人數，不按「公布結果」；做完例 10 再回來驗算。選 0 的同學以為 x²＋4 可以分解；選 4 的同學以為 x² 除完就剩 4。"
+    },
+    {
+      "id": "e-frac",
+      "phase": "具體操作",
+      "eyebrow": "04 / 拉拉看",
+      "title": "3x 乘以多少會等於 2x？",
+      "body": "把 3 段一樣長的接起來，要剛好等於 2x。拖拉 n（每段 n/3 個 x），長度剛好一樣時送出。",
+      "source": "自編操作，對應課本 1-3 p.43 教學眉批（3x·□＝x，□ 是 3 的倒數）",
+      "interactive": {
+        "view": {
+          "xMin": -0.6,
+          "xMax": 11,
+          "yMin": -1,
+          "yMax": 5.8,
+          "aspect": "fill"
+        },
+        "params": [
+          {
+            "id": "n",
+            "label": "□＝n/3 的 n",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "value": 1
+          }
+        ],
+        "shapes": [
+          {
+            "type": "rect",
+            "x": "0*abs(n)/3*1.6",
+            "y": 2.2,
+            "w": "abs(n)/3*1.6",
+            "h": 0.8,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "n!=0"
+          },
+          {
+            "type": "rect",
+            "x": "1*abs(n)/3*1.6",
+            "y": 2.2,
+            "w": "abs(n)/3*1.6",
+            "h": 0.8,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "n!=0"
+          },
+          {
+            "type": "rect",
+            "x": "2*abs(n)/3*1.6",
+            "y": 2.2,
+            "w": "abs(n)/3*1.6",
+            "h": 0.8,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "n!=0"
+          },
+          {
+            "type": "text",
+            "x": 4.5,
+            "y": 3.45,
+            "text": "3 段，每段 □x，□＝{n}/3",
+            "size": 15,
+            "color": "#5a3fd6",
+            "show": "n!=0"
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0.4,
+            "w": 3.2,
+            "h": 0.8,
+            "fill": "rgba(255,138,61,.32)",
+            "color": "#ff8a3d"
+          },
+          {
+            "type": "text",
+            "x": 1.6,
+            "y": -0.25,
+            "text": "目標 $2x$",
+            "size": 15,
+            "color": "#b4541a"
+          },
+          {
+            "type": "text",
+            "x": 5.5,
+            "y": 5,
+            "text": "$3x\\times\\square$ 是 {n} 個 $x$",
+            "size": 20,
+            "color": "#1f2a56"
+          }
+        ],
+        "readouts": [
+          {
+            "label": "3x × □ 是幾個 x",
+            "expr": "n"
+          }
+        ],
+        "caption": "把 3 段一樣長的接起來，和目標一樣長"
+      },
+      "activity": {
+        "id": "e-frac-q",
+        "type": "manipulate",
+        "prompt": "拖拉 n，讓 3x × □ 剛好等於 2x，再按「送出我的操作」。",
+        "check": "n==2",
+        "record": [
+          "n"
+        ],
+        "explanation": "$3x\\times\\dfrac{2}{3}=2x$，所以 $2x\\div(3x)=\\dfrac{2}{3}$。直式除法的商，係數除不盡時就寫成分數。"
+      },
+      "notes": "具體操作（CRA）。連結例 9：x÷(3x)＝1/3，因為 3x·(1/3)＝x。"
+    },
+    {
+      "id": "e-ex9",
+      "phase": "工作範例",
+      "eyebrow": "05 / 例 9 商式的係數有分數",
+      "title": "第二次商的係數是分數",
+      "body": "先自己算例 9，再按「下一步」對照：商的係數除不盡時寫成分數，照樣乘回去相減。",
+      "source": "課本原題：1-3 p.43（改為數值填空）",
+      "figures": [
+        {
+          "src": "g8-1-3/ex9.png",
+          "alt": "課本 p.43 例 9 題目"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0.6,
+          "xMax": 11.6,
+          "yMin": -1.05,
+          "yMax": 7,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 2.4000000000000004,
+            "y": 5,
+            "text": "$3x+5$",
+            "size": 18,
+            "color": "#2f80ed",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.45,
+            "y": 5,
+            "text": "$\\Big)$",
+            "size": 20,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.6000000000000005,
+                5.55
+              ],
+              [
+                9.3,
+                5.55
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 5,
+            "text": "$3x^{2}$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 5,
+            "text": "$+6x$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 5,
+            "text": "$+1$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 6.2,
+            "text": "$x$",
+            "size": 18,
+            "color": "#5a3fd6",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 4,
+            "text": "$3x^{2}$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 4,
+            "text": "$+5x$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.5000000000000004,
+                3.5
+              ],
+              [
+                9.3,
+                3.5
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.5,
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 3,
+            "text": "$x$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 3,
+            "text": "$+1$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 6.2,
+            "text": "$+\\frac{1}{3}$",
+            "size": 18,
+            "color": "#5a3fd6",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 2,
+            "text": "$x$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 2,
+            "text": "$+\\frac{5}{3}$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                5.5,
+                1.5
+              ],
+              [
+                9.3,
+                1.5
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.5,
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 1,
+            "text": "$-\\frac{2}{3}$",
+            "size": 19,
+            "color": "#e5484d",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.2,
+            "y": 0,
+            "text": "商式 $x+\\frac{1}{3}$，餘式 $-\\frac{2}{3}$",
+            "size": 17,
+            "color": "#5a3fd6",
+            "step": 3,
+            "focus": [
+              3
+            ]
+          }
+        ],
+        "steps": [
+          "列式：(3x²＋6x＋1) ÷ (3x＋5)",
+          "3x² ÷ (3x) ＝ x，乘回 3x²＋5x，相減得 x＋1",
+          "x ÷ (3x) ＝ 1/3，乘回 x＋5/3，相減",
+          "餘式的次數比 3x＋5 低：計算完成"
+        ]
+      },
+      "activity": {
+        "id": "e-ex9-q",
+        "type": "numeric",
+        "prompt": "先自己算例 9：$(3x^2+6x+1)\\div(3x+5)$（分數寫成 a/b）",
+        "items": [
+          {
+            "prompt": "商式的常數項",
+            "answer": "1/3"
+          },
+          {
+            "prompt": "餘式",
+            "answer": "-2/3"
+          }
+        ],
+        "explanation": "$x\\div(3x)=\\dfrac{1}{3}$，$(3x+5)\\cdot\\dfrac{1}{3}=x+\\dfrac{5}{3}$，$1-\\dfrac{5}{3}=-\\dfrac{2}{3}$。商式 $x+\\dfrac{1}{3}$，餘式 $-\\dfrac{2}{3}$。"
+      },
+      "notes": "工作範例。教學眉批：商式出現分數，對學生是新的學習；用乘除互逆想「3x 乘以多少等於 x」。"
+    },
+    {
+      "id": "e-ex9-faded",
+      "phase": "半完成範例",
+      "eyebrow": "06 / 只剩最後一步",
+      "title": "第一次商做好了，換你",
+      "body": "(4x²＋2x＋3) ÷ (4x＋1) 的第一次商已經做好，剩下 x＋3：換你商第二次（分數）、乘回去相減。",
+      "source": "自編半完成範例，對應課本 1-3 p.43 例 9",
+      "interactive": {
+        "view": {
+          "xMin": 0.6,
+          "xMax": 11.6,
+          "yMin": 0.19999999999999996,
+          "yMax": 7,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 2.4000000000000004,
+            "y": 5,
+            "text": "$4x+1$",
+            "size": 18,
+            "color": "#2f80ed",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.45,
+            "y": 5,
+            "text": "$\\Big)$",
+            "size": 20,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.6000000000000005,
+                5.55
+              ],
+              [
+                9.3,
+                5.55
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 5,
+            "text": "$4x^{2}$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 5,
+            "text": "$+2x$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 5,
+            "text": "$+3$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 6.2,
+            "text": "$x$",
+            "size": 18,
+            "color": "#5a3fd6",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 4,
+            "text": "$4x^{2}$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 4,
+            "text": "$+x$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.5000000000000004,
+                3.5
+              ],
+              [
+                9.3,
+                3.5
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.5,
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 3,
+            "text": "$x$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 3,
+            "text": "$+3$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 6.2,
+            "text": "$?$",
+            "size": 18,
+            "color": "#5a3fd6",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 2,
+            "text": "$?$",
+            "size": 19,
+            "color": "#5a3fd6",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          }
+        ],
+        "steps": [
+          "第一次商 x 已做好：換你算商式的常數項和餘式"
+        ]
+      },
+      "activity": {
+        "id": "e-ex9-faded-q",
+        "type": "numeric",
+        "prompt": "$(4x^2+2x+3)\\div(4x+1)$（分數寫成 a/b）",
+        "items": [
+          {
+            "prompt": "商式的常數項",
+            "answer": "1/4"
+          },
+          {
+            "prompt": "餘式",
+            "answer": "11/4"
+          }
+        ],
+        "explanation": "$x\\div(4x)=\\dfrac{1}{4}$，$(4x+1)\\cdot\\dfrac{1}{4}=x+\\dfrac{1}{4}$，$3-\\dfrac{1}{4}=\\dfrac{11}{4}$。"
+      },
+      "notes": "半完成範例。答 4 的同學把 x÷(4x) 除顛倒了。"
+    },
+    {
+      "id": "e-ex9-practice",
+      "phase": "隨堂練習",
+      "eyebrow": "07 / p.43 隨堂",
+      "title": "換你算：商式有分數",
+      "body": "三格都來自課本隨堂 (1)(2)。先在課本上寫直式。左圖用另一題示範。",
+      "source": "課本原題：1-3 p.43 隨堂練習（改為數值填空）；左圖示範為自編",
+      "figures": [
+        {
+          "src": "g8-1-3/ex9-practice.png",
+          "alt": "課本 p.43 隨堂練習"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0.6,
+          "xMax": 11.6,
+          "yMin": 0.19999999999999996,
+          "yMax": 7,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 2.4000000000000004,
+            "y": 5,
+            "text": "$3x+1$",
+            "size": 18,
+            "color": "#2f80ed",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.45,
+            "y": 5,
+            "text": "$\\Big)$",
+            "size": 20,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.6000000000000005,
+                5.55
+              ],
+              [
+                9.3,
+                5.55
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 5,
+            "text": "$3x^{2}$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 5,
+            "text": "$+2x$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 5,
+            "text": "$+2$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 6.2,
+            "text": "$x$",
+            "size": 18,
+            "color": "#5a3fd6",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 4,
+            "text": "$3x^{2}$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 4,
+            "text": "$+x$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.5000000000000004,
+                3.5
+              ],
+              [
+                9.3,
+                3.5
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.5,
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 3,
+            "text": "$x$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 3,
+            "text": "$+2$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 6.2,
+            "text": "$+\\frac{1}{3}$",
+            "size": 18,
+            "color": "#5a3fd6",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 2,
+            "text": "$x$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 2,
+            "text": "$+\\frac{1}{3}$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                5.5,
+                1.5
+              ],
+              [
+                9.3,
+                1.5
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.5,
+            "step": 2,
+            "focus": [
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 1,
+            "text": "$\\frac{5}{3}$",
+            "size": 19,
+            "color": "#e5484d",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          }
+        ],
+        "steps": [
+          "示範（另一題）：(3x²＋2x＋2) ÷ (3x＋1)",
+          "商 x，乘回 3x²＋x，相減得 x＋2",
+          "商 1/3，乘回 x＋1/3，相減得 5/3"
+        ]
+      },
+      "activity": {
+        "id": "e-ex9-practice-q",
+        "type": "numeric",
+        "prompt": "先在課本上寫完整過程，再填出問的數（分數請用 a/b 輸入）",
+        "items": [
+          {
+            "prompt": "(1) $(2x^2+2x+1)\\div(2x+3)$ 的商式常數項",
+            "answer": "-1/2"
+          },
+          {
+            "prompt": "(1) $(2x^2+2x+1)\\div(2x+3)$ 的餘式",
+            "answer": "5/2"
+          },
+          {
+            "prompt": "(2) $(x^2-12x+5)\\div(3x+9)$ 的商式 $x$ 項係數",
+            "answer": "1/3"
+          }
+        ],
+        "explanation": "(1) 商式 $x-\\dfrac{1}{2}$，餘式 $\\dfrac{5}{2}$。(2) 商式 $\\dfrac{1}{3}x-5$，餘式 $50$。"
+      },
+      "notes": "鷹架安排：翻到這一頁前，先請學生在課本上獨立寫完整過程；寫完再開放 IRS，填的數只用來核對。答對不等於過程完整，請巡視或抽查紙筆。 教用版：(1) 商式 x−1/2，餘式 5/2；(2) 商式 (1/3)x−5，餘式 50。(2) 第一次商就是分數：x²÷(3x)＝(1/3)x。"
+    },
+    {
+      "id": "e-ex10",
+      "phase": "工作範例",
+      "eyebrow": "08 / 例 10 缺項補零",
+      "title": "被除式沒有 x 項：寫 0x",
+      "body": "先自己算例 10，再按「下一步」對照：4x²＋1 沒有 x 項，直式要寫成 4x²＋0x＋1，同次項才對得齊。",
+      "source": "課本原題：1-3 p.44（改為數值填空）",
+      "figures": [
+        {
+          "src": "g8-1-3/ex10.png",
+          "alt": "課本 p.44 例 10 題目"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0.6,
+          "xMax": 11.6,
+          "yMin": -1.05,
+          "yMax": 7,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 2.4000000000000004,
+            "y": 5,
+            "text": "$4x+3$",
+            "size": 18,
+            "color": "#2f80ed",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.45,
+            "y": 5,
+            "text": "$\\Big)$",
+            "size": 20,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.6000000000000005,
+                5.55
+              ],
+              [
+                9.3,
+                5.55
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 5,
+            "text": "$4x^{2}$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 5,
+            "text": "$+0x$",
+            "size": 18,
+            "color": "#e5484d",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 5,
+            "text": "$+1$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 6.2,
+            "text": "$x$",
+            "size": 18,
+            "color": "#5a3fd6",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 4,
+            "text": "$4x^{2}$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 4,
+            "text": "$+3x$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.5000000000000004,
+                3.5
+              ],
+              [
+                9.3,
+                3.5
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.5,
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 3,
+            "text": "$-3x$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 3,
+            "text": "$+1$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 6.2,
+            "text": "$-\\frac{3}{4}$",
+            "size": 18,
+            "color": "#5a3fd6",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 2,
+            "text": "$-3x$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 2,
+            "text": "$-\\frac{9}{4}$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                5.5,
+                1.5
+              ],
+              [
+                9.3,
+                1.5
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.5,
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 1,
+            "text": "$\\frac{13}{4}$",
+            "size": 19,
+            "color": "#e5484d",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.2,
+            "y": 0,
+            "text": "商式 $x-\\frac{3}{4}$，餘式 $\\frac{13}{4}$",
+            "size": 17,
+            "color": "#5a3fd6",
+            "step": 3,
+            "focus": [
+              3
+            ]
+          }
+        ],
+        "steps": [
+          "列式：缺 x 項，補 0x（紅色）",
+          "4x² ÷ (4x) ＝ x，乘回 4x²＋3x，相減得 −3x＋1",
+          "(−3x) ÷ (4x) ＝ −3/4，乘回 −3x−9/4，相減",
+          "餘式的次數比 4x＋3 低：計算完成"
+        ]
+      },
+      "activity": {
+        "id": "e-ex10-q",
+        "type": "numeric",
+        "prompt": "先自己算例 10：$(4x^2+1)\\div(4x+3)$（分數寫成 a/b）",
+        "items": [
+          {
+            "prompt": "商式的常數項",
+            "answer": "-3/4"
+          },
+          {
+            "prompt": "餘式",
+            "answer": "13/4"
+          }
+        ],
+        "explanation": "$(-3x)\\div(4x)=-\\dfrac{3}{4}$，$(4x+3)\\cdot\\left(-\\dfrac{3}{4}\\right)=-3x-\\dfrac{9}{4}$，$1-\\left(-\\dfrac{9}{4}\\right)=\\dfrac{13}{4}$。"
+      },
+      "notes": "工作範例。教學眉批：上下兩數相減常看不到減號，例如把 1−(−9/4) 算成 −5/4。"
+    },
+    {
+      "id": "e-ex10-faded",
+      "phase": "半完成範例",
+      "eyebrow": "09 / 只剩最後一步",
+      "title": "補好 0、做完第一次商，換你",
+      "body": "(x²−6) ÷ (x＋3) 已經補 0、做完第一次商，剩下 −3x−6：換你商第二次、乘回去相減。",
+      "source": "自編半完成範例，對應課本 1-3 p.44 例 10",
+      "interactive": {
+        "view": {
+          "xMin": 0.6,
+          "xMax": 11.6,
+          "yMin": 0.19999999999999996,
+          "yMax": 7,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 2.4000000000000004,
+            "y": 5,
+            "text": "$x+3$",
+            "size": 18,
+            "color": "#2f80ed",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.45,
+            "y": 5,
+            "text": "$\\Big)$",
+            "size": 20,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.6000000000000005,
+                5.55
+              ],
+              [
+                9.3,
+                5.55
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 5,
+            "text": "$x^{2}$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 5,
+            "text": "$+0x$",
+            "size": 18,
+            "color": "#e5484d",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 5,
+            "text": "$-6$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 6.2,
+            "text": "$x$",
+            "size": 18,
+            "color": "#5a3fd6",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 4,
+            "text": "$x^{2}$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 4,
+            "text": "$+3x$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.5000000000000004,
+                3.5
+              ],
+              [
+                9.3,
+                3.5
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.5,
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 3,
+            "text": "$-3x$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 3,
+            "text": "$-6$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 6.2,
+            "text": "$?$",
+            "size": 18,
+            "color": "#5a3fd6",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 2,
+            "text": "$?$",
+            "size": 19,
+            "color": "#5a3fd6",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          }
+        ],
+        "steps": [
+          "補 0、第一次商 x 已做好：換你算商式的常數項和餘式"
+        ]
+      },
+      "activity": {
+        "id": "e-ex10-faded-q",
+        "type": "numeric",
+        "prompt": "$(x^2-6)\\div(x+3)$",
+        "items": [
+          {
+            "prompt": "商式的常數項",
+            "answer": "-3"
+          },
+          {
+            "prompt": "餘式",
+            "answer": "3"
+          }
+        ],
+        "explanation": "$(-3x)\\div x=-3$，$(x+3)\\cdot(-3)=-3x-9$，$-6-(-9)=3$。商式 $x-3$，餘式 $3$。"
+      },
+      "notes": "半完成範例。答 −15 的同學把 −6−(−9) 算成 −6−9。"
+    },
+    {
+      "id": "e-ex10-practice",
+      "phase": "隨堂練習",
+      "eyebrow": "10 / p.44 隨堂",
+      "title": "換你算：缺項補零",
+      "body": "三格都來自課本隨堂 (1)(2)。先在課本上寫直式，記得補 0。左圖用另一題示範。",
+      "source": "課本原題：1-3 p.44 隨堂練習（改為數值填空）；左圖示範為自編",
+      "figures": [
+        {
+          "src": "g8-1-3/ex10-practice.png",
+          "alt": "課本 p.44 隨堂練習"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0.6,
+          "xMax": 11.6,
+          "yMin": 0.19999999999999996,
+          "yMax": 7,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 2.4000000000000004,
+            "y": 5,
+            "text": "$x-1$",
+            "size": 18,
+            "color": "#2f80ed",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.45,
+            "y": 5,
+            "text": "$\\Big)$",
+            "size": 20,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.6000000000000005,
+                5.55
+              ],
+              [
+                9.3,
+                5.55
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 5,
+            "text": "$2x^{2}$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 5,
+            "text": "$+0x$",
+            "size": 18,
+            "color": "#e5484d",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 5,
+            "text": "$-3$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 6.2,
+            "text": "$2x$",
+            "size": 18,
+            "color": "#5a3fd6",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 4,
+            "text": "$2x^{2}$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 4,
+            "text": "$-2x$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.5000000000000004,
+                3.5
+              ],
+              [
+                9.3,
+                3.5
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.5,
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 3,
+            "text": "$2x$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 3,
+            "text": "$-3$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 6.2,
+            "text": "$+2$",
+            "size": 18,
+            "color": "#5a3fd6",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.4,
+            "y": 2,
+            "text": "$2x$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 2,
+            "text": "$-2$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                5.5,
+                1.5
+              ],
+              [
+                9.3,
+                1.5
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.5,
+            "step": 2,
+            "focus": [
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 1,
+            "text": "$-1$",
+            "size": 19,
+            "color": "#e5484d",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          }
+        ],
+        "steps": [
+          "示範（另一題）：(2x²−3) ÷ (x−1)，補 0x",
+          "商 2x，乘回 2x²−2x，相減得 2x−3",
+          "商 2，乘回 2x−2，相減得 −1"
+        ]
+      },
+      "activity": {
+        "id": "e-ex10-practice-q",
+        "type": "numeric",
+        "prompt": "先在課本上寫完整過程，再填出問的數（分數請用 a/b 輸入）",
+        "items": [
+          {
+            "prompt": "(1) $(3x^2-5)\\div(x+1)$ 的商式常數項",
+            "answer": "-3"
+          },
+          {
+            "prompt": "(1) $(3x^2-5)\\div(x+1)$ 的餘式",
+            "answer": "-2"
+          },
+          {
+            "prompt": "(2) $(2x^2-1)\\div(2x+1)$ 的餘式",
+            "answer": "-1/2"
+          }
+        ],
+        "explanation": "(1) 商式 $3x-3$，餘式 $-2$。(2) 商式 $x-\\dfrac{1}{2}$，餘式 $-\\dfrac{1}{2}$。"
+      },
+      "notes": "鷹架安排：翻到這一頁前，先請學生在課本上獨立寫完整過程；寫完再開放 IRS，填的數只用來核對。答對不等於過程完整，請巡視或抽查紙筆。 教用版：(1) 商式 3x−3，餘式 −2；(2) 商式 x−1/2，餘式 −1/2。109 會考第 7 題：2x²−3 除以 x＋1（缺項補 0）。"
+    },
+    {
+      "id": "e-error",
+      "phase": "錯誤分析",
+      "eyebrow": "11 / 當小老師",
+      "title": "小婷的餘式是多少？",
+      "body": "小婷算 (2x²＋5) ÷ (2x＋3)。在畫布圈出第一個錯的步驟、更正，並說明為什麼算到那裡就停。",
+      "source": "自編錯誤分析，對應課本 1-3 p.43–44 例 9、例 10",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 5.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 6,
+            "y": 5,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "小婷：$(2x^2+5)\\div(2x+3)$",
+            "size": 20,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 4,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "① 寫成 $2x^2+0x+5$，商 $x$，相減得 $-3x+5$",
+            "size": 19,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 3,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "② 商 $-\\frac{3}{2}$，乘回 $-3x-\\frac{9}{2}$",
+            "size": 19,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "③ 相減得餘式 $5-\\frac{9}{2}=\\frac{1}{2}$",
+            "size": 19,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "正確：餘式 ?",
+            "size": 19,
+            "color": "#5a3fd6"
+          }
+        ],
+        "steps": [
+          "小婷的過程：找出第一個錯的步驟"
+        ]
+      },
+      "activity": {
+        "id": "e-error-q",
+        "type": "canvas",
+        "prompt": "小婷算 (2x²＋5)÷(2x＋3)：① 寫成 2x²＋0x＋5，商 x，相減得 −3x＋5 ② 商 −3/2，乘回 −3x−9/2 ③ 相減得餘式 5−9/2＝1/2。① 圈出第一個錯的步驟並說明錯在哪裡 ② 寫出正確的商式與餘式 ③ 說明為什麼算到那裡就可以停",
+        "canvas": "grid",
+        "allowPhoto": true,
+        "aiAllowed": true,
+        "rubric": {
+          "criteria": [
+            {
+              "id": "find",
+              "label": "找出錯誤",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "只說有錯，或沒有指出錯誤的步驟"
+                },
+                {
+                  "score": 1,
+                  "description": "指出第一個錯誤的步驟"
+                },
+                {
+                  "score": 2,
+                  "description": "指出第一個錯誤的步驟，並說明錯誤的原因"
+                }
+              ]
+            },
+            {
+              "id": "fix",
+              "label": "更正",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有更正，或更正錯誤"
+                },
+                {
+                  "score": 1,
+                  "description": "更正了出錯的步驟，但沒有算完題目要求的答案"
+                },
+                {
+                  "score": 2,
+                  "description": "從出錯的步驟起重算，題目要求的每一個答案都正確"
+                }
+              ]
+            },
+            {
+              "id": "stop",
+              "label": "停止的理由",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有說明為什麼算到這裡就停"
+                },
+                {
+                  "score": 1,
+                  "description": "有說明停止，但沒有比較次數"
+                },
+                {
+                  "score": 2,
+                  "description": "用餘式和除式的次數，說明為什麼可以停"
+                }
+              ]
+            }
+          ],
+          "reference": "第①、②步正確。錯在第③步：要減去 −9/2，5−(−9/2)＝19/2。正確：商式 x−3/2，餘式 19/2。19/2 的次數是 0，比除式 2x＋3 的次數 1 低，所以停。",
+          "graderNotes": "find 0 分（只說有錯，或沒有指出錯誤的步驟）：只寫「小婷錯了」；find 0 分（只說有錯，或沒有指出錯誤的步驟）：只重述題幹「小婷算 (2x²＋5)÷(2x＋3)」；find 0 分（只說有錯，或沒有指出錯誤的步驟）：只照抄小婷的過程，沒有圈出哪一步；find 1 分（指出第一個錯誤的步驟）：圈出第③步「5−9/2」；find 2 分（指出第一個錯誤的步驟，並說明錯誤的原因）：圈出第③步，並說明是減去 −9/2，5−(−9/2)＝5＋9/2；fix 0 分（沒有更正，或更正錯誤）：照抄小婷的餘式 1/2；fix 1 分（更正了出錯的步驟，但沒有算完題目要求的答案）：只指出應減去負的 9/2，還沒有寫出更正後的餘式；fix 2 分（從出錯的步驟起重算，題目要求的每一個答案都正確）：寫出商式 x−3/2、餘式 19/2；fix 2 分（從出錯的步驟起重算，題目要求的每一個答案都正確）：寫出商式 x−3/2、餘式 5＋9/2（和 19/2 相等）；stop 0 分（沒有說明為什麼算到這裡就停）：沒有寫為什麼停；stop 0 分（沒有說明為什麼算到這裡就停）：只寫「餘式是分數，所以停」（分數不是停止的理由）；stop 1 分（有說明停止，但沒有比較次數）：寫「19/2 是常數，不能再用 x 去除了」，沒有和除式比較次數；stop 2 分（用餘式和除式的次數，說明為什麼可以停）：說明 19/2 的次數是 0，比除式 2x＋3 的次數 1 低，所以停。"
+        }
+      },
+      "notes": "收件後按「AI 批改」，覆核後發回。連結例 10 的教學眉批：相減時看不到減號。"
+    },
+    {
+      "id": "e-exit",
+      "phase": "出場券",
+      "eyebrow": "12 / 用自己的話說",
+      "title": "補 0 與分數的商",
+      "body": "用一兩句話說明，並舉一個例子。",
+      "source": "自編出場券，對應課本 1-3 p.43–44",
+      "visual": "steps",
+      "bullets": [
+        "什麼時候要寫 0？",
+        "商的係數怎麼算？",
+        "算完怎麼檢查？"
+      ],
+      "activity": {
+        "id": "e-exit-q",
+        "type": "short",
+        "prompt": "直式除法什麼時候要補 0？商的係數出現分數時要怎麼求？請說明，並用一個自己的例子示範，再逐步核對你的結果。",
+        "aiAllowed": true,
+        "rubric": {
+          "criteria": [
+            {
+              "id": "explain",
+              "label": "說明",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有說明，或只重述題目、照抄頁面上的提示"
+                },
+                {
+                  "score": 1,
+                  "description": "有說明，但不完整或理由不清楚"
+                },
+                {
+                  "score": 2,
+                  "description": "依序完整說明，每一步都有理由"
+                }
+              ]
+            },
+            {
+              "id": "example",
+              "label": "舉例並驗證",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有例子，或只抄課本、前頁已公布的例子"
+                },
+                {
+                  "score": 1,
+                  "description": "舉出正確的例子，但沒有驗證"
+                },
+                {
+                  "score": 2,
+                  "description": "用自己選的數字舉例，並驗證結果正確"
+                }
+              ]
+            }
+          ],
+          "reference": "被除式少了某一次的項時寫 0 把那一欄留出來；商的係數是目前最高次項的係數除以除式首項的係數，除不盡就寫成分數。自編例：(2x²＋1)÷(2x＋1)，寫成 2x²＋0x＋1，商 x 剩 −x＋1，商 −1/2 剩 3/2；商式 x−1/2，餘式 3/2；再逐次核對補 0x、首項相除與最後的相減。",
+          "graderNotes": "explain 0 分（沒有說明，或只重述題目、照抄頁面上的提示）：只重述題目「缺項要補 0」；explain 0 分（沒有說明，或只重述題目、照抄頁面上的提示）：只照抄頁面提示「商的係數怎麼算？」；explain 0 分（沒有說明，或只重述題目、照抄頁面上的提示）：只寫「缺項補 0、除不盡寫分數」，沒有自己的算式；explain 1 分（有說明，但不完整或理由不清楚）：算 (3x²＋2)÷(x＋1) 時寫成 3x²＋0x＋2，算出 3x²＋0x＋2−(3x²＋3x)＝−3x＋2，但沒有說明商的係數怎麼求；explain 2 分（依序完整說明，每一步都有理由）：說明缺項寫 0 留出那一欄，商的係數是目前最高次項係數除以除式首項係數，例如 (−2x)÷(6x)＝−1/3，除不盡就寫成分數；example 0 分（沒有例子，或只抄課本、前頁已公布的例子）：沒有舉例；example 0 分（沒有例子，或只抄課本、前頁已公布的例子）：只抄課本例 10 的 (4x²＋1)÷(4x＋3)；example 1 分（舉出正確的例子，但沒有驗證）：舉 (2x²＋1)÷(2x＋1)，算出 2x²＋0x＋1−(2x²＋x)＝−x＋1，寫出商式 x−1/2、餘式 3/2，沒有檢查；example 2 分（用自己選的數字舉例，並驗證結果正確）：舉 (2x²＋1)÷(2x＋1)：寫成 2x²＋0x＋1，商 x，相減得 −x＋1，商 −1/2，相減得 3/2，再逐次核對：0x 補在 x 欄、2x²÷(2x)＝x、(−x)÷(2x)＝−1/2、最後 1−(−1/2)＝3/2。"
+        }
+      }
+    },
+    {
+      "id": "e-reflect",
+      "phase": "後設認知",
+      "eyebrow": "最後 / 給自己打分數",
+      "title": "今天的內容，我掌握了多少？",
+      "body": "誠實評估，下一節課會從大家最沒把握的地方開始複習。",
+      "source": "自編自評，對應課本 1-3 p.43–44",
+      "visual": "cards",
+      "notes": "3 分以下的學生，下節課開頭用提取練習再做一次。",
+      "activity": {
+        "id": "e-reflect-q",
+        "type": "scale",
+        "prompt": "我能處理商式有分數、被除式缺項的直式除法",
+        "min": 1,
+        "max": 5,
+        "minLabel": "還需要再看一次",
+        "maxLabel": "可以教別人"
+      }
+    }
+  ]
+}

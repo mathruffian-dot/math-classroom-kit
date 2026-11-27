@@ -1,0 +1,427 @@
+{
+  "lessonId": "g9-3-1a",
+  "title": "3-1 證明與推理（1）幾何證明的意義與寫法 課後檢核",
+  "source": "依課本 3-1 p.131–135（Are You Ready、已知與求證、分析與書寫、例 1 與隨堂）自編換情境題；答案已核算",
+  "slots": [
+    {
+      "id": "q1",
+      "topic": "已知條件與求證結論",
+      "variants": [
+        {
+          "stem": "如圖，$\\triangle ABC$ 中 $\\overline{AB}=\\overline{AC}$，$M$ 是 $\\overline{BC}$ 的中點。求證：$\\overline{AM}\\perp\\overline{BC}$。下列哪一組是這一題的「已知條件」？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"210.0,44.0 88.5,206.0 331.5,206.0\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"210.0\" y1=\"44.0\" x2=\"210.0\" y2=\"206.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"154.1\" y1=\"128.6\" x2=\"144.4\" y2=\"121.4\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"275.6\" y1=\"121.4\" x2=\"265.9\" y2=\"128.6\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"146.8\" y1=\"200.0\" x2=\"146.8\" y2=\"212.0\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"151.8\" y1=\"200.0\" x2=\"151.8\" y2=\"212.0\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"273.2\" y1=\"212.0\" x2=\"273.2\" y2=\"200.0\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"268.2\" y1=\"212.0\" x2=\"268.2\" y2=\"200.0\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"74.3\" y=\"216.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"345.7\" y=\"216.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"227.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">M</text></svg>",
+          "options": [
+            "$\\overline{AB}=\\overline{AC}$、$\\overline{BM}=\\overline{CM}$",
+            "$\\overline{AM}\\perp\\overline{BC}$",
+            "$\\angle BAM=\\angle CAM$",
+            "$\\triangle ABM\\cong\\triangle ACM$"
+          ],
+          "answer": 0,
+          "explanation": "題目給的才是已知條件：AB＝AC，M 是中點所以 BM＝CM。AM⊥BC 是要證的結論；∠BAM＝∠CAM、△ABM≅△ACM 是推理過程中才得到的。"
+        },
+        {
+          "stem": "如圖，四邊形 $ABCD$ 中 $\\overline{AB}\\,//\\,\\overline{CD}$ 且 $\\overline{AB}=\\overline{CD}$。求證：$\\overline{AD}=\\overline{BC}$。下列哪一組是這一題的「已知條件」？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"44.0,51.2 302.2,51.2 376.0,198.8 117.8,198.8\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"302.2\" y1=\"51.2\" x2=\"117.8\" y2=\"198.8\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"173.1\" y1=\"45.2\" x2=\"173.1\" y2=\"57.2\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"246.9\" y1=\"204.8\" x2=\"246.9\" y2=\"192.8\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"30.3\" y=\"51.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"313.9\" y=\"47.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"389.7\" y=\"210.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"106.1\" y=\"214.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text></svg>",
+          "options": [
+            "$\\overline{AB}\\,//\\,\\overline{CD}$、$\\overline{AB}=\\overline{CD}$",
+            "$\\overline{AD}=\\overline{BC}$",
+            "$\\overline{AD}\\,//\\,\\overline{BC}$",
+            "$\\triangle ABD\\cong\\triangle CDB$"
+          ],
+          "answer": 0,
+          "explanation": "題目給的是 AB // CD、AB＝CD。AD＝BC 是要證的結論；AD // BC、△ABD≅△CDB 都要推理之後才知道。"
+        },
+        {
+          "stem": "如圖，$\\overline{AB}$ 與 $\\overline{CD}$ 互相平分於 $E$ 點。求證：$\\angle A=\\angle B$。下列哪一組是這一題的「已知條件」？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"48.0\" y1=\"195.9\" x2=\"372.0\" y2=\"54.1\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"78.4\" y1=\"44.0\" x2=\"341.6\" y2=\"206.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"48.0\" y1=\"195.9\" x2=\"78.4\" y2=\"44.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"372.0\" y1=\"54.1\" x2=\"341.6\" y2=\"206.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"126.6\" y1=\"154.9\" x2=\"131.4\" y2=\"165.9\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"293.4\" y1=\"95.1\" x2=\"288.6\" y2=\"84.1\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"145.2\" y1=\"78.1\" x2=\"138.9\" y2=\"88.3\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"149.5\" y1=\"80.7\" x2=\"143.2\" y2=\"90.9\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"274.8\" y1=\"171.9\" x2=\"281.1\" y2=\"161.7\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"270.5\" y1=\"169.3\" x2=\"276.8\" y2=\"159.1\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"116.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"34.3\" y=\"207.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"385.7\" y=\"54.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"65.6\" y=\"42.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"354.4\" y=\"219.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text></svg>",
+          "options": [
+            "$\\overline{AE}=\\overline{BE}$、$\\overline{CE}=\\overline{DE}$",
+            "$\\angle A=\\angle B$",
+            "$\\angle AEC=\\angle BED$",
+            "$\\overline{AC}=\\overline{BD}$"
+          ],
+          "answer": 0,
+          "explanation": "互相平分就是 AE＝BE、CE＝DE（課本 p.145 自我檢核 1）。∠A＝∠B 是要證的結論；∠AEC＝∠BED 是對頂角，是「已確認性質」不是題目給的；AC＝BD 要證明才知道。"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "由條件的位置判斷全等性質",
+      "variants": [
+        {
+          "stem": "如圖，$\\triangle ABC$ 和 $\\triangle DEF$ 中，$\\overline{AB}=\\overline{DE}$、$\\overline{AC}=\\overline{DF}$、$\\angle A=\\angle D$。直接使用這三個條件，可以用哪一個全等性質說明 $\\triangle ABC\\cong\\triangle DEF$？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"75.9,70.7 44.0,179.3 178.1,179.3\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"273.8,70.7 241.9,179.3 376.0,179.3\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M91.0,86.8 A22,22 0 0 1 69.7,91.8\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><path d=\"M288.9,86.8 A22,22 0 0 1 267.6,91.8\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><line x1=\"65.7\" y1=\"126.7\" x2=\"54.2\" y2=\"123.3\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"263.6\" y1=\"126.7\" x2=\"252.1\" y2=\"123.3\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"129.7\" y1=\"119.1\" x2=\"120.9\" y2=\"127.3\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"133.1\" y1=\"122.7\" x2=\"124.3\" y2=\"130.9\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"327.6\" y1=\"119.1\" x2=\"318.8\" y2=\"127.3\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"331.0\" y1=\"122.7\" x2=\"322.3\" y2=\"130.9\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"63.0\" y=\"69.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"29.4\" y=\"188.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"170.8\" y=\"198.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"284.7\" y=\"66.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"253.5\" y=\"194.8\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"390.7\" y=\"188.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">F</text></svg>",
+          "options": [
+            "SAS",
+            "ASA",
+            "AAS",
+            "RHS"
+          ],
+          "answer": 0,
+          "explanation": "兩邊和它們的夾角 ∠A 對應相等，所以是 SAS 全等性質。判斷時先看相等的角是不是夾在兩邊之間，或相等的邊是不是夾在兩角之間。"
+        },
+        {
+          "stem": "如圖，$\\triangle ABC$ 和 $\\triangle DEF$ 中，$\\angle A=\\angle D$、$\\angle B=\\angle E$、$\\overline{AC}=\\overline{DF}$。直接使用這三個條件，可以用哪一個全等性質說明 $\\triangle ABC\\cong\\triangle DEF$？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"81.6,74.9 44.0,175.1 181.8,175.1\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"275.8,74.9 238.2,175.1 376.0,175.1\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M97.1,90.4 A22,22 0 0 1 73.9,95.5\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><path d=\"M291.3,90.4 A22,22 0 0 1 268.0,95.5\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><path d=\"M49.6,160.1 A16,16 0 0 1 60.0,175.1\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><path d=\"M51.4,155.5 A21,21 0 0 1 65.0,175.1\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><path d=\"M243.8,160.1 A16,16 0 0 1 254.2,175.1\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><path d=\"M245.6,155.5 A21,21 0 0 1 259.2,175.1\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><line x1=\"135.9\" y1=\"120.8\" x2=\"127.5\" y2=\"129.2\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"330.1\" y1=\"120.8\" x2=\"321.6\" y2=\"129.2\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"68.5\" y=\"73.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"29.3\" y=\"184.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"174.8\" y=\"194.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"287.1\" y=\"71.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"249.5\" y=\"190.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"390.7\" y=\"183.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">F</text></svg>",
+          "options": [
+            "AAS",
+            "SSS",
+            "SAS",
+            "ASA"
+          ],
+          "answer": 0,
+          "explanation": "兩角和其中一角的對邊對應相等（AC 不在 ∠A、∠B 之間，不是 ASA），所以是 AAS 全等性質。判斷時先看相等的角是不是夾在兩邊之間，或相等的邊是不是夾在兩角之間。"
+        },
+        {
+          "stem": "如圖，$\\triangle ABC$ 和 $\\triangle DEF$ 中，$\\angle C=\\angle F=90^\\circ$、$\\overline{AB}=\\overline{DE}$、$\\overline{AC}=\\overline{DF}$。直接使用這三個條件，可以用哪一個全等性質說明 $\\triangle ABC\\cong\\triangle DEF$？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"174.2,76.2 44.0,173.8 174.2,173.8\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"376.0,76.2 245.8,173.8 376.0,173.8\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polyline points=\"174.2,164.8 165.2,164.8 165.2,173.8\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><polyline points=\"376.0,164.8 367.0,164.8 367.0,173.8\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><line x1=\"112.7\" y1=\"129.8\" x2=\"105.5\" y2=\"120.2\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"314.5\" y1=\"129.8\" x2=\"307.3\" y2=\"120.2\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"180.2\" y1=\"122.5\" x2=\"168.2\" y2=\"122.5\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"180.2\" y1=\"127.5\" x2=\"168.2\" y2=\"127.5\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"382.0\" y1=\"122.5\" x2=\"370.0\" y2=\"122.5\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"382.0\" y1=\"127.5\" x2=\"370.0\" y2=\"127.5\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"164.3\" y=\"70.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"29.2\" y=\"182.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"161.1\" y=\"187.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"389.7\" y=\"76.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"251.8\" y=\"193.6\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"390.6\" y=\"183.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">F</text></svg>",
+          "options": [
+            "RHS",
+            "SSS",
+            "SAS",
+            "ASA"
+          ],
+          "answer": 0,
+          "explanation": "兩個直角三角形的斜邊和一股對應相等，所以是 RHS 全等性質。判斷時先看相等的角是不是夾在兩邊之間，或相等的邊是不是夾在兩角之間。"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "證明每一行的理由",
+      "variants": [
+        {
+          "stem": "如圖，四邊形 $GHJK$ 中 $\\overline{GH}=\\overline{GK}$、$\\overline{HJ}=\\overline{KJ}$。證明時寫「在 $\\triangle GHJ$ 和 $\\triangle GKJ$ 中，$\\overline{GJ}=\\overline{GJ}$」，這一行直接引用的理由是？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"210.0,44.0 134.8,130.8 210.0,206.0 285.2,130.8\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"210.0\" y1=\"44.0\" x2=\"210.0\" y2=\"206.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"176.9\" y1=\"91.3\" x2=\"167.9\" y2=\"83.5\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"252.1\" y1=\"83.5\" x2=\"243.1\" y2=\"91.3\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"174.9\" y1=\"162.4\" x2=\"166.4\" y2=\"170.9\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"178.4\" y1=\"165.9\" x2=\"169.9\" y2=\"174.4\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"253.6\" y1=\"170.9\" x2=\"245.1\" y2=\"162.4\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"250.1\" y1=\"174.4\" x2=\"241.6\" y2=\"165.9\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">G</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"119.8\" y=\"137.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">H</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"227.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">J</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"300.2\" y=\"137.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">K</text></svg>",
+          "options": [
+            "共用邊",
+            "共用角",
+            "對頂角相等",
+            "已知"
+          ],
+          "answer": 0,
+          "explanation": "GJ 是兩個三角形共有的一邊，理由寫「共用邊」。「已知」只用在題目給的條件；「對應邊相等」要先有全等才能用。"
+        },
+        {
+          "stem": "如圖，$U$、$V$ 分別在 $\\overline{KL}$、$\\overline{KM}$ 上，$\\overline{KL}=\\overline{KM}$，$\\angle KLV=\\angle KMU$。證明時寫「在 $\\triangle KLV$ 和 $\\triangle KMU$ 中，$\\angle K=\\angle K$」，這一行直接引用的理由是？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"210.0,44.0 112.8,206.0 307.2,206.0\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"112.8\" y1=\"206.0\" x2=\"253.7\" y2=\"116.9\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"307.2\" y1=\"206.0\" x2=\"166.3\" y2=\"116.9\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><path d=\"M123.1,188.9 A20,20 0 0 1 129.7,195.3\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><path d=\"M290.3,195.3 A20,20 0 0 1 296.9,188.9\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><line x1=\"166.5\" y1=\"128.1\" x2=\"156.3\" y2=\"121.9\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"263.7\" y1=\"121.9\" x2=\"253.5\" y2=\"128.1\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">K</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"100.5\" y=\"220.6\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">L</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"319.5\" y=\"220.6\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">M</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"152.7\" y=\"116.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">U</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"267.3\" y=\"116.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">V</text></svg>",
+          "options": [
+            "共用角",
+            "共用邊",
+            "對頂角相等",
+            "已知"
+          ],
+          "answer": 0,
+          "explanation": "∠LKV 和 ∠MKU 是同一個角，理由寫「共用角」。「已知」只用在題目給的條件；「對應邊相等」要先有全等才能用。"
+        },
+        {
+          "stem": "如圖，$\\overline{AD}$ 與 $\\overline{BC}$ 交於 $E$。證明時寫「在 $\\triangle ABE$ 和 $\\triangle DCE$ 中，$\\angle AEB=\\angle DEC$」，這一行直接引用的理由是？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"117.4,44.0 140.6,206.0 210.0,136.6\" fill=\"#cfd8ee\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"302.6,44.0 279.4,206.0 210.0,136.6\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M194.4,152.1 A22,22 0 0 1 194.4,121.0\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><path d=\"M225.6,121.0 A22,22 0 0 1 225.6,152.1\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"106.3\" y=\"40.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"130.6\" y=\"223.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"313.7\" y=\"40.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"289.4\" y=\"223.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"157.6\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "對頂角相等",
+            "共用邊",
+            "共用角",
+            "已知"
+          ],
+          "answer": 0,
+          "explanation": "A、E、D 和 B、E、C 各在一直線上，∠AEB 和 ∠DEC 是對頂角，理由寫「對頂角相等」。「已知」只用在題目給的條件；「對應邊相等」要先有全等才能用。"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "逆推：先證哪兩個三角形全等",
+      "variants": [
+        {
+          "stem": "如圖，平行四邊形 $ABCD$ 的對角線交於 $O$。要證明 $\\overline{AO}=\\overline{CO}$，可以先證明哪兩個三角形全等？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"110.4,50.3 44.0,199.7 309.6,199.7 376.0,50.3\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"110.4\" y1=\"50.3\" x2=\"309.6\" y2=\"199.7\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"44.0\" y1=\"199.7\" x2=\"376.0\" y2=\"50.3\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"98.4\" y=\"47.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"30.3\" y=\"211.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"321.6\" y=\"214.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"389.7\" y=\"50.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"116.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">O</text></svg>",
+          "options": [
+            "$\\triangle AOB$ 和 $\\triangle COD$",
+            "$\\triangle AOB$ 和 $\\triangle BOC$",
+            "$\\triangle ABC$ 和 $\\triangle ACD$",
+            "$\\triangle ABD$ 和 $\\triangle CDB$"
+          ],
+          "answer": 0,
+          "explanation": "找分別包含 AO、CO 的兩個三角形，而且兩線段剛好是對應邊：△AOB 和 △COD。其他選項的三角形不是沒有包含這兩條線段，就是不全等。"
+        },
+        {
+          "stem": "如圖，等腰 $\\triangle PQR$ 中 $\\overline{PQ}=\\overline{PR}$，$S$、$T$ 在 $\\overline{QR}$ 上且 $\\overline{QS}=\\overline{RT}$。要證明 $\\overline{PS}=\\overline{PT}$，可以先證明哪兩個三角形全等？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"210.0,44.0 88.5,206.0 331.5,206.0\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"210.0\" y1=\"44.0\" x2=\"169.5\" y2=\"206.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"210.0\" y1=\"44.0\" x2=\"250.5\" y2=\"206.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"154.1\" y1=\"128.6\" x2=\"144.4\" y2=\"121.4\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"275.6\" y1=\"121.4\" x2=\"265.9\" y2=\"128.6\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"126.5\" y1=\"200.0\" x2=\"126.5\" y2=\"212.0\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"131.5\" y1=\"200.0\" x2=\"131.5\" y2=\"212.0\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"288.5\" y1=\"200.0\" x2=\"288.5\" y2=\"212.0\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"293.5\" y1=\"200.0\" x2=\"293.5\" y2=\"212.0\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">P</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"74.0\" y=\"215.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">Q</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"346.0\" y=\"215.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">R</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"157.8\" y=\"221.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">S</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"262.2\" y=\"221.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">T</text></svg>",
+          "options": [
+            "$\\triangle PQS$ 和 $\\triangle PRT$",
+            "$\\triangle PST$ 和 $\\triangle PQR$",
+            "$\\triangle PQS$ 和 $\\triangle PST$",
+            "$\\triangle PRT$ 和 $\\triangle PST$"
+          ],
+          "answer": 0,
+          "explanation": "找分別包含 PS、PT 的兩個三角形，而且兩線段剛好是對應邊：△PQS 和 △PRT。其他選項的三角形不是沒有包含這兩條線段，就是不全等。"
+        },
+        {
+          "stem": "如圖，四邊形 $EFGH$ 中 $\\overline{EF}=\\overline{EH}$，$\\overline{EG}$ 平分 $\\angle FEH$。要證明 $\\overline{FG}=\\overline{HG}$，可以先證明哪兩個三角形全等？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"210.0,44.0 146.4,130.8 210.0,206.0 273.6,130.8\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"210.0\" y1=\"44.0\" x2=\"210.0\" y2=\"206.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><path d=\"M210.0,68.0 A24,24 0 0 1 195.8,63.4\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><path d=\"M227.7,68.2 A30,30 0 0 1 210.0,74.0\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><line x1=\"183.0\" y1=\"90.9\" x2=\"173.3\" y2=\"83.8\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"246.7\" y1=\"83.8\" x2=\"237.0\" y2=\"90.9\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"131.4\" y=\"137.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">F</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"227.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">G</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"288.6\" y=\"137.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">H</text></svg>",
+          "options": [
+            "$\\triangle EFG$ 和 $\\triangle EHG$",
+            "$\\triangle EFH$ 和 $\\triangle GFH$",
+            "$\\triangle EFG$ 和 $\\triangle EFH$",
+            "$\\triangle FGH$ 和 $\\triangle EGH$"
+          ],
+          "answer": 0,
+          "explanation": "找分別包含 FG、HG 的兩個三角形，而且兩線段剛好是對應邊：△EFG 和 △EHG。其他選項的三角形不是沒有包含這兩條線段，就是不全等。"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "證明的書寫順序",
+      "variants": [
+        {
+          "stem": "如圖，$\\overline{KL}\\,//\\,\\overline{MN}$ 且 $\\overline{KL}=\\overline{MN}$，$\\overline{KN}$ 與 $\\overline{LM}$ 交於 $X$。寫證明時，每一行用到的事要先寫出來，下面幾行應該依什麼順序寫？\n①$\\overline{KX}=\\overline{NX}$　②$\\triangle KLX\\cong\\triangle NMX$（ASA）　③$\\angle LKX=\\angle MNX$、$\\angle KLX=\\angle NMX$（內錯角）",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"48.0\" y1=\"44.0\" x2=\"264.0\" y2=\"44.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"156.0\" y1=\"206.0\" x2=\"372.0\" y2=\"206.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"48.0\" y1=\"44.0\" x2=\"372.0\" y2=\"206.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"264.0\" y1=\"44.0\" x2=\"156.0\" y2=\"206.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"156.0\" y1=\"38.0\" x2=\"156.0\" y2=\"50.0\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"264.0\" y1=\"200.0\" x2=\"264.0\" y2=\"212.0\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"34.6\" y=\"43.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">K</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"272.3\" y=\"37.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">L</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"147.7\" y=\"224.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">M</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"385.4\" y=\"218.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">N</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"116.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">X</text></svg>",
+          "options": [
+            "③→②→①",
+            "②→③→①",
+            "①→②→③",
+            "②→①→③"
+          ],
+          "answer": 0,
+          "explanation": "寫證明要從已知往結論推：每一行用到的事要先寫出來。正確順序是 ③→②→①；倒過來是逆推分析的順序。"
+        },
+        {
+          "stem": "如圖，四邊形 $WXYZ$ 是長方形，要證明對角線 $\\overline{WY}=\\overline{XZ}$。寫證明時，每一行用到的事要先寫出來，下面幾行應該依什麼順序寫？\n①$\\overline{WY}=\\overline{XZ}$　②$\\triangle WXY\\cong\\triangle XWZ$（SAS）　③$\\overline{WX}=\\overline{XW}$、$\\angle WXY=\\angle XWZ=90^\\circ$、$\\overline{XY}=\\overline{WZ}$",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"75.0,44.0 75.0,206.0 345.0,206.0 345.0,44.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"75.0\" y1=\"44.0\" x2=\"345.0\" y2=\"206.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"75.0\" y1=\"206.0\" x2=\"345.0\" y2=\"44.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><polyline points=\"75.0,197.0 84.0,197.0 84.0,206.0\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><polyline points=\"75.0,53.0 84.0,53.0 84.0,44.0\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"62.1\" y=\"42.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">W</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"62.1\" y=\"219.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">X</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"357.9\" y=\"219.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">Y</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"357.9\" y=\"42.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">Z</text></svg>",
+          "options": [
+            "③→②→①",
+            "②→③→①",
+            "①→②→③",
+            "②→①→③"
+          ],
+          "answer": 0,
+          "explanation": "寫證明要從已知往結論推：每一行用到的事要先寫出來。正確順序是 ③→②→①；倒過來是逆推分析的順序。"
+        },
+        {
+          "stem": "如圖，$D$、$E$ 是等腰 $\\triangle ABC$ 兩腰的中點（課本 p.135 隨堂）。寫證明時，每一行用到的事要先寫出來，下面幾行應該依什麼順序寫？\n①$\\overline{AD}=\\overline{AE}$　②$\\triangle ABE\\cong\\triangle ACD$　③$\\overline{AD}=\\frac{1}{2}\\overline{AB}$、$\\overline{AE}=\\frac{1}{2}\\overline{AC}$　④$\\overline{BE}=\\overline{CD}$",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"210.0,44.0 128.4,206.0 291.6,206.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"128.4\" y1=\"206.0\" x2=\"250.8\" y2=\"125.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"291.6\" y1=\"206.0\" x2=\"169.2\" y2=\"125.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"195.0\" y1=\"87.2\" x2=\"184.2\" y2=\"81.8\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"154.1\" y1=\"168.2\" x2=\"143.4\" y2=\"162.8\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"234.6\" y1=\"79.6\" x2=\"223.9\" y2=\"85.0\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"236.9\" y1=\"84.0\" x2=\"226.2\" y2=\"89.4\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"275.5\" y1=\"160.6\" x2=\"264.7\" y2=\"166.0\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"277.7\" y1=\"165.0\" x2=\"267.0\" y2=\"170.4\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"116.6\" y=\"221.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"303.4\" y=\"221.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"155.2\" y=\"125.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"264.8\" y=\"125.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "③→①→②→④",
+            "①→③→②→④",
+            "③→②→①→④",
+            "④→②→①→③"
+          ],
+          "answer": 0,
+          "explanation": "寫證明要從已知往結論推：每一行用到的事要先寫出來。正確順序是 ③→①→②→④；倒過來是逆推分析的順序。"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "例 1：等腰三角形兩腰上的高（面積）",
+      "variants": [
+        {
+          "stem": "如圖，等腰 $\\triangle ABC$ 中 $\\overline{AB}=\\overline{AC}=10$，$\\overline{BC}=12$，$\\overline{BD}$、$\\overline{CE}$ 分別是 $\\overline{AC}$、$\\overline{AB}$ 上的高。$\\overline{CE}$ 的長是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"210.0,44.0 88.5,206.0 331.5,206.0\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"88.5\" y1=\"206.0\" x2=\"244.0\" y2=\"89.4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"331.5\" y1=\"206.0\" x2=\"176.0\" y2=\"89.4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><polyline points=\"238.6,82.2 231.4,87.6 236.8,94.8\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><polyline points=\"181.4,82.2 188.6,87.6 183.2,94.8\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><line x1=\"154.1\" y1=\"128.6\" x2=\"144.4\" y2=\"121.4\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"275.6\" y1=\"121.4\" x2=\"265.9\" y2=\"128.6\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"225.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">12</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"111.7\" y=\"165.1\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">10</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"75.9\" y=\"220.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"344.1\" y=\"220.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"254.1\" y=\"84.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"165.9\" y=\"84.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$9.6$",
+            "$8$",
+            "$6$",
+            "$12$"
+          ],
+          "answer": 0,
+          "explanation": "底邊上的高 $=\\sqrt{10^2-6^2}=8$，$\\triangle ABC$ 面積 $=\\frac{1}{2}\\times12\\times8=48$。又面積 $=\\frac{1}{2}\\times\\overline{AB}\\times\\overline{CE}$，$\\overline{CE}=9.6$（例 1 證過 $\\overline{BD}=\\overline{CE}$，兩條高一樣長）。"
+        },
+        {
+          "stem": "如圖，等腰 $\\triangle ABC$ 中 $\\overline{AB}=\\overline{AC}=5$，$\\overline{BC}=6$，$\\overline{BD}$、$\\overline{CE}$ 分別是 $\\overline{AC}$、$\\overline{AB}$ 上的高。$\\overline{CE}$ 的長是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"210.0,44.0 88.5,206.0 331.5,206.0\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"88.5\" y1=\"206.0\" x2=\"244.0\" y2=\"89.4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"331.5\" y1=\"206.0\" x2=\"176.0\" y2=\"89.4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><polyline points=\"238.6,82.2 231.4,87.6 236.8,94.8\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><polyline points=\"181.4,82.2 188.6,87.6 183.2,94.8\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><line x1=\"154.1\" y1=\"128.6\" x2=\"144.4\" y2=\"121.4\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"275.6\" y1=\"121.4\" x2=\"265.9\" y2=\"128.6\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"225.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">6</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"111.7\" y=\"165.1\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">5</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"75.9\" y=\"220.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"344.1\" y=\"220.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"254.1\" y=\"84.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"165.9\" y=\"84.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$4.8$",
+            "$4$",
+            "$3$",
+            "$6$"
+          ],
+          "answer": 0,
+          "explanation": "底邊上的高 $=\\sqrt{5^2-3^2}=4$，$\\triangle ABC$ 面積 $=\\frac{1}{2}\\times6\\times4=12$。又面積 $=\\frac{1}{2}\\times\\overline{AB}\\times\\overline{CE}$，$\\overline{CE}=4.8$（例 1 證過 $\\overline{BD}=\\overline{CE}$，兩條高一樣長）。"
+        },
+        {
+          "stem": "如圖，等腰 $\\triangle ABC$ 中 $\\overline{AB}=\\overline{AC}=25$，$\\overline{BC}=14$，$\\overline{BD}$、$\\overline{CE}$ 分別是 $\\overline{AC}$、$\\overline{AB}$ 上的高。$\\overline{CE}$ 的長是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"210.0,44.0 162.8,206.0 257.2,206.0\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"162.8\" y1=\"206.0\" x2=\"249.8\" y2=\"180.6\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"257.2\" y1=\"206.0\" x2=\"170.2\" y2=\"180.6\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><polyline points=\"247.3,172.0 238.7,174.5 241.2,183.1\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><polyline points=\"172.7,172.0 181.3,174.5 178.8,183.1\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><line x1=\"192.1\" y1=\"126.7\" x2=\"180.6\" y2=\"123.3\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"239.4\" y1=\"123.3\" x2=\"227.9\" y2=\"126.7\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"225.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">14</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"165.9\" y=\"168.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">25</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"151.6\" y=\"222.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"268.4\" y=\"222.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"263.6\" y=\"192.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"156.4\" y=\"192.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$13.44$",
+            "$24$",
+            "$7$",
+            "$14$"
+          ],
+          "answer": 0,
+          "explanation": "底邊上的高 $=\\sqrt{25^2-7^2}=24$，$\\triangle ABC$ 面積 $=\\frac{1}{2}\\times14\\times24=168$。又面積 $=\\frac{1}{2}\\times\\overline{AB}\\times\\overline{CE}$，$\\overline{CE}=13.44$（例 1 證過 $\\overline{BD}=\\overline{CE}$，兩條高一樣長）。"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "隨堂：兩腰上的中點與等分點",
+      "variants": [
+        {
+          "stem": "如圖，等腰 $\\triangle ABC$ 中 $\\overline{AB}=\\overline{AC}=12$，$D$、$E$ 分別是兩腰的中點，$\\overline{BE}=10$。$\\overline{CD}$ 的長是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"210.0,44.0 123.4,206.0 296.6,206.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"123.4\" y1=\"206.0\" x2=\"253.3\" y2=\"125.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"296.6\" y1=\"206.0\" x2=\"166.7\" y2=\"125.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"193.6\" y1=\"87.3\" x2=\"183.1\" y2=\"81.7\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"150.3\" y1=\"168.3\" x2=\"139.8\" y2=\"162.7\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"235.8\" y1=\"79.5\" x2=\"225.2\" y2=\"85.1\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"238.1\" y1=\"83.9\" x2=\"227.5\" y2=\"89.5\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"279.1\" y1=\"160.5\" x2=\"268.5\" y2=\"166.1\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"281.4\" y1=\"164.9\" x2=\"270.8\" y2=\"170.5\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"195.8\" y=\"182.4\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">10</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"111.4\" y=\"221.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"308.6\" y=\"221.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"152.7\" y=\"125.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"267.3\" y=\"125.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$10$",
+            "$6$",
+            "$12$",
+            "$5$"
+          ],
+          "answer": 0,
+          "explanation": "$\\triangle ABE\\cong\\triangle ACD$（SAS：$\\overline{AB}=\\overline{AC}$、$\\angle A$ 共用、$\\overline{AE}=\\overline{AD}=6$），對應邊 $\\overline{CD}=\\overline{BE}=10$。"
+        },
+        {
+          "stem": "如圖，等腰 $\\triangle ABC$ 中 $\\overline{AB}=\\overline{AC}=12$，$D$、$E$ 在兩腰上，$\\overline{AD}=\\frac{1}{3}\\overline{AB}$、$\\overline{AE}=\\frac{1}{3}\\overline{AC}$。$\\overline{AE}$ 的長是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"210.0,44.0 144.5,206.0 275.5,206.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"144.5\" y1=\"206.0\" x2=\"231.8\" y2=\"98.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"275.5\" y1=\"206.0\" x2=\"188.2\" y2=\"98.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"152.5\" y=\"167.1\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">12</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"134.6\" y=\"223.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"285.4\" y=\"223.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"179.8\" y=\"91.6\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"240.2\" y=\"91.6\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$4$",
+            "$8$",
+            "$6$",
+            "$3$"
+          ],
+          "answer": 0,
+          "explanation": "$\\overline{AE}=\\frac{1}{3}\\times12=4$，和 $\\overline{AD}$ 一樣長；所以 $\\triangle ABE\\cong\\triangle ACD$（SAS），也能得到 $\\overline{BE}=\\overline{CD}$。"
+        },
+        {
+          "stem": "如圖，等腰 $\\triangle ABC$ 中 $\\overline{AB}=\\overline{AC}=14$，$D$、$E$ 分別是兩腰的中點。$\\overline{AD}+\\overline{AE}$ 是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"210.0,44.0 148.1,206.0 271.9,206.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"148.1\" y1=\"206.0\" x2=\"241.0\" y2=\"125.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"271.9\" y1=\"206.0\" x2=\"179.0\" y2=\"125.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"200.1\" y1=\"86.6\" x2=\"188.9\" y2=\"82.4\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"169.1\" y1=\"167.6\" x2=\"157.9\" y2=\"163.4\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"230.2\" y1=\"80.0\" x2=\"219.0\" y2=\"84.3\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"232.0\" y1=\"84.7\" x2=\"220.8\" y2=\"89.0\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"261.2\" y1=\"161.0\" x2=\"250.0\" y2=\"165.3\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"263.0\" y1=\"165.7\" x2=\"251.7\" y2=\"170.0\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"153.3\" y=\"172.1\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">14</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"137.7\" y=\"222.8\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"282.3\" y=\"222.8\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"165.7\" y=\"124.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"254.3\" y=\"124.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$14$",
+            "$7$",
+            "$28$",
+            "$21$"
+          ],
+          "answer": 0,
+          "explanation": "$\\overline{AD}=\\frac{1}{2}\\overline{AB}=7$，$\\overline{AE}=\\frac{1}{2}\\overline{AC}=7$，和是 $14$。$\\overline{AD}=\\overline{AE}$ 是隨堂第 (1) 步的結果。"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "舉例和證明的不同",
+      "variants": [
+        {
+          "stem": "如圖，等腰 $\\triangle ABC$ 中 $\\overline{AB}=\\overline{AC}$，$\\overline{AD}$ 平分 $\\angle BAC$。要說明「$\\overline{BD}=\\overline{CD}$」，下列哪一個是「證明」？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"210.0,44.0 128.4,206.0 291.6,206.0\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"210.0\" y1=\"44.0\" x2=\"210.0\" y2=\"206.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><path d=\"M210.0,70.0 A26,26 0 0 1 198.3,67.2\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><path d=\"M224.4,72.6 A32,32 0 0 1 210.0,76.0\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><line x1=\"174.5\" y1=\"127.7\" x2=\"163.8\" y2=\"122.3\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"256.2\" y1=\"122.3\" x2=\"245.5\" y2=\"127.7\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"114.9\" y=\"218.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"305.1\" y=\"218.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"227.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text></svg>",
+          "options": [
+            "由 SAS 得 $\\triangle ABD\\cong\\triangle ACD$，再由對應邊相等得到",
+            "用尺量 BD、CD，兩段都是 4.5 公分",
+            "畫了 10 個等腰三角形，每一個都成立",
+            "看起來 D 在 BC 的正中間"
+          ],
+          "answer": 0,
+          "explanation": "證明是運用「已知條件」或「已確認性質」推導「求證結論」的過程。量測與舉例只說明了某幾個圖形，而且有誤差；要證明的結論在證出來之前不能拿來用。"
+        },
+        {
+          "stem": "如圖，等腰 $\\triangle ABC$ 中 $\\overline{AB}=\\overline{AC}$，$\\overline{AD}$ 平分 $\\angle BAC$。下列哪一句話是正確的？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"210.0,44.0 128.4,206.0 291.6,206.0\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"210.0\" y1=\"44.0\" x2=\"210.0\" y2=\"206.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><path d=\"M210.0,70.0 A26,26 0 0 1 198.3,67.2\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><path d=\"M224.4,72.6 A32,32 0 0 1 210.0,76.0\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><line x1=\"174.5\" y1=\"127.7\" x2=\"163.8\" y2=\"122.3\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"256.2\" y1=\"122.3\" x2=\"245.5\" y2=\"127.7\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"114.9\" y=\"218.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"305.1\" y=\"218.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"227.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text></svg>",
+          "options": [
+            "量再多個例子，都還不是證明",
+            "量 100 個以上都成立，就是證明",
+            "只要量得夠準，量出來的就可以當理由",
+            "證明只能用題目給的已知條件，不能用學過的性質"
+          ],
+          "answer": 0,
+          "explanation": "證明是運用「已知條件」或「已確認性質」推導「求證結論」的過程。量測與舉例只說明了某幾個圖形，而且有誤差；要證明的結論在證出來之前不能拿來用。"
+        },
+        {
+          "stem": "如圖，等腰 $\\triangle ABC$ 中 $\\overline{AB}=\\overline{AC}$，$\\overline{AD}$ 平分 $\\angle BAC$。寫證明時，每一行括號裡可以寫的理由是？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"210.0,44.0 128.4,206.0 291.6,206.0\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"210.0\" y1=\"44.0\" x2=\"210.0\" y2=\"206.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><path d=\"M210.0,70.0 A26,26 0 0 1 198.3,67.2\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><path d=\"M224.4,72.6 A32,32 0 0 1 210.0,76.0\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><line x1=\"174.5\" y1=\"127.7\" x2=\"163.8\" y2=\"122.3\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"256.2\" y1=\"122.3\" x2=\"245.5\" y2=\"127.7\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"114.9\" y=\"218.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"305.1\" y=\"218.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"227.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text></svg>",
+          "options": [
+            "已知條件或已學過的性質（例如共用邊、SAS 全等性質）",
+            "用量角器量出來的角度",
+            "圖看起來的樣子",
+            "要證明的結論"
+          ],
+          "answer": 0,
+          "explanation": "證明是運用「已知條件」或「已確認性質」推導「求證結論」的過程。量測與舉例只說明了某幾個圖形，而且有誤差；要證明的結論在證出來之前不能拿來用。"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "找出證明的錯誤",
+      "variants": [
+        {
+          "stem": "如圖，$D$、$E$ 是等腰 $\\triangle ABC$ 兩腰的中點。小明證明 $\\overline{BE}=\\overline{CD}$：\n① $\\overline{AB}=\\overline{AC}$（已知）\n② $\\angle A=\\angle A$（共用角）\n③ $\\overline{BE}=\\overline{CD}$（已知）\n④ $\\triangle ABE\\cong\\triangle ACD$（SAS），故 $\\overline{BE}=\\overline{CD}$\n哪一步有問題？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"210.0,44.0 128.4,206.0 291.6,206.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"128.4\" y1=\"206.0\" x2=\"250.8\" y2=\"125.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"291.6\" y1=\"206.0\" x2=\"169.2\" y2=\"125.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"195.0\" y1=\"87.2\" x2=\"184.2\" y2=\"81.8\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"154.1\" y1=\"168.2\" x2=\"143.4\" y2=\"162.8\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"234.6\" y1=\"79.6\" x2=\"223.9\" y2=\"85.0\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"236.9\" y1=\"84.0\" x2=\"226.2\" y2=\"89.4\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"275.5\" y1=\"160.6\" x2=\"264.7\" y2=\"166.0\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"277.7\" y1=\"165.0\" x2=\"267.0\" y2=\"170.4\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"116.6\" y=\"221.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"303.4\" y=\"221.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"155.2\" y=\"125.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"264.8\" y=\"125.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "第③步：$\\overline{BE}=\\overline{CD}$ 是要證的結論，不能當條件",
+            "第①步：$\\overline{AB}=\\overline{AC}$ 要先證明",
+            "第②步：$\\angle A$ 不是共用角",
+            "四步都沒有問題"
+          ],
+          "answer": 0,
+          "explanation": "第③步用了要證的結論（循環論證）。應該寫 $\\overline{AE}=\\overline{AD}$：兩腰相等，一半也相等。再用 SAS 得全等，對應邊 $\\overline{BE}=\\overline{CD}$。"
+        },
+        {
+          "stem": "小華寫：「在 $\\triangle GHI$ 和 $\\triangle JKL$ 中，$\\overline{GH}=\\overline{JK}$、$\\overline{GI}=\\overline{JL}$、$\\angle H=\\angle K$，\n所以 $\\triangle GHI\\cong\\triangle JKL$（SAS）。」這樣寫對嗎？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"93.2,78.9 44.0,171.1 185.4,171.1\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"283.8,78.9 234.6,171.1 376.0,171.1\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M54.4,151.7 A22,22 0 0 1 66.0,171.1\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><path d=\"M244.9,151.7 A22,22 0 0 1 256.6,171.1\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><line x1=\"73.9\" y1=\"127.8\" x2=\"63.3\" y2=\"122.2\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"264.5\" y1=\"127.8\" x2=\"253.9\" y2=\"122.2\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"141.8\" y1=\"119.0\" x2=\"133.3\" y2=\"127.5\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"145.3\" y1=\"122.5\" x2=\"136.8\" y2=\"131.0\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"332.4\" y1=\"119.0\" x2=\"323.9\" y2=\"127.5\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"335.9\" y1=\"122.5\" x2=\"327.4\" y2=\"131.0\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"80.1\" y=\"77.6\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">G</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"29.3\" y=\"180.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">H</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"178.0\" y=\"190.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">I</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"295.7\" y=\"75.8\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">J</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"245.4\" y=\"187.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">K</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"390.8\" y=\"179.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">L</text></svg>",
+          "options": [
+            "不對：$\\angle H$ 不是 $\\overline{GH}$、$\\overline{GI}$ 的夾角，不能用 SAS",
+            "對，兩邊一角相等就是 SAS",
+            "不對，應該寫 SSS",
+            "不對，應該寫 ASA"
+          ],
+          "answer": 0,
+          "explanation": "SAS 的角要夾在兩邊之間。$\\overline{GH}$、$\\overline{GI}$ 的夾角是 $\\angle G$，不是 $\\angle H$；兩邊和其中一邊的對角相等，不一定全等（不是全等性質）。"
+        },
+        {
+          "stem": "如圖，已知 $\\overline{PQ}=\\overline{XY}$、$\\angle P=\\angle X$、$\\overline{PR}=\\overline{XZ}$。小安寫：\n① $\\triangle PQR\\cong\\triangle XYZ$（SAS）　② 故 $\\overline{QR}=\\overline{YZ}$、$\\overline{PQ}=\\overline{XZ}$（對應邊相等）\n哪裡有問題？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"75.5,80.2 44.0,174.6 182.6,174.6\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"376.0,104.2 288.4,56.8 264.4,193.2\" fill=\"#cfd8ee\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M92.0,94.7 A22,22 0 0 1 68.5,101.1\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><path d=\"M358.8,117.9 A22,22 0 0 1 356.7,93.7\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><line x1=\"65.4\" y1=\"129.3\" x2=\"54.1\" y2=\"125.5\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"329.4\" y1=\"85.8\" x2=\"335.1\" y2=\"75.2\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"131.1\" y1=\"121.3\" x2=\"123.2\" y2=\"130.3\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"134.9\" y1=\"124.6\" x2=\"126.9\" y2=\"133.6\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"325.9\" y1=\"151.8\" x2=\"318.4\" y2=\"142.5\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"322.0\" y1=\"155.0\" x2=\"314.5\" y2=\"145.6\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"61.5\" y=\"80.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">P</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"29.5\" y=\"184.6\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">Q</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"175.7\" y=\"194.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">R</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"390.8\" y=\"107.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">X</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"299.7\" y=\"52.8\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">Y</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"274.7\" y=\"210.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">Z</text></svg>",
+          "options": [
+            "第②步：$\\overline{PQ}$ 的對應邊是 $\\overline{XY}$，不是 $\\overline{XZ}$",
+            "第①步：應該是 ASA",
+            "第②步：$\\overline{QR}$ 和 $\\overline{YZ}$ 不是對應邊",
+            "沒有問題"
+          ],
+          "answer": 0,
+          "explanation": "依 $\\triangle PQR\\cong\\triangle XYZ$ 的寫法，$P\\leftrightarrow X$、$Q\\leftrightarrow Y$、$R\\leftrightarrow Z$：$\\overline{PQ}$ 對應 $\\overline{XY}$，$\\overline{QR}$ 對應 $\\overline{YZ}$。寫的順序就是對應的順序。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "平行線截角（證明的理由）",
+      "variants": [
+        {
+          "stem": "如圖，$L_1\\,//\\,L_2$，$\\angle 1=118^\\circ$。標「?」的角是多少度？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"84.9\" y1=\"83.3\" x2=\"335.1\" y2=\"83.3\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"84.9\" y1=\"166.7\" x2=\"335.1\" y2=\"166.7\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"230.9\" y1=\"44.0\" x2=\"144.8\" y2=\"206.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><path d=\"M230.0,83.3 A20,20 0 0 1 200.6,100.9\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"228.0\" y=\"118.3\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1b1b1b\">1</text><path d=\"M185.6,166.7 A20,20 0 0 1 156.3,184.4\" fill=\"none\" stroke=\"#d2541b\" stroke-width=\"1.3\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"183.7\" y=\"201.7\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#d2541b\">?</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"346.3\" y=\"88.3\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\">L₁</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"346.3\" y=\"171.7\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\">L₂</text></svg>",
+          "options": [
+            "$118$",
+            "$62$",
+            "$28$",
+            "$138$"
+          ],
+          "answer": 0,
+          "explanation": "兩平行線被一直線所截，同位角相等：? $=118^\\circ$。"
+        },
+        {
+          "stem": "如圖，$L_1\\,//\\,L_2$，$\\angle 1=125^\\circ$。標「?」的角是多少度？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"80.3\" y1=\"81.8\" x2=\"339.7\" y2=\"81.8\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"80.3\" y1=\"168.2\" x2=\"339.7\" y2=\"168.2\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"236.4\" y1=\"44.0\" x2=\"123.0\" y2=\"206.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><path d=\"M230.0,81.8 A20,20 0 0 1 198.5,98.2\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"226.2\" y=\"117.8\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1b1b1b\">1</text><path d=\"M129.5,168.2 A20,20 0 0 1 160.9,151.8\" fill=\"none\" stroke=\"#d2541b\" stroke-width=\"1.3\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"133.3\" y=\"142.2\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#d2541b\">?</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"351.2\" y=\"86.8\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\">L₁</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"351.2\" y=\"173.2\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\">L₂</text></svg>",
+          "options": [
+            "$125$",
+            "$55$",
+            "$35$",
+            "$145$"
+          ],
+          "answer": 0,
+          "explanation": "兩平行線被一直線所截，內錯角相等：? $=125^\\circ$。"
+        },
+        {
+          "stem": "如圖，$L_1\\,//\\,L_2$，$\\angle 1=110^\\circ$。標「?」的角是多少度？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><line x1=\"88.6\" y1=\"84.5\" x2=\"331.4\" y2=\"84.5\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"88.6\" y1=\"165.5\" x2=\"331.4\" y2=\"165.5\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"224.8\" y1=\"44.0\" x2=\"165.8\" y2=\"206.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><path d=\"M230.0,84.5 A20,20 0 0 1 203.2,103.3\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"230.1\" y=\"118.2\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1b1b1b\">1</text><path d=\"M187.4,146.7 A20,20 0 0 1 200.6,165.5\" fill=\"none\" stroke=\"#d2541b\" stroke-width=\"1.3\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"209.2\" y=\"150.4\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#d2541b\">?</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"342.1\" y=\"89.5\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\">L₁</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"342.1\" y=\"170.5\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\">L₂</text></svg>",
+          "options": [
+            "$70$",
+            "$110$",
+            "$20$",
+            "$90$"
+          ],
+          "answer": 0,
+          "explanation": "兩平行線被一直線所截，同側內角互補：? $=70^\\circ$。"
+        }
+      ]
+    }
+  ]
+}

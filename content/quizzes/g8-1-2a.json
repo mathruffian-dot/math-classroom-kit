@@ -1,0 +1,400 @@
+{
+  "lessonId": "g8-1-2a",
+  "title": "1-2 多項式的加減（1）多項式、項與係數 課後檢核",
+  "source": "依課本 1-2 p.22–23（多項式的意義、瓷磚面積、項與係數、係數 0 與係數 1 的省略、隨堂）自編換數字題",
+  "slots": [
+    {
+      "id": "q1",
+      "topic": "判斷是不是 x 的多項式",
+      "variants": [
+        {
+          "stem": "下列哪一個是 $x$ 的多項式？",
+          "options": [
+            "$\\dfrac{1}{4}x^2-x$",
+            "$\\dfrac{4}{x}+1$",
+            "$|2x-3|$",
+            "$\\dfrac{5}{x-2}$"
+          ],
+          "answer": 0,
+          "explanation": "$\\dfrac{1}{4}x^2-x$ 是 $x$ 的多項式。只由數和 $x$ 做乘法、加法組成的才是 $x$ 的多項式；這一題中 $x$ 在分母的式子、$x$ 在絕對值裡的式子（要看絕對值裡面的式子是正還是負，用不同的式子表示），都不是。"
+        },
+        {
+          "stem": "下列哪一個是 $x$ 的多項式？",
+          "options": [
+            "$-2x+7$",
+            "$x+\\dfrac{1}{x}$",
+            "$|x|+1$",
+            "$\\dfrac{x+1}{x}$"
+          ],
+          "answer": 0,
+          "explanation": "$-2x+7$ 是 $x$ 的多項式。只由數和 $x$ 做乘法、加法組成的才是 $x$ 的多項式；這一題中 $x$ 在分母的式子、$x$ 在絕對值裡的式子（要看絕對值裡面的式子是正還是負，用不同的式子表示），都不是。"
+        },
+        {
+          "stem": "下列哪一個是 $x$ 的多項式？",
+          "options": [
+            "$3x^2-\\dfrac{x}{2}$",
+            "$\\dfrac{6}{x^2}$",
+            "$|x^2-1|$",
+            "$\\dfrac{1}{3x}$"
+          ],
+          "answer": 0,
+          "explanation": "$3x^2-\\dfrac{x}{2}$ 是 $x$ 的多項式。只由數和 $x$ 做乘法、加法組成的才是 $x$ 的多項式；這一題中 $x$ 在分母的式子、$x$ 在絕對值裡的式子（要看絕對值裡面的式子是正還是負，用不同的式子表示），都不是。"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "找出不是 x 的多項式",
+      "variants": [
+        {
+          "stem": "下列哪一個不是 $x$ 的多項式？",
+          "options": [
+            "$\\dfrac{2}{x}-3$",
+            "$x^2-9$",
+            "$\\dfrac{x}{3}+1$",
+            "$-4x$"
+          ],
+          "answer": 0,
+          "explanation": "$\\dfrac{2}{x}-3$ 不是 $x$ 的多項式。只由數和 $x$ 做乘法、加法組成的才是 $x$ 的多項式；這一題中 $x$ 在分母的式子、$x$ 在絕對值裡的式子（要看絕對值裡面的式子是正還是負，用不同的式子表示），都不是。"
+        },
+        {
+          "stem": "下列哪一個不是 $x$ 的多項式？",
+          "options": [
+            "$|x+5|$",
+            "$5x-x^2$",
+            "$\\dfrac{1}{2}x^2$",
+            "$x-8$"
+          ],
+          "answer": 0,
+          "explanation": "$|x+5|$ 不是 $x$ 的多項式。只由數和 $x$ 做乘法、加法組成的才是 $x$ 的多項式；這一題中 $x$ 在分母的式子、$x$ 在絕對值裡的式子（要看絕對值裡面的式子是正還是負，用不同的式子表示），都不是。"
+        },
+        {
+          "stem": "下列哪一個不是 $x$ 的多項式？",
+          "options": [
+            "$\\dfrac{7}{x+3}$",
+            "$2x^2+x$",
+            "$\\dfrac{2x-1}{5}$",
+            "$-x^2+6$"
+          ],
+          "answer": 0,
+          "explanation": "$\\dfrac{7}{x+3}$ 不是 $x$ 的多項式。只由數和 $x$ 做乘法、加法組成的才是 $x$ 的多項式；這一題中 $x$ 在分母的式子、$x$ 在絕對值裡的式子（要看絕對值裡面的式子是正還是負，用不同的式子表示），都不是。"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "二次項的係數",
+      "variants": [
+        {
+          "stem": "多項式 $8-3x+5x^2$ 的二次項的係數是多少？",
+          "options": [
+            "$5$",
+            "$8$",
+            "$-3$",
+            "$2$"
+          ],
+          "answer": 0,
+          "explanation": "$8-3x+5x^2=8+(-3x)+5x^2$，二次項的係數是 $5$。"
+        },
+        {
+          "stem": "多項式 $6x-2x^2+5$ 的二次項的係數是多少？",
+          "options": [
+            "$-2$",
+            "$2$",
+            "$6$",
+            "$5$"
+          ],
+          "answer": 0,
+          "explanation": "$6x-2x^2+5=6x+(-2x^2)+5$，二次項的係數是 $-2$。"
+        },
+        {
+          "stem": "多項式 $-x^2+9x-4$ 的二次項的係數是多少？",
+          "options": [
+            "$-1$",
+            "$1$",
+            "$0$",
+            "$9$"
+          ],
+          "answer": 0,
+          "explanation": "$-x^2+9x-4=-x^2+9x+(-4)$，二次項的係數是 $-1$。$-x^2$ 的係數是 $-1$。"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "一次項的係數",
+      "variants": [
+        {
+          "stem": "多項式 $3x^2+x-6$ 的一次項的係數是多少？",
+          "options": [
+            "$1$",
+            "$0$",
+            "$3$",
+            "$-6$"
+          ],
+          "answer": 0,
+          "explanation": "$3x^2+x-6=3x^2+x+(-6)$，一次項的係數是 $1$。$x$ 前面省略的係數是 $1$。"
+        },
+        {
+          "stem": "多項式 $5-x-2x^2$ 的一次項的係數是多少？",
+          "options": [
+            "$-1$",
+            "$1$",
+            "$0$",
+            "$5$"
+          ],
+          "answer": 0,
+          "explanation": "$5-x-2x^2=5+(-x)+(-2x^2)$，一次項的係數是 $-1$。$-x$ 的係數是 $-1$。"
+        },
+        {
+          "stem": "多項式 $-2x^2-7x+1$ 的一次項的係數是多少？",
+          "options": [
+            "$-7$",
+            "$7$",
+            "$-2$",
+            "$1$"
+          ],
+          "answer": 0,
+          "explanation": "$-2x^2-7x+1=-2x^2+(-7x)+1$，一次項的係數是 $-7$。"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "常數項",
+      "variants": [
+        {
+          "stem": "多項式 $2x^2-5x-9$ 的常數項是多少？",
+          "options": [
+            "$-9$",
+            "$9$",
+            "$2$",
+            "$-5$"
+          ],
+          "answer": 0,
+          "explanation": "$2x^2-5x-9=2x^2+(-5x)+(-9)$，常數項是 $-9$。"
+        },
+        {
+          "stem": "多項式 $7-x^2+4x$ 的常數項是多少？",
+          "options": [
+            "$7$",
+            "$-7$",
+            "$-1$",
+            "$4$"
+          ],
+          "answer": 0,
+          "explanation": "$7-x^2+4x=7+(-x^2)+4x$，常數項是 $7$。"
+        },
+        {
+          "stem": "多項式 $-6+x^2+3x$ 的常數項是多少？",
+          "options": [
+            "$-6$",
+            "$6$",
+            "$1$",
+            "$3$"
+          ],
+          "answer": 0,
+          "explanation": "$-6+x^2+3x=-6+x^2+3x$，常數項是 $-6$。"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "係數與常數項（省略的寫法）",
+      "variants": [
+        {
+          "stem": "多項式 $5x^2-8$ 的一次項的係數是多少？",
+          "options": [
+            "$0$",
+            "$1$",
+            "$5$",
+            "$-8$"
+          ],
+          "answer": 0,
+          "explanation": "$5x^2-8=5x^2+(-8)$，一次項的係數是 $0$。沒有一次項，一次項的係數是 $0$（$5x^2+0x-8$）。"
+        },
+        {
+          "stem": "多項式 $9-x^2$ 的二次項的係數是多少？",
+          "options": [
+            "$-1$",
+            "$1$",
+            "$9$",
+            "$0$"
+          ],
+          "answer": 0,
+          "explanation": "$9-x^2=9+(-x^2)$，二次項的係數是 $-1$。$-x^2$ 的係數是 $-1$（係數 1 省略，負號留著）。"
+        },
+        {
+          "stem": "多項式 $-6x^2+1$ 的一次項的係數是多少？",
+          "options": [
+            "$0$",
+            "$1$",
+            "$-6$",
+            "$6$"
+          ],
+          "answer": 0,
+          "explanation": "$-6x^2+1=-6x^2+1$，一次項的係數是 $0$。沒有一次項，一次項的係數是 $0$（$-6x^2+0x+1$）。"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "係數 0 與係數 1 的省略",
+      "variants": [
+        {
+          "stem": "下列哪一個簡寫是正確的？",
+          "options": [
+            "$3x^2+0x-5$ 簡寫成 $3x^2-5$",
+            "$x^2+1x+0$ 簡寫成 $x^2+1$",
+            "$2x^2-1x+4$ 簡寫成 $2x^2+x+4$",
+            "$0x^2+3x-2$ 簡寫成 $x^2+3x-2$"
+          ],
+          "answer": 0,
+          "explanation": "$3x^2+0x-5$ 簡寫成 $3x^2-5$ 正確：係數 0 的項整項省略，係數 1（不是常數項）只省略 1，負號要留著。"
+        },
+        {
+          "stem": "下列哪一個簡寫是正確的？",
+          "options": [
+            "$-1x^2+2x+0$ 簡寫成 $-x^2+2x$",
+            "$4x^2+0x+1$ 簡寫成 $4x^2+x+1$",
+            "$1x^2-1x+3$ 簡寫成 $x^2+x+3$",
+            "$5x^2+0x-1$ 簡寫成 $5x^2-x$"
+          ],
+          "answer": 0,
+          "explanation": "$-1x^2+2x+0$ 簡寫成 $-x^2+2x$ 正確：係數 0 的項整項省略，係數 1（不是常數項）只省略 1，負號要留著。"
+        },
+        {
+          "stem": "下列哪一個簡寫是正確的？",
+          "options": [
+            "$6x^2-1x+0$ 簡寫成 $6x^2-x$",
+            "$2x^2+1x-1$ 簡寫成 $2x^2+x$",
+            "$-1x^2+0x+7$ 簡寫成 $x^2+7$",
+            "$3x^2+0x+0$ 簡寫成 $3x$"
+          ],
+          "answer": 0,
+          "explanation": "$6x^2-1x+0$ 簡寫成 $6x^2-x$ 正確：係數 0 的項整項省略，係數 1（不是常數項）只省略 1，負號要留著。"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "由係數寫出多項式",
+      "variants": [
+        {
+          "stem": "一個 $x$ 的多項式只有二次項、一次項和常數項，二次項的係數是 $2$、一次項的係數是 $-1$、常數項是 $0$。這個多項式是？",
+          "options": [
+            "$2x^2-x$",
+            "$2x^2+x$",
+            "$2x^2-1$",
+            "$-x^2+2x$"
+          ],
+          "answer": 0,
+          "explanation": "$2x^2+(-1)x+(0)$ 省略係數 0 的項與係數 1，寫成 $2x^2-x$。"
+        },
+        {
+          "stem": "一個 $x$ 的多項式只有二次項、一次項和常數項，二次項的係數是 $-3$、一次項的係數是 $0$、常數項是 $5$。這個多項式是？",
+          "options": [
+            "$-3x^2+5$",
+            "$-3x^2+5x$",
+            "$3x^2+5$",
+            "$-3x+5$"
+          ],
+          "answer": 0,
+          "explanation": "$-3x^2+(0)x+(5)$ 省略係數 0 的項與係數 1，寫成 $-3x^2+5$。"
+        },
+        {
+          "stem": "一個 $x$ 的多項式只有二次項、一次項和常數項，二次項的係數是 $1$、一次項的係數是 $4$、常數項是 $-6$。這個多項式是？",
+          "options": [
+            "$x^2+4x-6$",
+            "$4x^2-6x+1$",
+            "$x^2+4x+6$",
+            "$x^2-4x-6$"
+          ],
+          "answer": 0,
+          "explanation": "$1x^2+(4)x+(-6)$ 省略係數 0 的項與係數 1，寫成 $x^2+4x-6$。"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "瓷磚的面積寫成多項式",
+      "variants": [
+        {
+          "stem": "用 $3$ 塊 $x^2$ 磚（邊長 $x$ 的正方形）、$4$ 塊 $x$ 磚（長 $x$、寬 $1$）、$2$ 塊 $1$ 磚（邊長 $1$ 的正方形）拼成的圖形（如圖），面積是？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 286 60\" width=\"286\" height=\"60\"><rect x=\"8\" y=\"8\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"30.0\" y=\"35.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"58\" y=\"8\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"80.0\" y=\"35.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"108\" y=\"8\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"130.0\" y=\"35.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"158\" y=\"8\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"165.5\" y=\"35.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"179\" y=\"8\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"186.5\" y=\"35.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"200\" y=\"8\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"207.5\" y=\"35.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"221\" y=\"8\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"228.5\" y=\"35.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"242\" y=\"37\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"249.5\" y=\"49\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"263\" y=\"37\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"270.5\" y=\"49\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text></svg>",
+          "options": [
+            "$3x^2+4x+2$",
+            "$4x^2+3x+2$",
+            "$7x+2$",
+            "$7x^2+2$"
+          ],
+          "answer": 0,
+          "explanation": "面積＝$3\\cdot x^2+4\\cdot x+2=3x^2+4x+2$。$x^2$ 磚和 $x$ 磚的面積不同，不能合在一起算。"
+        },
+        {
+          "stem": "用 $1$ 塊 $x^2$ 磚（邊長 $x$ 的正方形）、$5$ 塊 $x$ 磚（長 $x$、寬 $1$）、$6$ 塊 $1$ 磚（邊長 $1$ 的正方形）拼成的圖形（如圖），面積是？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 291 60\" width=\"291\" height=\"60\"><rect x=\"8\" y=\"8\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"30.0\" y=\"35.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"58\" y=\"8\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"65.5\" y=\"35.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"79\" y=\"8\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"86.5\" y=\"35.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"100\" y=\"8\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"107.5\" y=\"35.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"121\" y=\"8\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"128.5\" y=\"35.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"142\" y=\"8\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"149.5\" y=\"35.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"163\" y=\"37\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"170.5\" y=\"49\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"184\" y=\"37\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"191.5\" y=\"49\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"205\" y=\"37\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"212.5\" y=\"49\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"226\" y=\"37\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"233.5\" y=\"49\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"247\" y=\"37\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"254.5\" y=\"49\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"268\" y=\"37\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"275.5\" y=\"49\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text></svg>",
+          "options": [
+            "$x^2+5x+6$",
+            "$5x^2+x+6$",
+            "$x^2+11$",
+            "$6x+6$"
+          ],
+          "answer": 0,
+          "explanation": "面積＝$1\\cdot x^2+5\\cdot x+6=x^2+5x+6$。$x^2$ 磚和 $x$ 磚的面積不同，不能合在一起算。"
+        },
+        {
+          "stem": "用 $2$ 塊 $x^2$ 磚（邊長 $x$ 的正方形）、$1$ 塊 $x$ 磚（長 $x$、寬 $1$）、$6$ 塊 $1$ 磚（邊長 $1$ 的正方形）拼成的圖形（如圖），面積是？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 257 60\" width=\"257\" height=\"60\"><rect x=\"8\" y=\"8\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"30.0\" y=\"35.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"58\" y=\"8\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"80.0\" y=\"35.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"108\" y=\"8\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"115.5\" y=\"35.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"129\" y=\"37\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"136.5\" y=\"49\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"150\" y=\"37\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"157.5\" y=\"49\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"171\" y=\"37\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"178.5\" y=\"49\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"192\" y=\"37\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"199.5\" y=\"49\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"213\" y=\"37\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"220.5\" y=\"49\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"234\" y=\"37\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"241.5\" y=\"49\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text></svg>",
+          "options": [
+            "$2x^2+x+6$",
+            "$x^2+2x+6$",
+            "$3x+6$",
+            "$2x^2+7$"
+          ],
+          "answer": 0,
+          "explanation": "面積＝$2\\cdot x^2+1\\cdot x+6=2x^2+x+6$。$x^2$ 磚和 $x$ 磚的面積不同，不能合在一起算。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "用係數做計算",
+      "variants": [
+        {
+          "stem": "多項式 $2x^2-7x+4$ 中，二次項係數與常數項的和是多少？",
+          "options": [
+            "$6$",
+            "$-5$",
+            "$2$",
+            "$-1$"
+          ],
+          "answer": 0,
+          "explanation": "二次項係數 $2$、一次項係數 $-7$、常數項 $4$，所以二次項係數與常數項的和是 $6$。"
+        },
+        {
+          "stem": "多項式 $-x^2+5x-2$ 中，一次項係數減去常數項是多少？",
+          "options": [
+            "$7$",
+            "$3$",
+            "$-7$",
+            "$6$"
+          ],
+          "answer": 0,
+          "explanation": "二次項係數 $-1$、一次項係數 $5$、常數項 $-2$，所以一次項係數減去常數項是 $7$。"
+        },
+        {
+          "stem": "多項式 $4-3x^2+x$ 中，二次項係數、一次項係數與常數項三個數的和是多少？",
+          "options": [
+            "$2$",
+            "$8$",
+            "$-2$",
+            "$6$"
+          ],
+          "answer": 0,
+          "explanation": "二次項係數 $-3$、一次項係數 $1$、常數項 $4$，所以二次項係數、一次項係數與常數項三個數的和是 $2$。"
+        }
+      ]
+    }
+  ]
+}

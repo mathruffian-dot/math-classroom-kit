@@ -1,0 +1,552 @@
+{
+  "lessonId": "g8-2-1b",
+  "section": "8-2-1",
+  "title": "2-1(2) √(a²) 的值與完全平方數",
+  "source": "八上課本 2-1 p.61–62（例 2、補給站、完全平方數與隨堂）、p.71 自我評量第 3 題 (1)(2)；備課用書 01-115國中數學2上-備課-目次(115f231509).pdf p.28（教學活動連結分析表 2-1：學習表現 n-IV-5、n-IV-6、n-IV-9）；03-…-L02 p.10（本章學習內容解析：N-8-1、N-8-2）；備課用書 03-115國中數學2上-備課-L02(115f231511).pdf 第 18–19 頁",
+  "curriculum": {
+    "performance": [
+      {
+        "code": "n-IV-5",
+        "text": "理解二次方根的意義、符號與根式的四則運算，並能運用到日常生活的情境解決問題。"
+      }
+    ],
+    "content": [
+      {
+        "code": "N-8-1",
+        "text": "二次方根：二次方根的意義；根式的化簡及四則運算。"
+      }
+    ]
+  },
+  "slots": [
+    {
+      "id": "q1",
+      "topic": "√(a²) 的值",
+      "objective": 0,
+      "performance": [
+        "n-IV-5"
+      ],
+      "content": [
+        "N-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "求 $\\sqrt{84^2}$ 的值。",
+          "answer": "$84$",
+          "solution": "$a>0$ 時 $\\sqrt{a^2}=a$，所以 $\\sqrt{84^2}=84$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{118^2}$ 的值。",
+          "answer": "$118$",
+          "solution": "$a>0$ 時 $\\sqrt{a^2}=a$，所以 $\\sqrt{118^2}=118$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{31^2}$ 的值。",
+          "answer": "$31$",
+          "solution": "$a>0$ 時 $\\sqrt{a^2}=a$，所以 $\\sqrt{31^2}=31$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{0.9^2}$ 的值。",
+          "answer": "$0.9$",
+          "solution": "$a>0$ 時 $\\sqrt{a^2}=a$，所以 $\\sqrt{0.9^2}=0.9$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{6^2}$ 的值。",
+          "answer": "$6$",
+          "solution": "$a>0$ 時 $\\sqrt{a^2}=a$，所以 $\\sqrt{6^2}=6$。（課本 2-1 p.70 重點回顧）",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "√(分數²) 的值",
+      "objective": 0,
+      "performance": [
+        "n-IV-5"
+      ],
+      "content": [
+        "N-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "求 $\\sqrt{\\left(\\dfrac{5}{7}\\right)^2}$ 的值。",
+          "answer": "$\\dfrac{5}{7}$",
+          "solution": "$\\sqrt{\\left(\\dfrac{5}{7}\\right)^2}=\\dfrac{5}{7}$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{\\left(\\dfrac{5}{9}\\right)^2}$ 的值。",
+          "answer": "$\\dfrac{5}{9}$",
+          "solution": "$\\sqrt{\\left(\\dfrac{5}{9}\\right)^2}=\\dfrac{5}{9}$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{\\left(\\dfrac{2}{11}\\right)^2}$ 的值。",
+          "answer": "$\\dfrac{2}{11}$",
+          "solution": "$\\sqrt{\\left(\\dfrac{2}{11}\\right)^2}=\\dfrac{2}{11}$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{(3.9)^2}$ 的值。",
+          "answer": "$3.9$",
+          "solution": "$\\sqrt{(3.9)^2}=3.9$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{\\left(\\dfrac{3}{8}\\right)^2}$ 的值。",
+          "answer": "$\\dfrac{3}{8}$",
+          "solution": "$\\sqrt{\\left(\\dfrac{3}{8}\\right)^2}=\\dfrac{3}{8}$。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "根號內是平方分數",
+      "objective": 1,
+      "performance": [
+        "n-IV-5"
+      ],
+      "content": [
+        "N-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "求 $\\sqrt{\\dfrac{81}{196}}$ 的值。",
+          "answer": "$\\dfrac{9}{14}$",
+          "solution": "$\\sqrt{\\dfrac{81}{196}}=\\sqrt{\\left(\\dfrac{9}{14}\\right)^2}=\\dfrac{9}{14}$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{\\dfrac{36}{121}}$ 的值。",
+          "answer": "$\\dfrac{6}{11}$",
+          "solution": "$\\sqrt{\\dfrac{36}{121}}=\\sqrt{\\left(\\dfrac{6}{11}\\right)^2}=\\dfrac{6}{11}$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{\\dfrac{49}{144}}$ 的值。",
+          "answer": "$\\dfrac{7}{12}$",
+          "solution": "$\\sqrt{\\dfrac{49}{144}}=\\sqrt{\\left(\\dfrac{7}{12}\\right)^2}=\\dfrac{7}{12}$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{\\dfrac{64}{169}}$ 的值。",
+          "answer": "$\\dfrac{8}{13}$",
+          "solution": "$\\sqrt{\\dfrac{64}{169}}=\\sqrt{\\left(\\dfrac{8}{13}\\right)^2}=\\dfrac{8}{13}$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{\\dfrac{225}{676}}$ 的值。",
+          "answer": "$\\dfrac{15}{26}$",
+          "solution": "$\\sqrt{\\dfrac{225}{676}}=\\sqrt{\\left(\\dfrac{15}{26}\\right)^2}=\\dfrac{15}{26}$。（備課用書 03-115國中數學2上-備課-L02(115f231511).pdf p.123 會考觀測站）",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "√((−a)²) 的值",
+      "objective": 0,
+      "performance": [
+        "n-IV-5"
+      ],
+      "content": [
+        "N-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "求 $\\sqrt{(-2)^2}$ 的值。",
+          "answer": "$2$",
+          "solution": "$(-2)^2=4$，$\\sqrt{(-2)^2}=\\sqrt{4}=2$（開出來是正數）。（課本 2-1 p.61 補給站）",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{(-38)^2}$ 的值。",
+          "answer": "$38$",
+          "solution": "$(-38)^2=1444$，$\\sqrt{(-38)^2}=\\sqrt{1444}=38$（開出來是正數）。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{(-103)^2}$ 的值。",
+          "answer": "$103$",
+          "solution": "$(-103)^2=10609$，$\\sqrt{(-103)^2}=\\sqrt{10609}=103$（開出來是正數）。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{(-5.5)^2}$ 的值。",
+          "answer": "$5.5$",
+          "solution": "$(-5.5)^2=30.25$，$\\sqrt{(-5.5)^2}=\\sqrt{30.25}=5.5$（開出來是正數）。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{\\left(-\\dfrac{3}{10}\\right)^2}$ 的值。",
+          "answer": "$\\dfrac{3}{10}$",
+          "solution": "$\\left(-\\dfrac{3}{10}\\right)^2=\\dfrac{9}{100}$，$\\sqrt{\\left(-\\dfrac{3}{10}\\right)^2}=\\sqrt{\\dfrac{9}{100}}=\\dfrac{3}{10}$（開出來是正數）。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "完全平方數的根號",
+      "objective": 2,
+      "performance": [
+        "n-IV-5"
+      ],
+      "content": [
+        "N-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "求 $\\sqrt{49}$ 的值。",
+          "answer": "$7$",
+          "solution": "$7^2=49$，所以 $\\sqrt{49}=\\sqrt{7^2}=7$。（課本 2-1 p.61 隨堂 (2)）",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{441}$ 的值。",
+          "answer": "$21$",
+          "solution": "$21^2=441$，所以 $\\sqrt{441}=\\sqrt{21^2}=21$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{484}$ 的值。",
+          "answer": "$22$",
+          "solution": "$22^2=484$，所以 $\\sqrt{484}=\\sqrt{22^2}=22$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{625}$ 的值。",
+          "answer": "$25$",
+          "solution": "$25^2=625$，所以 $\\sqrt{625}=\\sqrt{25^2}=25$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{64}$ 的值。",
+          "answer": "$8$",
+          "solution": "$8^2=64$，所以 $\\sqrt{64}=\\sqrt{8^2}=8$。（備課用書 03-115國中數學2上-備課-L02(115f231511).pdf p.123 會考觀測站）",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "認識完全平方數",
+      "objective": 2,
+      "performance": [
+        "n-IV-5"
+      ],
+      "content": [
+        "N-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "判斷 $6561$ 是不是完全平方數，並說明理由。",
+          "answer": "是（$6561=81^2$）",
+          "solution": "$6561=81^2$，是某個整數的平方，所以是完全平方數。",
+          "space": 1
+        },
+        {
+          "stem": "判斷 $340$ 是不是完全平方數，並說明理由。",
+          "answer": "不是",
+          "solution": "$18^2=324<340<361=19^2$，$340$ 不是任何整數的平方，所以不是完全平方數。",
+          "space": 1
+        },
+        {
+          "stem": "判斷 $5776$ 是不是完全平方數，並說明理由。",
+          "answer": "是（$5776=76^2$）",
+          "solution": "$5776=76^2$，是某個整數的平方，所以是完全平方數。",
+          "space": 1
+        },
+        {
+          "stem": "判斷 $990$ 是不是完全平方數，並說明理由。",
+          "answer": "不是",
+          "solution": "$31^2=961<990<1024=32^2$，$990$ 不是任何整數的平方，所以不是完全平方數。",
+          "space": 1
+        },
+        {
+          "stem": "判斷 $850$ 是不是完全平方數，並說明理由。",
+          "answer": "不是",
+          "solution": "$29^2=841<850<900=30^2$，$850$ 不是任何整數的平方，所以不是完全平方數。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "由面積求邊長（應用）",
+      "objective": 2,
+      "performance": [
+        "n-IV-5"
+      ],
+      "content": [
+        "N-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "一個正方形廣場的面積是 $2116$ 平方公尺，求它的邊長。",
+          "answer": "$46$ 公尺",
+          "solution": "邊長是 $\\sqrt{2116}=\\sqrt{46^2}=46$ 公尺。",
+          "space": 1
+        },
+        {
+          "stem": "一塊正方形地磚的面積是 $676$ 平方公分，求它的邊長。",
+          "answer": "$26$ 公分",
+          "solution": "邊長是 $\\sqrt{676}=\\sqrt{26^2}=26$ 公分。",
+          "space": 1
+        },
+        {
+          "stem": "一個正方形花圃的面積是 $729$ 平方公尺，求它的邊長。",
+          "answer": "$27$ 公尺",
+          "solution": "邊長是 $\\sqrt{729}=\\sqrt{27^2}=27$ 公尺。",
+          "space": 1
+        },
+        {
+          "stem": "一張正方形色紙的面積是 $1024$ 平方公分，求它的邊長。",
+          "answer": "$32$ 公分",
+          "solution": "邊長是 $\\sqrt{1024}=\\sqrt{32^2}=32$ 公分。",
+          "space": 1
+        },
+        {
+          "stem": "一個正方形棋盤共有 $2025$ 個邊長 1 的小方格，求它的邊長。",
+          "answer": "$45$ ",
+          "solution": "邊長是 $\\sqrt{2025}=\\sqrt{45^2}=45$ 。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "帶分數的根號",
+      "objective": 1,
+      "performance": [
+        "n-IV-5"
+      ],
+      "content": [
+        "N-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "求 $\\sqrt{2\\dfrac{2}{49}}$ 的值。",
+          "answer": "$\\dfrac{10}{7}$",
+          "solution": "帶分數先化成假分數：$\\sqrt{\\dfrac{100}{49}}=\\sqrt{\\left(\\dfrac{10}{7}\\right)^2}=\\dfrac{10}{7}$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{2\\dfrac{7}{9}}$ 的值。",
+          "answer": "$\\dfrac{5}{3}$",
+          "solution": "帶分數先化成假分數：$\\sqrt{\\dfrac{25}{9}}=\\sqrt{\\left(\\dfrac{5}{3}\\right)^2}=\\dfrac{5}{3}$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{1\\dfrac{13}{36}}$ 的值。",
+          "answer": "$\\dfrac{7}{6}$",
+          "solution": "帶分數先化成假分數：$\\sqrt{\\dfrac{49}{36}}=\\sqrt{\\left(\\dfrac{7}{6}\\right)^2}=\\dfrac{7}{6}$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{3\\dfrac{6}{25}}$ 的值。",
+          "answer": "$\\dfrac{9}{5}$",
+          "solution": "帶分數先化成假分數：$\\sqrt{\\dfrac{81}{25}}=\\sqrt{\\left(\\dfrac{9}{5}\\right)^2}=\\dfrac{9}{5}$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{1\\dfrac{27}{169}}$ 的值。",
+          "answer": "$\\dfrac{14}{13}$",
+          "solution": "帶分數先化成假分數：$\\sqrt{\\dfrac{196}{169}}=\\sqrt{\\left(\\dfrac{14}{13}\\right)^2}=\\dfrac{14}{13}$。（備課用書 03-115國中數學2上-備課-L02(115f231511).pdf p.133 會考觀測站）",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "根號前面有負號",
+      "objective": 1,
+      "performance": [
+        "n-IV-5"
+      ],
+      "content": [
+        "N-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "求 $-\\sqrt{\\dfrac{16}{49}}$ 的值。",
+          "answer": "$-\\dfrac{4}{7}$",
+          "solution": "$\\sqrt{\\dfrac{16}{49}}=\\dfrac{4}{7}$，前面的負號留著：$-\\dfrac{4}{7}$。（課本 2-1 p.71 自我評量第 3 題 (1)）",
+          "space": 1
+        },
+        {
+          "stem": "求 $-\\sqrt{\\dfrac{25}{64}}$ 的值。",
+          "answer": "$-\\dfrac{5}{8}$",
+          "solution": "$\\sqrt{\\dfrac{25}{64}}=\\dfrac{5}{8}$，前面的負號留著：$-\\dfrac{5}{8}$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $-\\sqrt{\\dfrac{9}{49}}$ 的值。",
+          "answer": "$-\\dfrac{3}{7}$",
+          "solution": "$\\sqrt{\\dfrac{9}{49}}=\\dfrac{3}{7}$，前面的負號留著：$-\\dfrac{3}{7}$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $-\\sqrt{\\dfrac{81}{16}}$ 的值。",
+          "answer": "$-\\dfrac{9}{4}$",
+          "solution": "$\\sqrt{\\dfrac{81}{16}}=\\dfrac{9}{4}$，前面的負號留著：$-\\dfrac{9}{4}$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $-\\sqrt{\\dfrac{64}{121}}$ 的值。",
+          "answer": "$-\\dfrac{8}{11}$",
+          "solution": "$\\sqrt{\\dfrac{64}{121}}=\\dfrac{8}{11}$，前面的負號留著：$-\\dfrac{8}{11}$。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "√(a²) 的加法",
+      "objective": 0,
+      "performance": [
+        "n-IV-5"
+      ],
+      "content": [
+        "N-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "求 $\\sqrt{33^2}+\\sqrt{(-61)^2}$ 的值。",
+          "answer": "$94$",
+          "solution": "$\\sqrt{33^2}=33$、$\\sqrt{(-61)^2}=61$，和是 $94$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{(-41)^2}+\\sqrt{44^2}$ 的值。",
+          "answer": "$85$",
+          "solution": "$\\sqrt{(-41)^2}=41$、$\\sqrt{44^2}=44$，和是 $85$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{47^2}+\\sqrt{(-49)^2}$ 的值。",
+          "answer": "$96$",
+          "solution": "$\\sqrt{47^2}=47$、$\\sqrt{(-49)^2}=49$，和是 $96$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{(-90)^2}+\\sqrt{52^2}$ 的值。",
+          "answer": "$142$",
+          "solution": "$\\sqrt{(-90)^2}=90$、$\\sqrt{52^2}=52$，和是 $142$。",
+          "space": 1
+        },
+        {
+          "stem": "求 $\\sqrt{53^2}+\\sqrt{(-57)^2}$ 的值。",
+          "answer": "$110$",
+          "solution": "$\\sqrt{53^2}=53$、$\\sqrt{(-57)^2}=57$，和是 $110$。",
+          "space": 1
+        }
+      ]
+    }
+  ],
+  "links": {
+    "activities": {
+      "b-predict": [
+        "q1"
+      ],
+      "b-square": [
+        "q7"
+      ],
+      "b-def": [
+        "q1",
+        "q2"
+      ],
+      "b-ex2": [
+        "q1",
+        "q3"
+      ],
+      "b-ex2-faded": [
+        "q3"
+      ],
+      "b-ex2-practice": [
+        "q2",
+        "q5",
+        "q8"
+      ],
+      "b-neg": [
+        "q4"
+      ],
+      "b-perfect": [
+        "q6"
+      ],
+      "b-perfect-practice": [
+        "q5"
+      ],
+      "b-go": [
+        "q7"
+      ],
+      "b-error": [
+        "q8"
+      ],
+      "b-exit": [
+        "q1"
+      ]
+    },
+    "items": {
+      "b-def": [
+        [
+          "q1"
+        ],
+        [
+          "q2"
+        ]
+      ],
+      "b-ex2": [
+        [
+          "q1"
+        ],
+        [
+          "q3"
+        ]
+      ],
+      "b-ex2-practice": [
+        [
+          "q2"
+        ],
+        [
+          "q5"
+        ],
+        [
+          "q8"
+        ]
+      ],
+      "b-neg": [
+        [
+          "q4"
+        ],
+        [
+          "q4"
+        ]
+      ],
+      "b-perfect-practice": [
+        [
+          "q5"
+        ],
+        [
+          "q5"
+        ],
+        [
+          "q5"
+        ]
+      ],
+      "b-go": [
+        [
+          "q7"
+        ],
+        [
+          "q7"
+        ]
+      ]
+    }
+  }
+}

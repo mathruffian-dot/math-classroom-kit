@@ -1,0 +1,1204 @@
+{
+ "source": {
+  "pdf": "八年級/115上_國中_數學_教材資源_課本_學用PDF_二年級/03-115國中數學2上-課本-1-3-學用.pdf(115f231558).pdf",
+  "pages": {
+   "pdfPages": "1-20",
+   "printedPages": "34-53",
+   "printedPage": "pdfPage + 33"
+  },
+  "answers": "八年級/115上_國中_數學_教材資源_備課用書_備課PDF_二年級/02-115國中數學2上-備課-L01(115f231510).pdf（備課 PDF 第 37–52 頁＝課本 p.34–49，備課 PDF 第 n 頁＝課本 p.(n−3)；紅字解答、教學眉批、關鍵提問、會考觀測站）。每一題的官方答案都由 scripts/lessons-src/g8-1-3-check.py 用 SymPy 核對（expand：展開；div：商式與餘式；fill：乘除互逆的括號；findA：求被除式／除式；region：周長與面積）。",
+  "curriculum": "學習表現 a-IV-5（認識多項式及相關名詞，並熟練多項式的四則運算及運用乘法公式）；學習內容 A-8-1（二次式的乘法公式）、A-8-3（多項式的四則運算：直式、橫式的多項式加法與減法；直式的多項式乘法（乘積最高至三次）；被除式為二次之多項式的除法運算）：備課用書 01-115國中數學2上-備課-目次(115f231509).pdf 第 25–26 頁（教學活動連結分析表 1-3，授課 6 節）。",
+  "assessmentForms": "課堂作答形式與課本原題的差異：多項式的答案一律改成「某一項的係數」數值填空（乘積的 x 項係數、商式的常數項、餘式、A 的某一項係數…），一格一個數，分數寫成 a/b；完整過程由學生寫在課本、老師巡視。隨堂 3 格以內：除法隨堂 (1)(2) 兩小題共 3 格（各取商式或餘式的關鍵格）；p.37 隨堂 (2) 換成 (2−5x)²（見該項 note）。其餘提問、操作、錯誤分析、出場券、自評與暖身皆為自編，各頁 source 欄有標示。",
+  "answerCheck": "自行計算（SymPy）與備課用書紅字全部一致，沒有不一致的題目。",
+  "pageImages": "八年級/115上_視覺化互動教學/textbook-pages/1-3/page-NN.png（NN＝PDF 頁）",
+  "crops": "public/lesson-assets/g8-1-3/，pymupdf 2.5x 渲染；box 見 scripts/textbook-crops/g8-1-3-boxes.json（以 927×1157 頁面預覽圖為準）。只截題目框、講解框（不含答案）與附圖；學用版沒有紅字。"
+ },
+ "items": [
+  {
+   "kind": "concept",
+   "label": "單項式乘以單項式的三個例子",
+   "pdfPage": 1,
+   "printedPage": 34,
+   "crop": {
+    "file": "mono-rules.png"
+   },
+   "problems": [
+    {
+     "type": "expand",
+     "expr": "3‧7x⁴",
+     "sympy": "3*7*x**4",
+     "answer": "21x⁴",
+     "poly": "21*x**4",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "6x‧3x",
+     "sympy": "6*x*3*x",
+     "answer": "18x²",
+     "poly": "18*x**2",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "2x‧(−5x²)",
+     "sympy": "2*x*(-5*x**2)",
+     "answer": "−10x³",
+     "poly": "-10*x**3",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "example",
+   "label": "例 1 單項式的乘法",
+   "pdfPage": 1,
+   "printedPage": 34,
+   "crop": {
+    "file": "ex1.png"
+   },
+   "problems": [
+    {
+     "type": "expand",
+     "expr": "(3x)²",
+     "sympy": "(3*x)**2",
+     "answer": "9x²",
+     "poly": "9*x**2",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "2x‧(3x＋2)",
+     "sympy": "2*x*(3*x+2)",
+     "answer": "6x²＋4x",
+     "poly": "6*x**2+4*x",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(x＋8)‧(−3x)",
+     "sympy": "(x+8)*(-3*x)",
+     "answer": "−3x²−24x",
+     "poly": "-3*x**2-24*x",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "practice",
+   "label": "例 1 隨堂練習",
+   "pdfPage": 1,
+   "printedPage": 34,
+   "crop": {
+    "file": "ex1-practice.png"
+   },
+   "problems": [
+    {
+     "type": "expand",
+     "expr": "(−x)²",
+     "sympy": "(-x)**2",
+     "answer": "x²",
+     "poly": "x**2",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "6x‧(7x＋1)",
+     "sympy": "6*x*(7*x+1)",
+     "answer": "42x²＋6x",
+     "poly": "42*x**2+6*x",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(−5x＋1)‧4x",
+     "sympy": "(-5*x+1)*4*x",
+     "answer": "−20x²＋4x",
+     "poly": "-20*x**2+4*x",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "example",
+   "label": "例 2 一次式乘以一次式",
+   "pdfPage": 2,
+   "printedPage": 35,
+   "crop": {
+    "file": "ex2.png"
+   },
+   "problems": [
+    {
+     "type": "expand",
+     "expr": "(2x−3)(5x＋4)",
+     "sympy": "(2*x-3)*(5*x+4)",
+     "answer": "10x²−7x−12",
+     "poly": "10*x**2-7*x-12",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "practice",
+   "label": "例 2 隨堂練習",
+   "pdfPage": 2,
+   "printedPage": 35,
+   "crop": {
+    "file": "ex2-practice.png"
+   },
+   "problems": [
+    {
+     "type": "expand",
+     "expr": "(2x−1)(3x＋5)",
+     "sympy": "(2*x-1)*(3*x+5)",
+     "answer": "6x²＋7x−5",
+     "poly": "6*x**2+7*x-5",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(x＋2)(4x−3)",
+     "sympy": "(x+2)*(4*x-3)",
+     "answer": "4x²＋5x−6",
+     "poly": "4*x**2+5*x-6",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "example",
+   "label": "例 3 二次式與一次式的乘法",
+   "pdfPage": 3,
+   "printedPage": 36,
+   "crop": {
+    "file": "ex3.png"
+   },
+   "problems": [
+    {
+     "type": "expand",
+     "expr": "(2x²−3x＋1)(3x＋5)",
+     "sympy": "(2*x**2-3*x+1)*(3*x+5)",
+     "answer": "6x³＋x²−12x＋5",
+     "poly": "6*x**3+x**2-12*x+5",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(2x²−5)(3x−6)",
+     "sympy": "(2*x**2-5)*(3*x-6)",
+     "answer": "6x³−12x²−15x＋30",
+     "poly": "6*x**3-12*x**2-15*x+30",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "practice",
+   "label": "例 3 隨堂練習",
+   "pdfPage": 3,
+   "printedPage": 36,
+   "crop": {
+    "file": "ex3-practice.png"
+   },
+   "problems": [
+    {
+     "type": "expand",
+     "expr": "(x＋2)(3x²−2x＋6)",
+     "sympy": "(x+2)*(3*x**2-2*x+6)",
+     "answer": "3x³＋4x²＋2x＋12",
+     "poly": "3*x**3+4*x**2+2*x+12",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(3x−1)(2x²−4)",
+     "sympy": "(3*x-1)*(2*x**2-4)",
+     "answer": "6x³−2x²−12x＋4",
+     "poly": "6*x**3-2*x**2-12*x+4",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "example",
+   "label": "例 4 乘法公式之運用",
+   "pdfPage": 4,
+   "printedPage": 37,
+   "crop": {
+    "file": "ex4.png"
+   },
+   "problems": [
+    {
+     "type": "expand",
+     "expr": "(x＋4)²",
+     "sympy": "(x+4)**2",
+     "answer": "x²＋8x＋16",
+     "poly": "x**2+8*x+16",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(3x−1)²",
+     "sympy": "(3*x-1)**2",
+     "answer": "9x²−6x＋1",
+     "poly": "9*x**2-6*x+1",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(5x−7)(5x＋7)",
+     "sympy": "(5*x-7)*(5*x+7)",
+     "answer": "25x²−49",
+     "poly": "25*x**2-49",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "practice",
+   "label": "例 4 隨堂練習",
+   "pdfPage": 4,
+   "printedPage": 37,
+   "crop": {
+    "file": "ex4-practice.png"
+   },
+   "problems": [
+    {
+     "type": "expand",
+     "expr": "(6x＋1)²",
+     "sympy": "(6*x+1)**2",
+     "answer": "36x²＋12x＋1",
+     "poly": "36*x**2+12*x+1",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(1−3x)²",
+     "sympy": "(1-3*x)**2",
+     "answer": "1−6x＋9x²",
+     "poly": "9*x**2-6*x+1",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(2x＋3)(2x−3)",
+     "sympy": "(2*x+3)*(2*x-3)",
+     "answer": "4x²−9",
+     "poly": "4*x**2-9",
+     "official": "一致"
+    }
+   ],
+   "note": "課堂把 (2) 換成 (2−5x)²：(1−3x)² 與例 4(2) 的 (3x−1)² 展開相同（課本關鍵提問），放在同一堂會互給答案；課本原題保留在截圖與教師備註。"
+  },
+  {
+   "kind": "example",
+   "label": "例 5 以多項式表示周長與面積（紫色區域）",
+   "pdfPage": 5,
+   "printedPage": 38,
+   "crop": {
+    "file": "ex5.png"
+   },
+   "problems": [
+    {
+     "type": "region",
+     "expr": "下底 2x＋2、左邊 x＋3，右上缺口直邊 x＋1、橫邊 2x−2",
+     "perimeter": "2*(2*x+2)+2*(x+3)",
+     "area": "(2*x+2)*(x+3)-(2*x-2)*(x+1)",
+     "answer": "周長 6x＋10，面積 8x＋8",
+     "perimeterPoly": "6*x+10",
+     "areaPoly": "8*x+8",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "practice",
+   "label": "例 5 隨堂練習（藍色區域）",
+   "pdfPage": 5,
+   "printedPage": 38,
+   "crop": {
+    "file": "ex5-practice.png"
+   },
+   "problems": [
+    {
+     "type": "region",
+     "expr": "上邊 3、直邊 2x、橫邊 5x−9、右邊 3x−1",
+     "perimeter": "2*(3+(5*x-9))+2*(2*x+(3*x-1))",
+     "area": "3*2*x+(3+(5*x-9))*(3*x-1)",
+     "answer": "周長 20x−14，面積 15x²−17x＋6",
+     "perimeterPoly": "20*x-14",
+     "areaPoly": "15*x**2-17*x+6",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "example",
+   "label": "例 6 乘除互逆",
+   "pdfPage": 6,
+   "printedPage": 39,
+   "crop": {
+    "file": "ex6.png"
+   },
+   "problems": [
+    {
+     "type": "fill",
+     "expr": "5x×(　)＝35x²",
+     "known": "5*x",
+     "product": "35*x**2",
+     "answer": "7x",
+     "poly": "7*x",
+     "official": "一致"
+    },
+    {
+     "type": "fill",
+     "expr": "5x×(　)＝7x²",
+     "known": "5*x",
+     "product": "7*x**2",
+     "answer": "(7/5)x",
+     "poly": "Rational(7,5)*x",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "practice",
+   "label": "例 6 隨堂練習",
+   "pdfPage": 6,
+   "printedPage": 39,
+   "crop": {
+    "file": "ex6-practice.png"
+   },
+   "problems": [
+    {
+     "type": "fill",
+     "expr": "5x²×(　)＝−15x³",
+     "known": "5*x**2",
+     "product": "-15*x**3",
+     "answer": "(−3x)",
+     "poly": "-3*x",
+     "official": "一致"
+    },
+    {
+     "type": "fill",
+     "expr": "5x×(　)＝(5/2)x²",
+     "known": "5*x",
+     "product": "Rational(5,2)*x**2",
+     "answer": "(1/2)x",
+     "poly": "x/2",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "label": "直式除法的名稱：(35x²)÷(5x)",
+   "pdfPage": 6,
+   "printedPage": 39,
+   "crop": null,
+   "problems": [
+    {
+     "type": "div",
+     "expr": "(35x²)÷(5x)",
+     "num": "35*x**2",
+     "den": "5*x",
+     "q": "7*x",
+     "r": "0",
+     "answer": "商式 7x，餘式 0（整除）",
+     "official": "一致"
+    }
+   ],
+   "note": "課本 p.39 下半的直式與名稱框印出例 6(1) 的答案 7x，所以不截圖；c-terms 頁改用自編的 48x²÷(6x)。"
+  },
+  {
+   "kind": "concept",
+   "label": "多項式除法的步驟：(6x²＋8x−3)÷(2x)",
+   "pdfPage": 7,
+   "printedPage": 40,
+   "crop": {
+    "file": "div-steps.png"
+   },
+   "problems": [
+    {
+     "type": "div",
+     "expr": "(6x²＋8x−3)÷(2x)",
+     "num": "6*x**2+8*x-3",
+     "den": "2*x",
+     "q": "3*x+4",
+     "r": "-3",
+     "answer": "商式 3x＋4，餘式 −3",
+     "official": "一致"
+    }
+   ],
+   "note": "截圖 div-steps 只截 p.40 上方的說明文字（降冪排列、做到餘式次數比除式低或為 0），不含步驟圖與答案；步驟改由 d-steps 的直式逐步揭示。"
+  },
+  {
+   "kind": "concept",
+   "label": "被除式次數低於除式：2÷(3x)",
+   "pdfPage": 8,
+   "printedPage": 41,
+   "crop": null,
+   "problems": [
+    {
+     "type": "div",
+     "expr": "2÷(3x)",
+     "num": "2",
+     "den": "3*x",
+     "q": "0",
+     "r": "2",
+     "answer": "商式 0，餘式 2",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "example",
+   "label": "例 7 多項式除以單項式",
+   "pdfPage": 8,
+   "printedPage": 41,
+   "crop": {
+    "file": "ex7.png"
+   },
+   "problems": [
+    {
+     "type": "div",
+     "expr": "(9x²−6x＋5)÷(3x)",
+     "num": "9*x**2-6*x+5",
+     "den": "3*x",
+     "q": "3*x-2",
+     "r": "5",
+     "answer": "商式 3x−2，餘式 5",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "practice",
+   "label": "例 7 隨堂練習",
+   "pdfPage": 8,
+   "printedPage": 41,
+   "crop": {
+    "file": "ex7-practice.png"
+   },
+   "problems": [
+    {
+     "type": "div",
+     "expr": "(5x²−4x＋7)÷x",
+     "num": "5*x**2-4*x+7",
+     "den": "x",
+     "q": "5*x-4",
+     "r": "7",
+     "answer": "商式 5x−4，餘式 7",
+     "official": "一致"
+    },
+    {
+     "type": "div",
+     "expr": "(4x²−6x)÷(−2x)",
+     "num": "4*x**2-6*x",
+     "den": "-2*x",
+     "q": "-2*x+3",
+     "r": "0",
+     "answer": "商式 −2x＋3，餘式 0",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "example",
+   "label": "例 8 二次式除以一次式",
+   "pdfPage": 9,
+   "printedPage": 42,
+   "crop": {
+    "file": "ex8.png"
+   },
+   "problems": [
+    {
+     "type": "div",
+     "expr": "(4x²−2x＋5)÷(2x＋1)",
+     "num": "4*x**2-2*x+5",
+     "den": "2*x+1",
+     "q": "2*x-2",
+     "r": "7",
+     "answer": "商式 2x−2，餘式 7",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "practice",
+   "label": "例 8 隨堂練習",
+   "pdfPage": 9,
+   "printedPage": 42,
+   "crop": {
+    "file": "ex8-practice.png"
+   },
+   "problems": [
+    {
+     "type": "div",
+     "expr": "(6x²−17x−7)÷(3x−1)",
+     "num": "6*x**2-17*x-7",
+     "den": "3*x-1",
+     "q": "2*x-5",
+     "r": "-12",
+     "answer": "商式 2x−5，餘式 −12",
+     "official": "一致"
+    },
+    {
+     "type": "div",
+     "expr": "(−4x²＋12x＋1)÷(−2x＋1)",
+     "num": "-4*x**2+12*x+1",
+     "den": "-2*x+1",
+     "q": "2*x-5",
+     "r": "6",
+     "answer": "商式 2x−5，餘式 6",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "example",
+   "label": "例 9 商式的係數有分數",
+   "pdfPage": 10,
+   "printedPage": 43,
+   "crop": {
+    "file": "ex9.png"
+   },
+   "problems": [
+    {
+     "type": "div",
+     "expr": "(3x²＋6x＋1)÷(3x＋5)",
+     "num": "3*x**2+6*x+1",
+     "den": "3*x+5",
+     "q": "x+Rational(1,3)",
+     "r": "-Rational(2,3)",
+     "answer": "商式 x＋1/3，餘式 −2/3",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "practice",
+   "label": "例 9 隨堂練習",
+   "pdfPage": 10,
+   "printedPage": 43,
+   "crop": {
+    "file": "ex9-practice.png"
+   },
+   "problems": [
+    {
+     "type": "div",
+     "expr": "(2x²＋2x＋1)÷(2x＋3)",
+     "num": "2*x**2+2*x+1",
+     "den": "2*x+3",
+     "q": "x-Rational(1,2)",
+     "r": "Rational(5,2)",
+     "answer": "商式 x−1/2，餘式 5/2",
+     "official": "一致"
+    },
+    {
+     "type": "div",
+     "expr": "(x²−12x＋5)÷(3x＋9)",
+     "num": "x**2-12*x+5",
+     "den": "3*x+9",
+     "q": "x/3-5",
+     "r": "50",
+     "answer": "商式 (1/3)x−5，餘式 50",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "example",
+   "label": "例 10 缺項補零",
+   "pdfPage": 11,
+   "printedPage": 44,
+   "crop": {
+    "file": "ex10.png"
+   },
+   "problems": [
+    {
+     "type": "div",
+     "expr": "(4x²＋1)÷(4x＋3)",
+     "num": "4*x**2+1",
+     "den": "4*x+3",
+     "q": "x-Rational(3,4)",
+     "r": "Rational(13,4)",
+     "answer": "商式 x−3/4，餘式 13/4",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "practice",
+   "label": "例 10 隨堂練習",
+   "pdfPage": 11,
+   "printedPage": 44,
+   "crop": {
+    "file": "ex10-practice.png"
+   },
+   "problems": [
+    {
+     "type": "div",
+     "expr": "(3x²−5)÷(x＋1)",
+     "num": "3*x**2-5",
+     "den": "x+1",
+     "q": "3*x-3",
+     "r": "-2",
+     "answer": "商式 3x−3，餘式 −2",
+     "official": "一致"
+    },
+    {
+     "type": "div",
+     "expr": "(2x²−1)÷(2x＋1)",
+     "num": "2*x**2-1",
+     "den": "2*x+1",
+     "q": "x-Rational(1,2)",
+     "r": "-Rational(1,2)",
+     "answer": "商式 x−1/2，餘式 −1/2",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "label": "被除式＝除式×商式＋餘式",
+   "pdfPage": 12,
+   "printedPage": 45,
+   "crop": {
+    "file": "relation.png"
+   },
+   "problems": [
+    {
+     "type": "div",
+     "expr": "(x²＋3x＋5)÷(x＋1)",
+     "num": "x**2+3*x+5",
+     "den": "x+1",
+     "q": "x+2",
+     "r": "3",
+     "answer": "商式 x＋2，餘式 3",
+     "official": "一致"
+    },
+    {
+     "type": "div",
+     "expr": "37÷7",
+     "num": "37",
+     "den": "7",
+     "q": "5",
+     "r": "2",
+     "answer": "商 5，餘數 2",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "example",
+   "label": "例 11 求被除式",
+   "pdfPage": 12,
+   "printedPage": 45,
+   "crop": {
+    "file": "ex11.png"
+   },
+   "problems": [
+    {
+     "type": "findA",
+     "expr": "A 除以 2x−5 得商式 3x＋6，餘式 3",
+     "sympy": "(2*x-5)*(3*x+6)+3",
+     "answer": "A＝6x²−3x−27",
+     "poly": "6*x**2-3*x-27",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "practice",
+   "label": "例 11 隨堂練習",
+   "pdfPage": 12,
+   "printedPage": 45,
+   "crop": {
+    "file": "ex11-practice.png"
+   },
+   "problems": [
+    {
+     "type": "findA",
+     "expr": "A 除以 −3x＋1 得商式 x＋5，餘式 2",
+     "sympy": "(-3*x+1)*(x+5)+2",
+     "answer": "A＝−3x²−14x＋7",
+     "poly": "-3*x**2-14*x+7",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "example",
+   "label": "例 12 求除式",
+   "pdfPage": 13,
+   "printedPage": 46,
+   "crop": {
+    "file": "ex12.png"
+   },
+   "problems": [
+    {
+     "type": "findA",
+     "expr": "2x²−7x−8 除以 A 得商式 x−5，餘式 7",
+     "sympy": "(2*x**2-7*x-8-7)/(x-5)",
+     "answer": "A＝2x＋3",
+     "poly": "2*x+3",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "practice",
+   "label": "例 12 隨堂練習",
+   "pdfPage": 13,
+   "printedPage": 46,
+   "crop": {
+    "file": "ex12-practice.png"
+   },
+   "problems": [
+    {
+     "type": "findA",
+     "expr": "−3x²−x＋5 除以 A 得商式 x＋4，餘式 −39",
+     "sympy": "(-3*x**2-x+5+39)/(x+4)",
+     "answer": "A＝−3x＋11",
+     "poly": "-3*x+11",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "summary",
+   "label": "重點回顧（p.47）",
+   "pdfPage": 14,
+   "printedPage": 47,
+   "crop": null,
+   "problems": [
+    {
+     "type": "expand",
+     "expr": "(3x＋7)(2x−5)",
+     "sympy": "(3*x+7)*(2*x-5)",
+     "answer": "6x²−x−35",
+     "poly": "6*x**2-x-35",
+     "official": "一致"
+    },
+    {
+     "type": "div",
+     "expr": "(−5x＋6x²＋6)÷(2x＋3)",
+     "num": "6*x**2-5*x+6",
+     "den": "2*x+3",
+     "q": "3*x-7",
+     "r": "27",
+     "answer": "商式 3x−7，餘式 27",
+     "official": "一致"
+    },
+    {
+     "type": "div",
+     "expr": "(3x²＋7)÷(x＋2)",
+     "num": "3*x**2+7",
+     "den": "x+2",
+     "q": "3*x-6",
+     "r": "19",
+     "answer": "商式 3x−6，餘式 19",
+     "official": "一致"
+    }
+   ],
+   "note": "重點回顧框印出答案，不截圖。"
+  },
+  {
+   "kind": "self",
+   "label": "自我評量第 1 題",
+   "pdfPage": 15,
+   "printedPage": 48,
+   "crop": null,
+   "problems": [
+    {
+     "type": "expand",
+     "expr": "(x＋5)‧(−2x)",
+     "sympy": "(x+5)*(-2*x)",
+     "answer": "−2x²−10x",
+     "poly": "-2*x**2-10*x",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(2x＋1)(3x−8)",
+     "sympy": "(2*x+1)*(3*x-8)",
+     "answer": "6x²−13x−8",
+     "poly": "6*x**2-13*x-8",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(3x²−2)(x−4)",
+     "sympy": "(3*x**2-2)*(x-4)",
+     "answer": "3x³−12x²−2x＋8",
+     "poly": "3*x**3-12*x**2-2*x+8",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(2x−7)²",
+     "sympy": "(2*x-7)**2",
+     "answer": "4x²−28x＋49",
+     "poly": "4*x**2-28*x+49",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "self",
+   "label": "自我評量第 2 題（綠色區域）",
+   "pdfPage": 15,
+   "printedPage": 48,
+   "crop": null,
+   "problems": [
+    {
+     "type": "region",
+     "expr": "全寬 x＋1＋(5x−4)、全高 x＋(x＋2)，右上缺 x×(x＋2)、下方缺 (5x−4)×1",
+     "perimeter": "2*((x+1)+(5*x-4))+2*(x+(x+2))",
+     "area": "(x+x+2)*(x+1+5*x-4)-x*(x+2)-(5*x-4)*1",
+     "answer": "周長 16x−2，面積 11x²−x−2",
+     "perimeterPoly": "16*x-2",
+     "areaPoly": "11*x**2-x-2",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "self",
+   "label": "自我評量第 3 題",
+   "pdfPage": 15,
+   "printedPage": 48,
+   "crop": null,
+   "problems": [
+    {
+     "type": "div",
+     "expr": "(4x²−6x＋8)÷(2x)",
+     "num": "4*x**2-6*x+8",
+     "den": "2*x",
+     "q": "2*x-3",
+     "r": "8",
+     "answer": "商式 2x−3，餘式 8",
+     "official": "一致"
+    },
+    {
+     "type": "div",
+     "expr": "(x²＋5x＋6)÷(x＋2)",
+     "num": "x**2+5*x+6",
+     "den": "x+2",
+     "q": "x+3",
+     "r": "0",
+     "answer": "商式 x＋3，餘式 0",
+     "official": "一致"
+    },
+    {
+     "type": "div",
+     "expr": "(6x²＋4x＋1)÷(2x＋1)",
+     "num": "6*x**2+4*x+1",
+     "den": "2*x+1",
+     "q": "3*x+Rational(1,2)",
+     "r": "Rational(1,2)",
+     "answer": "商式 3x＋1/2，餘式 1/2",
+     "official": "一致"
+    },
+    {
+     "type": "div",
+     "expr": "(16x²−10)÷(4x−1)",
+     "num": "16*x**2-10",
+     "den": "4*x-1",
+     "q": "4*x+1",
+     "r": "-9",
+     "answer": "商式 4x＋1，餘式 −9",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "self",
+   "label": "自我評量第 4 題",
+   "pdfPage": 16,
+   "printedPage": 49,
+   "crop": null,
+   "problems": [
+    {
+     "type": "findA",
+     "expr": "A 除以 3x−5 得商式 2x＋4，餘式 6",
+     "sympy": "(3*x-5)*(2*x+4)+6",
+     "answer": "A＝6x²＋2x−14",
+     "poly": "6*x**2+2*x-14",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "self",
+   "label": "自我評量第 5 題",
+   "pdfPage": 16,
+   "printedPage": 49,
+   "crop": null,
+   "problems": [
+    {
+     "type": "findA",
+     "expr": "3x²＋5x＋10＝(x＋2)×A＋12",
+     "sympy": "(3*x**2+5*x+10-12)/(x+2)",
+     "answer": "A＝3x−1",
+     "poly": "3*x-1",
+     "official": "一致"
+    }
+   ]
+  },
+  {
+   "kind": "exam",
+   "label": "會考觀測站（備課用書，搭配例 1～12、自評）",
+   "pdfPage": null,
+   "printedPage": null,
+   "crop": null,
+   "problems": [
+    {
+     "type": "expand",
+     "expr": "−x‧(6x)²",
+     "sympy": "-x*(6*x)**2",
+     "answer": "−36x³",
+     "poly": "-36*x**3",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "5x‧3x",
+     "sympy": "5*x*3*x",
+     "answer": "15x²",
+     "poly": "15*x**2",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "5x‧(−2x＋1)",
+     "sympy": "5*x*(-2*x+1)",
+     "answer": "−10x²＋5x",
+     "poly": "-10*x**2+5*x",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(8x−3)‧7x",
+     "sympy": "(8*x-3)*7*x",
+     "answer": "56x²−21x",
+     "poly": "56*x**2-21*x",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(x−4)(2x＋7)",
+     "sympy": "(x-4)*(2*x+7)",
+     "answer": "2x²−x−28",
+     "poly": "2*x**2-x-28",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(3x−5)(4x＋1)",
+     "sympy": "(3*x-5)*(4*x+1)",
+     "answer": "12x²−17x−5",
+     "poly": "12*x**2-17*x-5",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(x＋1)(x²−x＋1)",
+     "sympy": "(x+1)*(x**2-x+1)",
+     "answer": "x³＋1",
+     "poly": "x**3+1",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(2x＋1)(4x²−2x＋1)",
+     "sympy": "(2*x+1)*(4*x**2-2*x+1)",
+     "answer": "8x³＋1",
+     "poly": "8*x**3+1",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(−x²−3x＋6)(8x＋4)",
+     "sympy": "(-x**2-3*x+6)*(8*x+4)",
+     "answer": "−8x³−28x²＋36x＋24",
+     "poly": "-8*x**3-28*x**2+36*x+24",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(2x²＋1)(3x−5)",
+     "sympy": "(2*x**2+1)*(3*x-5)",
+     "answer": "6x³−10x²＋3x−5",
+     "poly": "6*x**3-10*x**2+3*x-5",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(−3x²＋7)(−x＋6)",
+     "sympy": "(-3*x**2+7)*(-x+6)",
+     "answer": "3x³−18x²−7x＋42",
+     "poly": "3*x**3-18*x**2-7*x+42",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(5x＋9)²",
+     "sympy": "(5*x+9)**2",
+     "answer": "25x²＋90x＋81",
+     "poly": "25*x**2+90*x+81",
+     "official": "一致"
+    },
+    {
+     "type": "expand",
+     "expr": "(2＋7x)(2−7x)",
+     "sympy": "(2+7*x)*(2-7*x)",
+     "answer": "4−49x²",
+     "poly": "4-49*x**2",
+     "official": "一致"
+    },
+    {
+     "type": "fill",
+     "expr": "7x‧(　)＝28x²",
+     "known": "7*x",
+     "product": "28*x**2",
+     "answer": "4x",
+     "poly": "4*x",
+     "official": "一致"
+    },
+    {
+     "type": "fill",
+     "expr": "−3x²‧(　)＝24x³",
+     "known": "-3*x**2",
+     "product": "24*x**3",
+     "answer": "−8x",
+     "poly": "-8*x",
+     "official": "一致"
+    },
+    {
+     "type": "fill",
+     "expr": "x‧(　)＝(5/4)x²",
+     "known": "x",
+     "product": "Rational(5,4)*x**2",
+     "answer": "(5/4)x",
+     "poly": "Rational(5,4)*x",
+     "official": "一致"
+    },
+    {
+     "type": "div",
+     "expr": "(6x²−2x−5)÷(2x)",
+     "num": "6*x**2-2*x-5",
+     "den": "2*x",
+     "q": "3*x-1",
+     "r": "-5",
+     "answer": "商式 3x−1，餘式 −5",
+     "official": "一致"
+    },
+    {
+     "type": "div",
+     "expr": "(3x²−12x＋4)÷(−3x)",
+     "num": "3*x**2-12*x+4",
+     "den": "-3*x",
+     "q": "-x+4",
+     "r": "4",
+     "answer": "商式 −x＋4，餘式 4",
+     "official": "一致"
+    },
+    {
+     "type": "div",
+     "expr": "(6x²＋13x−9)÷(3x−1)",
+     "num": "6*x**2+13*x-9",
+     "den": "3*x-1",
+     "q": "2*x+5",
+     "r": "-4",
+     "answer": "商式 2x＋5，餘式 −4",
+     "official": "一致"
+    },
+    {
+     "type": "div",
+     "expr": "(−8x²＋6x＋8)÷(−2x−1)",
+     "num": "-8*x**2+6*x+8",
+     "den": "-2*x-1",
+     "q": "4*x-5",
+     "r": "3",
+     "answer": "商式 4x−5，餘式 3",
+     "official": "一致"
+    },
+    {
+     "type": "div",
+     "expr": "(5x²＋6x−3)÷(2x−1)",
+     "num": "5*x**2+6*x-3",
+     "den": "2*x-1",
+     "q": "Rational(5,2)*x+Rational(17,4)",
+     "r": "Rational(5,4)",
+     "answer": "商式 (5/2)x＋17/4，餘式 5/4",
+     "official": "一致"
+    },
+    {
+     "type": "div",
+     "expr": "(4x²−3x＋2)÷(2x＋1)",
+     "num": "4*x**2-3*x+2",
+     "den": "2*x+1",
+     "q": "2*x-Rational(5,2)",
+     "r": "Rational(9,2)",
+     "answer": "商式 2x−5/2，餘式 9/2",
+     "official": "一致"
+    },
+    {
+     "type": "div",
+     "expr": "(2x²−3)÷(x＋1)（109 會考第 7 題）",
+     "num": "2*x**2-3",
+     "den": "x+1",
+     "q": "2*x-2",
+     "r": "-1",
+     "answer": "商式 2x−2，餘式 −1",
+     "official": "一致"
+    },
+    {
+     "type": "div",
+     "expr": "(6x²＋4x)÷(2x²)（111 會考第 2 題）",
+     "num": "6*x**2+4*x",
+     "den": "2*x**2",
+     "q": "3",
+     "r": "4*x",
+     "answer": "餘式 4x",
+     "official": "一致"
+    },
+    {
+     "type": "findA",
+     "expr": "A 除以 −x＋3 得商式 x−5，餘式 −6",
+     "sympy": "(-x+3)*(x-5)-6",
+     "answer": "A＝−x²＋8x−21",
+     "poly": "-x**2+8*x-21",
+     "official": "一致"
+    },
+    {
+     "type": "findA",
+     "expr": "A 除以 x−2 得商式 3x＋4，餘式 9",
+     "sympy": "(x-2)*(3*x+4)+9",
+     "answer": "A＝3x²−2x＋1",
+     "poly": "3*x**2-2*x+1",
+     "official": "一致"
+    },
+    {
+     "type": "findA",
+     "expr": "(x²−2x＋3)/A＝x＋2＋11/A",
+     "sympy": "(x**2-2*x+3-11)/(x+2)",
+     "answer": "A＝x−4",
+     "poly": "x-4",
+     "official": "一致"
+    },
+    {
+     "type": "findA",
+     "expr": "一多項式加 6 後可被 2x＋5 整除，商式 3x−1",
+     "sympy": "(2*x+5)*(3*x-1)-6",
+     "answer": "6x²＋13x−11",
+     "poly": "6*x**2+13*x-11",
+     "official": "一致"
+    }
+   ],
+   "note": "備課用書 L01 p.82–97 會考觀測站的紅字答案；放進回家作業與魔王戰（註明出處），課堂不用。"
+  }
+ ]
+}

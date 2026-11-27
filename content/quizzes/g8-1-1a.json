@@ -1,0 +1,400 @@
+{
+  "lessonId": "g8-1-1a",
+  "title": "1-1 乘法公式（1）分配律 課後檢核",
+  "source": "依課本 1-1 p.8–11（分配律、衣服搭配、(a＋b)(c＋d)、例 1 與隨堂）自編換數字題",
+  "slots": [
+    {
+      "id": "q1",
+      "topic": "a(b＋c) 求值",
+      "variants": [
+        {
+          "stem": "利用分配律，$37\\times101=37\\times(100+1)$ 的值是多少？",
+          "options": [
+            "$3737$",
+            "$3701$",
+            "$3700$",
+            "$3663$"
+          ],
+          "answer": 0,
+          "explanation": "$37\\times100+37\\times1=3700+37=3737$。括號裡的兩項都要乘 $37$。"
+        },
+        {
+          "stem": "利用分配律，$48\\times102=48\\times(100+2)$ 的值是多少？",
+          "options": [
+            "$4896$",
+            "$4802$",
+            "$4800$",
+            "$4704$"
+          ],
+          "answer": 0,
+          "explanation": "$48\\times100+48\\times2=4800+96=4896$。括號裡的兩項都要乘 $48$。"
+        },
+        {
+          "stem": "利用分配律，$15\\times103=15\\times(100+3)$ 的值是多少？",
+          "options": [
+            "$1545$",
+            "$1503$",
+            "$1500$",
+            "$1455$"
+          ],
+          "answer": 0,
+          "explanation": "$15\\times100+15\\times3=1500+45=1545$。括號裡的兩項都要乘 $15$。"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "a(b−c) 求值",
+      "variants": [
+        {
+          "stem": "利用分配律，$199\\times30=(200-1)\\times30$ 的值是多少？",
+          "options": [
+            "$5970$",
+            "$5999$",
+            "$6030$",
+            "$5700$"
+          ],
+          "answer": 0,
+          "explanation": "$200\\times30-1\\times30=6000-30=5970$。減去的那一項也要乘 $30$。"
+        },
+        {
+          "stem": "利用分配律，$49\\times12=(50-1)\\times12$ 的值是多少？",
+          "options": [
+            "$588$",
+            "$599$",
+            "$612$",
+            "$480$"
+          ],
+          "answer": 0,
+          "explanation": "$50\\times12-1\\times12=600-12=588$。減去的那一項也要乘 $12$。"
+        },
+        {
+          "stem": "利用分配律，$298\\times5=(300-2)\\times5$ 的值是多少？",
+          "options": [
+            "$1490$",
+            "$1498$",
+            "$1510$",
+            "$1400$"
+          ],
+          "answer": 0,
+          "explanation": "$300\\times5-2\\times5=1500-10=1490$。減去的那一項也要乘 $5$。"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "拆數的方法",
+      "variants": [
+        {
+          "stem": "下列哪一個算式的值等於 $198\\times35$？",
+          "options": [
+            "$(200-2)\\times35$",
+            "$200\\times35-2$",
+            "$(200-2)\\times(35-2)$",
+            "$200\\times35+2\\times35$"
+          ],
+          "answer": 0,
+          "explanation": "$198=200-2$，所以 $198\\times35=(200-2)\\times35=200\\times35-2\\times35$。只寫 $-2$ 是漏乘了 $35$。"
+        },
+        {
+          "stem": "下列哪一個算式的值等於 $97\\times24$？",
+          "options": [
+            "$(100-3)\\times24$",
+            "$100\\times24-3$",
+            "$(100-3)\\times(24-3)$",
+            "$100\\times24+3\\times24$"
+          ],
+          "answer": 0,
+          "explanation": "$97=100-3$，所以 $97\\times24=(100-3)\\times24=100\\times24-3\\times24$。只寫 $-3$ 是漏乘了 $24$。"
+        },
+        {
+          "stem": "下列哪一個算式的值等於 $396\\times15$？",
+          "options": [
+            "$(400-4)\\times15$",
+            "$400\\times15-4$",
+            "$(400-4)\\times(15-4)$",
+            "$400\\times15+4\\times15$"
+          ],
+          "answer": 0,
+          "explanation": "$396=400-4$，所以 $396\\times15=(400-4)\\times15=400\\times15-4\\times15$。只寫 $-4$ 是漏乘了 $15$。"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "(a＋b)(c＋d) 的展開",
+      "variants": [
+        {
+          "stem": "下列哪一個等於 $(30+2)(40+5)$？",
+          "options": [
+            "$30\\times40+30\\times5+2\\times40+2\\times5$",
+            "$30\\times40+2\\times5$",
+            "$30\\times40+30\\times5+2\\times40$",
+            "$30\\times2+40\\times5$"
+          ],
+          "answer": 0,
+          "explanation": "$(30+2)$ 的每一項都要乘 $(40+5)$ 的每一項，共四項：$30\\times40+30\\times5+2\\times40+2\\times5=1440$。"
+        },
+        {
+          "stem": "下列哪一個等於 $(20+3)(50+4)$？",
+          "options": [
+            "$20\\times50+20\\times4+3\\times50+3\\times4$",
+            "$20\\times50+3\\times4$",
+            "$20\\times50+20\\times4+3\\times50$",
+            "$20\\times3+50\\times4$"
+          ],
+          "answer": 0,
+          "explanation": "$(20+3)$ 的每一項都要乘 $(50+4)$ 的每一項，共四項：$20\\times50+20\\times4+3\\times50+3\\times4=1242$。"
+        },
+        {
+          "stem": "下列哪一個等於 $(60+1)(10+7)$？",
+          "options": [
+            "$60\\times10+60\\times7+1\\times10+1\\times7$",
+            "$60\\times10+1\\times7$",
+            "$60\\times10+60\\times7+1\\times10$",
+            "$60\\times1+10\\times7$"
+          ],
+          "answer": 0,
+          "explanation": "$(60+1)$ 的每一項都要乘 $(10+7)$ 的每一項，共四項：$60\\times10+60\\times7+1\\times10+1\\times7=1037$。"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "搭配問題",
+      "variants": [
+        {
+          "stem": "上衣有 $4$ 件襯衫、$2$ 件 T 恤，褲子有 $3$ 條長褲、$1$ 條短褲。上衣和褲子各挑一件來穿，一共有幾種搭配？",
+          "options": [
+            "$24$ 種",
+            "$14$ 種",
+            "$10$ 種",
+            "$12$ 種"
+          ],
+          "answer": 0,
+          "explanation": "上衣 $4+2=6$ 件、褲子 $3+1=4$ 條，每一件上衣都能配每一條褲子：$(4+2)\\times(3+1)=24$ 種（$=4\\times3+4\\times1+2\\times3+2\\times1$）。"
+        },
+        {
+          "stem": "上衣有 $3$ 件襯衫、$5$ 件 T 恤，褲子有 $2$ 條長褲、$2$ 條短褲。上衣和褲子各挑一件來穿，一共有幾種搭配？",
+          "options": [
+            "$32$ 種",
+            "$16$ 種",
+            "$12$ 種",
+            "$30$ 種"
+          ],
+          "answer": 0,
+          "explanation": "上衣 $3+5=8$ 件、褲子 $2+2=4$ 條，每一件上衣都能配每一條褲子：$(3+5)\\times(2+2)=32$ 種（$=3\\times2+3\\times2+5\\times2+5\\times2$）。"
+        },
+        {
+          "stem": "上衣有 $2$ 件襯衫、$4$ 件 T 恤，褲子有 $3$ 條長褲、$2$ 條短褲。上衣和褲子各挑一件來穿，一共有幾種搭配？",
+          "options": [
+            "$30$ 種",
+            "$14$ 種",
+            "$11$ 種",
+            "$48$ 種"
+          ],
+          "answer": 0,
+          "explanation": "上衣 $2+4=6$ 件、褲子 $3+2=5$ 條，每一件上衣都能配每一條褲子：$(2+4)\\times(3+2)=30$ 種（$=2\\times3+2\\times2+4\\times3+4\\times2$）。"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "四塊長方形的面積",
+      "variants": [
+        {
+          "stem": "如圖，大長方形被切成四塊，邊長如圖所示。大長方形的面積是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 225\" width=\"330\" height=\"225\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"60.0\" y=\"40.0\" width=\"205.7\" height=\"137.1\" fill=\"#e6dff8\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"265.7\" y=\"40.0\" width=\"34.3\" height=\"137.1\" fill=\"#d8f0ee\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"60.0\" y=\"177.1\" width=\"205.7\" height=\"27.4\" fill=\"#dbe8fb\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"265.7\" y=\"177.1\" width=\"34.3\" height=\"27.4\" fill=\"#ffe6d3\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"265.7\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"32.0\" x2=\"60.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"265.7\" y1=\"32.0\" x2=\"265.7\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"162.9\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">30</text><line x1=\"265.7\" y1=\"26.0\" x2=\"300.0\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"265.7\" y1=\"32.0\" x2=\"265.7\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"300.0\" y1=\"32.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"282.9\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">5</text><line x1=\"46.0\" y1=\"40.0\" x2=\"46.0\" y2=\"177.1\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"40.0\" x2=\"52.0\" y2=\"40.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"177.1\" x2=\"52.0\" y2=\"177.1\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"114.6\" text-anchor=\"end\" fill=\"#1f2a56\">20</text><line x1=\"46.0\" y1=\"177.1\" x2=\"46.0\" y2=\"204.6\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"177.1\" x2=\"52.0\" y2=\"177.1\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"204.6\" x2=\"52.0\" y2=\"204.6\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"196.9\" text-anchor=\"end\" fill=\"#1f2a56\">4</text></svg>",
+          "options": [
+            "$840$",
+            "$620$",
+            "$820$",
+            "$118$"
+          ],
+          "answer": 0,
+          "explanation": "長 $30+5=35$、寬 $20+4=24$，面積 $35\\times24=840$；也等於四塊相加 $600+100+120+20=840$。"
+        },
+        {
+          "stem": "如圖，大長方形被切成四塊，邊長如圖所示。右上那一塊的面積是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 238\" width=\"330\" height=\"238\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"60.0\" y=\"40.0\" width=\"193.5\" height=\"139.4\" fill=\"#e6dff8\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"253.5\" y=\"40.0\" width=\"46.5\" height=\"139.4\" fill=\"#d8f0ee\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"60.0\" y=\"179.4\" width=\"193.5\" height=\"38.7\" fill=\"#dbe8fb\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"253.5\" y=\"179.4\" width=\"46.5\" height=\"38.7\" fill=\"#ffe6d3\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"253.5\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"32.0\" x2=\"60.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"253.5\" y1=\"32.0\" x2=\"253.5\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"156.8\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">25</text><line x1=\"253.5\" y1=\"26.0\" x2=\"300.0\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"253.5\" y1=\"32.0\" x2=\"253.5\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"300.0\" y1=\"32.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"276.8\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">6</text><line x1=\"46.0\" y1=\"40.0\" x2=\"46.0\" y2=\"179.4\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"40.0\" x2=\"52.0\" y2=\"40.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"179.4\" x2=\"52.0\" y2=\"179.4\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"115.7\" text-anchor=\"end\" fill=\"#1f2a56\">18</text><line x1=\"46.0\" y1=\"179.4\" x2=\"46.0\" y2=\"218.1\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"179.4\" x2=\"52.0\" y2=\"179.4\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"218.1\" x2=\"52.0\" y2=\"218.1\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"204.7\" text-anchor=\"end\" fill=\"#1f2a56\">5</text><text x=\"276.8\" y=\"116.7\" text-anchor=\"middle\" fill=\"#1f2a56\" font-size=\"22\">?</text></svg>",
+          "options": [
+            "$108$",
+            "$450$",
+            "$30$",
+            "$24$"
+          ],
+          "answer": 0,
+          "explanation": "右上那一塊的長是 $6$、寬是 $18$，面積 $6\\times18=108$。四塊依序是 $25\\times18$、$6\\times18$、$25\\times5$、$6\\times5$。"
+        },
+        {
+          "stem": "如圖，大長方形被切成四塊，邊長如圖所示。大長方形的面積是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 244\" width=\"330\" height=\"244\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"60.0\" y=\"40.0\" width=\"204.3\" height=\"153.2\" fill=\"#e6dff8\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"264.3\" y=\"40.0\" width=\"35.7\" height=\"153.2\" fill=\"#d8f0ee\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"60.0\" y=\"193.2\" width=\"204.3\" height=\"30.6\" fill=\"#dbe8fb\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"264.3\" y=\"193.2\" width=\"35.7\" height=\"30.6\" fill=\"#ffe6d3\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"264.3\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"32.0\" x2=\"60.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"264.3\" y1=\"32.0\" x2=\"264.3\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"162.1\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">40</text><line x1=\"264.3\" y1=\"26.0\" x2=\"300.0\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"264.3\" y1=\"32.0\" x2=\"264.3\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"300.0\" y1=\"32.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"282.1\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">7</text><line x1=\"46.0\" y1=\"40.0\" x2=\"46.0\" y2=\"193.2\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"40.0\" x2=\"52.0\" y2=\"40.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"193.2\" x2=\"52.0\" y2=\"193.2\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"122.6\" text-anchor=\"end\" fill=\"#1f2a56\">30</text><line x1=\"46.0\" y1=\"193.2\" x2=\"46.0\" y2=\"223.8\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"193.2\" x2=\"52.0\" y2=\"193.2\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"223.8\" x2=\"52.0\" y2=\"223.8\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"214.5\" text-anchor=\"end\" fill=\"#1f2a56\">6</text></svg>",
+          "options": [
+            "$1692$",
+            "$1242$",
+            "$1650$",
+            "$166$"
+          ],
+          "answer": 0,
+          "explanation": "長 $40+7=47$、寬 $30+6=36$，面積 $47\\times36=1692$；也等於四塊相加 $1200+210+240+42=1692$。"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "(a＋b)(c＋d) 求值",
+      "variants": [
+        {
+          "stem": "利用分配律，$31\\times205$ 的值是多少？",
+          "options": [
+            "$6355$",
+            "$6005$",
+            "$6350$",
+            "$6205$"
+          ],
+          "answer": 0,
+          "explanation": "$(30+1)(200+5)=6000+150+200+5=6355$。四項都要有。"
+        },
+        {
+          "stem": "利用分配律，$42\\times103$ 的值是多少？",
+          "options": [
+            "$4326$",
+            "$4006$",
+            "$4320$",
+            "$4206$"
+          ],
+          "answer": 0,
+          "explanation": "$(40+2)(100+3)=4000+120+200+6=4326$。四項都要有。"
+        },
+        {
+          "stem": "利用分配律，$12\\times305$ 的值是多少？",
+          "options": [
+            "$3660$",
+            "$3010$",
+            "$3650$",
+            "$3610$"
+          ],
+          "answer": 0,
+          "explanation": "$(10+2)(300+5)=3000+50+600+10=3660$。四項都要有。"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "含減法的分配律",
+      "variants": [
+        {
+          "stem": "利用分配律，$19\\times98=(20-1)(100-2)$ 的值是多少？",
+          "options": [
+            "$1862$",
+            "$1858$",
+            "$1942$",
+            "$2002$"
+          ],
+          "answer": 0,
+          "explanation": "$=20\\times 100+20\\times (-2)+(-1)\\times 100+(-1)\\times (-2)=2000-40-100+2=1862$。每一項都帶著自己的正負號。"
+        },
+        {
+          "stem": "利用分配律，$29\\times97=(30-1)(100-3)$ 的值是多少？",
+          "options": [
+            "$2813$",
+            "$2807$",
+            "$2993$",
+            "$3003$"
+          ],
+          "answer": 0,
+          "explanation": "$=30\\times 100+30\\times (-3)+(-1)\\times 100+(-1)\\times (-3)=3000-90-100+3=2813$。每一項都帶著自己的正負號。"
+        },
+        {
+          "stem": "利用分配律，$49\\times103=(50-1)(100+3)$ 的值是多少？",
+          "options": [
+            "$5047$",
+            "$5053$",
+            "$5247$",
+            "$4997$"
+          ],
+          "answer": 0,
+          "explanation": "$=50\\times 100+50\\times 3+(-1)\\times 100+(-1)\\times 3=5000+150-100-3=5047$。每一項都帶著自己的正負號。"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "找出缺的那一項",
+      "variants": [
+        {
+          "stem": "$(50+3)(200+4)=50\\times200+50\\times4+\\square+3\\times4$，□ 的值是多少？",
+          "options": [
+            "$600$",
+            "$12$",
+            "$150$",
+            "$800$"
+          ],
+          "answer": 0,
+          "explanation": "四項是「$50$、$3$ 各乘 $200$、$4$」：$50\\times200$、$50\\times4$、$3\\times200$、$3\\times4$，缺的是 $3\\times200=600$。"
+        },
+        {
+          "stem": "$(70+4)(300+6)=70\\times300+70\\times6+\\square+4\\times6$，□ 的值是多少？",
+          "options": [
+            "$1200$",
+            "$24$",
+            "$280$",
+            "$1800$"
+          ],
+          "answer": 0,
+          "explanation": "四項是「$70$、$4$ 各乘 $300$、$6$」：$70\\times300$、$70\\times6$、$4\\times300$、$4\\times6$，缺的是 $4\\times300=1200$。"
+        },
+        {
+          "stem": "$(40+5)(100+9)=40\\times100+40\\times9+\\square+5\\times9$，□ 的值是多少？",
+          "options": [
+            "$500$",
+            "$45$",
+            "$200$",
+            "$900$"
+          ],
+          "answer": 0,
+          "explanation": "四項是「$40$、$5$ 各乘 $100$、$9$」：$40\\times100$、$40\\times9$、$5\\times100$、$5\\times9$，缺的是 $5\\times100=500$。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "帶分數的分配律",
+      "variants": [
+        {
+          "stem": "利用分配律，$\\left(10+\\dfrac{1}{2}\\right)\\left(20+\\dfrac{1}{4}\\right)$ 的值是多少？",
+          "options": [
+            "$212\\dfrac{5}{8}$",
+            "$200\\dfrac{1}{8}$",
+            "$212\\dfrac{1}{2}$",
+            "$213$"
+          ],
+          "answer": 0,
+          "explanation": "$=200+2\\dfrac{1}{2}+10+\\dfrac{1}{8}=212\\dfrac{5}{8}$。"
+        },
+        {
+          "stem": "利用分配律，$\\left(20+\\dfrac{1}{3}\\right)\\left(30+\\dfrac{1}{2}\\right)$ 的值是多少？",
+          "options": [
+            "$620\\dfrac{1}{6}$",
+            "$600\\dfrac{1}{6}$",
+            "$620$",
+            "$620\\dfrac{1}{3}$"
+          ],
+          "answer": 0,
+          "explanation": "$=600+10+10+\\dfrac{1}{6}=620\\dfrac{1}{6}$。"
+        },
+        {
+          "stem": "利用分配律，$\\left(40+\\dfrac{1}{5}\\right)\\left(10+\\dfrac{1}{2}\\right)$ 的值是多少？",
+          "options": [
+            "$422\\dfrac{1}{10}$",
+            "$400\\dfrac{1}{10}$",
+            "$422$",
+            "$422\\dfrac{1}{5}$"
+          ],
+          "answer": 0,
+          "explanation": "$=400+20+2+\\dfrac{1}{10}=422\\dfrac{1}{10}$。"
+        }
+      ]
+    }
+  ]
+}

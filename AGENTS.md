@@ -43,10 +43,10 @@
 ## 完成後的審核（老師 2026-11-24 規定，每次都要做）
 
 1. 改完並自測過後，寫一份審核交接檔 `docs/REVIEW-<日期>-<主題>.md`（需求、改了哪些檔、設計重點、已驗證／沒驗證、要特別審的地方），範例見 `docs/REVIEW-2026-10-30-homework.md`。
-2. 請 Codex CLI 審核：模型 **gpt-6.2-astra**、思考強度 **high**，唯讀。結果寫到 `docs/CODEX-REVIEW-<日期>-<主題>.md`。
+2. 請 Codex CLI 審核：模型 **gpt-6.2-sol**（sol 6.2）、思考強度 **high**，唯讀（老師 2026-11-26 規定改用 sol，不再用 gpt-6.2-astra；程式、教材審核與影片、動畫簡報審片都適用）。結果寫到 `docs/CODEX-REVIEW-<日期>-<主題>.md`。
 
    ```sh
-   codex exec -m gpt-6.2-astra -c model_reasoning_effort=high -s read-only - < docs/<審核任務>.txt
+   codex exec -m gpt-6.2-sol -c model_reasoning_effort=high -s read-only - < docs/<審核任務>.txt
    ```
 
 3. 依審核意見修改，重跑測試，再請 Codex 複審（`docs/CODEX-REREVIEW-…`），直到沒有阻擋級問題。採用或不採用的理由都寫進審核檔。

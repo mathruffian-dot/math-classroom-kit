@@ -1,0 +1,1857 @@
+{
+  "schemaVersion": 1,
+  "id": "g8-1-3c",
+  "title": "1-3 多項式的乘除（3）周長與面積、乘除互逆",
+  "description": "用多項式表示缺一角的長方形的周長與面積；由乘除互逆求出乘式中未知的單項式，認識被除式、除式、商式、餘式。例題與隨堂皆附課本截圖。",
+  "subject": "數學・八年級 1-3",
+  "duration": 45,
+  "objectives": [
+    "能用多項式表示圖形的周長與面積，並化簡",
+    "能由乘除互逆求 a xᵐ × (　) ＝ b xⁿ 中的單項式",
+    "能說出直式除法中被除式、除式、商式、餘式與整除的意義"
+  ],
+  "slides": [
+    {
+      "id": "c-recall",
+      "phase": "提取練習",
+      "eyebrow": "02 / 先想起 1-3(1)(2)",
+      "title": "長方形的周長與面積",
+      "body": "今天要用多項式表示圖形的周長與面積。先複習長方形的周長、面積與上一堂的乘法。",
+      "source": "自編提取練習（複習 1-3(1)(2) 多項式的乘法）",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 3.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 6,
+            "y": 3,
+            "text": "周長 $=2\\times$ 長 $+2\\times$ 寬",
+            "size": 26,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "text": "面積 $=$ 長 $\\times$ 寬",
+            "size": 24,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "text": "長 $x+2$、寬 $x$：面積 $=x^2+2x$",
+            "size": 24,
+            "color": "#5a3fd6",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          }
+        ],
+        "steps": [
+          "周長：四邊加起來",
+          "面積：長乘寬",
+          "長、寬是多項式時，用分配律乘開"
+        ]
+      },
+      "activity": {
+        "id": "c-recall-q",
+        "type": "numeric",
+        "prompt": "暖身：直接寫出 □ 的數",
+        "items": [
+          {
+            "prompt": "$2(3x+1)+2(x+4)=\\square x+10$",
+            "answer": "8"
+          },
+          {
+            "prompt": "$(x+3)(x-1)=x^2+\\square x-3$",
+            "answer": "2"
+          },
+          {
+            "prompt": "$(2x+1)(x+2)=2x^2+\\square x+2$",
+            "answer": "5"
+          }
+        ],
+        "explanation": "(1) $6x+2+2x+8=8x+10$。(2) $x^2-x+3x-3=x^2+2x-3$。(3) $2x^2+4x+x+2=2x^2+5x+2$。"
+      },
+      "notes": "提取練習約 3 分鐘。"
+    },
+    {
+      "id": "c-ex5",
+      "phase": "工作範例",
+      "eyebrow": "03 / 例 5 以多項式表示周長與面積",
+      "title": "周長：推成大長方形；面積：大減小",
+      "body": "先自己算例 5，再按「下一步」：缺口的兩段推出去，周長和大長方形一樣；面積用大長方形減去缺口。",
+      "source": "課本原題：1-3 p.38（改為數值填空）",
+      "figures": [
+        {
+          "src": "g8-1-3/ex5.png",
+          "alt": "課本 p.38 例 5 題目與附圖"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": -3.2,
+          "xMax": 22.4,
+          "yMin": -1.3,
+          "yMax": 7.2,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                8,
+                0
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                0,
+                6
+              ]
+            ],
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "width": 2,
+            "step": 0,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4,
+            "y": -0.6,
+            "text": "$2x+2$",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": -1.1,
+            "y": 3,
+            "text": "$x+3$",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 4,
+            "text": "$x+1$",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1.45,
+            "text": "$2x-2$",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                8,
+                0
+              ],
+              [
+                8,
+                6
+              ],
+              [
+                0,
+                6
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 2.4,
+            "dash": true,
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "rect",
+            "x": 4,
+            "y": 2,
+            "w": 4,
+            "h": 4,
+            "fill": "rgba(229,72,77,.18)",
+            "color": "#e5484d",
+            "dash": true,
+            "step": 2,
+            "focus": [
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 15.4,
+            "y": 5.7,
+            "text": "周長 $=2(2x+2)+2(x+3)$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 15.4,
+            "y": 4.633333333333334,
+            "text": "$=6x+10$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 15.4,
+            "y": 3.566666666666667,
+            "text": "面積 $=(2x+2)(x+3)$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 15.4,
+            "y": 2.5,
+            "text": "$-(2x-2)(x+1)$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 15.4,
+            "y": 1.4333333333333336,
+            "text": "$=(2x^2+8x+6)-(2x^2-2)$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 15.4,
+            "y": 0.36666666666666714,
+            "text": "$=8x+8$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          }
+        ],
+        "steps": [
+          "題目：紫色區域（x＝3 時的比例）",
+          "周長：缺口的兩段推出去，等於大長方形的周長",
+          "面積：大長方形減去缺口的長方形"
+        ]
+      },
+      "activity": {
+        "id": "c-ex5-q",
+        "type": "numeric",
+        "prompt": "先自己算例 5，再填 □",
+        "items": [
+          {
+            "prompt": "周長 $=\\square x+10$",
+            "answer": "6"
+          },
+          {
+            "prompt": "面積 $=\\square x+8$",
+            "answer": "8"
+          }
+        ],
+        "explanation": "周長 $=2(2x+2)+2(x+3)=4x+4+2x+6=6x+10$。面積 $=(2x+2)(x+3)-(2x-2)(x+1)=(2x^2+8x+6)-(2x^2-2)=8x+8$。"
+      },
+      "notes": "工作範例。周長的另一種算法：把六段逐段相加（課本 ❶＝❷＋❸、❹＝❺＋❻）。面積也可以切成兩塊相加。"
+    },
+    {
+      "id": "c-ex5-practice",
+      "phase": "隨堂練習",
+      "eyebrow": "04 / p.38 隨堂",
+      "title": "換你算：藍色區域",
+      "body": "兩格都來自課本隨堂。先在課本上把長、寬用多項式寫出來。左圖用另一個圖形示範。",
+      "source": "課本原題：1-3 p.38 隨堂練習（改為數值填空）；左圖示範為自編",
+      "figures": [
+        {
+          "src": "g8-1-3/ex5-practice.png",
+          "alt": "課本 p.38 隨堂練習與附圖"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": -3.2,
+          "xMax": 24.4,
+          "yMin": -1.3,
+          "yMax": 11.2,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                10,
+                5
+              ],
+              [
+                8,
+                5
+              ],
+              [
+                8,
+                10
+              ],
+              [
+                0,
+                10
+              ]
+            ],
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "width": 2,
+            "step": 0,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 5,
+            "y": -0.6,
+            "text": "$3x+1$",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": -1.1,
+            "y": 5,
+            "text": "$2x+4$",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9,
+            "y": 7.5,
+            "text": "$x+2$",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9,
+            "y": 4.45,
+            "text": "$x-1$",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                0,
+                10
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 2.4,
+            "dash": true,
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "rect",
+            "x": 8,
+            "y": 5,
+            "w": 2,
+            "h": 5,
+            "fill": "rgba(229,72,77,.18)",
+            "color": "#e5484d",
+            "dash": true,
+            "step": 2,
+            "focus": [
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 17.4,
+            "y": 9.7,
+            "text": "周長 $=2(3x+1)+2(2x+4)$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 17.4,
+            "y": 7.619999999999999,
+            "text": "$=10x+10$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 17.4,
+            "y": 5.539999999999999,
+            "text": "面積 $=(3x+1)(2x+4)$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 17.4,
+            "y": 3.459999999999999,
+            "text": "$-(x-1)(x+2)$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 17.4,
+            "y": 1.379999999999999,
+            "text": "$=5x^2+13x+6$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          }
+        ],
+        "steps": [
+          "示範（另一個圖形）",
+          "周長：推成大長方形",
+          "面積：大減小"
+        ]
+      },
+      "activity": {
+        "id": "c-ex5-practice-q",
+        "type": "numeric",
+        "prompt": "先在課本上寫完整過程，再填出問的數（分數請用 a/b 輸入）",
+        "items": [
+          {
+            "prompt": "周長 $=\\square x-14$",
+            "answer": "20"
+          },
+          {
+            "prompt": "面積 $=15x^2+\\square x+6$",
+            "answer": "-17"
+          }
+        ],
+        "explanation": "大長方形：長 $3+(5x-9)=5x-6$，寬 $2x+(3x-1)=5x-1$。周長 $=2(5x-6)+2(5x-1)=20x-14$。面積 $=3\\cdot2x+(5x-6)(3x-1)=15x^2-17x+6$（也可以用 $(5x-6)(5x-1)-(5x-9)\\cdot2x$）。"
+      },
+      "notes": "鷹架安排：翻到這一頁前，先請學生在課本上獨立寫完整過程；寫完再開放 IRS，填的數只用來核對。答對不等於過程完整，請巡視或抽查紙筆。 教用版：周長 20x−14，面積 15x²−17x＋6。教學眉批：面積也可以用 [3＋(5x−9)]·[2x＋(3x−1)]−(5x−9)·2x 計算。"
+    },
+    {
+      "id": "c-predict",
+      "phase": "預測",
+      "eyebrow": "05 / 先猜再動手",
+      "title": "乘法倒過來：除法",
+      "body": "2x × (　) ＝ 6x²，括號裡是什麼？也就是 6x² ÷ (2x)。先猜，等一下用面積拉拉看。",
+      "source": "自編預測題，對應課本 1-3 p.39 乘除互逆",
+      "visual": "cards",
+      "activity": {
+        "id": "c-predict-q",
+        "type": "single",
+        "prompt": "$6x^2\\div(2x)$ 等於多少？",
+        "options": [
+          "$3x$",
+          "$3x^2$",
+          "$4x$",
+          "$3$"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "$2x\\times3x=6x^2$，所以 $6x^2\\div(2x)=3x$：係數 $6\\div2=3$，文字 $x^2\\div x=x$。選 $4x$ 的同學把除法當成減法。"
+      },
+      "notes": "看票數後口頭報各選項人數，暫不按「公布結果」（按了會連正解與解析一起送出）；選 3x² 的同學只除了係數；選 3 的同學把 x 全約掉了。下一頁拉長方形看看。"
+    },
+    {
+      "id": "c-area",
+      "phase": "具體操作",
+      "eyebrow": "06 / 拉拉看",
+      "title": "已知一邊和面積，另一邊多長？",
+      "body": "長方形一邊是 3x，面積要是 12x²。拖拉另一邊的長度，面積剛好是 12x² 時送出。",
+      "source": "自編操作，對應課本 1-3 p.39 乘除互逆",
+      "interactive": {
+        "view": {
+          "xMin": -1.6,
+          "xMax": 7.799999999999999,
+          "yMin": -1.3,
+          "yMax": 5.3999999999999995,
+          "aspect": "equal"
+        },
+        "params": [
+          {
+            "id": "k",
+            "label": "另一邊是幾個 $x$",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "value": 1
+          }
+        ],
+        "shapes": [
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": 1.2,
+            "h": 1.2,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "k>0"
+          },
+          {
+            "type": "text",
+            "x": 0.6,
+            "y": 0.6,
+            "text": "$x^2$",
+            "size": 12,
+            "color": "#1d4fa3",
+            "show": "k>0"
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 1.2,
+            "w": 1.2,
+            "h": 1.2,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "k>0"
+          },
+          {
+            "type": "text",
+            "x": 0.6,
+            "y": 1.7999999999999998,
+            "text": "$x^2$",
+            "size": 12,
+            "color": "#1d4fa3",
+            "show": "k>0"
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 2.4,
+            "w": 1.2,
+            "h": 1.2,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "k>0"
+          },
+          {
+            "type": "text",
+            "x": 0.6,
+            "y": 3,
+            "text": "$x^2$",
+            "size": 12,
+            "color": "#1d4fa3",
+            "show": "k>0"
+          },
+          {
+            "type": "rect",
+            "x": 1.2,
+            "y": 0,
+            "w": 1.2,
+            "h": 1.2,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "k>1"
+          },
+          {
+            "type": "text",
+            "x": 1.7999999999999998,
+            "y": 0.6,
+            "text": "$x^2$",
+            "size": 12,
+            "color": "#1d4fa3",
+            "show": "k>1"
+          },
+          {
+            "type": "rect",
+            "x": 1.2,
+            "y": 1.2,
+            "w": 1.2,
+            "h": 1.2,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "k>1"
+          },
+          {
+            "type": "text",
+            "x": 1.7999999999999998,
+            "y": 1.7999999999999998,
+            "text": "$x^2$",
+            "size": 12,
+            "color": "#1d4fa3",
+            "show": "k>1"
+          },
+          {
+            "type": "rect",
+            "x": 1.2,
+            "y": 2.4,
+            "w": 1.2,
+            "h": 1.2,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "k>1"
+          },
+          {
+            "type": "text",
+            "x": 1.7999999999999998,
+            "y": 3,
+            "text": "$x^2$",
+            "size": 12,
+            "color": "#1d4fa3",
+            "show": "k>1"
+          },
+          {
+            "type": "rect",
+            "x": 2.4,
+            "y": 0,
+            "w": 1.2,
+            "h": 1.2,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "k>2"
+          },
+          {
+            "type": "text",
+            "x": 3,
+            "y": 0.6,
+            "text": "$x^2$",
+            "size": 12,
+            "color": "#1d4fa3",
+            "show": "k>2"
+          },
+          {
+            "type": "rect",
+            "x": 2.4,
+            "y": 1.2,
+            "w": 1.2,
+            "h": 1.2,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "k>2"
+          },
+          {
+            "type": "text",
+            "x": 3,
+            "y": 1.7999999999999998,
+            "text": "$x^2$",
+            "size": 12,
+            "color": "#1d4fa3",
+            "show": "k>2"
+          },
+          {
+            "type": "rect",
+            "x": 2.4,
+            "y": 2.4,
+            "w": 1.2,
+            "h": 1.2,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "k>2"
+          },
+          {
+            "type": "text",
+            "x": 3,
+            "y": 3,
+            "text": "$x^2$",
+            "size": 12,
+            "color": "#1d4fa3",
+            "show": "k>2"
+          },
+          {
+            "type": "rect",
+            "x": 3.5999999999999996,
+            "y": 0,
+            "w": 1.2,
+            "h": 1.2,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "k>3"
+          },
+          {
+            "type": "text",
+            "x": 4.2,
+            "y": 0.6,
+            "text": "$x^2$",
+            "size": 12,
+            "color": "#1d4fa3",
+            "show": "k>3"
+          },
+          {
+            "type": "rect",
+            "x": 3.5999999999999996,
+            "y": 1.2,
+            "w": 1.2,
+            "h": 1.2,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "k>3"
+          },
+          {
+            "type": "text",
+            "x": 4.2,
+            "y": 1.7999999999999998,
+            "text": "$x^2$",
+            "size": 12,
+            "color": "#1d4fa3",
+            "show": "k>3"
+          },
+          {
+            "type": "rect",
+            "x": 3.5999999999999996,
+            "y": 2.4,
+            "w": 1.2,
+            "h": 1.2,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "k>3"
+          },
+          {
+            "type": "text",
+            "x": 4.2,
+            "y": 3,
+            "text": "$x^2$",
+            "size": 12,
+            "color": "#1d4fa3",
+            "show": "k>3"
+          },
+          {
+            "type": "rect",
+            "x": 4.8,
+            "y": 0,
+            "w": 1.2,
+            "h": 1.2,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "k>4"
+          },
+          {
+            "type": "text",
+            "x": 5.3999999999999995,
+            "y": 0.6,
+            "text": "$x^2$",
+            "size": 12,
+            "color": "#1d4fa3",
+            "show": "k>4"
+          },
+          {
+            "type": "rect",
+            "x": 4.8,
+            "y": 1.2,
+            "w": 1.2,
+            "h": 1.2,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "k>4"
+          },
+          {
+            "type": "text",
+            "x": 5.3999999999999995,
+            "y": 1.7999999999999998,
+            "text": "$x^2$",
+            "size": 12,
+            "color": "#1d4fa3",
+            "show": "k>4"
+          },
+          {
+            "type": "rect",
+            "x": 4.8,
+            "y": 2.4,
+            "w": 1.2,
+            "h": 1.2,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "k>4"
+          },
+          {
+            "type": "text",
+            "x": 5.3999999999999995,
+            "y": 3,
+            "text": "$x^2$",
+            "size": 12,
+            "color": "#1d4fa3",
+            "show": "k>4"
+          },
+          {
+            "type": "rect",
+            "x": 6,
+            "y": 0,
+            "w": 1.2,
+            "h": 1.2,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "k>5"
+          },
+          {
+            "type": "text",
+            "x": 6.6,
+            "y": 0.6,
+            "text": "$x^2$",
+            "size": 12,
+            "color": "#1d4fa3",
+            "show": "k>5"
+          },
+          {
+            "type": "rect",
+            "x": 6,
+            "y": 1.2,
+            "w": 1.2,
+            "h": 1.2,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "k>5"
+          },
+          {
+            "type": "text",
+            "x": 6.6,
+            "y": 1.7999999999999998,
+            "text": "$x^2$",
+            "size": 12,
+            "color": "#1d4fa3",
+            "show": "k>5"
+          },
+          {
+            "type": "rect",
+            "x": 6,
+            "y": 2.4,
+            "w": 1.2,
+            "h": 1.2,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "k>5"
+          },
+          {
+            "type": "text",
+            "x": 6.6,
+            "y": 3,
+            "text": "$x^2$",
+            "size": 12,
+            "color": "#1d4fa3",
+            "show": "k>5"
+          },
+          {
+            "type": "brace",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                3.5999999999999996
+              ]
+            ],
+            "text": "$3x$"
+          },
+          {
+            "type": "brace",
+            "points": [
+              [
+                0,
+                3.5999999999999996
+              ],
+              [
+                "k*1.2",
+                3.5999999999999996
+              ]
+            ],
+            "text": "${k}x$",
+            "show": "k>1"
+          },
+          {
+            "type": "brace",
+            "points": [
+              [
+                0,
+                3.5999999999999996
+              ],
+              [
+                "k*1.2",
+                3.5999999999999996
+              ]
+            ],
+            "text": "$x$",
+            "show": "k==1"
+          },
+          {
+            "type": "text",
+            "x": 3.5999999999999996,
+            "y": -0.75,
+            "text": "面積：${3*k}$ 個 $x^2$",
+            "size": 17,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 3.5999999999999996,
+            "y": 4.85,
+            "text": "目標面積 $12x^2$",
+            "size": 16,
+            "color": "#5a3fd6"
+          }
+        ],
+        "readouts": [
+          {
+            "label": "面積（幾個 $x^2$）",
+            "expr": "3*k"
+          }
+        ],
+        "caption": "已知一邊和面積，另一邊就是「面積 ÷ 一邊」"
+      },
+      "activity": {
+        "id": "c-area-q",
+        "type": "manipulate",
+        "prompt": "拖拉另一邊，讓面積剛好是 12x²，再按「送出我的操作」。",
+        "check": "k==4",
+        "record": [
+          "k"
+        ],
+        "explanation": "$3x\\times4x=12x^2$，所以另一邊是 $12x^2\\div(3x)=4x$。乘除互逆：已知乘積和一個乘數，另一個乘數用除法求。"
+      },
+      "notes": "具體操作（CRA）。追問：3x × 4x ＝ 12x²，那 12x² ÷ (3x) ＝ ？"
+    },
+    {
+      "id": "c-ex6",
+      "phase": "工作範例",
+      "eyebrow": "07 / 例 6 乘除互逆",
+      "title": "(　) ＝ 乘積 ÷ 已知的式子",
+      "body": "先自己算例 6，再按「下一步」對照：寫成分數，係數相除、相同的文字約掉。",
+      "source": "課本原題：1-3 p.39 例 6（改為數值填空）",
+      "figures": [
+        {
+          "src": "g8-1-3/ex6.png",
+          "alt": "課本 p.39 例 6 題目"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 4.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 3,
+            "y": 4,
+            "text": "(1) $5x\\times(\\quad)=35x^2$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              7
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3,
+            "y": 3,
+            "text": "$(\\quad)=35x^2\\div(5x)$",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              7
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3,
+            "y": 2,
+            "text": "$=\\dfrac{35\\cdot x\\cdot x}{5\\cdot x}$",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              7
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3,
+            "y": 1,
+            "text": "$=7x$",
+            "size": 17,
+            "color": "#5a3fd6",
+            "step": 3,
+            "focus": [
+              3,
+              7
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                6,
+                0.4
+              ],
+              [
+                6,
+                4.5
+              ]
+            ],
+            "color": "#c9d0ea",
+            "width": 1.2,
+            "dash": true,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9,
+            "y": 4,
+            "text": "(2) $5x\\times(\\quad)=7x^2$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 4,
+            "focus": [
+              4,
+              7
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9,
+            "y": 3,
+            "text": "$(\\quad)=7x^2\\div(5x)$",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 5,
+            "focus": [
+              5,
+              7
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9,
+            "y": 2,
+            "text": "$=\\dfrac{7\\cdot x\\cdot x}{5\\cdot x}$",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 6,
+            "focus": [
+              6,
+              7
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9,
+            "y": 1,
+            "text": "$=\\dfrac{7}{5}x$",
+            "size": 17,
+            "color": "#5a3fd6",
+            "step": 7,
+            "focus": [
+              7
+            ]
+          }
+        ],
+        "steps": [
+          "(1) 題目",
+          "乘除互逆：寫成除法",
+          "寫成分數，拆開係數與文字",
+          "約分",
+          "(2) 題目",
+          "乘除互逆：寫成除法",
+          "寫成分數",
+          "約分：係數除不盡就寫成分數"
+        ]
+      },
+      "activity": {
+        "id": "c-ex6-q",
+        "type": "numeric",
+        "prompt": "先自己算例 6，再填（分數寫成 a/b）",
+        "items": [
+          {
+            "prompt": "(1) $5x\\times(\\quad)=35x^2$，$(\\quad)=\\square x$",
+            "answer": "7"
+          },
+          {
+            "prompt": "(2) $5x\\times(\\quad)=7x^2$，$(\\quad)=\\square x$",
+            "answer": "7/5"
+          }
+        ],
+        "explanation": "(1) $35x^2\\div(5x)=7x$。(2) $7x^2\\div(5x)=\\dfrac{7}{5}x$。$35x^2\\div(5x)$ 與 $35x^2\\div5x$ 是相同的意思。"
+      },
+      "notes": "工作範例。教學眉批：多項式的除法 7x²÷(5x)＝(7/5)x 是整除；數的除法 7÷5 才有餘數。答 5/7 的同學除顛倒了。"
+    },
+    {
+      "id": "c-ex6-faded",
+      "phase": "半完成範例",
+      "eyebrow": "08 / 只剩最後一步",
+      "title": "寫成分數了，換你約分",
+      "body": "4x × (　) ＝ 18x² 已經寫成分數，最後一步約分：括號裡是 □x，□ 是多少？",
+      "source": "自編半完成範例，對應課本 1-3 p.39 例 6",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 4.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 6,
+            "y": 4,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "$4x\\times(\\quad)=18x^2$",
+            "size": 23,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 3,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "$(\\quad)=18x^2\\div(4x)$",
+            "size": 22,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "$=\\dfrac{18\\cdot x\\cdot x}{4\\cdot x}$",
+            "size": 22,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "$=\\ ?\\ x$",
+            "size": 22,
+            "color": "#5a3fd6"
+          }
+        ],
+        "steps": [
+          "已寫成分數，換你約分"
+        ]
+      },
+      "activity": {
+        "id": "c-ex6-faded-q",
+        "type": "numeric",
+        "prompt": "$4x\\times(\\quad)=18x^2$，$(\\quad)=\\square x$，□ 是多少？（分數寫成 a/b）",
+        "answer": "9/2",
+        "explanation": "$\\dfrac{18}{4}=\\dfrac{9}{2}$，所以 $(\\quad)=\\dfrac{9}{2}x$。"
+      },
+      "notes": "半完成範例。答 18/4 的同學沒約分（數值一樣會判對，提醒寫最簡分數）；答 2/9 的同學除顛倒了。"
+    },
+    {
+      "id": "c-ex6-practice",
+      "phase": "隨堂練習",
+      "eyebrow": "09 / p.39 隨堂",
+      "title": "換你填：乘除互逆",
+      "body": "前兩格是課本隨堂，第 3 格換數字。先在課本上寫過程。左圖用另一題示範。",
+      "source": "課本原題：1-3 p.39 隨堂練習（改為數值填空）；第 3 格與左圖示範為自編",
+      "figures": [
+        {
+          "src": "g8-1-3/ex6-practice.png",
+          "alt": "課本 p.39 隨堂練習"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 3.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 6,
+            "y": 3,
+            "text": "示範：$3x^2\\times(\\quad)=12x^3$",
+            "size": 24,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "text": "$(\\quad)=12x^3\\div(3x^2)$",
+            "size": 22,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "text": "$=\\dfrac{12\\cdot x\\cdot x\\cdot x}{3\\cdot x\\cdot x}=4x$",
+            "size": 22,
+            "color": "#5a3fd6",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          }
+        ],
+        "steps": [
+          "示範（另一題）",
+          "寫成除法",
+          "寫成分數、約分"
+        ]
+      },
+      "activity": {
+        "id": "c-ex6-practice-q",
+        "type": "numeric",
+        "prompt": "先在課本上寫完整過程，再填出問的數（分數請用 a/b 輸入）",
+        "items": [
+          {
+            "prompt": "(1) $5x^2\\times(\\quad)=-15x^3$，$(\\quad)=\\square x$",
+            "answer": "-3"
+          },
+          {
+            "prompt": "(2) $5x\\times(\\quad)=\\dfrac{5}{2}x^2$，$(\\quad)=\\square x$",
+            "answer": "1/2"
+          },
+          {
+            "prompt": "$-6x\\times(\\quad)=24x^2$，$(\\quad)=\\square x$",
+            "answer": "-4"
+          }
+        ],
+        "explanation": "(1) $-15x^3\\div(5x^2)=-3x$。(2) $\\dfrac{5}{2}x^2\\div(5x)=\\dfrac{1}{2}x$。(3) $24x^2\\div(-6x)=-4x$。"
+      },
+      "notes": "鷹架安排：翻到這一頁前，先請學生在課本上獨立寫完整過程；寫完再開放 IRS，填的數只用來核對。答對不等於過程完整，請巡視或抽查紙筆。 教用版：(1) −3x；(2) (1/2)x。第 3 格為自編換數字。"
+    },
+    {
+      "id": "c-terms",
+      "phase": "圖式連結",
+      "eyebrow": "10 / 直式除法的名稱",
+      "title": "被除式、除式、商式、餘式",
+      "body": "單項式的除法也可以寫成直式，和整數的直式除法一樣。按「下一步」看 48x² ÷ (6x) 的名稱。",
+      "source": "課本 1-3 p.39 直式除法與名稱；圖中的 48x²÷(6x) 與 IRS 為自編",
+      "interactive": {
+        "view": {
+          "xMin": 0.6,
+          "xMax": 11.6,
+          "yMin": 0.19999999999999996,
+          "yMax": 5,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 2.4000000000000004,
+            "y": 3,
+            "text": "$6x$",
+            "size": 18,
+            "color": "#2f80ed",
+            "step": 0,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.45,
+            "y": 3,
+            "text": "$\\Big)$",
+            "size": 20,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.6000000000000005,
+                3.55
+              ],
+              [
+                9.3,
+                3.55
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "step": 0,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 3,
+            "text": "$48x^{2}$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 4.2,
+            "text": "$8x$",
+            "size": 18,
+            "color": "#5a3fd6",
+            "step": 1,
+            "focus": [
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 2,
+            "text": "$48x^{2}$",
+            "size": 18,
+            "color": "#12a39a",
+            "step": 1,
+            "focus": [
+              1
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.5000000000000004,
+                1.5
+              ],
+              [
+                9.3,
+                1.5
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.5,
+            "step": 1,
+            "focus": [
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 1,
+            "text": "$0$",
+            "size": 19,
+            "color": "#16824f",
+            "step": 1,
+            "focus": [
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 2.4,
+            "y": 2.1,
+            "text": "除式",
+            "size": 15,
+            "color": "#2f80ed",
+            "step": 0
+          },
+          {
+            "type": "text",
+            "x": 10.4,
+            "y": 3,
+            "text": "被除式",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0
+          },
+          {
+            "type": "text",
+            "x": 10.4,
+            "y": 4.2,
+            "text": "商式",
+            "size": 15,
+            "color": "#5a3fd6",
+            "step": 1,
+            "focus": [
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 10.4,
+            "y": 1,
+            "text": "餘式（0：整除）",
+            "size": 15,
+            "color": "#16824f",
+            "step": 1,
+            "focus": [
+              1
+            ]
+          }
+        ],
+        "steps": [
+          "列式：除式寫在左邊，被除式寫在裡面",
+          "6x 要乘以多少才會等於 48x²？商 8x，乘回去相減"
+        ]
+      },
+      "activity": {
+        "id": "c-terms-q",
+        "type": "numeric",
+        "prompt": "照直式算 $(36x^2)\\div(4x)$",
+        "items": [
+          {
+            "prompt": "商式 $=\\square x$",
+            "answer": "9"
+          },
+          {
+            "prompt": "餘式 $=\\square$",
+            "answer": "0"
+          }
+        ],
+        "explanation": "$4x\\cdot9x=36x^2$，相減得 $0$：商式 $9x$，餘式 $0$，整除。"
+      },
+      "notes": "圖式連結：和整數 48÷6 對照（課本 p.39 小提示：除數、被除數、商、餘數）。餘式為 0 時稱為整除。"
+    },
+    {
+      "id": "c-error",
+      "phase": "錯誤分析",
+      "eyebrow": "11 / 當小老師",
+      "title": "小美的括號對嗎？",
+      "body": "小美求 6x × (　) ＝ 3x² 的括號。在畫布圈出第一個錯的步驟、更正並驗算，也可以拍照。",
+      "source": "自編錯誤分析，對應課本 1-3 p.39 例 6",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 5.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 6,
+            "y": 5,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "小美：$6x\\times(\\quad)=3x^2$",
+            "size": 23,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 4,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "① $(\\quad)=3x^2\\div(6x)$",
+            "size": 22,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 3,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "② $=(6\\div3)\\cdot(x^2\\div x)$",
+            "size": 22,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "③ $=2x$",
+            "size": 22,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "正確：$(\\quad)=\\ ?$",
+            "size": 22,
+            "color": "#5a3fd6"
+          }
+        ],
+        "steps": [
+          "小美的過程：找出第一個錯的步驟"
+        ]
+      },
+      "activity": {
+        "id": "c-error-q",
+        "type": "canvas",
+        "prompt": "小美求 6x×(　)＝3x²：① (　)＝3x²÷(6x) ② ＝(6÷3)·(x²÷x) ③ ＝2x。① 圈出第一個錯的步驟並說明錯在哪裡 ② 寫出正確的答案 ③ 驗算你的答案",
+        "canvas": "grid",
+        "allowPhoto": true,
+        "aiAllowed": true,
+        "rubric": {
+          "criteria": [
+            {
+              "id": "find",
+              "label": "找出錯誤",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "只說有錯，或沒有指出錯誤的步驟"
+                },
+                {
+                  "score": 1,
+                  "description": "指出第一個錯誤的步驟"
+                },
+                {
+                  "score": 2,
+                  "description": "指出第一個錯誤的步驟，並說明錯誤的原因"
+                }
+              ]
+            },
+            {
+              "id": "fix",
+              "label": "更正",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有更正，或更正錯誤"
+                },
+                {
+                  "score": 1,
+                  "description": "更正了出錯的步驟，但沒有算完題目要求的答案"
+                },
+                {
+                  "score": 2,
+                  "description": "從出錯的步驟起重算，題目要求的每一個答案都正確"
+                }
+              ]
+            },
+            {
+              "id": "check",
+              "label": "驗算",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有驗算，或只寫要驗算卻沒有算"
+                },
+                {
+                  "score": 1,
+                  "description": "有一步可以核對的驗算，但只驗算了一部分"
+                },
+                {
+                  "score": 2,
+                  "description": "用代入數值、乘回去或其他方法完成驗算，計算正確"
+                }
+              ]
+            }
+          ],
+          "reference": "第①步正確（乘除互逆）。錯在第②步：是 3x² 除以 6x，係數要算 3÷6＝1/2，不是 6÷3。正確：(　)＝(1/2)x。驗算：6x×(1/2)x＝3x²。",
+          "graderNotes": "find 0 分（只說有錯，或沒有指出錯誤的步驟）：只寫「小美錯了」；find 0 分（只說有錯，或沒有指出錯誤的步驟）：只重述題幹「小美求 6x×(　)＝3x²」；find 0 分（只說有錯，或沒有指出錯誤的步驟）：只照抄小美的過程，沒有圈出哪一步；find 1 分（指出第一個錯誤的步驟）：圈出第②步「6÷3」；find 2 分（指出第一個錯誤的步驟，並說明錯誤的原因）：圈出第②步，並說明是 3x² 除以 6x，係數要算 3÷6，不是 6÷3；fix 0 分（沒有更正，或更正錯誤）：照抄小美的 2x；fix 1 分（更正了出錯的步驟，但沒有算完題目要求的答案）：只寫出係數是 3÷6，沒有寫出括號裡的式子；fix 2 分（從出錯的步驟起重算，題目要求的每一個答案都正確）：寫出 (　)＝(3÷6)·x＝(1/2)x；check 0 分（沒有驗算，或只寫要驗算卻沒有算）：只寫「乘回去」，沒有算；check 1 分（有一步可以核對的驗算，但只驗算了一部分）：只寫出 6x×(1/2)x，沒有算出乘積；check 2 分（用代入數值、乘回去或其他方法完成驗算，計算正確）：乘回去：6x×(1/2)x＝3x²，和題目相同。"
+        }
+      },
+      "notes": "收件後按「AI 批改」，覆核後發回。連結例 6(2)：係數除不盡就寫成分數。"
+    },
+    {
+      "id": "c-exit",
+      "phase": "出場券",
+      "eyebrow": "12 / 用自己的話說",
+      "title": "怎麼求括號裡的式子？",
+      "body": "用一兩句話說明，並舉一個例子檢查。",
+      "source": "自編出場券，對應課本 1-3 p.38–39",
+      "visual": "steps",
+      "bullets": [
+        "乘法和除法有什麼關係？",
+        "係數和文字各自怎麼算？",
+        "算完怎麼檢查？"
+      ],
+      "activity": {
+        "id": "c-exit-q",
+        "type": "short",
+        "prompt": "已知 axᵐ × (　) ＝ bxⁿ，要怎麼求括號裡的式子？算完要怎麼檢查？請說明，並用一個自己的例子示範。",
+        "aiAllowed": true,
+        "rubric": {
+          "criteria": [
+            {
+              "id": "explain",
+              "label": "說明",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有說明，或只重述題目、照抄頁面上的提示"
+                },
+                {
+                  "score": 1,
+                  "description": "有說明，但不完整或理由不清楚"
+                },
+                {
+                  "score": 2,
+                  "description": "依序完整說明，每一步都有理由"
+                }
+              ]
+            },
+            {
+              "id": "example",
+              "label": "舉例並驗證",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有例子，或只抄課本、前頁已公布的例子"
+                },
+                {
+                  "score": 1,
+                  "description": "舉出正確的例子，但沒有驗證"
+                },
+                {
+                  "score": 2,
+                  "description": "用自己選的數字舉例，並驗證結果正確"
+                }
+              ]
+            }
+          ],
+          "reference": "(　)＝bxⁿ÷(axᵐ)：係數相除、文字約分；算完用 axᵐ 乘回去，要等於 bxⁿ。自編例：2x×(　)＝18x³，(　)＝18x³÷(2x)＝9x²，乘回 2x×9x²＝18x³。",
+          "graderNotes": "explain 0 分（沒有說明，或只重述題目、照抄頁面上的提示）：只重述題目「求括號裡的式子，算完再檢查」；explain 0 分（沒有說明，或只重述題目、照抄頁面上的提示）：只照抄頁面提示「乘法和除法有什麼關係？」；explain 0 分（沒有說明，或只重述題目、照抄頁面上的提示）：只寫「用除的」，沒有說誰除以誰；explain 1 分（有說明，但不完整或理由不清楚）：寫「用乘積除以已知的單項式」，沒有說係數和文字怎麼除；explain 1 分（有說明，但不完整或理由不清楚）：寫出 4x×(　)＝20x³ 時 (　)＝20x³÷(4x)，但沒有算出來、也沒有說係數和文字怎麼除；explain 2 分（依序完整說明，每一步都有理由）：說明 (　)＝乘積÷已知的式子：以 4x×(　)＝20x³ 為例，係數 20÷4＝5、文字 x³÷x＝x²，(　)＝5x²，再乘回 4x×5x²＝20x³ 檢查；example 0 分（沒有例子，或只抄課本、前頁已公布的例子）：沒有舉例；example 0 分（沒有例子，或只抄課本、前頁已公布的例子）：只抄課本例 6 的 5x×(　)＝35x²；example 1 分（舉出正確的例子，但沒有驗證）：舉 2x×(　)＝18x³，(　)＝9x²，沒有乘回去檢查；example 2 分（用自己選的數字舉例，並驗證結果正確）：舉 2x×(　)＝18x³，(　)＝18x³÷(2x)＝9x²，乘回去 2x×9x²＝18x³。"
+        }
+      }
+    },
+    {
+      "id": "c-reflect",
+      "phase": "後設認知",
+      "eyebrow": "最後 / 給自己打分數",
+      "title": "今天的內容，我掌握了多少？",
+      "body": "誠實評估，下一節課會從大家最沒把握的地方開始複習。",
+      "source": "自編自評，對應課本 1-3 p.38–39",
+      "visual": "cards",
+      "notes": "3 分以下的學生，下節課開頭用提取練習再做一次。",
+      "activity": {
+        "id": "c-reflect-q",
+        "type": "scale",
+        "prompt": "我能用多項式表示周長與面積，也能用乘除互逆求括號裡的式子",
+        "min": 1,
+        "max": 5,
+        "minLabel": "還需要再看一次",
+        "maxLabel": "可以教別人"
+      }
+    }
+  ]
+}

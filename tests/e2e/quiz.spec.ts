@@ -241,7 +241,7 @@ test('quiz extras: confidence bets, level pairing, spaced review in the next les
   // 下一課：第一頁派間隔複習（上一課全班錯最多的 3 個題型）
   await tp.request.post(`/api/sessions/${a}/control`, { headers: { Origin: baseURL }, data: { action: 'end' } });
   await tp.goto('/');
-  await startLesson('最簡根式');
+  await startLesson('最簡根式與分母有理化');
   for (const s of [s31, s32]) {
     await s.reload();
     await expect(s.getByTestId('session-slide')).toBeVisible();

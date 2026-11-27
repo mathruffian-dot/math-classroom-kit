@@ -1,0 +1,505 @@
+{
+ "a-error-q": [
+  {
+   "crit": "find",
+   "score": 0,
+   "answer": "小宇算錯了",
+   "ok": null
+  },
+  {
+   "crit": "find",
+   "score": 0,
+   "answer": "答案應該是 72°",
+   "ok": true,
+   "why": "沒有指出哪一步"
+  },
+  {
+   "crit": "find",
+   "score": 1,
+   "answer": "第②行開始錯",
+   "ok": true
+  },
+  {
+   "crit": "find",
+   "score": 2,
+   "answer": "第②行錯，圓心角是同弧圓周角的 2 倍，他寫成一半",
+   "ok": true
+  },
+  {
+   "crit": "fix",
+   "score": 0,
+   "answer": "改成 ∠BOC＝½×72°＝36°",
+   "ok": false
+  },
+  {
+   "crit": "fix",
+   "score": 1,
+   "answer": "∠BOC＝72°",
+   "ok": true
+  },
+  {
+   "crit": "fix",
+   "score": 2,
+   "answer": "∠BOC 是圓心角、∠A 是圓周角，兩個都對弧 BC，所以 ∠BOC 是 ∠A 的兩倍，等於 72°",
+   "ok": true
+  }
+ ],
+ "a-exit-q": [
+  {
+   "crit": "def",
+   "score": 0,
+   "answer": "外心是三角形的一個點",
+   "ok": null
+  },
+  {
+   "crit": "def",
+   "score": 1,
+   "answer": "畫了 AB 和 BC 的中垂線，交點是 O",
+   "ok": true
+  },
+  {
+   "crit": "def",
+   "score": 2,
+   "answer": "畫了 AB 和 BC 的中垂線，交點 O 跑到三角形外面，因為是鈍角三角形",
+   "ok": true
+  },
+  {
+   "crit": "why",
+   "score": 0,
+   "answer": "要作三條",
+   "ok": false
+  },
+  {
+   "crit": "why",
+   "score": 1,
+   "answer": "作兩條就夠，交點就是外心",
+   "ok": true
+  },
+  {
+   "crit": "why",
+   "score": 2,
+   "answer": "兩條就夠：交點和 A、B 一樣遠，也和 B、C 一樣遠，所以和 A、C 也一樣遠，一定落在 AC 的中垂線上",
+   "ok": true
+  }
+ ],
+ "b-error-q": [
+  {
+   "crit": "miss",
+   "score": 0,
+   "answer": "小美的答案不完整",
+   "ok": null
+  },
+  {
+   "crit": "miss",
+   "score": 1,
+   "answer": "A 也可能在下面那段小弧上，她沒有算到",
+   "ok": true
+  },
+  {
+   "crit": "miss",
+   "score": 2,
+   "answer": "漏了 A 在劣弧上的情形，這時 ∠BAC 是鈍角，它對的是另外那段大的弧",
+   "ok": true
+  },
+  {
+   "crit": "fix",
+   "score": 0,
+   "answer": "另一個答案是 224°",
+   "ok": false
+  },
+  {
+   "crit": "fix",
+   "score": 1,
+   "answer": "還有 112°",
+   "ok": true
+  },
+  {
+   "crit": "fix",
+   "score": 2,
+   "answer": "畫出 A 在劣弧上的圖：∠BAC 對的優弧是 360°－136°＝224°，∠BAC＝224°÷2＝112°，所以答案是 68° 或 112°",
+   "ok": true
+  }
+ ],
+ "c-error-q": [
+  {
+   "crit": "yi",
+   "score": 0,
+   "answer": "小翊對，O 是圓心",
+   "ok": false
+  },
+  {
+   "crit": "yi",
+   "score": 0,
+   "answer": "小翊錯",
+   "ok": true,
+   "why": "只寫對錯"
+  },
+  {
+   "crit": "yi",
+   "score": 0,
+   "answer": "小翊錯，O 不在三角形裡",
+   "ok": false,
+   "why": "圖上 O 其實在 △MNP 裡面，理由錯"
+  },
+  {
+   "crit": "yi",
+   "score": 1,
+   "answer": "小翊錯，弦越長離圓心越近",
+   "ok": true
+  },
+  {
+   "crit": "yi",
+   "score": 2,
+   "answer": "小翊錯，三條弦長短不同，圓心到長弦比較近、到短弦比較遠，距離不會一樣",
+   "ok": true
+  },
+  {
+   "crit": "yan",
+   "score": 0,
+   "answer": "小妍錯，應該用外心",
+   "ok": false
+  },
+  {
+   "crit": "yan",
+   "score": 0,
+   "answer": "小妍對",
+   "ok": true,
+   "why": "只寫對錯"
+  },
+  {
+   "crit": "yan",
+   "score": 0,
+   "answer": "小妍對，I 在三角形中間",
+   "ok": false,
+   "why": "在三角形內部不能說明到三直線等距"
+  },
+  {
+   "crit": "yan",
+   "score": 1,
+   "answer": "小妍對，I 到 AB、CD 所在的直線一樣遠",
+   "ok": true
+  },
+  {
+   "crit": "yan",
+   "score": 2,
+   "answer": "小妍對，三條弦所在的直線就是 △MNP 的三邊，內心到三邊一樣遠",
+   "ok": true
+  }
+ ],
+ "c-exit-q": [
+  {
+   "crit": "def",
+   "score": 0,
+   "answer": "外心和內心都是三角形的中心",
+   "ok": false
+  },
+  {
+   "crit": "def",
+   "score": 1,
+   "answer": "外心是中垂線交點，到三個頂點一樣遠",
+   "ok": true
+  },
+  {
+   "crit": "def",
+   "score": 2,
+   "answer": "外心：中垂線交點，和三個頂點一樣遠；內心：角平分線交點，和三條邊一樣遠",
+   "ok": true
+  },
+  {
+   "crit": "pos",
+   "score": 0,
+   "answer": "內心可能在外面",
+   "ok": false
+  },
+  {
+   "crit": "pos",
+   "score": 1,
+   "answer": "外心可能在外面",
+   "ok": true,
+   "pick": true
+  },
+  {
+   "crit": "pos",
+   "score": 2,
+   "answer": "外心在鈍角三角形時跑到外面，直角時在斜邊中點；內心永遠在裡面",
+   "ok": true
+  }
+ ],
+ "d-error-q": [
+  {
+   "crit": "find",
+   "score": 0,
+   "answer": "r 不是 6",
+   "ok": true,
+   "why": "沒有指出哪一步"
+  },
+  {
+   "crit": "find",
+   "score": 1,
+   "answer": "第②行",
+   "ok": true
+  },
+  {
+   "crit": "find",
+   "score": 2,
+   "answer": "第②行錯，直角那個角落有兩段 r，兩股和減斜邊是 2r 不是 r",
+   "ok": true
+  },
+  {
+   "crit": "fix",
+   "score": 0,
+   "answer": "r＝(9＋12＋15)÷2＝18",
+   "ok": false
+  },
+  {
+   "crit": "fix",
+   "score": 1,
+   "answer": "r＝3",
+   "ok": true
+  },
+  {
+   "crit": "fix",
+   "score": 2,
+   "answer": "切線段等長，兩股和＝斜邊＋2r，21＝15＋2r，r＝3",
+   "ok": true
+  }
+ ],
+ "d-exit-q": [
+  {
+   "crit": "ratio",
+   "score": 0,
+   "answer": "因為面積就是那樣",
+   "ok": null
+  },
+  {
+   "crit": "ratio",
+   "score": 0,
+   "answer": "因為三塊的高一樣",
+   "ok": null,
+   "why": "只複述例 6 的提示，沒有說明高為什麼相同、面積比怎麼來"
+  },
+  {
+   "crit": "ratio",
+   "score": 1,
+   "answer": "三塊的高都是內心到邊的距離，所以一樣高",
+   "ok": true
+  },
+  {
+   "crit": "ratio",
+   "score": 2,
+   "answer": "三塊的底分別是三條邊，高都是內心到邊的距離 r，高相同，面積比就是底的比",
+   "ok": true
+  },
+  {
+   "crit": "r",
+   "score": 0,
+   "answer": "r＝面積÷周長",
+   "ok": false
+  },
+  {
+   "crit": "r",
+   "score": 0,
+   "answer": "把三個小三角形的面積相加",
+   "ok": null,
+   "why": "沒有連到半徑或周長"
+  },
+  {
+   "crit": "r",
+   "score": 0,
+   "answer": "面積＝½×r×(三邊的和)",
+   "ok": null,
+   "why": "照抄例 7 圖卡的公式"
+  },
+  {
+   "crit": "r",
+   "score": 1,
+   "answer": "連 IA、IB、IC 切成三塊，每塊的高都是 r",
+   "ok": true
+  },
+  {
+   "crit": "r",
+   "score": 2,
+   "answer": "三塊面積加起來：面積＝½×r×周長，把面積、周長代進去，r＝面積×2÷周長",
+   "ok": true
+  }
+ ],
+ "e-error-q": [
+  {
+   "crit": "find",
+   "score": 0,
+   "answer": "AG 算錯",
+   "ok": true,
+   "why": "沒有指出哪一步"
+  },
+  {
+   "crit": "find",
+   "score": 1,
+   "answer": "第②行開始錯",
+   "ok": true
+  },
+  {
+   "crit": "find",
+   "score": 2,
+   "answer": "第②行錯，重心把中線分成 2：1，不是剛好在正中間",
+   "ok": true
+  },
+  {
+   "crit": "fix",
+   "score": 0,
+   "answer": "AG＝⅓×18＝6",
+   "ok": false
+  },
+  {
+   "crit": "fix",
+   "score": 1,
+   "answer": "AG＝12",
+   "ok": true
+  },
+  {
+   "crit": "fix",
+   "score": 2,
+   "answer": "AG：GD＝2：1，AG 占中線的三分之二，18×⅔＝12",
+   "ok": true
+  }
+ ],
+ "e-exit-q": [
+  {
+   "crit": "def",
+   "score": 0,
+   "answer": "三個心都在三角形中間",
+   "ok": false
+  },
+  {
+   "crit": "def",
+   "score": 1,
+   "answer": "重心是頂點和對邊中點連線交出來的點",
+   "ok": true
+  },
+  {
+   "crit": "def",
+   "score": 2,
+   "answer": "外心：三條中垂線；內心：三條角平分線；重心：三條中線（頂點連對邊中點）",
+   "ok": true
+  },
+  {
+   "crit": "prop",
+   "score": 0,
+   "answer": "重心到三頂點一樣遠",
+   "ok": false
+  },
+  {
+   "crit": "prop",
+   "score": 1,
+   "answer": "外心到三頂點一樣遠，內心到三邊一樣遠",
+   "ok": true
+  },
+  {
+   "crit": "prop",
+   "score": 2,
+   "answer": "外心到三頂點一樣遠、可能在外面；內心到三邊一樣遠、在裡面；重心把中線切成 2：1、在裡面",
+   "ok": true
+  }
+ ],
+ "b-exit-q": [
+  {
+   "crit": "right",
+   "score": 0,
+   "answer": "半徑等於最長邊",
+   "ok": false
+  },
+  {
+   "crit": "right",
+   "score": 0,
+   "answer": "斜邊除以 2",
+   "ok": null,
+   "why": "照抄例 3 的標題，沒有說明哪一邊是直徑"
+  },
+  {
+   "crit": "right",
+   "score": 1,
+   "answer": "直角對的那一條邊是外接圓的直徑",
+   "ok": true
+  },
+  {
+   "crit": "right",
+   "score": 2,
+   "answer": "斜邊除以 2，因為直角是圓周角，它對的弦是直徑，外心就在斜邊中點",
+   "ok": true
+  },
+  {
+   "crit": "two",
+   "score": 0,
+   "answer": "只有一個答案",
+   "ok": false
+  },
+  {
+   "crit": "two",
+   "score": 0,
+   "answer": "會有兩個",
+   "ok": null,
+   "why": "只重述題目"
+  },
+  {
+   "crit": "two",
+   "score": 1,
+   "answer": "A 可能在優弧上，也可能在劣弧上",
+   "ok": true
+  },
+  {
+   "crit": "two",
+   "score": 2,
+   "answer": "A 可以在 BC 的大弧上或小弧上，大弧上 ∠A 是 ∠BOC 的一半，小弧上 ∠A 對的是另一段弧，所以有兩個",
+   "ok": true
+  }
+ ],
+ "f-error-q": [
+  {
+   "crit": "find",
+   "score": 0,
+   "answer": "小晴錯了",
+   "ok": null
+  },
+  {
+   "crit": "find",
+   "score": 1,
+   "answer": "第②行",
+   "ok": true
+  },
+  {
+   "crit": "find",
+   "score": 2,
+   "answer": "第②行錯，△AGE 只是三條中線切出的六塊中的一塊，不是三分之一",
+   "ok": true
+  },
+  {
+   "crit": "fix",
+   "score": 0,
+   "answer": "△ABC＝2×5＝10",
+   "ok": false
+  },
+  {
+   "crit": "fix",
+   "score": 1,
+   "answer": "面積應該是 30",
+   "ok": true
+  },
+  {
+   "crit": "fix",
+   "score": 2,
+   "answer": "六塊面積一樣，△AGE 是其中一塊，△ABC＝6×5＝30",
+   "ok": true
+  }
+ ],
+ "_restate": {
+  "c-error-q": [
+   "三條弦長短不一樣",
+   "三弦不等長",
+   "三條弦不一樣長",
+   "不一樣長",
+   "在三角形中間",
+   "在三角形裡面",
+   "在三角形內部",
+   "在三角形裡"
+  ]
+ }
+}

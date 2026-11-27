@@ -1,0 +1,687 @@
+[
+ {
+  "id": "a-recall-q#1",
+  "answer": "49",
+  "kind": "value",
+  "expr": "7**2"
+ },
+ {
+  "id": "a-recall-q#2",
+  "answer": "79.21",
+  "kind": "value",
+  "expr": "Rational(89,10)**2"
+ },
+ {
+  "id": "a-recall-q#3",
+  "answer": "9/16",
+  "kind": "value",
+  "expr": "Rational(3,4)**2"
+ },
+ {
+  "id": "a-def-q#1",
+  "answer": "√10",
+  "kind": "value",
+  "expr": "sqrt(10)"
+ },
+ {
+  "id": "a-def-q#2",
+  "answer": "11",
+  "kind": "value",
+  "expr": "sqrt(11)**2"
+ },
+ {
+  "id": "a-def-practice-q#1",
+  "answer": "√6",
+  "kind": "value",
+  "expr": "sqrt(6)"
+ },
+ {
+  "id": "a-def-practice-q#2",
+  "answer": "17",
+  "kind": "value",
+  "expr": "sqrt(17)**2"
+ },
+ {
+  "id": "a-def-practice-q#3",
+  "answer": "√23",
+  "kind": "value",
+  "expr": "sqrt(23)"
+ },
+ {
+  "id": "a-ex1-q#1",
+  "answer": "14",
+  "kind": "value",
+  "expr": "sqrt(14)**2"
+ },
+ {
+  "id": "a-ex1-q#2",
+  "answer": "2/3",
+  "kind": "value",
+  "expr": "sqrt(Rational(2,3))**2"
+ },
+ {
+  "id": "a-ex1-faded-q",
+  "answer": "5/7",
+  "kind": "value",
+  "expr": "sqrt(Rational(5,7))**2"
+ },
+ {
+  "id": "a-ex1-practice-q#1",
+  "answer": "7",
+  "kind": "value",
+  "expr": "sqrt(7)**2"
+ },
+ {
+  "id": "a-ex1-practice-q#2",
+  "answer": "1/5",
+  "kind": "value",
+  "expr": "sqrt(Rational(1,5))**2"
+ },
+ {
+  "id": "a-ex1-practice-q#3",
+  "answer": "√13",
+  "kind": "value",
+  "expr": "sqrt(13)"
+ },
+ {
+  "id": "a-compare-q#1",
+  "answer": "4",
+  "kind": "floorint",
+  "expr": "sqrt(20)"
+ },
+ {
+  "id": "a-compare-q#2",
+  "answer": "7",
+  "kind": "ceilint",
+  "expr": "sqrt(45)"
+ },
+ {
+  "id": "a-compare-practice-q",
+  "kind": "cmp",
+  "pairs": [
+   [
+    "13",
+    "16"
+   ],
+   [
+    "5/4",
+    "6/5"
+   ]
+  ],
+  "options": [
+   {
+    "text": "(1) ＜，(2) ＞",
+    "rel": [
+     "<",
+     ">"
+    ]
+   },
+   {
+    "text": "(1) ＞，(2) ＜",
+    "rel": [
+     ">",
+     "<"
+    ]
+   },
+   {
+    "text": "(1) ＜，(2) ＜",
+    "rel": [
+     "<",
+     "<"
+    ]
+   },
+   {
+    "text": "(1) ＞，(2) ＞",
+    "rel": [
+     ">",
+     ">"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "b-recall-q#1",
+  "answer": "11",
+  "kind": "value",
+  "expr": "sqrt(11)**2"
+ },
+ {
+  "id": "b-recall-q#2",
+  "answer": "√31",
+  "kind": "value",
+  "expr": "sqrt(31)"
+ },
+ {
+  "id": "b-recall-q#3",
+  "answer": "8",
+  "kind": "ceilint",
+  "expr": "sqrt(55)"
+ },
+ {
+  "id": "b-def-q#1",
+  "answer": "5",
+  "kind": "value",
+  "expr": "sqrt(5**2)"
+ },
+ {
+  "id": "b-def-q#2",
+  "answer": "3/5",
+  "kind": "value",
+  "expr": "sqrt(Rational(3,5)**2)"
+ },
+ {
+  "id": "b-ex2-q#1",
+  "answer": "9",
+  "kind": "value",
+  "expr": "sqrt(9**2)"
+ },
+ {
+  "id": "b-ex2-q#2",
+  "answer": "5/6",
+  "kind": "value",
+  "expr": "sqrt(Rational(25,36))"
+ },
+ {
+  "id": "b-ex2-faded-q",
+  "answer": "4/11",
+  "kind": "value",
+  "expr": "sqrt(Rational(16,121))"
+ },
+ {
+  "id": "b-ex2-practice-q#1",
+  "answer": "0.4",
+  "kind": "value",
+  "expr": "sqrt(Rational(4,10)**2)"
+ },
+ {
+  "id": "b-ex2-practice-q#2",
+  "answer": "7",
+  "kind": "value",
+  "expr": "sqrt(49)"
+ },
+ {
+  "id": "b-ex2-practice-q#3",
+  "answer": "6/5",
+  "kind": "value",
+  "expr": "sqrt(1+Rational(11,25))"
+ },
+ {
+  "id": "b-neg-q#1",
+  "answer": "6",
+  "kind": "value",
+  "expr": "sqrt((-6)**2)"
+ },
+ {
+  "id": "b-neg-q#2",
+  "answer": "0.7",
+  "kind": "value",
+  "expr": "sqrt(Rational(-7,10)**2)"
+ },
+ {
+  "id": "b-perfect-q",
+  "kind": "tf",
+  "options": [
+   {
+    "text": "$7921$",
+    "truth": true,
+    "spec": "issquare(7921)"
+   },
+   {
+    "text": "$47$",
+    "truth": false,
+    "spec": "issquare(47)"
+   },
+   {
+    "text": "$252$",
+    "truth": false,
+    "spec": "issquare(252)"
+   },
+   {
+    "text": "$1448$",
+    "truth": false,
+    "spec": "issquare(1448)"
+   }
+  ]
+ },
+ {
+  "id": "b-perfect-practice-q#1",
+  "answer": "14",
+  "kind": "value",
+  "expr": "sqrt(196)"
+ },
+ {
+  "id": "b-perfect-practice-q#2",
+  "answer": "15",
+  "kind": "value",
+  "expr": "sqrt(225)"
+ },
+ {
+  "id": "b-perfect-practice-q#3",
+  "answer": "19",
+  "kind": "value",
+  "expr": "sqrt(361)"
+ },
+ {
+  "id": "b-go-q#1",
+  "answer": "18",
+  "kind": "value",
+  "expr": "sqrt(324)"
+ },
+ {
+  "id": "b-go-q#2",
+  "answer": "16",
+  "kind": "value",
+  "expr": "sqrt(256)"
+ },
+ {
+  "id": "c-recall-q#1",
+  "answer": "12",
+  "kind": "value",
+  "expr": "sqrt(12**2)"
+ },
+ {
+  "id": "c-recall-q#2",
+  "answer": "9",
+  "kind": "value",
+  "expr": "sqrt((-9)**2)"
+ },
+ {
+  "id": "c-recall-q#3",
+  "answer": "48",
+  "kind": "value",
+  "expr": "2**4*3"
+ },
+ {
+  "id": "c-method-q#1",
+  "answer": "10",
+  "kind": "value",
+  "expr": "sqrt(2**2*5**2)"
+ },
+ {
+  "id": "c-method-q#2",
+  "answer": "35",
+  "kind": "value",
+  "expr": "sqrt(5**2*7**2)"
+ },
+ {
+  "id": "c-ex3-q#1",
+  "answer": "28",
+  "kind": "value",
+  "expr": "sqrt(784)"
+ },
+ {
+  "id": "c-ex3-q#2",
+  "answer": "84",
+  "kind": "value",
+  "expr": "sqrt(2**4*3**2*7**2)"
+ },
+ {
+  "id": "c-ex3-q#3",
+  "answer": "1.4",
+  "kind": "value",
+  "expr": "sqrt(Rational(196,100))"
+ },
+ {
+  "id": "c-ex3-faded-q",
+  "answer": "36",
+  "kind": "value",
+  "expr": "sqrt(1296)"
+ },
+ {
+  "id": "c-ex3-practice-q#1",
+  "answer": "24",
+  "kind": "value",
+  "expr": "sqrt(576)"
+ },
+ {
+  "id": "c-ex3-practice-q#2",
+  "answer": "450",
+  "kind": "value",
+  "expr": "sqrt(2**2*3**4*5**4)"
+ },
+ {
+  "id": "c-ex3-practice-q#3",
+  "answer": "2.1",
+  "kind": "value",
+  "expr": "sqrt(Rational(441,100))"
+ },
+ {
+  "id": "c-mix-q#1",
+  "answer": "-4/7",
+  "kind": "value",
+  "expr": "-sqrt(Rational(16,49))"
+ },
+ {
+  "id": "c-mix-q#2",
+  "answer": "100",
+  "kind": "value",
+  "expr": "sqrt(10000)"
+ },
+ {
+  "id": "c-mix-q#3",
+  "answer": "-2.5",
+  "kind": "value",
+  "expr": "-sqrt(Rational(625,100))"
+ },
+ {
+  "id": "d-recall-q#1",
+  "answer": "1.69",
+  "kind": "value",
+  "expr": "Rational(13,10)**2"
+ },
+ {
+  "id": "d-recall-q#2",
+  "answer": "7",
+  "kind": "floorint",
+  "expr": "sqrt(60)"
+ },
+ {
+  "id": "d-recall-q#3",
+  "answer": "2.3",
+  "kind": "round1",
+  "expr": "Rational(2348,1000)"
+ },
+ {
+  "id": "d-table-q#1",
+  "answer": "2.56",
+  "kind": "value",
+  "expr": "Rational(16,10)**2"
+ },
+ {
+  "id": "d-table-q#2",
+  "answer": "3.24",
+  "kind": "value",
+  "expr": "Rational(18,10)**2"
+ },
+ {
+  "id": "d-table-q#3",
+  "answer": "1.7",
+  "kind": "floor1",
+  "expr": "sqrt(3)"
+ },
+ {
+  "id": "d-steps-q#1",
+  "answer": "3.0625",
+  "kind": "value",
+  "expr": "Rational(175,100)**2"
+ },
+ {
+  "id": "d-steps-q#2",
+  "answer": "1.7",
+  "kind": "round1",
+  "expr": "sqrt(3)"
+ },
+ {
+  "id": "d-faded-q",
+  "answer": "2.4",
+  "kind": "round1",
+  "expr": "sqrt(6)"
+ },
+ {
+  "id": "d-practice-q#1",
+  "answer": "2",
+  "kind": "floorint",
+  "expr": "sqrt(7)"
+ },
+ {
+  "id": "d-practice-q#2",
+  "answer": "2.7",
+  "kind": "ceil1",
+  "expr": "sqrt(7)"
+ },
+ {
+  "id": "d-practice-q#3",
+  "answer": "2.6",
+  "kind": "round1",
+  "expr": "sqrt(7)"
+ },
+ {
+  "id": "d-calc-q#1",
+  "answer": "4.1",
+  "kind": "value",
+  "expr": "sqrt(Rational(1681,100))"
+ },
+ {
+  "id": "d-calc-q#2",
+  "answer": "15.2",
+  "kind": "round1",
+  "expr": "sqrt(230)"
+ },
+ {
+  "id": "d-calc-q#3",
+  "answer": "29",
+  "kind": "value",
+  "expr": "sqrt(841)"
+ },
+ {
+  "id": "e-recall-q#1",
+  "answer": "16",
+  "kind": "value",
+  "expr": "(-4)**2"
+ },
+ {
+  "id": "e-recall-q#2",
+  "answer": "7",
+  "kind": "value",
+  "expr": "sqrt((-7)**2)"
+ },
+ {
+  "id": "e-recall-q#3",
+  "answer": "15",
+  "kind": "value",
+  "expr": "sqrt(15)**2"
+ },
+ {
+  "id": "e-def-q#1",
+  "answer": "6",
+  "kind": "value",
+  "expr": "(-sqrt(6))**2"
+ },
+ {
+  "id": "e-def-q#2",
+  "answer": "-√13",
+  "kind": "value",
+  "expr": "-sqrt(13)"
+ },
+ {
+  "id": "e-judge-q",
+  "kind": "tf",
+  "options": [
+   {
+    "text": "(1) 是，(2) 是",
+    "truth": true,
+    "spec": "both(15**2==225, (-15)**2==225)"
+   },
+   {
+    "text": "(1) 是，(2) 不是",
+    "truth": false,
+    "spec": "both(15**2==225, (-15)**2!=225)"
+   },
+   {
+    "text": "(1) 不是，(2) 是",
+    "truth": false,
+    "spec": "both(15**2!=225, (-15)**2==225)"
+   },
+   {
+    "text": "(1) 不是，(2) 不是",
+    "truth": false,
+    "spec": "both(15**2!=225, (-15)**2!=225)"
+   }
+  ]
+ },
+ {
+  "id": "e-rule-q#1",
+  "answer": "-√31",
+  "kind": "value",
+  "expr": "-sqrt(31)"
+ },
+ {
+  "id": "e-rule-q#2",
+  "answer": "0",
+  "kind": "value",
+  "expr": "sqrt(5)+(-sqrt(5))"
+ },
+ {
+  "id": "e-ex4-q#1",
+  "answer": "-√19",
+  "kind": "value",
+  "expr": "-sqrt(19)"
+ },
+ {
+  "id": "e-ex4-q#2",
+  "answer": "14",
+  "kind": "value",
+  "expr": "sqrt(196)"
+ },
+ {
+  "id": "e-ex4-q#3",
+  "answer": "-7/4",
+  "kind": "value",
+  "expr": "-sqrt(3+Rational(1,16))"
+ },
+ {
+  "id": "e-ex4-faded-q",
+  "answer": "3/2",
+  "kind": "value",
+  "expr": "sqrt(Rational(225,100))"
+ },
+ {
+  "id": "e-ex4-practice-q#1",
+  "answer": "√29",
+  "kind": "value",
+  "expr": "sqrt(29)"
+ },
+ {
+  "id": "e-ex4-practice-q#2",
+  "answer": "-12",
+  "kind": "value",
+  "expr": "-sqrt(144)"
+ },
+ {
+  "id": "e-ex4-practice-q#3",
+  "answer": "-4/3",
+  "kind": "value",
+  "expr": "-sqrt(1+Rational(7,9))"
+ },
+ {
+  "id": "e-mix-q#1",
+  "answer": "1.1",
+  "kind": "value",
+  "expr": "sqrt(Rational(121,100))"
+ },
+ {
+  "id": "e-mix-q#2",
+  "answer": "-2.6",
+  "kind": "value",
+  "expr": "-sqrt(Rational(676,100))"
+ },
+ {
+  "id": "e-mix-q#3",
+  "answer": "180",
+  "kind": "value",
+  "expr": "sqrt(2**4*3**4*5**2)"
+ },
+ {
+  "id": "f-recall-q#1",
+  "answer": "-7",
+  "kind": "value",
+  "expr": "-sqrt(49)"
+ },
+ {
+  "id": "f-recall-q#2",
+  "answer": "3",
+  "kind": "value",
+  "expr": "(-sqrt(3))**2"
+ },
+ {
+  "id": "f-recall-q#3",
+  "answer": "11",
+  "kind": "value",
+  "expr": "sqrt((-11)**2)"
+ },
+ {
+  "id": "f-ex5-q#1",
+  "answer": "196",
+  "kind": "solve",
+  "expr": "14**2-a"
+ },
+ {
+  "id": "f-ex5-q#2",
+  "answer": "12",
+  "kind": "solve",
+  "expr": "(-8)**2-(5*x+4)"
+ },
+ {
+  "id": "f-ex5-faded-q",
+  "answer": "40",
+  "kind": "solve",
+  "expr": "9**2-(2*x+1)"
+ },
+ {
+  "id": "f-ex5-practice-q#1",
+  "answer": "25",
+  "kind": "solve",
+  "expr": "(-5)**2-a"
+ },
+ {
+  "id": "f-ex5-practice-q#2",
+  "answer": "22",
+  "kind": "solve",
+  "expr": "6**2-(2*x-8)"
+ },
+ {
+  "id": "f-ex5-practice-q#3",
+  "answer": "87",
+  "kind": "solve",
+  "expr": "16**2-(3*x-5)"
+ },
+ {
+  "id": "f-review-q",
+  "kind": "tf",
+  "options": [
+   {
+    "text": "$(\\sqrt{50})^2=50$",
+    "truth": true,
+    "spec": "eq(sqrt(50)**2, 50)"
+   },
+   {
+    "text": "$\\sqrt{100}=\\pm10$",
+    "truth": false,
+    "spec": "False"
+   },
+   {
+    "text": "$1\\dfrac{9}{16}$ 的平方根為 $1\\dfrac{3}{4}$ 和 $-1\\dfrac{3}{4}$",
+    "truth": false,
+    "spec": "eq((1+Rational(3,4))**2, 1+Rational(9,16))"
+   },
+   {
+    "text": "$21$ 的正平方根為 $\\sqrt{21}$",
+    "truth": true,
+    "spec": "eq(sqrt(21)**2, 21)"
+   },
+   {
+    "text": "$\\sqrt{16}$ 的負平方根為 $-4$",
+    "truth": false,
+    "spec": "eq((-4)**2, sqrt(16))"
+   }
+  ]
+ },
+ {
+  "id": "f-mix-q#1",
+  "answer": "18",
+  "kind": "value",
+  "expr": "(-sqrt(18))**2"
+ },
+ {
+  "id": "f-mix-q#2",
+  "answer": "1.3",
+  "kind": "value",
+  "expr": "(-sqrt(Rational(13,10)))**2"
+ },
+ {
+  "id": "f-mix-q#3",
+  "answer": "14",
+  "kind": "floorint",
+  "expr": "sqrt(Rational(2004,10))"
+ }
+]

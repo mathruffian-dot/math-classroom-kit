@@ -1,0 +1,544 @@
+{
+  "lessonId": "g8-4-2a",
+  "section": "8-4-2",
+  "title": "4-2(1) 平方根解法",
+  "source": "八上課本 4-2 p.161–162（例 1、例 2 與隨堂）、p.178 自我評量第 1 題 (1)(2)；備課用書 01-115國中數學2上-備課-目次(115f231509).pdf p.34–35（教學活動連結分析表 4-2：學習表現 a-IV-6、n-IV-9，學習內容 A-8-7）；備課用書 05-115國中數學2上-備課-L04(115f231513).pdf 第 24–25 頁（課本 p.161「對應學習內容 A-8-7」）",
+  "curriculum": {
+    "performance": [
+      {
+        "code": "a-IV-6",
+        "text": "理解一元二次方程式及其解的意義，能以因式分解和配方法求解和驗算，並能運用到日常生活的情境解決問題。"
+      }
+    ],
+    "content": [
+      {
+        "code": "A-8-7",
+        "text": "一元二次方程式的解法與應用：利用因式分解、配方法、公式解一元二次方程式；應用問題；使用計算機計算一元二次方程式根的近似值。"
+      }
+    ]
+  },
+  "slots": [
+    {
+      "id": "q1",
+      "topic": "解 x²＝k",
+      "objective": 0,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-7"
+      ],
+      "variants": [
+        {
+          "stem": "解一元二次方程式 $x^2=13$。",
+          "answer": "$x=\\pm\\sqrt{13}$",
+          "solution": "$x=\\pm\\sqrt{13}$，$x=\\pm\\sqrt{13}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $x^2=50$。",
+          "answer": "$x=\\pm5\\sqrt{2}$",
+          "solution": "$x=\\pm5\\sqrt{2}$，$x=\\pm5\\sqrt{2}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $x^2=45$。",
+          "answer": "$x=\\pm3\\sqrt{5}$",
+          "solution": "$x=\\pm3\\sqrt{5}$，$x=\\pm3\\sqrt{5}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $x^2=21$。",
+          "answer": "$x=\\pm\\sqrt{21}$",
+          "solution": "$x=\\pm\\sqrt{21}$，$x=\\pm\\sqrt{21}$。（課本 4-2 p.161 隨堂 (1)）",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $x^2=75$。",
+          "answer": "$x=\\pm5\\sqrt{3}$",
+          "solution": "$x=\\pm5\\sqrt{3}$，$x=\\pm5\\sqrt{3}$。",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "解 ax²＝b",
+      "objective": 0,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-7"
+      ],
+      "variants": [
+        {
+          "stem": "解一元二次方程式 $9x^2=5$。",
+          "answer": "$x=\\pm\\dfrac{\\sqrt{5}}{3}$",
+          "solution": "$3x=\\pm\\sqrt{5}$，$x=\\pm\\dfrac{\\sqrt{5}}{3}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $4x^2=27$。",
+          "answer": "$x=\\pm\\dfrac{3\\sqrt{3}}{2}$",
+          "solution": "$2x=\\pm3\\sqrt{3}$，$x=\\pm\\dfrac{3\\sqrt{3}}{2}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $16x^2=3$。",
+          "answer": "$x=\\pm\\dfrac{\\sqrt{3}}{4}$",
+          "solution": "$4x=\\pm\\sqrt{3}$，$x=\\pm\\dfrac{\\sqrt{3}}{4}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $4x^2=13$。",
+          "answer": "$x=\\pm\\dfrac{\\sqrt{13}}{2}$",
+          "solution": "$2x=\\pm\\sqrt{13}$，$x=\\pm\\dfrac{\\sqrt{13}}{2}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $16x^2=7$。",
+          "answer": "$x=\\pm\\dfrac{\\sqrt{7}}{4}$",
+          "solution": "$4x=\\pm\\sqrt{7}$，$x=\\pm\\dfrac{\\sqrt{7}}{4}$。（課本 4-2 p.178 自我評量第 1 題 (1)）",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "解 ax²＝b（二）",
+      "objective": 0,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-7"
+      ],
+      "variants": [
+        {
+          "stem": "解一元二次方程式 $25x^2=16$。",
+          "answer": "$x=\\dfrac{4}{5}$ 或 $x=-\\dfrac{4}{5}$",
+          "solution": "$5x=\\pm4$，$x=\\dfrac{4}{5}$ 或 $x=-\\dfrac{4}{5}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $36x^2=49$。",
+          "answer": "$x=\\dfrac{7}{6}$ 或 $x=-\\dfrac{7}{6}$",
+          "solution": "$6x=\\pm7$，$x=\\dfrac{7}{6}$ 或 $x=-\\dfrac{7}{6}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $4x^2=81$。",
+          "answer": "$x=\\dfrac{9}{2}$ 或 $x=-\\dfrac{9}{2}$",
+          "solution": "$2x=\\pm9$，$x=\\dfrac{9}{2}$ 或 $x=-\\dfrac{9}{2}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $9x^2=4$。",
+          "answer": "$x=\\dfrac{2}{3}$ 或 $x=-\\dfrac{2}{3}$",
+          "solution": "$3x=\\pm2$，$x=\\dfrac{2}{3}$ 或 $x=-\\dfrac{2}{3}$。（課本 4-2 p.161 隨堂 (2)）",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $49x^2=9$。",
+          "answer": "$x=\\dfrac{3}{7}$ 或 $x=-\\dfrac{3}{7}$",
+          "solution": "$7x=\\pm3$，$x=\\dfrac{3}{7}$ 或 $x=-\\dfrac{3}{7}$。",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "解 (x＋h)²＝k",
+      "objective": 1,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-7"
+      ],
+      "variants": [
+        {
+          "stem": "解一元二次方程式 $(x-5)^2=17$。",
+          "answer": "$x=5\\pm\\sqrt{17}$",
+          "solution": "$x-5=\\pm\\sqrt{17}$，$x=5\\pm\\sqrt{17}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $(x+4)^2=11$。",
+          "answer": "$x=-4\\pm\\sqrt{11}$",
+          "solution": "$x+4=\\pm\\sqrt{11}$，$x=-4\\pm\\sqrt{11}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $(x-1)^2=18$。",
+          "answer": "$x=1\\pm3\\sqrt{2}$",
+          "solution": "$x-1=\\pm3\\sqrt{2}$，$x=1\\pm3\\sqrt{2}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $(x+3)^2=22$。",
+          "answer": "$x=-3\\pm\\sqrt{22}$",
+          "solution": "$x+3=\\pm\\sqrt{22}$，$x=-3\\pm\\sqrt{22}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $(x+2)^2=3$。",
+          "answer": "$x=-2\\pm\\sqrt{3}$",
+          "solution": "$x+2=\\pm\\sqrt{3}$，$x=-2\\pm\\sqrt{3}$。（課本 4-2 p.162 隨堂 (1)）",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "解 (x＋h)²＝k（二）",
+      "objective": 1,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-7"
+      ],
+      "variants": [
+        {
+          "stem": "解一元二次方程式 $(x-3)^2=16$。",
+          "answer": "$x=7$ 或 $x=-1$",
+          "solution": "$x-3=\\pm4$，$x=7$ 或 $x=-1$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $(x+6)^2=81$。",
+          "answer": "$x=3$ 或 $x=-15$",
+          "solution": "$x+6=\\pm9$，$x=3$ 或 $x=-15$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $(x+2)^2=100$。",
+          "answer": "$x=8$ 或 $x=-12$",
+          "solution": "$x+2=\\pm10$，$x=8$ 或 $x=-12$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $(x+3)^2=64$。",
+          "answer": "$x=5$ 或 $x=-11$",
+          "solution": "$x+3=\\pm8$，$x=5$ 或 $x=-11$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $(x-4)^2=25$。",
+          "answer": "$x=9$ 或 $x=-1$",
+          "solution": "$x-4=\\pm5$，$x=9$ 或 $x=-1$。",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "解 (ax＋b)²＝c",
+      "objective": 1,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-7"
+      ],
+      "variants": [
+        {
+          "stem": "解一元二次方程式 $(2x+3)^2=7$。",
+          "answer": "$x=\\dfrac{-3\\pm\\sqrt{7}}{2}$",
+          "solution": "$2x+3=\\pm\\sqrt{7}$，$x=\\dfrac{-3\\pm\\sqrt{7}}{2}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $(3x-1)^2=12$。",
+          "answer": "$x=\\dfrac{1\\pm2\\sqrt{3}}{3}$",
+          "solution": "$3x-1=\\pm2\\sqrt{3}$，$x=\\dfrac{1\\pm2\\sqrt{3}}{3}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $(2x-1)^2=12$。",
+          "answer": "$x=\\dfrac{1\\pm2\\sqrt{3}}{2}$",
+          "solution": "$2x-1=\\pm2\\sqrt{3}$，$x=\\dfrac{1\\pm2\\sqrt{3}}{2}$。（課本 4-2 p.162 例 2(2)）",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $(3x-2)^2=8$。",
+          "answer": "$x=\\dfrac{2\\pm2\\sqrt{2}}{3}$",
+          "solution": "$3x-2=\\pm2\\sqrt{2}$，$x=\\dfrac{2\\pm2\\sqrt{2}}{3}$。（課本 4-2 p.162 隨堂 (2)）",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $(2x+6)^2=8$。",
+          "answer": "$x=-3\\pm\\sqrt{2}$",
+          "solution": "$2x+6=\\pm2\\sqrt{2}$，$x=-3\\pm\\sqrt{2}$。（課本 4-2 p.178 自我評量第 1 題 (2)）",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "(x＋h)²＝k 的解",
+      "objective": 1,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-7"
+      ],
+      "variants": [
+        {
+          "stem": "解一元二次方程式 $(x-2)^2=19$。",
+          "answer": "$x=2\\pm\\sqrt{19}$",
+          "solution": "$x-2=\\pm\\sqrt{19}$，$x=2\\pm\\sqrt{19}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $(x+5)^2=13$。",
+          "answer": "$x=-5\\pm\\sqrt{13}$",
+          "solution": "$x+5=\\pm\\sqrt{13}$，$x=-5\\pm\\sqrt{13}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $(2x-1)^2=21$。",
+          "answer": "$x=\\dfrac{1\\pm\\sqrt{21}}{2}$",
+          "solution": "$2x-1=\\pm\\sqrt{21}$，$x=\\dfrac{1\\pm\\sqrt{21}}{2}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $(x-6)^2=11$。",
+          "answer": "$x=6\\pm\\sqrt{11}$",
+          "solution": "$x-6=\\pm\\sqrt{11}$，$x=6\\pm\\sqrt{11}$。",
+          "space": 2
+        },
+        {
+          "stem": "解一元二次方程式 $(3x+1)^2=6$。",
+          "answer": "$x=\\dfrac{-1\\pm\\sqrt{6}}{3}$",
+          "solution": "$3x+1=\\pm\\sqrt{6}$，$x=\\dfrac{-1\\pm\\sqrt{6}}{3}$。",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "兩個解的和",
+      "objective": 1,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-7"
+      ],
+      "variants": [
+        {
+          "stem": "解方程式 $(x-5)^2=3$，並求兩個解的和。",
+          "answer": "$x=5\\pm\\sqrt{3}$，和是 $10$",
+          "solution": "$x-5=\\pm\\sqrt{3}$，$x=5\\pm\\sqrt{3}$；兩個解相加，$\\pm$ 的部分抵消，和是 $10$。",
+          "space": 2
+        },
+        {
+          "stem": "解方程式 $(x+4)^2=6$，並求兩個解的和。",
+          "answer": "$x=-4\\pm\\sqrt{6}$，和是 $-8$",
+          "solution": "$x+4=\\pm\\sqrt{6}$，$x=-4\\pm\\sqrt{6}$；兩個解相加，$\\pm$ 的部分抵消，和是 $-8$。",
+          "space": 2
+        },
+        {
+          "stem": "解方程式 $(2x-3)^2=5$，並求兩個解的和。",
+          "answer": "$x=\\dfrac{3\\pm\\sqrt{5}}{2}$，和是 $3$",
+          "solution": "$2x-3=\\pm\\sqrt{5}$，$x=\\dfrac{3\\pm\\sqrt{5}}{2}$；兩個解相加，$\\pm$ 的部分抵消，和是 $3$。",
+          "space": 2
+        },
+        {
+          "stem": "解方程式 $(x-7)^2=2$，並求兩個解的和。",
+          "answer": "$x=7\\pm\\sqrt{2}$，和是 $14$",
+          "solution": "$x-7=\\pm\\sqrt{2}$，$x=7\\pm\\sqrt{2}$；兩個解相加，$\\pm$ 的部分抵消，和是 $14$。",
+          "space": 2
+        },
+        {
+          "stem": "解方程式 $(3x+2)^2=5$，並求兩個解的和。",
+          "answer": "$x=\\dfrac{-2\\pm\\sqrt{5}}{3}$，和是 $-\\dfrac{4}{3}$",
+          "solution": "$3x+2=\\pm\\sqrt{5}$，$x=\\dfrac{-2\\pm\\sqrt{5}}{3}$；兩個解相加，$\\pm$ 的部分抵消，和是 $-\\dfrac{4}{3}$。",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "兩個方程式的正根",
+      "objective": 1,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-7"
+      ],
+      "variants": [
+        {
+          "stem": "若 $a$ 為方程式 $(x-\\sqrt{10})^2=49$ 的一根，$b$ 為方程式 $(y-3)^2=10$ 的一根，且 $a$、$b$ 都是正數，求 $a-b$ 的值。",
+          "answer": "$4$",
+          "solution": "$x=\\sqrt{10}\\pm7$，正的是 $a=\\sqrt{10}+7$；$y=3\\pm\\sqrt{10}$，正的是 $b=3+\\sqrt{10}$；$a-b=4$。",
+          "space": 2
+        },
+        {
+          "stem": "若 $a$ 為方程式 $(x-\\sqrt{13})^2=25$ 的一根，$b$ 為方程式 $(y-3)^2=13$ 的一根，且 $a$、$b$ 都是正數，求 $a-b$ 的值。",
+          "answer": "$2$",
+          "solution": "$x=\\sqrt{13}\\pm5$，正的是 $a=\\sqrt{13}+5$；$y=3\\pm\\sqrt{13}$，正的是 $b=3+\\sqrt{13}$；$a-b=2$。",
+          "space": 2
+        },
+        {
+          "stem": "若 $a$ 為方程式 $(x-\\sqrt{20})^2=36$ 的一根，$b$ 為方程式 $(y-4)^2=20$ 的一根，且 $a$、$b$ 都是正數，求 $a-b$ 的值。",
+          "answer": "$2$",
+          "solution": "$x=\\sqrt{20}\\pm6$，正的是 $a=\\sqrt{20}+6$；$y=4\\pm\\sqrt{20}$，正的是 $b=4+\\sqrt{20}$；$a-b=2$。",
+          "space": 2
+        },
+        {
+          "stem": "若 $a$ 為方程式 $(x-\\sqrt{17})^2=100$ 的一根，$b$ 為方程式 $(y-4)^2=17$ 的一根，且 $a$、$b$ 都是正數，求 $a-b$ 的值。",
+          "answer": "$6$",
+          "solution": "$x=\\sqrt{17}\\pm10$，正的是 $a=\\sqrt{17}+10$；$y=4\\pm\\sqrt{17}$，正的是 $b=4+\\sqrt{17}$；$a-b=6$。（備課用書 05-115國中數學2上-備課-L04(115f231513).pdf p.244 99 基測第 26 題）",
+          "space": 2
+        },
+        {
+          "stem": "若 $a$ 為方程式 $(x-\\sqrt{6})^2=16$ 的一根，$b$ 為方程式 $(y-2)^2=6$ 的一根，且 $a$、$b$ 都是正數，求 $a-b$ 的值。",
+          "answer": "$2$",
+          "solution": "$x=\\sqrt{6}\\pm4$，正的是 $a=\\sqrt{6}+4$；$y=2\\pm\\sqrt{6}$，正的是 $b=2+\\sqrt{6}$；$a-b=2$。",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "正方形的邊長",
+      "objective": 1,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-7"
+      ],
+      "variants": [
+        {
+          "stem": "一個正方形的邊長是 $x$ 公分，每一邊增加 $3$ 公分後，面積變成 $50$ 平方公分。列出方程式並求 $x$。",
+          "answer": "$x=-3+5\\sqrt{2}$",
+          "solution": "$(x+3)^2=50$，$x+3=\\pm5\\sqrt{2}$，$x=-3\\pm5\\sqrt{2}$；邊長是正數，$x=-3+5\\sqrt{2}$（另一個是負數，不合）。",
+          "space": 2
+        },
+        {
+          "stem": "一個正方形的邊長是 $x$ 公分，每一邊增加 $2$ 公分後，面積變成 $20$ 平方公分。列出方程式並求 $x$。",
+          "answer": "$x=-2+2\\sqrt{5}$",
+          "solution": "$(x+2)^2=20$，$x+2=\\pm2\\sqrt{5}$，$x=-2\\pm2\\sqrt{5}$；邊長是正數，$x=-2+2\\sqrt{5}$（另一個是負數，不合）。",
+          "space": 2
+        },
+        {
+          "stem": "一個正方形的邊長是 $x$ 公分，每一邊增加 $1$ 公分後，面積變成 $12$ 平方公分。列出方程式並求 $x$。",
+          "answer": "$x=-1+2\\sqrt{3}$",
+          "solution": "$(x+1)^2=12$，$x+1=\\pm2\\sqrt{3}$，$x=-1\\pm2\\sqrt{3}$；邊長是正數，$x=-1+2\\sqrt{3}$（另一個是負數，不合）。",
+          "space": 2
+        },
+        {
+          "stem": "一個正方形的邊長是 $x$ 公分，每一邊增加 $4$ 公分後，面積變成 $32$ 平方公分。列出方程式並求 $x$。",
+          "answer": "$x=-4+4\\sqrt{2}$",
+          "solution": "$(x+4)^2=32$，$x+4=\\pm4\\sqrt{2}$，$x=-4\\pm4\\sqrt{2}$；邊長是正數，$x=-4+4\\sqrt{2}$（另一個是負數，不合）。",
+          "space": 2
+        },
+        {
+          "stem": "一個正方形的邊長是 $x$ 公分，每一邊增加 $5$ 公分後，面積變成 $45$ 平方公分。列出方程式並求 $x$。",
+          "answer": "$x=-5+3\\sqrt{5}$",
+          "solution": "$(x+5)^2=45$，$x+5=\\pm3\\sqrt{5}$，$x=-5\\pm3\\sqrt{5}$；邊長是正數，$x=-5+3\\sqrt{5}$（另一個是負數，不合）。",
+          "space": 2
+        }
+      ]
+    }
+  ],
+  "links": {
+    "activities": {
+      "a-recall": [
+        "q5"
+      ],
+      "a-predict": [
+        "q1"
+      ],
+      "a-square": [
+        "q5"
+      ],
+      "a-sqrt": [
+        "q1",
+        "q5"
+      ],
+      "a-ex1": [
+        "q2"
+      ],
+      "a-ex1-faded": [
+        "q2"
+      ],
+      "a-ex1-practice": [
+        "q1",
+        "q3",
+        "q2"
+      ],
+      "a-ex2": [
+        "q4",
+        "q6"
+      ],
+      "a-ex2-faded": [
+        "q6"
+      ],
+      "a-ex2-practice": [
+        "q4",
+        "q6"
+      ],
+      "a-error": [
+        "q5"
+      ],
+      "a-exit": [
+        "q7"
+      ]
+    },
+    "items": {
+      "a-recall": [
+        [],
+        [],
+        [
+          "q5"
+        ]
+      ],
+      "a-sqrt": [
+        [
+          "q1"
+        ],
+        [
+          "q5"
+        ]
+      ],
+      "a-ex1-practice": [
+        [
+          "q1"
+        ],
+        [
+          "q3"
+        ],
+        [
+          "q2"
+        ]
+      ],
+      "a-ex2": [
+        [
+          "q4"
+        ],
+        [
+          "q6"
+        ]
+      ],
+      "a-ex2-practice": [
+        [
+          "q4"
+        ],
+        [
+          "q6"
+        ],
+        [
+          "q6"
+        ]
+      ]
+    }
+  }
+}

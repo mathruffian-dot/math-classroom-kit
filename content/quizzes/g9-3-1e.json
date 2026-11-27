@@ -1,0 +1,403 @@
+{
+  "lessonId": "g9-3-1e",
+  "title": "3-1 證明與推理（5）代數證明：倍數與大小 課後檢核",
+  "source": "依課本 3-1 p.144–147（例 7、例 8 與隨堂、自我檢核、自我評量 5、挑錯題）自編換數字、換情境題；答案已用 SymPy 核算",
+  "slots": [
+    {
+      "id": "q1",
+      "topic": "平方差公式算數",
+      "variants": [
+        {
+          "stem": "利用平方差公式計算 $37^2-33^2$。",
+          "options": [
+            "$280$",
+            "$16$",
+            "$2458$",
+            "$346$"
+          ],
+          "answer": 0,
+          "explanation": "$37^2-33^2=(37+33)(37-33)=70\\times4=280$。"
+        },
+        {
+          "stem": "利用平方差公式計算 $101^2-99^2$。",
+          "options": [
+            "$400$",
+            "$4$",
+            "$20002$",
+            "$598$"
+          ],
+          "answer": 0,
+          "explanation": "$101^2-99^2=(101+99)(101-99)=200\\times2=400$。"
+        },
+        {
+          "stem": "利用平方差公式計算 $65^2-35^2$。",
+          "options": [
+            "$3000$",
+            "$900$",
+            "$5450$",
+            "$3070$"
+          ],
+          "answer": 0,
+          "explanation": "$65^2-35^2=(65+35)(65-35)=100\\times30=3000$。"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "例 7：直角三角形三邊的倍數關係",
+      "variants": [
+        {
+          "stem": "如圖，直角三角形的三邊長 $a=12$、$b=35$、斜邊 $c=37$。$a^2$ 是 $(b+c)$ 的幾倍？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"44.0,68.1 376.0,181.9 44.0,181.9\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polyline points=\"44.0,172.9 53.0,172.9 53.0,181.9\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"35.0\" y=\"130.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">12</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"200.9\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">35</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"214.5\" y=\"116.8\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">37</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"29.8\" y=\"192.8\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"390.8\" y=\"190.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"31.6\" y=\"65.6\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text></svg>",
+          "options": [
+            "$2$",
+            "$72$",
+            "$6$",
+            "$12$"
+          ],
+          "answer": 0,
+          "explanation": "$a^2=c^2-b^2=(c+b)(c-b)$：$12^2=144=(37+35)(37-35)=72\\times2$，是 $(b+c)$ 的 $2$ 倍。"
+        },
+        {
+          "stem": "如圖，直角三角形的三邊長 $a=9$、$b=40$、斜邊 $c=41$。例 7 說 $a^2=(c+b)\\times\\square$，□ 是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"44.0,87.6 376.0,162.3 44.0,162.3\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polyline points=\"44.0,153.3 53.0,153.3 53.0,162.3\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"35.0\" y=\"130.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">9</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"181.3\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">40</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"213.1\" y=\"116.3\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">41</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"29.4\" y=\"171.6\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"390.9\" y=\"170.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"30.3\" y=\"87.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text></svg>",
+          "options": [
+            "$1$",
+            "$81$",
+            "$9$",
+            "$\\dfrac{81}{2}$"
+          ],
+          "answer": 0,
+          "explanation": "$a^2=c^2-b^2=(c+b)(c-b)$：$9^2=81=(41+40)(41-40)=81\\times1$，是 $(b+c)$ 的 $1$ 倍。"
+        },
+        {
+          "stem": "如圖，直角三角形的三邊長 $a=20$、$b=21$、斜邊 $c=29$。$a^2$ 是 $(b+c)$ 的幾倍？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"125.0,44.0 295.1,206.0 125.0,206.0\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polyline points=\"125.0,197.0 133.9,197.0 133.9,206.0\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"116.0\" y=\"130.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">20</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"225.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">21</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"219.7\" y=\"119.9\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">29</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"114.1\" y=\"222.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"308.6\" y=\"218.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"118.0\" y=\"36.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text></svg>",
+          "options": [
+            "$8$",
+            "$50$",
+            "$10$",
+            "$20$"
+          ],
+          "answer": 0,
+          "explanation": "$a^2=c^2-b^2=(c+b)(c-b)$：$20^2=400=(29+21)(29-21)=50\\times8$，是 $(b+c)$ 的 $8$ 倍。"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "隨堂：(k＋n)²－k² 是倍數",
+      "variants": [
+        {
+          "stem": "$k$ 是正整數。要說明 $(k+7)^2-k^2$ 是 $7$ 的倍數，把它化簡成哪一個式子最直接？",
+          "options": [
+            "$7(2 k + 7)$",
+            "$7(k + 7)$",
+            "$7(2 k + 1)$",
+            "$7(2 k + 14)$"
+          ],
+          "answer": 0,
+          "explanation": "$(k+7)^2-k^2=14 k + 49=7(2 k + 7)$，括號裡是整數，所以是 $7$ 的倍數（例 7 隨堂、自我評量第 5 題的寫法）。"
+        },
+        {
+          "stem": "$k$ 是正整數。要說明 $(k+9)^2-k^2$ 是 $9$ 的倍數，把它化簡成哪一個式子最直接？",
+          "options": [
+            "$9(2 k + 9)$",
+            "$9(2 k + 1)$",
+            "$9(k + 9)$",
+            "$9(2 k + 18)$"
+          ],
+          "answer": 0,
+          "explanation": "$(k+9)^2-k^2=18 k + 81=9(2 k + 9)$，括號裡是整數，所以是 $9$ 的倍數（例 7 隨堂、自我評量第 5 題的寫法）。"
+        },
+        {
+          "stem": "$k$ 是正整數。要說明 $(k+4)^2-k^2$ 是 $8$ 的倍數，把它化簡成哪一個式子最直接？",
+          "options": [
+            "$8(k + 2)$",
+            "$8(k + 4)$",
+            "$8(k + 1)$",
+            "$8(2 k + 2)$"
+          ],
+          "answer": 0,
+          "explanation": "$(k+4)^2-k^2=8 k + 16=8(k + 2)$，括號裡是整數，所以是 $8$ 的倍數（例 7 隨堂、自我評量第 5 題的寫法）。"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "自我評量 5：化簡後提出公因數",
+      "variants": [
+        {
+          "stem": "$p$ 是正整數。要說明 $(5p+2)^2-44$ 是 $5$ 的倍數，把它化簡成哪一個式子最直接？",
+          "options": [
+            "$5(5 p^{2} + 4 p - 8)$",
+            "$5(5 p^{2} + 4 p)$",
+            "$5(5 p^{2} + 4 p + 8)$",
+            "$5(5 p^{2} + 20 p - 8)$"
+          ],
+          "answer": 0,
+          "explanation": "$(5p+2)^2-44=25 p^{2} + 20 p - 40=5(5 p^{2} + 4 p - 8)$，括號裡是整數，所以是 $5$ 的倍數（例 7 隨堂、自我評量第 5 題的寫法）。"
+        },
+        {
+          "stem": "$p$ 是正整數。要說明 $(3p+1)^2-1$ 是 $3$ 的倍數，把它化簡成哪一個式子最直接？",
+          "options": [
+            "$3(3 p^{2} + 2 p)$",
+            "$3(3 p^{2} + 2 p + 1)$",
+            "$3(3 p^{2} + 6 p)$",
+            "$3(p^{2} + 2 p)$"
+          ],
+          "answer": 0,
+          "explanation": "$(3p+1)^2-1=9 p^{2} + 6 p=3(3 p^{2} + 2 p)$，括號裡是整數，所以是 $3$ 的倍數（例 7 隨堂、自我評量第 5 題的寫法）。"
+        },
+        {
+          "stem": "$p$ 是正整數。要說明 $(4p+3)^2-9$ 是 $8$ 的倍數，把它化簡成哪一個式子最直接？",
+          "options": [
+            "$8(2 p^{2} + 3 p)$",
+            "$8(2 p^{2} + 3 p + 1)$",
+            "$8(4 p^{2} + 3 p)$",
+            "$8(2 p^{2} + 6 p)$"
+          ],
+          "answer": 0,
+          "explanation": "$(4p+3)^2-9=16 p^{2} + 24 p=8(2 p^{2} + 3 p)$，括號裡是整數，所以是 $8$ 的倍數（例 7 隨堂、自我評量第 5 題的寫法）。"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "例 8：為什麼 (a＋b)(a－b)＞0",
+      "variants": [
+        {
+          "stem": "已知 $a>b>0$，證明 $a^2>b^2$ 時，為什麼 $(a+b)(a-b)>0$？",
+          "options": [
+            "$a+b>0$ 且 $a-b>0$，正數乘正數是正數",
+            "因為 $a^2>b^2$",
+            "$a+b<0$ 且 $a-b<0$",
+            "因為 $a$、$b$ 都是整數"
+          ],
+          "answer": 0,
+          "explanation": "$a$、$b$ 是正數，$a+b>0$；$a>b$，$a-b>0$。「因為 $a^2>b^2$」是要證的結論；題目也沒說 $a$、$b$ 是整數。"
+        },
+        {
+          "stem": "已知 $a<b<0$（兩個負數），證明 $a^2>b^2$ 時，為什麼 $(a+b)(a-b)>0$？",
+          "options": [
+            "$a+b<0$ 且 $a-b<0$，負數乘負數是正數",
+            "$a+b>0$ 且 $a-b>0$",
+            "$a+b>0$ 且 $a-b<0$",
+            "因為負數的平方是負數"
+          ],
+          "answer": 0,
+          "explanation": "兩個負數相加是負數：$a+b<0$；$a<b$，小減大：$a-b<0$。負×負＝正（課本例 8 的 Hint）。"
+        },
+        {
+          "stem": "已知 $a$、$b$ 是正數，$a^2>b^2$。由 $(a+b)(a-b)>0$ 又 $a+b>0$，可以得到什麼？",
+          "options": [
+            "$a-b>0$，所以 $a>b$",
+            "$a-b<0$，所以 $a<b$",
+            "$a-b=0$，所以 $a=b$",
+            "無法判斷 $a$、$b$ 的大小"
+          ],
+          "answer": 0,
+          "explanation": "兩數相乘是正數，其中一個 $a+b$ 是正數，另一個 $a-b$ 也一定是正數，所以 $a>b$（例 8 隨堂）。若 $a-b=0$，乘積會是 $0$，不是正數。"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "反例：若 a＞b，則 a²＞b²",
+      "variants": [
+        {
+          "stem": "「若 $a>b$，則 $a^2$ 必大於 $b^2$」不一定成立。下列哪一組 $a$、$b$ 是反例？",
+          "options": [
+            "$a=-6$、$b=-7$",
+            "$a=3$、$b=2$",
+            "$a=2$、$b=-1$",
+            "$a=-7$、$b=-6$"
+          ],
+          "answer": 0,
+          "explanation": "反例要符合 $a>b$，但 $a^2>b^2$ 不成立：$a=-6$、$b=-7$ 時 $a>b$，$a^2=36\\le b^2=49$（課本 p.145 自我檢核 3）。其他選項 $a^2>b^2$ 都成立，或不符合 $a>b$。"
+        },
+        {
+          "stem": "「若 $a>b$，則 $a^2$ 必大於 $b^2$」不一定成立。下列哪一組 $a$、$b$ 是反例？",
+          "options": [
+            "$a=-3$、$b=-4$",
+            "$a=5$、$b=1$",
+            "$a=4$、$b=-3$",
+            "$a=-4$、$b=-3$"
+          ],
+          "answer": 0,
+          "explanation": "反例要符合 $a>b$，但 $a^2>b^2$ 不成立：$a=-3$、$b=-4$ 時 $a>b$，$a^2=9\\le b^2=16$（課本 p.145 自我檢核 3）。其他選項 $a^2>b^2$ 都成立，或不符合 $a>b$。"
+        },
+        {
+          "stem": "「若 $a>b$，則 $a^2$ 必大於 $b^2$」不一定成立。下列哪一組 $a$、$b$ 是反例？",
+          "options": [
+            "$a=1$、$b=-3$",
+            "$a=2$、$b=1$",
+            "$a=3$、$b=-2$",
+            "$a=-3$、$b=1$"
+          ],
+          "answer": 0,
+          "explanation": "反例要符合 $a>b$，但 $a^2>b^2$ 不成立：$a=1$、$b=-3$ 時 $a>b$，$a^2=1\\le b^2=9$（課本 p.145 自我檢核 3）。其他選項 $a^2>b^2$ 都成立，或不符合 $a>b$。"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "由平方的大小判斷數的大小",
+      "variants": [
+        {
+          "stem": "已知 $a$、$b$ 是正數，$a^2<b^2$。下列哪一個一定正確？",
+          "options": [
+            "$a<b$",
+            "$a>b$",
+            "$a=b$",
+            "$a+b<0$"
+          ],
+          "answer": 0,
+          "explanation": "$a^2-b^2=(a+b)(a-b)<0$，又 $a+b>0$，所以 $a-b<0$，$a<b$。"
+        },
+        {
+          "stem": "已知 $a$、$b$ 是負數，$a^2>b^2$。下列哪一個一定正確？",
+          "options": [
+            "$a<b$",
+            "$a>b$",
+            "$a=b$",
+            "$a+b>0$"
+          ],
+          "answer": 0,
+          "explanation": "$(a+b)(a-b)>0$，而 $a+b<0$（兩負數相加），所以 $a-b<0$，$a<b$。例如 $a=-3$、$b=-2$：$9>4$，$-3<-2$。"
+        },
+        {
+          "stem": "已知 $a>b$，而且 $a+b>0$。下列哪一個一定正確？",
+          "options": [
+            "$a^2>b^2$",
+            "$a^2<b^2$",
+            "$a^2=b^2$",
+            "$b>0$"
+          ],
+          "answer": 0,
+          "explanation": "$a^2-b^2=(a+b)(a-b)$，$a+b>0$、$a-b>0$，乘積是正的，$a^2>b^2$。$b$ 不一定是正數：$a=3$、$b=-1$ 也符合。"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "用 (a＋b)(a－b) 判斷 a²－b² 的正負",
+      "variants": [
+        {
+          "stem": "已知 $a+b>0$、$a-b<0$。$a^2-b^2$ 是？",
+          "options": [
+            "一定是負數",
+            "一定是正數",
+            "一定是 0",
+            "可能是正數，也可能是負數"
+          ],
+          "answer": 0,
+          "explanation": "$a^2-b^2=(a+b)(a-b)$：同號相乘是正數，異號相乘是負數（例 8 的 Hint）。"
+        },
+        {
+          "stem": "已知 $a+b<0$、$a-b<0$。$a^2-b^2$ 是？",
+          "options": [
+            "一定是正數",
+            "一定是負數",
+            "一定是 0",
+            "可能是正數，也可能是負數"
+          ],
+          "answer": 0,
+          "explanation": "$a^2-b^2=(a+b)(a-b)$：同號相乘是正數，異號相乘是負數（例 8 的 Hint）。"
+        },
+        {
+          "stem": "已知 $a+b<0$、$a-b>0$。$a^2-b^2$ 是？",
+          "options": [
+            "一定是負數",
+            "一定是正數",
+            "一定是 0",
+            "可能是正數，也可能是負數"
+          ],
+          "answer": 0,
+          "explanation": "$a^2-b^2=(a+b)(a-b)$：同號相乘是正數，異號相乘是負數（例 8 的 Hint）。"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "連續奇數、偶數的平方差",
+      "variants": [
+        {
+          "stem": "兩個連續的奇數（$k$ 是正整數），大的平方減小的平方。要說明 $(2k+1)^2-(2k-1)^2$ 是 $8$ 的倍數，把它化簡成哪一個式子最直接？",
+          "options": [
+            "$8(k)$",
+            "$8(2 k)$",
+            "$8(k + 1)$",
+            "$8(4 k)$"
+          ],
+          "answer": 0,
+          "explanation": "$(2k+1)^2-(2k-1)^2=8 k=8(k)$，括號裡是整數，所以是 $8$ 的倍數（例 7 隨堂、自我評量第 5 題的寫法）。"
+        },
+        {
+          "stem": "兩個連續的偶數（$k$ 是正整數），大的平方減小的平方。要說明 $(2k+2)^2-(2k)^2$ 是 $4$ 的倍數，把它化簡成哪一個式子最直接？",
+          "options": [
+            "$4(2 k + 1)$",
+            "$4(2 k + 2)$",
+            "$4(k + 1)$",
+            "$4(4 k + 1)$"
+          ],
+          "answer": 0,
+          "explanation": "$(2k+2)^2-(2k)^2=8 k + 4=4(2 k + 1)$，括號裡是整數，所以是 $4$ 的倍數（例 7 隨堂、自我評量第 5 題的寫法）。"
+        },
+        {
+          "stem": "兩個連續的奇數（$k$ 是正整數），大的平方減小的平方。要說明 $(2k+3)^2-(2k+1)^2$ 是 $8$ 的倍數，把它化簡成哪一個式子最直接？",
+          "options": [
+            "$8(k + 1)$",
+            "$8(k + 2)$",
+            "$8(2 k + 1)$",
+            "$8(k + 4)$"
+          ],
+          "answer": 0,
+          "explanation": "$(2k+3)^2-(2k+1)^2=8 k + 8=8(k + 1)$，括號裡是整數，所以是 $8$ 的倍數（例 7 隨堂、自我評量第 5 題的寫法）。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "挑錯題：SAS 相似性質的對應邊",
+      "variants": [
+        {
+          "stem": "如圖，四邊形 $PQRS$ 的對角線交於 $O$，$\\overline{OP}:\\overline{OR}=\\overline{OQ}:\\overline{OS}=3:4$。下列哪一個相似式一定成立？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"90.1,76.2 45.2,197.7 315.0,206.0 374.8,44.0\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"90.1,76.2 186.5,131.8 45.2,197.7\" fill=\"#cfd8ee\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"315.0,206.0 186.5,131.8 374.8,44.0\" fill=\"#cfd8ee\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"90.1,76.2 186.5,131.8 374.8,44.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"45.2,197.7 186.5,131.8 315.0,206.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"90.1\" y1=\"76.2\" x2=\"315.0\" y2=\"206.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"45.2\" y1=\"197.7\" x2=\"374.8\" y2=\"44.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"131.3\" y=\"121.1\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">3</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"109.9\" y=\"157.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">4.2</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"243.7\" y=\"186.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">4</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"274.7\" y=\"80.2\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">5.6</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"171.5\" y=\"138.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">O</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"76.6\" y=\"75.6\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">P</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"327.5\" y=\"220.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">R</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"31.4\" y=\"209.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">Q</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"388.1\" y=\"43.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">S</text></svg>",
+          "options": [
+            "$\\triangle POQ\\sim\\triangle ROS$",
+            "$\\triangle POS\\sim\\triangle QOR$",
+            "$\\triangle POQ\\sim\\triangle POS$",
+            "$\\triangle POQ\\sim\\triangle SOR$"
+          ],
+          "answer": 0,
+          "explanation": "$\\angle POQ=\\angle ROS$（對頂角），夾角的兩邊 $\\overline{OP}:\\overline{OR}=\\overline{OQ}:\\overline{OS}=3:4$，$\\triangle POQ\\sim\\triangle ROS$（SAS 相似性質）。寫成 $\\triangle POS\\sim\\triangle QOR$ 時 $P\\leftrightarrow Q$、$S\\leftrightarrow R$，要比 $\\overline{OP}:\\overline{OQ}$ 和 $\\overline{OS}:\\overline{OR}$，題目無法保證相等（本圖 $3:4.2$ 和 $5.6:4$ 就不相等），所以不一定相似（課本 p.147 挑錯題）。其他兩個選項的頂點順序也對不上比例。"
+        },
+        {
+          "stem": "如圖，四邊形 $EFGH$ 的對角線交於 $O$，$\\overline{OE}:\\overline{OG}=\\overline{OH}:\\overline{OF}=3:5$。下列哪一個相似式一定成立？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"160.5,59.9 44.0,198.6 376.0,184.4 359.7,51.4\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"160.5,59.9 241.3,106.6 44.0,198.6\" fill=\"#cfd8ee\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"376.0,184.4 241.3,106.6 359.7,51.4\" fill=\"#cfd8ee\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"160.5,59.9 241.3,106.6 359.7,51.4\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"44.0,198.6 241.3,106.6 376.0,184.4\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"160.5\" y1=\"59.9\" x2=\"376.0\" y2=\"184.4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"44.0\" y1=\"198.6\" x2=\"359.7\" y2=\"51.4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"207.9\" y=\"76.1\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">3</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"136.7\" y=\"144.9\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">7</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"315.7\" y=\"138.4\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">5</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"294.6\" y=\"71.3\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">4.2</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"246.5\" y=\"98.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">O</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"148.8\" y=\"56.6\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"389.6\" y=\"196.6\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">G</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"30.1\" y=\"210.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">F</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"372.8\" y=\"50.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">H</text></svg>",
+          "options": [
+            "$\\triangle EOH\\sim\\triangle GOF$",
+            "$\\triangle EOF\\sim\\triangle GOH$",
+            "$\\triangle EOH\\sim\\triangle FOG$",
+            "$\\triangle EOF\\sim\\triangle HOG$"
+          ],
+          "answer": 0,
+          "explanation": "$\\angle EOH=\\angle GOF$（對頂角），夾角的兩邊 $\\overline{OE}:\\overline{OG}=\\overline{OH}:\\overline{OF}=3:5$，$\\triangle EOH\\sim\\triangle GOF$（SAS 相似性質）。寫成 $\\triangle EOF\\sim\\triangle GOH$ 時要比 $\\overline{OE}:\\overline{OG}$ 和 $\\overline{OF}:\\overline{OH}$，本圖是 $3:5$ 和 $7:4.2$，不相等。其他兩個選項的頂點順序也對不上比例。"
+        },
+        {
+          "stem": "如圖，四邊形 $WXYZ$ 的對角線交於 $O$，$\\overline{OW}:\\overline{OY}=\\overline{OX}:\\overline{OZ}=1:2$。下列哪一個相似式一定成立？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 250\" width=\"420\" height=\"250\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"98.7,94.7 68.8,175.7 291.4,206.0 351.2,44.0\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"98.7,94.7 162.9,131.8 68.8,175.7\" fill=\"#cfd8ee\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"291.4,206.0 162.9,131.8 351.2,44.0\" fill=\"#cfd8ee\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"98.7,94.7 162.9,131.8 351.2,44.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"68.8,175.7 162.9,131.8 291.4,206.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"98.7\" y1=\"94.7\" x2=\"291.4\" y2=\"206.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"68.8\" y1=\"175.7\" x2=\"351.2\" y2=\"44.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"123.8\" y=\"130.4\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">1</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"109.9\" y=\"146.1\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">1.4</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"220.2\" y=\"186.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">2</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"251.2\" y=\"80.2\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">2.8</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"147.9\" y=\"138.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">O</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"84.6\" y=\"95.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">W</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"303.3\" y=\"221.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">Y</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"54.7\" y=\"186.8\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">X</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"364.4\" y=\"42.8\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">Z</text></svg>",
+          "options": [
+            "$\\triangle WOX\\sim\\triangle YOZ$",
+            "$\\triangle WOZ\\sim\\triangle XOY$",
+            "$\\triangle WOX\\sim\\triangle WOZ$",
+            "$\\triangle WOX\\sim\\triangle ZOY$"
+          ],
+          "answer": 0,
+          "explanation": "$\\angle WOX=\\angle YOZ$（對頂角），夾角的兩邊 $\\overline{OW}:\\overline{OY}=\\overline{OX}:\\overline{OZ}=1:2$，$\\triangle WOX\\sim\\triangle YOZ$（SAS 相似性質）。寫成 $\\triangle WOZ\\sim\\triangle XOY$ 時 $W\\leftrightarrow X$、$Z\\leftrightarrow Y$，要比 $\\overline{OW}:\\overline{OX}$ 和 $\\overline{OZ}:\\overline{OY}$，題目無法保證相等（本圖 $1:1.4$ 和 $2.8:2$ 就不相等），所以不一定相似（課本 p.147 挑錯題）。其他兩個選項的頂點順序也對不上比例。"
+        }
+      ]
+    }
+  ]
+}

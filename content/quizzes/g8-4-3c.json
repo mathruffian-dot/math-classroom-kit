@@ -1,0 +1,411 @@
+{
+  "lessonId": "g8-4-3c",
+  "title": "4-3 應用問題（3）利用計算機求解的近似值 課後檢核",
+  "source": "依課本 4-3 p.184、p.187（例 5、隨堂、自我評量第 5 題）自編換數字題",
+  "slots": [
+    {
+      "id": "q1",
+      "topic": "公式解的判別式",
+      "variants": [
+        {
+          "stem": "長方形的長比寬多 $5$ 公分，面積是 $30$ 平方公分。設寬 $x$ 公分，列出方程式並整理成 $ax^2+bx+c=0$（$a$ 為正數、係數沒有公因數），$b^2-4ac$ 是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 175\" width=\"360\" height=\"175\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"40\" y=\"34\" width=\"260.0\" height=\"107.4\" fill=\"#e8f1fd\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"170.0\" y=\"26.0\" text-anchor=\"middle\"><tspan font-style=\"italic\">x</tspan>+5</text><text x=\"308.0\" y=\"92.7\" font-style=\"italic\">x</text><text x=\"170.0\" y=\"92.7\" text-anchor=\"middle\">面積 30 平方公分</text></svg>",
+          "options": [
+            "$145$",
+            "$-95$",
+            "$85$",
+            "$-145$"
+          ],
+          "answer": 0,
+          "explanation": "設寬 $x$ 公分，長 $(x+5)$ 公分：$x(x+5)=30$，整理：$x^2+5x-30=0$；$a=1$、$b=5$、$c=-30$，$b^2-4ac=25-4\\times1\\times(-30)=145$。"
+        },
+        {
+          "stem": "黃金比例身材是指「全身長：下半身長＝下半身長：上半身長」。一位擁有黃金比例身材的人身高 $120$ 公分。設下半身長 $x$ 公分，列出方程式並整理成 $ax^2+bx+c=0$（$a$ 為正數、係數沒有公因數），$b^2-4ac$ 是多少？",
+          "options": [
+            "$72000$",
+            "$-43200$",
+            "$43200$",
+            "$-72000$"
+          ],
+          "answer": 0,
+          "explanation": "設下半身長 $x$ 公分，$120:x=x:(120-x)$：$120(120-x)=x^2$，整理：$x^2+120x-14400=0$；$a=1$、$b=120$、$c=-14400$，$b^2-4ac=14400-4\\times1\\times(-14400)=72000$。"
+        },
+        {
+          "stem": "某個正數的平方比它的 $4$ 倍多 $7$。設這個數為 $x$，列出方程式並整理成 $ax^2+bx+c=0$（$a$ 為正數、係數沒有公因數），$b^2-4ac$ 是多少？",
+          "options": [
+            "$44$",
+            "$-12$",
+            "$30$",
+            "$-44$"
+          ],
+          "answer": 0,
+          "explanation": "設這個數為 $x$：$x^2=4x+7$，整理：$x^2-4x-7=0$；$a=1$、$b=-4$、$c=-7$，$b^2-4ac=16-4\\times1\\times(-7)=44$。"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "黃金比例：下半身長",
+      "variants": [
+        {
+          "stem": "黃金比例身材是指「全身長：下半身長＝下半身長：上半身長」。一位擁有黃金比例身材的人身高 $150$ 公分，下半身長約多少公分？（可用計算機，四捨五入到整數位）",
+          "options": [
+            "$93$ 公分",
+            "$57$ 公分",
+            "$185$ 公分",
+            "$92$ 公分"
+          ],
+          "answer": 0,
+          "explanation": "設下半身長 $x$ 公分，$150:x=x:(150-x)$；$150(150-x)=x^2$；整理：$x^2+150x-22500=0$；公式解：$x=\\dfrac{-150\\pm\\sqrt{112500}}{2}$，$x\\approx92.705$ 或 $x\\approx-242.705$；$x\\approx-242.705$ 不合（身長不能是負數）；答：約 $93$ 公分。"
+        },
+        {
+          "stem": "黃金比例身材是指「全身長：下半身長＝下半身長：上半身長」。一位擁有黃金比例身材的人身高 $165$ 公分，下半身長約多少公分？（可用計算機，四捨五入到整數位）",
+          "options": [
+            "$102$ 公分",
+            "$63$ 公分",
+            "$204$ 公分",
+            "$101$ 公分"
+          ],
+          "answer": 0,
+          "explanation": "設下半身長 $x$ 公分，$165:x=x:(165-x)$；$165(165-x)=x^2$；整理：$x^2+165x-27225=0$；公式解：$x=\\dfrac{-165\\pm\\sqrt{136125}}{2}$，$x\\approx101.976$ 或 $x\\approx-266.976$；$x\\approx-266.976$ 不合（身長不能是負數）；答：約 $102$ 公分。"
+        },
+        {
+          "stem": "黃金比例身材是指「全身長：下半身長＝下半身長：上半身長」。一位擁有黃金比例身材的人身高 $175$ 公分，下半身長約多少公分？（可用計算機，四捨五入到整數位）",
+          "options": [
+            "$108$ 公分",
+            "$67$ 公分",
+            "$216$ 公分",
+            "$109$ 公分"
+          ],
+          "answer": 0,
+          "explanation": "設下半身長 $x$ 公分，$175:x=x:(175-x)$；$175(175-x)=x^2$；整理：$x^2+175x-30625=0$；公式解：$x=\\dfrac{-175\\pm\\sqrt{153125}}{2}$，$x\\approx108.156$ 或 $x\\approx-283.156$；$x\\approx-283.156$ 不合（身長不能是負數）；答：約 $108$ 公分。"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "黃金比例：鞋子的高度",
+      "variants": [
+        {
+          "stem": "某人身高 $162$ 公分、下半身長 $98$ 公分，想穿上鞋子讓身材符合黃金比例（全身長：下半身長＝下半身長：上半身長）。鞋子要高約多少公分？（可用計算機，四捨五入到整數位）",
+          "options": [
+            "$6$ 公分",
+            "$104$ 公分",
+            "$11$ 公分",
+            "$5$ 公分"
+          ],
+          "answer": 0,
+          "explanation": "設鞋高 $x$ 公分，全身 $(x+162)$、下半身 $(x+98)$、上半身 $64$；$(x+162):(x+98)=(x+98):64$；$(x+98)^2=64(x+162)$；整理：$x^2+132x-764=0$；公式解：$x=\\dfrac{-132\\pm\\sqrt{20480}}{2}$，$x\\approx5.554$ 或 $x\\approx-137.554$；$x\\approx-137.554$ 不合（高度不能是負數）；答：約 $6$ 公分。"
+        },
+        {
+          "stem": "某人身高 $170$ 公分、下半身長 $102$ 公分，想穿上鞋子讓身材符合黃金比例（全身長：下半身長＝下半身長：上半身長）。鞋子要高約多少公分？（可用計算機，四捨五入到整數位）",
+          "options": [
+            "$8$ 公分",
+            "$110$ 公分",
+            "$16$ 公分",
+            "$9$ 公分"
+          ],
+          "answer": 0,
+          "explanation": "設鞋高 $x$ 公分，全身 $(x+170)$、下半身 $(x+102)$、上半身 $68$；$(x+170):(x+102)=(x+102):68$；$(x+102)^2=68(x+170)$；整理：$x^2+136x-1156=0$；公式解：$x=\\dfrac{-136\\pm\\sqrt{23120}}{2}$，$x\\approx8.026$ 或 $x\\approx-144.026$；$x\\approx-144.026$ 不合（高度不能是負數）；答：約 $8$ 公分。"
+        },
+        {
+          "stem": "某人身高 $156$ 公分、下半身長 $93$ 公分，想穿上鞋子讓身材符合黃金比例（全身長：下半身長＝下半身長：上半身長）。鞋子要高約多少公分？（可用計算機，四捨五入到整數位）",
+          "options": [
+            "$9$ 公分",
+            "$102$ 公分",
+            "$18$ 公分",
+            "$8$ 公分"
+          ],
+          "answer": 0,
+          "explanation": "設鞋高 $x$ 公分，全身 $(x+156)$、下半身 $(x+93)$、上半身 $63$；$(x+156):(x+93)=(x+93):63$；$(x+93)^2=63(x+156)$；整理：$x^2+123x-1179=0$；公式解：$x=\\dfrac{-123\\pm\\sqrt{19845}}{2}$，$x\\approx8.936$ 或 $x\\approx-131.936$；$x\\approx-131.936$ 不合（高度不能是負數）；答：約 $9$ 公分。"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "長方形面積求近似值",
+      "variants": [
+        {
+          "stem": "長方形的長比寬多 $4$ 公分，面積是 $30$ 平方公分。寬約多少公分？（可用計算機，四捨五入到小數點後第一位）",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 195\" width=\"360\" height=\"195\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"40\" y=\"34\" width=\"260.0\" height=\"127.2\" fill=\"#e8f1fd\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"170.0\" y=\"26.0\" text-anchor=\"middle\"><tspan font-style=\"italic\">x</tspan>+4</text><text x=\"308.0\" y=\"102.6\" font-style=\"italic\">x</text><text x=\"170.0\" y=\"102.6\" text-anchor=\"middle\">面積 30 平方公分</text></svg>",
+          "options": [
+            "$3.8$ 公分",
+            "$7.8$ 公分",
+            "$7.7$ 公分",
+            "$3.9$ 公分"
+          ],
+          "answer": 0,
+          "explanation": "設寬 $x$ 公分，長 $(x+4)$ 公分；$x(x+4)=30$；整理：$x^2+4x-30=0$；公式解：$x=\\dfrac{-4\\pm\\sqrt{136}}{2}$，$x\\approx3.831$ 或 $x\\approx-7.831$；$x\\approx-7.831$ 不合（長度不能是負數）；答：約 $3.8$ 公分。"
+        },
+        {
+          "stem": "長方形的長比寬多 $6$ 公分，面積是 $50$ 平方公分。寬約多少公分？（可用計算機，四捨五入到小數點後第二位）",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 182\" width=\"360\" height=\"182\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"40\" y=\"34\" width=\"260.0\" height=\"113.9\" fill=\"#e8f1fd\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"170.0\" y=\"26.0\" text-anchor=\"middle\"><tspan font-style=\"italic\">x</tspan>+6</text><text x=\"308.0\" y=\"96.0\" font-style=\"italic\">x</text><text x=\"170.0\" y=\"96.0\" text-anchor=\"middle\">面積 50 平方公分</text></svg>",
+          "options": [
+            "$4.68$ 公分",
+            "$10.68$ 公分",
+            "$9.36$ 公分",
+            "$4.69$ 公分"
+          ],
+          "answer": 0,
+          "explanation": "設寬 $x$ 公分，長 $(x+6)$ 公分；$x(x+6)=50$；整理：$x^2+6x-50=0$；公式解：$x=\\dfrac{-6\\pm\\sqrt{236}}{2}$，$x\\approx4.681$ 或 $x\\approx-10.681$；$x\\approx-10.681$ 不合（長度不能是負數）；答：約 $4.68$ 公分。"
+        },
+        {
+          "stem": "長方形的長比寬多 $2$ 公分，面積是 $10$ 平方公分。寬約多少公分？（可用計算機，四捨五入到小數點後第一位）",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 208\" width=\"360\" height=\"208\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"40\" y=\"34\" width=\"260.0\" height=\"139.5\" fill=\"#e8f1fd\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"170.0\" y=\"26.0\" text-anchor=\"middle\"><tspan font-style=\"italic\">x</tspan>+2</text><text x=\"308.0\" y=\"108.8\" font-style=\"italic\">x</text><text x=\"170.0\" y=\"108.8\" text-anchor=\"middle\">面積 10 平方公分</text></svg>",
+          "options": [
+            "$2.3$ 公分",
+            "$4.3$ 公分",
+            "$4.6$ 公分",
+            "$2.4$ 公分"
+          ],
+          "answer": 0,
+          "explanation": "設寬 $x$ 公分，長 $(x+2)$ 公分；$x(x+2)=10$；整理：$x^2+2x-10=0$；公式解：$x=\\dfrac{-2\\pm\\sqrt{44}}{2}$，$x\\approx2.317$ 或 $x\\approx-4.317$；$x\\approx-4.317$ 不合（長度不能是負數）；答：約 $2.3$ 公分。"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "疊放的正方形與長方形",
+      "variants": [
+        {
+          "stem": "如圖，甲是邊長 $4$ 公分的正方形，乙是長方形，甲、乙面積相等。把甲疊在乙上、兩個鄰邊對齊，乙露出的部分是正方形丙。丙的邊長約多少公分？（可用計算機，四捨五入到小數點後第三位）",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 159\" width=\"240\" height=\"159\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"26\" width=\"92.7\" height=\"92.7\" fill=\"#fde7c8\" stroke=\"#1f2a56\" stroke-width=\"1.5\"/><rect x=\"122.7\" y=\"61.4\" width=\"57.3\" height=\"57.3\" fill=\"#d4eedd\" stroke=\"#1f2a56\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"61.4\" x2=\"122.7\" y2=\"61.4\" stroke=\"#1f2a56\" stroke-dasharray=\"4 3\"/><text x=\"76.4\" y=\"48.7\" text-anchor=\"middle\">甲</text><text x=\"151.4\" y=\"95.1\" text-anchor=\"middle\">丙</text><text x=\"76.4\" y=\"138.7\" text-anchor=\"middle\">4</text><text x=\"22.0\" y=\"77.4\" text-anchor=\"end\">4</text><text x=\"151.4\" y=\"138.7\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"188.0\" y=\"95.1\" font-style=\"italic\">x</text></svg>",
+          "options": [
+            "$2.472$ 公分",
+            "$6.472$ 公分",
+            "$4.944$ 公分",
+            "$2.473$ 公分"
+          ],
+          "answer": 0,
+          "explanation": "設丙的邊長 $x$ 公分，乙的長 $(x+4)$、寬 $x$；$x(x+4)=4^2$；整理：$x^2+4x-16=0$；公式解：$x=\\dfrac{-4\\pm\\sqrt{80}}{2}$，$x\\approx2.472$ 或 $x\\approx-6.472$；$x\\approx-6.472$ 不合（長度不能是負數）；答：約 $2.472$ 公分。"
+        },
+        {
+          "stem": "如圖，甲是邊長 $6$ 公分的正方形，乙是長方形，甲、乙面積相等。把甲疊在乙上、兩個鄰邊對齊，乙露出的部分是正方形丙。丙的邊長約多少公分？（可用計算機，四捨五入到小數點後第二位）",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 159\" width=\"240\" height=\"159\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"26\" width=\"92.7\" height=\"92.7\" fill=\"#fde7c8\" stroke=\"#1f2a56\" stroke-width=\"1.5\"/><rect x=\"122.7\" y=\"61.4\" width=\"57.3\" height=\"57.3\" fill=\"#d4eedd\" stroke=\"#1f2a56\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"61.4\" x2=\"122.7\" y2=\"61.4\" stroke=\"#1f2a56\" stroke-dasharray=\"4 3\"/><text x=\"76.4\" y=\"48.7\" text-anchor=\"middle\">甲</text><text x=\"151.4\" y=\"95.1\" text-anchor=\"middle\">丙</text><text x=\"76.4\" y=\"138.7\" text-anchor=\"middle\">6</text><text x=\"22.0\" y=\"77.4\" text-anchor=\"end\">6</text><text x=\"151.4\" y=\"138.7\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"188.0\" y=\"95.1\" font-style=\"italic\">x</text></svg>",
+          "options": [
+            "$3.71$ 公分",
+            "$9.71$ 公分",
+            "$7.42$ 公分",
+            "$3.7$ 公分"
+          ],
+          "answer": 0,
+          "explanation": "設丙的邊長 $x$ 公分，乙的長 $(x+6)$、寬 $x$；$x(x+6)=6^2$；整理：$x^2+6x-36=0$；公式解：$x=\\dfrac{-6\\pm\\sqrt{180}}{2}$，$x\\approx3.708$ 或 $x\\approx-9.708$；$x\\approx-9.708$ 不合（長度不能是負數）；答：約 $3.71$ 公分。"
+        },
+        {
+          "stem": "如圖，甲是邊長 $3$ 公分的正方形，乙是長方形，甲、乙面積相等。把甲疊在乙上、兩個鄰邊對齊，乙露出的部分是正方形丙。丙的邊長約多少公分？（可用計算機，四捨五入到小數點後第三位）",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 159\" width=\"240\" height=\"159\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"26\" width=\"92.7\" height=\"92.7\" fill=\"#fde7c8\" stroke=\"#1f2a56\" stroke-width=\"1.5\"/><rect x=\"122.7\" y=\"61.4\" width=\"57.3\" height=\"57.3\" fill=\"#d4eedd\" stroke=\"#1f2a56\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"61.4\" x2=\"122.7\" y2=\"61.4\" stroke=\"#1f2a56\" stroke-dasharray=\"4 3\"/><text x=\"76.4\" y=\"48.7\" text-anchor=\"middle\">甲</text><text x=\"151.4\" y=\"95.1\" text-anchor=\"middle\">丙</text><text x=\"76.4\" y=\"138.7\" text-anchor=\"middle\">3</text><text x=\"22.0\" y=\"77.4\" text-anchor=\"end\">3</text><text x=\"151.4\" y=\"138.7\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"188.0\" y=\"95.1\" font-style=\"italic\">x</text></svg>",
+          "options": [
+            "$1.854$ 公分",
+            "$4.854$ 公分",
+            "$3.708$ 公分",
+            "$1.855$ 公分"
+          ],
+          "answer": 0,
+          "explanation": "設丙的邊長 $x$ 公分，乙的長 $(x+3)$、寬 $x$；$x(x+3)=3^2$；整理：$x^2+3x-9=0$；公式解：$x=\\dfrac{-3\\pm\\sqrt{45}}{2}$，$x\\approx1.854$ 或 $x\\approx-4.854$；$x\\approx-4.854$ 不合（長度不能是負數）；答：約 $1.854$ 公分。"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "數的平方與倍數（近似值）",
+      "variants": [
+        {
+          "stem": "某個正數的平方比它的 $4$ 倍多 $3$。這個數約是多少？（可用計算機，四捨五入到小數點後第二位）",
+          "options": [
+            "$4.65$",
+            "$9.29$",
+            "$4.64$",
+            "$0.65$"
+          ],
+          "answer": 0,
+          "explanation": "設這個數為 $x$；$x^2=4x+3$；整理：$x^2-4x-3=0$；公式解：$x=\\dfrac{4\\pm\\sqrt{28}}{2}$，$x\\approx4.646$ 或 $x\\approx-0.646$；$x\\approx-0.646$ 不合（題目說是正數）；答：約 $4.65$。"
+        },
+        {
+          "stem": "某個正數的平方比它的 $6$ 倍多 $1$。這個數約是多少？（可用計算機，四捨五入到小數點後第一位）",
+          "options": [
+            "$6.2$",
+            "$12.3$",
+            "$6.1$",
+            "$0.2$"
+          ],
+          "answer": 0,
+          "explanation": "設這個數為 $x$；$x^2=6x+1$；整理：$x^2-6x-1=0$；公式解：$x=\\dfrac{6\\pm\\sqrt{40}}{2}$，$x\\approx6.162$ 或 $x\\approx-0.162$；$x\\approx-0.162$ 不合（題目說是正數）；答：約 $6.2$。"
+        },
+        {
+          "stem": "某個正數的平方比它的 $3$ 倍多 $2$。這個數約是多少？（可用計算機，四捨五入到小數點後第二位）",
+          "options": [
+            "$3.56$",
+            "$7.12$",
+            "$3.57$",
+            "$0.56$"
+          ],
+          "answer": 0,
+          "explanation": "設這個數為 $x$；$x^2=3x+2$；整理：$x^2-3x-2=0$；公式解：$x=\\dfrac{3\\pm\\sqrt{17}}{2}$，$x\\approx3.562$ 或 $x\\approx-0.562$；$x\\approx-0.562$ 不合（題目說是正數）；答：約 $3.56$。"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "正的解在哪兩個整數之間",
+      "variants": [
+        {
+          "stem": "長方形的長比寬多 $7$ 公分，面積是 $40$ 平方公分。寬是多少公分？ 它的值介於哪兩個連續整數之間？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 158\" width=\"360\" height=\"158\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"40\" y=\"34\" width=\"260.0\" height=\"90.4\" fill=\"#e8f1fd\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"170.0\" y=\"26.0\" text-anchor=\"middle\"><tspan font-style=\"italic\">x</tspan>+7</text><text x=\"308.0\" y=\"84.2\" font-style=\"italic\">x</text><text x=\"170.0\" y=\"84.2\" text-anchor=\"middle\">面積 40 平方公分</text></svg>",
+          "options": [
+            "$3$ 和 $4$ 之間",
+            "$2$ 和 $3$ 之間",
+            "$4$ 和 $5$ 之間",
+            "$5$ 和 $6$ 之間"
+          ],
+          "answer": 0,
+          "explanation": "設寬 $x$ 公分，長 $(x+7)$ 公分；$x(x+7)=40$；整理：$x^2+7x-40=0$；公式解：$x=\\dfrac{-7\\pm\\sqrt{209}}{2}$，$x\\approx3.728$ 或 $x\\approx-10.728$；$x\\approx-10.728$ 不合（長度不能是負數）；$x\\approx3.728$，介於 $3$ 和 $4$ 之間。"
+        },
+        {
+          "stem": "某個正數的平方比它的 $3$ 倍多 $5$。這個數是多少？ 它的值介於哪兩個連續整數之間？",
+          "options": [
+            "$4$ 和 $5$ 之間",
+            "$3$ 和 $4$ 之間",
+            "$5$ 和 $6$ 之間",
+            "$6$ 和 $7$ 之間"
+          ],
+          "answer": 0,
+          "explanation": "設這個數為 $x$；$x^2=3x+5$；整理：$x^2-3x-5=0$；公式解：$x=\\dfrac{3\\pm\\sqrt{29}}{2}$，$x\\approx4.193$ 或 $x\\approx-1.193$；$x\\approx-1.193$ 不合（題目說是正數）；$x\\approx4.193$，介於 $4$ 和 $5$ 之間。"
+        },
+        {
+          "stem": "黃金比例身材是指「全身長：下半身長＝下半身長：上半身長」。一位擁有黃金比例身材的人身高 $130$ 公分，下半身長是多少公分？ 它的值介於哪兩個連續整數之間？",
+          "options": [
+            "$80$ 和 $81$ 之間",
+            "$79$ 和 $80$ 之間",
+            "$81$ 和 $82$ 之間",
+            "$82$ 和 $83$ 之間"
+          ],
+          "answer": 0,
+          "explanation": "設下半身長 $x$ 公分，$130:x=x:(130-x)$；$130(130-x)=x^2$；整理：$x^2+130x-16900=0$；公式解：$x=\\dfrac{-130\\pm\\sqrt{84500}}{2}$，$x\\approx80.344$ 或 $x\\approx-210.344$；$x\\approx-210.344$ 不合（身長不能是負數）；$x\\approx80.344$，介於 $80$ 和 $81$ 之間。"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "黃金比例：列出方程式",
+      "variants": [
+        {
+          "stem": "黃金比例身材是指「全身長：下半身長＝下半身長：上半身長」。身高 $140$ 公分、擁有黃金比例身材的人，設下半身長 $x$ 公分，可以列出哪一個方程式？",
+          "options": [
+            "$140(140-x)=x^2$",
+            "$140x=x(140-x)$",
+            "$x^2=140(140+x)$",
+            "$(140-x)^2=140x$"
+          ],
+          "answer": 0,
+          "explanation": "上半身長 $(140-x)$ 公分；$140:x=x:(140-x)$，外項乘積＝內項乘積：$140(140-x)=x^2$。"
+        },
+        {
+          "stem": "黃金比例身材是指「全身長：下半身長＝下半身長：上半身長」。身高 $168$ 公分、擁有黃金比例身材的人，設下半身長 $x$ 公分，可以列出哪一個方程式？",
+          "options": [
+            "$168(168-x)=x^2$",
+            "$168x=x(168-x)$",
+            "$x^2=168(168+x)$",
+            "$(168-x)^2=168x$"
+          ],
+          "answer": 0,
+          "explanation": "上半身長 $(168-x)$ 公分；$168:x=x:(168-x)$，外項乘積＝內項乘積：$168(168-x)=x^2$。"
+        },
+        {
+          "stem": "黃金比例身材是指「全身長：下半身長＝下半身長：上半身長」。身高 $176$ 公分、擁有黃金比例身材的人，設下半身長 $x$ 公分，可以列出哪一個方程式？",
+          "options": [
+            "$176(176-x)=x^2$",
+            "$176x=x(176-x)$",
+            "$x^2=176(176+x)$",
+            "$(176-x)^2=176x$"
+          ],
+          "answer": 0,
+          "explanation": "上半身長 $(176-x)$ 公分；$176:x=x:(176-x)$，外項乘積＝內項乘積：$176(176-x)=x^2$。"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "直角三角形的邊長（近似值）",
+      "variants": [
+        {
+          "stem": "直角三角形的兩股相差 $3$ 公分，斜邊長 $10$ 公分。較短的股長約多少公分？（可用計算機，四捨五入到小數點後第一位）",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 202\" width=\"310\" height=\"202\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><polygon points=\"50,24.0 50,165.5 270.0,165.5\" fill=\"#e8f1fd\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><polyline points=\"50,153.5 62,153.5 62,165.5\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"40\" y=\"99.8\" text-anchor=\"end\" font-style=\"italic\">x</text><text x=\"160.0\" y=\"187.5\" text-anchor=\"middle\"><tspan font-style=\"italic\">x</tspan>+3</text><text x=\"172.0\" y=\"88.8\">10</text></svg>",
+          "options": [
+            "$5.4$ 公分",
+            "$8.4$ 公分",
+            "$21.6$ 公分",
+            "$5.5$ 公分"
+          ],
+          "answer": 0,
+          "explanation": "設較短的股長 $x$ 公分，另一股 $(x+3)$ 公分，由畢氏定理；$x^2+(x+3)^2=10^2$；整理：$2x^2+6x-91=0$；公式解：$x=\\dfrac{-6\\pm\\sqrt{764}}{4}$，$x\\approx5.41$ 或 $x\\approx-8.41$；$x\\approx-8.41$ 不合（長度不能是負數）；答：約 $5.4$ 公分。"
+        },
+        {
+          "stem": "直角三角形的兩股相差 $1$ 公分，斜邊長 $8$ 公分。較短的股長約多少公分？（可用計算機，四捨五入到小數點後第一位）",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 293 230\" width=\"293\" height=\"230\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><polygon points=\"50,24.0 50,194.0 253.1,194.0\" fill=\"#e8f1fd\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><polyline points=\"50,182.0 62,182.0 62,194.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"40\" y=\"114.0\" text-anchor=\"end\" font-style=\"italic\">x</text><text x=\"151.6\" y=\"216.0\" text-anchor=\"middle\"><tspan font-style=\"italic\">x</tspan>+1</text><text x=\"163.6\" y=\"103.0\">8</text></svg>",
+          "options": [
+            "$5.1$ 公分",
+            "$6.1$ 公分",
+            "$20.5$ 公分",
+            "$5.2$ 公分"
+          ],
+          "answer": 0,
+          "explanation": "設較短的股長 $x$ 公分，另一股 $(x+1)$ 公分，由畢氏定理；$x^2+(x+1)^2=8^2$；整理：$2x^2+2x-63=0$；公式解：$x=\\dfrac{-2\\pm\\sqrt{508}}{4}$，$x\\approx5.135$ 或 $x\\approx-6.135$；$x\\approx-6.135$ 不合（長度不能是負數）；答：約 $5.1$ 公分。"
+        },
+        {
+          "stem": "直角三角形的兩股相差 $4$ 公分，斜邊長 $12$ 公分。較短的股長約多少公分？（可用計算機，四捨五入到小數點後第一位）",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 194\" width=\"310\" height=\"194\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><polygon points=\"50,24.0 50,158.1 270.0,158.1\" fill=\"#e8f1fd\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><polyline points=\"50,146.1 62,146.1 62,158.1\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"40\" y=\"96.1\" text-anchor=\"end\" font-style=\"italic\">x</text><text x=\"160.0\" y=\"180.1\" text-anchor=\"middle\"><tspan font-style=\"italic\">x</tspan>+4</text><text x=\"172.0\" y=\"85.1\">12</text></svg>",
+          "options": [
+            "$6.2$ 公分",
+            "$10.2$ 公分",
+            "$12.5$ 公分",
+            "$6.3$ 公分"
+          ],
+          "answer": 0,
+          "explanation": "設較短的股長 $x$ 公分，另一股 $(x+4)$ 公分，由畢氏定理；$x^2+(x+4)^2=12^2$；整理：$x^2+4x-64=0$；公式解：$x=\\dfrac{-4\\pm\\sqrt{272}}{2}$，$x\\approx6.246$ 或 $x\\approx-10.246$；$x\\approx-10.246$ 不合（長度不能是負數）；答：約 $6.2$ 公分。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "正方形的邊長（近似值）",
+      "variants": [
+        {
+          "stem": "正方形花圃的面積是 $50$ 平方公尺，邊長約多少公尺？（可用計算機，四捨五入到小數點後第二位）",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 204\" width=\"240\" height=\"204\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"40\" y=\"20\" width=\"150\" height=\"150\" fill=\"#d4eedd\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"115.0\" y=\"192\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"198\" y=\"100.0\" font-style=\"italic\">x</text><text x=\"115.0\" y=\"100.0\" text-anchor=\"middle\">50 平方公尺</text></svg>",
+          "options": [
+            "$7.07$ 公尺",
+            "$25$ 公尺",
+            "$12.5$ 公尺",
+            "$7.071$ 公尺"
+          ],
+          "answer": 0,
+          "explanation": "設邊長 $x$ 公尺；$x^2=50$；整理：$x^2-50=0$；公式解：$x=\\dfrac{0\\pm\\sqrt{200}}{2}$，$x\\approx7.071$ 或 $x\\approx-7.071$；$x\\approx-7.071$ 不合（長度不能是負數）；答：約 $7.07$ 公尺。"
+        },
+        {
+          "stem": "正方形花圃的面積是 $30$ 平方公尺，邊長約多少公尺？（可用計算機，四捨五入到小數點後第二位）",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 204\" width=\"240\" height=\"204\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"40\" y=\"20\" width=\"150\" height=\"150\" fill=\"#d4eedd\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"115.0\" y=\"192\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"198\" y=\"100.0\" font-style=\"italic\">x</text><text x=\"115.0\" y=\"100.0\" text-anchor=\"middle\">30 平方公尺</text></svg>",
+          "options": [
+            "$5.48$ 公尺",
+            "$15$ 公尺",
+            "$7.5$ 公尺",
+            "$5.477$ 公尺"
+          ],
+          "answer": 0,
+          "explanation": "設邊長 $x$ 公尺；$x^2=30$；整理：$x^2-30=0$；公式解：$x=\\dfrac{0\\pm\\sqrt{120}}{2}$，$x\\approx5.477$ 或 $x\\approx-5.477$；$x\\approx-5.477$ 不合（長度不能是負數）；答：約 $5.48$ 公尺。"
+        },
+        {
+          "stem": "正方形花圃的面積是 $72$ 平方公尺，邊長約多少公尺？（可用計算機，四捨五入到小數點後第一位）",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 204\" width=\"240\" height=\"204\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"40\" y=\"20\" width=\"150\" height=\"150\" fill=\"#d4eedd\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"115.0\" y=\"192\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"198\" y=\"100.0\" font-style=\"italic\">x</text><text x=\"115.0\" y=\"100.0\" text-anchor=\"middle\">72 平方公尺</text></svg>",
+          "options": [
+            "$8.5$ 公尺",
+            "$36$ 公尺",
+            "$18$ 公尺",
+            "$8.49$ 公尺"
+          ],
+          "answer": 0,
+          "explanation": "設邊長 $x$ 公尺；$x^2=72$；整理：$x^2-72=0$；公式解：$x=\\dfrac{0\\pm\\sqrt{288}}{2}$，$x\\approx8.485$ 或 $x\\approx-8.485$；$x\\approx-8.485$ 不合（長度不能是負數）；答：約 $8.5$ 公尺。"
+        }
+      ]
+    }
+  ]
+}

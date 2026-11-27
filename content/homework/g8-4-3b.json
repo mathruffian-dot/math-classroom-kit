@@ -1,0 +1,558 @@
+{
+  "lessonId": "g8-4-3b",
+  "section": "8-4-3",
+  "title": "4-3(2) 路寬與收費問題",
+  "source": "八上課本 4-3 p.182–183（例 3、例 4 與隨堂）、p.186–187 自我評量第 3、4 題；備課用書 01-115國中數學2上-備課-目次(115f231509).pdf p.36–37（教學活動連結分析表 4-3：學習表現 a-IV-6、n-IV-9，學習內容 A-8-6、A-8-7）；備課用書 05-115國中數學2上-備課-L04(115f231513).pdf 第 45–46、49–50 頁（會考觀測站 p.264–265）",
+  "curriculum": {
+    "performance": [
+      {
+        "code": "a-IV-6",
+        "text": "理解一元二次方程式及其解的意義，能以因式分解和配方法求解和驗算，並能運用到日常生活的情境解決問題。"
+      }
+    ],
+    "content": [
+      {
+        "code": "A-8-6",
+        "text": "一元二次方程式的意義：一元二次方程式及其解，具體情境中列出一元二次方程式。"
+      },
+      {
+        "code": "A-8-7",
+        "text": "一元二次方程式的解法與應用：利用因式分解、配方法、公式解一元二次方程式；應用問題；使用計算機計算一元二次方程式根的近似值。"
+      }
+    ]
+  },
+  "slots": [
+    {
+      "id": "q1",
+      "topic": "路寬問題：列出方程式",
+      "objective": 0,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-6"
+      ],
+      "variants": [
+        {
+          "stem": "長 $40$ 公尺、寬 $25$ 公尺的長方形草地內，開闢一條路寬 $x$ 公尺的十字形道路，剩下的草地面積是 $814$ 平方公尺。列出方程式並整理成 $x^2+bx+c=0$ 的形式（不用解）。",
+          "answer": "$(40-x)(25-x)=814$，整理成 $x^2-65x+186=0$",
+          "solution": "道路移到邊上，草地拼成長方形：$(40-x)(25-x)=814$；展開、移項整理：$x^2-65x+186=0$。",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 256\" width=\"410\" height=\"256\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"300.0\" height=\"187.5\" fill=\"#a5d6a7\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"168.8\" y=\"34\" width=\"22.5\" height=\"187.5\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"116.5\" width=\"300.0\" height=\"22.5\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34\" width=\"300.0\" height=\"187.5\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"180.0\" y=\"241.5\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"180.0\" y=\"26.0\" text-anchor=\"middle\">40 公尺</text><text x=\"338.0\" y=\"132.8\">25 公尺</text></svg>"
+        },
+        {
+          "stem": "長 $36$ 公尺、寬 $20$ 公尺的長方形草地內，開闢一條路寬 $x$ 公尺的十字形道路，剩下的草地面積是 $612$ 平方公尺。列出方程式並整理成 $x^2+bx+c=0$ 的形式（不用解）。",
+          "answer": "$(36-x)(20-x)=612$，整理成 $x^2-56x+108=0$",
+          "solution": "道路移到邊上，草地拼成長方形：$(36-x)(20-x)=612$；展開、移項整理：$x^2-56x+108=0$。",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 235\" width=\"410\" height=\"235\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"300.0\" height=\"166.7\" fill=\"#a5d6a7\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"171.7\" y=\"34\" width=\"16.7\" height=\"166.7\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"109.0\" width=\"300.0\" height=\"16.7\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34\" width=\"300.0\" height=\"166.7\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"180.0\" y=\"220.7\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"180.0\" y=\"26.0\" text-anchor=\"middle\">36 公尺</text><text x=\"338.0\" y=\"122.3\">20 公尺</text></svg>"
+        },
+        {
+          "stem": "長 $50$ 公尺、寬 $30$ 公尺的長方形草地內，開闢一條路寬 $x$ 公尺的十字形道路，剩下的草地面積是 $1196$ 平方公尺。列出方程式並整理成 $x^2+bx+c=0$ 的形式（不用解）。",
+          "answer": "$(50-x)(30-x)=1196$，整理成 $x^2-80x+304=0$",
+          "solution": "道路移到邊上，草地拼成長方形：$(50-x)(30-x)=1196$；展開、移項整理：$x^2-80x+304=0$。",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 248\" width=\"410\" height=\"248\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"300.0\" height=\"180.0\" fill=\"#a5d6a7\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"168.0\" y=\"34\" width=\"24.0\" height=\"180.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"112.0\" width=\"300.0\" height=\"24.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34\" width=\"300.0\" height=\"180.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"180.0\" y=\"234.0\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"180.0\" y=\"26.0\" text-anchor=\"middle\">50 公尺</text><text x=\"338.0\" y=\"129.0\">30 公尺</text></svg>"
+        },
+        {
+          "stem": "長 $45$ 公尺、寬 $25$ 公尺的長方形草地內，開闢一條路寬 $x$ 公尺的十字形道路，剩下的草地面積是 $800$ 平方公尺。列出方程式並整理成 $x^2+bx+c=0$ 的形式（不用解）。",
+          "answer": "$(45-x)(25-x)=800$，整理成 $x^2-70x+325=0$",
+          "solution": "道路移到邊上，草地拼成長方形：$(45-x)(25-x)=800$；展開、移項整理：$x^2-70x+325=0$。",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 235\" width=\"410\" height=\"235\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"300.0\" height=\"166.7\" fill=\"#a5d6a7\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"163.3\" y=\"34\" width=\"33.3\" height=\"166.7\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"100.7\" width=\"300.0\" height=\"33.3\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34\" width=\"300.0\" height=\"166.7\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"180.0\" y=\"220.7\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"180.0\" y=\"26.0\" text-anchor=\"middle\">45 公尺</text><text x=\"338.0\" y=\"122.3\">25 公尺</text></svg>"
+        },
+        {
+          "stem": "長 $32$ 公尺、寬 $24$ 公尺的長方形草地內，開闢一條路寬 $x$ 公尺的十字形道路，剩下的草地面積是 $560$ 平方公尺。列出方程式並整理成 $x^2+bx+c=0$ 的形式（不用解）。",
+          "answer": "$(32-x)(24-x)=560$，整理成 $x^2-56x+208=0$",
+          "solution": "道路移到邊上，草地拼成長方形：$(32-x)(24-x)=560$；展開、移項整理：$x^2-56x+208=0$。",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 363 258\" width=\"363\" height=\"258\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"253.3\" height=\"190.0\" fill=\"#a5d6a7\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"140.8\" y=\"34\" width=\"31.7\" height=\"190.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"113.2\" width=\"253.3\" height=\"31.7\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34\" width=\"253.3\" height=\"190.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"156.7\" y=\"244.0\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"156.7\" y=\"26.0\" text-anchor=\"middle\">32 公尺</text><text x=\"291.3\" y=\"134.0\">24 公尺</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "十字形道路的路寬",
+      "objective": 2,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-7"
+      ],
+      "variants": [
+        {
+          "stem": "長 $30$ 公尺、寬 $18$ 公尺的長方形草地內，開闢一條等寬的十字形道路（與草地的長、寬平行），剩下的草地面積是 $448$ 平方公尺。路寬是多少公尺？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$2$ 公尺",
+          "solution": "設路寬 $x$ 公尺，道路移到邊上，草地拼成長 $(30-x)$、寬 $(18-x)$ 的長方形；$(30-x)(18-x)=448$；整理：$x^2-48x+92=0$；$(x-2)(x-46)=0$，$x=2$ 或 $x=46$；$x=46$ 不合（路寬比草地的寬 18 公尺還大）；答：$2$ 公尺。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 248\" width=\"410\" height=\"248\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"300.0\" height=\"180.0\" fill=\"#a5d6a7\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"170.0\" y=\"34\" width=\"20.0\" height=\"180.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"114.0\" width=\"300.0\" height=\"20.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34\" width=\"300.0\" height=\"180.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"180.0\" y=\"234.0\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"180.0\" y=\"26.0\" text-anchor=\"middle\">30 公尺</text><text x=\"338.0\" y=\"129.0\">18 公尺</text></svg>"
+        },
+        {
+          "stem": "長 $40$ 公尺、寬 $24$ 公尺的長方形草地內，開闢一條等寬的十字形道路（與草地的長、寬平行），剩下的草地面積是 $720$ 平方公尺。路寬是多少公尺？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$4$ 公尺",
+          "solution": "設路寬 $x$ 公尺，道路移到邊上，草地拼成長 $(40-x)$、寬 $(24-x)$ 的長方形；$(40-x)(24-x)=720$；整理：$x^2-64x+240=0$；$(x-4)(x-60)=0$，$x=4$ 或 $x=60$；$x=60$ 不合（路寬比草地的寬 24 公尺還大）；答：$4$ 公尺。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 248\" width=\"410\" height=\"248\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"300.0\" height=\"180.0\" fill=\"#a5d6a7\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"165.0\" y=\"34\" width=\"30.0\" height=\"180.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"109.0\" width=\"300.0\" height=\"30.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34\" width=\"300.0\" height=\"180.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"180.0\" y=\"234.0\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"180.0\" y=\"26.0\" text-anchor=\"middle\">40 公尺</text><text x=\"338.0\" y=\"129.0\">24 公尺</text></svg>"
+        },
+        {
+          "stem": "長 $26$ 公尺、寬 $20$ 公尺的長方形草地內，開闢一條等寬的十字形道路（與草地的長、寬平行），剩下的草地面積是 $391$ 平方公尺。路寬是多少公尺？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$3$ 公尺",
+          "solution": "設路寬 $x$ 公尺，道路移到邊上，草地拼成長 $(26-x)$、寬 $(20-x)$ 的長方形；$(26-x)(20-x)=391$；整理：$x^2-46x+129=0$；$(x-3)(x-43)=0$，$x=3$ 或 $x=43$；$x=43$ 不合（路寬比草地的寬 20 公尺還大）；答：$3$ 公尺。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 357 258\" width=\"357\" height=\"258\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"247.0\" height=\"190.0\" fill=\"#a5d6a7\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"139.2\" y=\"34\" width=\"28.5\" height=\"190.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"114.8\" width=\"247.0\" height=\"28.5\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34\" width=\"247.0\" height=\"190.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"153.5\" y=\"244.0\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"153.5\" y=\"26.0\" text-anchor=\"middle\">26 公尺</text><text x=\"285.0\" y=\"134.0\">20 公尺</text></svg>"
+        },
+        {
+          "stem": "長 $24$ 公尺、寬 $12$ 公尺的長方形草地內，開闢一條等寬的十字形道路（與草地的長、寬平行），剩下的草地面積是 $189$ 平方公尺。路寬是多少公尺？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$3$ 公尺",
+          "solution": "設路寬 $x$ 公尺，道路移到邊上，草地拼成長 $(24-x)$、寬 $(12-x)$ 的長方形；$(24-x)(12-x)=189$；整理：$x^2-36x+99=0$；$(x-3)(x-33)=0$，$x=3$ 或 $x=33$；$x=33$ 不合（路寬比草地的寬 12 公尺還大）；答：$3$ 公尺（課本 4-3 p.182 隨堂）。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 218\" width=\"410\" height=\"218\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"300.0\" height=\"150.0\" fill=\"#a5d6a7\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"161.2\" y=\"34\" width=\"37.5\" height=\"150.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"90.2\" width=\"300.0\" height=\"37.5\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34\" width=\"300.0\" height=\"150.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"180.0\" y=\"204.0\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"180.0\" y=\"26.0\" text-anchor=\"middle\">24 公尺</text><text x=\"338.0\" y=\"114.0\">12 公尺</text></svg>"
+        },
+        {
+          "stem": "長 $35$ 公尺、寬 $25$ 公尺的長方形草地內，開闢一條等寬的十字形道路（與草地的長、寬平行），剩下的草地面積是 $651$ 平方公尺。路寬是多少公尺？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$4$ 公尺",
+          "solution": "設路寬 $x$ 公尺，道路移到邊上，草地拼成長 $(35-x)$、寬 $(25-x)$ 的長方形；$(35-x)(25-x)=651$；整理：$x^2-60x+224=0$；$(x-4)(x-56)=0$，$x=4$ 或 $x=56$；$x=56$ 不合（路寬比草地的寬 25 公尺還大）；答：$4$ 公尺（備課用書 05-115國中數學2上-備課-L04(115f231513).pdf p.264 會考觀測站）。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 376 258\" width=\"376\" height=\"258\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"266.0\" height=\"190.0\" fill=\"#a5d6a7\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"147.8\" y=\"34\" width=\"30.4\" height=\"190.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"113.8\" width=\"266.0\" height=\"30.4\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34\" width=\"266.0\" height=\"190.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"163.0\" y=\"244.0\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"163.0\" y=\"26.0\" text-anchor=\"middle\">35 公尺</text><text x=\"304.0\" y=\"134.0\">25 公尺</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "多條等寬道路的路寬",
+      "objective": 2,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-7"
+      ],
+      "variants": [
+        {
+          "stem": "如圖，在長 $30$ 公尺、寬 $20$ 公尺的長方形土地上開闢等寬的道路（直的 $2$ 條、橫的 $1$ 條），剩下的土地面積是 $408$ 平方公尺。路寬是多少公尺？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$3$ 公尺",
+          "solution": "設路寬 $x$ 公尺，直的 $2$ 條、橫的 $1$ 條都移到邊上，剩下的拼成長 $(30-2x)$、寬 $(20-x)$ 的長方形；$(30-2x)(20-x)=408$；整理：$x^2-35x+96=0$；$(x-3)(x-32)=0$，$x=3$ 或 $x=32$；$x=32$ 不合（道路總寬比土地還大）；答：$3$ 公尺。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 395 258\" width=\"395\" height=\"258\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"285.0\" height=\"190.0\" fill=\"#a5d6a7\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"106.0\" y=\"34\" width=\"28.5\" height=\"190.0\" fill=\"#d9b38c\"/><rect x=\"210.5\" y=\"34\" width=\"28.5\" height=\"190.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"114.8\" width=\"285.0\" height=\"28.5\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34\" width=\"285.0\" height=\"190.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"224.8\" y=\"244.0\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"172.5\" y=\"26.0\" text-anchor=\"middle\">30 公尺</text><text x=\"323.0\" y=\"134.0\">20 公尺</text></svg>"
+        },
+        {
+          "stem": "如圖，在長 $26$ 公尺、寬 $20$ 公尺的長方形土地上開闢等寬的道路（直的 $3$ 條、橫的 $3$ 條），剩下的土地面積是 $280$ 平方公尺。路寬是多少公尺？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$2$ 公尺",
+          "solution": "設路寬 $x$ 公尺，直的 $3$ 條、橫的 $3$ 條都移到邊上，剩下的拼成長 $(26-3x)$、寬 $(20-3x)$ 的長方形；$(26-3x)(20-3x)=280$；整理：$3x^2-46x+80=0$；$(x-2)(3x-40)=0$，$x=2$ 或 $x=\\dfrac{40}{3}$；$x=\\dfrac{40}{3}$ 不合（道路總寬比土地還大）；答：$2$ 公尺。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 357 258\" width=\"357\" height=\"258\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"247.0\" height=\"190.0\" fill=\"#a5d6a7\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"30.0\" y=\"34\" width=\"19.0\" height=\"190.0\" fill=\"#d9b38c\"/><rect x=\"144.0\" y=\"34\" width=\"19.0\" height=\"190.0\" fill=\"#d9b38c\"/><rect x=\"258.0\" y=\"34\" width=\"19.0\" height=\"190.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34.0\" width=\"247.0\" height=\"19.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"119.5\" width=\"247.0\" height=\"19.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"205.0\" width=\"247.0\" height=\"19.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34\" width=\"247.0\" height=\"190.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"153.5\" y=\"244.0\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"153.5\" y=\"26.0\" text-anchor=\"middle\">26 公尺</text><text x=\"285.0\" y=\"134.0\">20 公尺</text></svg>"
+        },
+        {
+          "stem": "如圖，在長 $24$ 公尺、寬 $18$ 公尺的長方形土地上開闢等寬的道路（直的 $1$ 條、橫的 $2$ 條），剩下的土地面積是 $308$ 平方公尺。路寬是多少公尺？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$2$ 公尺",
+          "solution": "設路寬 $x$ 公尺，直的 $1$ 條、橫的 $2$ 條都移到邊上，剩下的拼成長 $(24-x)$、寬 $(18-2x)$ 的長方形；$(24-x)(18-2x)=308$；整理：$x^2-33x+62=0$；$(x-2)(x-31)=0$，$x=2$ 或 $x=31$；$x=31$ 不合（道路總寬比土地還大）；答：$2$ 公尺。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 363 258\" width=\"363\" height=\"258\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"253.3\" height=\"190.0\" fill=\"#a5d6a7\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"146.1\" y=\"34\" width=\"21.1\" height=\"190.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"83.3\" width=\"253.3\" height=\"21.1\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"153.6\" width=\"253.3\" height=\"21.1\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34\" width=\"253.3\" height=\"190.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"156.7\" y=\"244.0\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"156.7\" y=\"26.0\" text-anchor=\"middle\">24 公尺</text><text x=\"291.3\" y=\"134.0\">18 公尺</text></svg>"
+        },
+        {
+          "stem": "如圖，在長 $20$ 公尺、寬 $16$ 公尺的長方形土地上開闢等寬的道路（直的 $3$ 條、橫的 $3$ 條），剩下的土地面積是 $140$ 平方公尺。路寬是多少公尺？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$2$ 公尺",
+          "solution": "設路寬 $x$ 公尺，直的 $3$ 條、橫的 $3$ 條都移到邊上，剩下的拼成長 $(20-3x)$、寬 $(16-3x)$ 的長方形；$(20-3x)(16-3x)=140$；整理：$x^2-12x+20=0$；$(x-2)(x-10)=0$，$x=2$ 或 $x=10$；$x=10$ 不合（道路總寬比土地還大）；答：$2$ 公尺（課本 4-3 p.182 例 3（花圃占 7/16，即 140 平方公尺））。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 348 258\" width=\"348\" height=\"258\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"237.5\" height=\"190.0\" fill=\"#a5d6a7\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"30.0\" y=\"34\" width=\"23.8\" height=\"190.0\" fill=\"#d9b38c\"/><rect x=\"136.9\" y=\"34\" width=\"23.8\" height=\"190.0\" fill=\"#d9b38c\"/><rect x=\"243.8\" y=\"34\" width=\"23.8\" height=\"190.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34.0\" width=\"237.5\" height=\"23.8\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"117.1\" width=\"237.5\" height=\"23.8\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"200.2\" width=\"237.5\" height=\"23.8\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34\" width=\"237.5\" height=\"190.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"148.8\" y=\"244.0\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"148.8\" y=\"26.0\" text-anchor=\"middle\">20 公尺</text><text x=\"275.5\" y=\"134.0\">16 公尺</text></svg>"
+        },
+        {
+          "stem": "如圖，在長 $40$ 公尺、寬 $25$ 公尺的長方形土地上開闢等寬的道路（直的 $1$ 條、橫的 $2$ 條），剩下的土地面積是 $798$ 平方公尺。路寬是多少公尺？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$2$ 公尺",
+          "solution": "設路寬 $x$ 公尺，直的 $1$ 條、橫的 $2$ 條都移到邊上，剩下的拼成長 $(40-x)$、寬 $(25-2x)$ 的長方形；$(40-x)(25-2x)=798$；整理：$2x^2-105x+202=0$；$(x-2)(2x-101)=0$，$x=2$ 或 $x=\\dfrac{101}{2}$；$x=\\dfrac{101}{2}$ 不合（道路總寬比土地還大）；答：$2$ 公尺。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 256\" width=\"410\" height=\"256\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"300.0\" height=\"187.5\" fill=\"#a5d6a7\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"172.5\" y=\"34\" width=\"15.0\" height=\"187.5\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"86.5\" width=\"300.0\" height=\"15.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"154.0\" width=\"300.0\" height=\"15.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34\" width=\"300.0\" height=\"187.5\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"180.0\" y=\"241.5\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"180.0\" y=\"26.0\" text-anchor=\"middle\">40 公尺</text><text x=\"338.0\" y=\"132.8\">25 公尺</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "四周等寬的邊框或水池",
+      "objective": 2,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-7"
+      ],
+      "variants": [
+        {
+          "stem": "長 $20$ 公尺、寬 $14$ 公尺的長方形土地中間挖一個長方形水池，水池四周剩下的土地寬度都相等，水池面積是 $160$ 平方公尺。四周土地的寬是多少公尺？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$2$ 公尺",
+          "solution": "設四周寬 $x$ 公尺，水池長 $(20-2x)$、寬 $(14-2x)$；$(20-2x)(14-2x)=160$；整理：$x^2-17x+30=0$；$(x-2)(x-15)=0$，$x=2$ 或 $x=15$；$x=15$ 不合（水池的寬變成負的）；答：$2$ 公尺。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 381 258\" width=\"381\" height=\"258\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"271.4\" height=\"190.0\" fill=\"#e9d8c4\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"57.1\" y=\"61.1\" width=\"217.1\" height=\"135.7\" fill=\"#bfe3f7\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"165.7\" y=\"134.0\" text-anchor=\"middle\">水池</text><text x=\"43.6\" y=\"134.0\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"165.7\" y=\"52.6\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"165.7\" y=\"26.0\" text-anchor=\"middle\">20 公尺</text><text x=\"309.4\" y=\"134.0\">14 公尺</text></svg>"
+        },
+        {
+          "stem": "長 $20$ 公分、寬 $15$ 公分的照片四周加上等寬的相框，加框後的總面積是 $546$ 平方公分。相框的寬是多少公分？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$3$ 公分",
+          "solution": "設相框寬 $x$ 公分，加框後長 $(20+2x)$、寬 $(15+2x)$；$(20+2x)(15+2x)=546$；整理：$2x^2+35x-123=0$；$(2x+41)(x-3)=0$，$x=-\\dfrac{41}{2}$ 或 $x=3$；$x=-\\dfrac{41}{2}$ 不合（寬度不能是負數）；答：$3$ 公分。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 345 258\" width=\"345\" height=\"258\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"235.2\" height=\"190.0\" fill=\"#e9d8c4\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"57.1\" y=\"61.1\" width=\"181.0\" height=\"135.7\" fill=\"#bfe3f7\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"147.6\" y=\"134.0\" text-anchor=\"middle\">照片</text><text x=\"43.6\" y=\"134.0\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"147.6\" y=\"52.6\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"147.6\" y=\"190.9\" text-anchor=\"middle\" font-size=\"13\">20×15</text><text x=\"147.6\" y=\"26.0\" text-anchor=\"middle\">總面積 546 平方公分</text></svg>"
+        },
+        {
+          "stem": "長 $30$ 公尺、寬 $24$ 公尺的長方形土地中間挖一個長方形水池，水池四周剩下的土地寬度都相等，水池面積是 $432$ 平方公尺。四周土地的寬是多少公尺？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$3$ 公尺",
+          "solution": "設四周寬 $x$ 公尺，水池長 $(30-2x)$、寬 $(24-2x)$；$(30-2x)(24-2x)=432$；整理：$x^2-27x+72=0$；$(x-3)(x-24)=0$，$x=3$ 或 $x=24$；$x=24$ 不合（水池的寬變成負的）；答：$3$ 公尺。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 348 258\" width=\"348\" height=\"258\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"237.5\" height=\"190.0\" fill=\"#e9d8c4\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"53.8\" y=\"57.8\" width=\"190.0\" height=\"142.5\" fill=\"#bfe3f7\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"148.8\" y=\"134.0\" text-anchor=\"middle\">水池</text><text x=\"41.9\" y=\"134.0\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"148.8\" y=\"50.9\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"148.8\" y=\"26.0\" text-anchor=\"middle\">30 公尺</text><text x=\"275.5\" y=\"134.0\">24 公尺</text></svg>"
+        },
+        {
+          "stem": "長 $16$ 公尺、寬 $10$ 公尺的長方形土地中間挖一個長方形水池，水池四周剩下的土地寬度都相等，水池面積是 $72$ 平方公尺。四周土地的寬是多少公尺？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$2$ 公尺",
+          "solution": "設四周寬 $x$ 公尺，水池長 $(16-2x)$、寬 $(10-2x)$；$(16-2x)(10-2x)=72$；整理：$x^2-13x+22=0$；$(x-2)(x-11)=0$，$x=2$ 或 $x=11$；$x=11$ 不合（水池的寬變成負的）；答：$2$ 公尺。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 256\" width=\"410\" height=\"256\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"300.0\" height=\"187.5\" fill=\"#e9d8c4\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"67.5\" y=\"71.5\" width=\"225.0\" height=\"112.5\" fill=\"#bfe3f7\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"180.0\" y=\"132.8\" text-anchor=\"middle\">水池</text><text x=\"48.8\" y=\"132.8\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"180.0\" y=\"57.8\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"180.0\" y=\"26.0\" text-anchor=\"middle\">16 公尺</text><text x=\"338.0\" y=\"132.8\">10 公尺</text></svg>"
+        },
+        {
+          "stem": "長 $12$ 公分、寬 $8$ 公分的照片四周加上等寬的相框，加框後的總面積是 $192$ 平方公分。相框的寬是多少公分？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$2$ 公分",
+          "solution": "設相框寬 $x$ 公分，加框後長 $(12+2x)$、寬 $(8+2x)$；$(12+2x)(8+2x)=192$；整理：$x^2+10x-24=0$；$(x+12)(x-2)=0$，$x=-12$ 或 $x=2$；$x=-12$ 不合（寬度不能是負數）；答：$2$ 公分。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 363 258\" width=\"363\" height=\"258\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"253.3\" height=\"190.0\" fill=\"#e9d8c4\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"61.7\" y=\"65.7\" width=\"190.0\" height=\"126.7\" fill=\"#bfe3f7\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"156.7\" y=\"134.0\" text-anchor=\"middle\">照片</text><text x=\"45.8\" y=\"134.0\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"156.7\" y=\"54.8\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"156.7\" y=\"186.3\" text-anchor=\"middle\" font-size=\"13\">12×8</text><text x=\"156.7\" y=\"26.0\" text-anchor=\"middle\">總面積 192 平方公分</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "水池與剩下土地面積相等",
+      "objective": 2,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-7"
+      ],
+      "variants": [
+        {
+          "stem": "長方形土地的長比寬多 $4$ 公尺，中間挖一個長方形水池，水池四周剩下的土地都是 $2$ 公尺寬。若水池面積和剩下土地的面積相等，原土地的長是多少公尺？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$16$ 公尺",
+          "solution": "設寬 $x$ 公尺，長 $(x+4)$；水池長 $x$、寬 $(x-4)$；$x(x-4)=x(x+4)-x(x-4)$；整理：$x^2-12x=0$；$x(x-12)=0$，$x=0$ 或 $x=12$；$x=0$ 不合（水池的寬不能是 0 或負數）；答：$16$ 公尺。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 337 238\" width=\"337\" height=\"238\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"40\" y=\"34\" width=\"226.7\" height=\"170.0\" fill=\"#e9d8c4\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"68.3\" y=\"62.3\" width=\"170.0\" height=\"113.3\" fill=\"#bfe3f7\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"153.3\" y=\"124.0\" text-anchor=\"middle\">水池</text><text x=\"153.3\" y=\"26.0\" text-anchor=\"middle\"><tspan font-style=\"italic\">x</tspan>+4</text><text x=\"274.7\" y=\"124.0\" font-style=\"italic\">x</text><text x=\"252.5\" y=\"124.0\" text-anchor=\"middle\" font-size=\"12\">2</text><text x=\"153.3\" y=\"193.8\" text-anchor=\"middle\" font-size=\"12\">2</text></svg>"
+        },
+        {
+          "stem": "長方形土地的長比寬多 $6$ 公尺，中間挖一個長方形水池，水池四周剩下的土地都是 $3$ 公尺寬。若水池面積和剩下土地的面積相等，原土地的寬是多少公尺？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$18$ 公尺",
+          "solution": "設寬 $x$ 公尺，長 $(x+6)$；水池長 $x$、寬 $(x-6)$；$x(x-6)=x(x+6)-x(x-6)$；整理：$x^2-18x=0$；$x(x-18)=0$，$x=0$ 或 $x=18$；$x=0$ 不合（水池的寬不能是 0 或負數）；答：$18$ 公尺。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 337 238\" width=\"337\" height=\"238\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"40\" y=\"34\" width=\"226.7\" height=\"170.0\" fill=\"#e9d8c4\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"68.3\" y=\"62.3\" width=\"170.0\" height=\"113.3\" fill=\"#bfe3f7\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"153.3\" y=\"124.0\" text-anchor=\"middle\">水池</text><text x=\"153.3\" y=\"26.0\" text-anchor=\"middle\"><tspan font-style=\"italic\">x</tspan>+6</text><text x=\"274.7\" y=\"124.0\" font-style=\"italic\">x</text><text x=\"252.5\" y=\"124.0\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"153.3\" y=\"193.8\" text-anchor=\"middle\" font-size=\"12\">3</text></svg>"
+        },
+        {
+          "stem": "長方形土地的長比寬多 $8$ 公尺，中間挖一個長方形水池，水池四周剩下的土地都是 $4$ 公尺寬。若水池面積和剩下土地的面積相等，原土地的長是多少公尺？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$32$ 公尺",
+          "solution": "設寬 $x$ 公尺，長 $(x+8)$；水池長 $x$、寬 $(x-8)$；$x(x-8)=x(x+8)-x(x-8)$；整理：$x^2-24x=0$；$x(x-24)=0$，$x=0$ 或 $x=24$；$x=0$ 不合（水池的寬不能是 0 或負數）；答：$32$ 公尺。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 337 238\" width=\"337\" height=\"238\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"40\" y=\"34\" width=\"226.7\" height=\"170.0\" fill=\"#e9d8c4\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"68.3\" y=\"62.3\" width=\"170.0\" height=\"113.3\" fill=\"#bfe3f7\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"153.3\" y=\"124.0\" text-anchor=\"middle\">水池</text><text x=\"153.3\" y=\"26.0\" text-anchor=\"middle\"><tspan font-style=\"italic\">x</tspan>+8</text><text x=\"274.7\" y=\"124.0\" font-style=\"italic\">x</text><text x=\"252.5\" y=\"124.0\" text-anchor=\"middle\" font-size=\"12\">4</text><text x=\"153.3\" y=\"193.8\" text-anchor=\"middle\" font-size=\"12\">4</text></svg>"
+        },
+        {
+          "stem": "長方形土地的長比寬多 $2$ 公尺，中間挖一個長方形水池，水池四周剩下的土地都是 $1$ 公尺寬。若水池面積和剩下土地的面積相等，原土地的長是多少公尺？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$8$ 公尺",
+          "solution": "設寬 $x$ 公尺，長 $(x+2)$；水池長 $x$、寬 $(x-2)$；$x(x-2)=x(x+2)-x(x-2)$；整理：$x^2-6x=0$；$x(x-6)=0$，$x=0$ 或 $x=6$；$x=0$ 不合（水池的寬不能是 0 或負數）；答：$8$ 公尺（課本 4-3 p.186 自我評量第 3 題，長 8 公尺、寬 6 公尺）。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 337 238\" width=\"337\" height=\"238\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"40\" y=\"34\" width=\"226.7\" height=\"170.0\" fill=\"#e9d8c4\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"68.3\" y=\"62.3\" width=\"170.0\" height=\"113.3\" fill=\"#bfe3f7\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"153.3\" y=\"124.0\" text-anchor=\"middle\">水池</text><text x=\"153.3\" y=\"26.0\" text-anchor=\"middle\"><tspan font-style=\"italic\">x</tspan>+2</text><text x=\"274.7\" y=\"124.0\" font-style=\"italic\">x</text><text x=\"252.5\" y=\"124.0\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"153.3\" y=\"193.8\" text-anchor=\"middle\" font-size=\"12\">1</text></svg>"
+        },
+        {
+          "stem": "長方形土地的長比寬多 $12$ 公尺，中間挖一個長方形水池，水池四周剩下的土地都是 $6$ 公尺寬。若水池面積和剩下土地的面積相等，原土地的寬是多少公尺？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$36$ 公尺",
+          "solution": "設寬 $x$ 公尺，長 $(x+12)$；水池長 $x$、寬 $(x-12)$；$x(x-12)=x(x+12)-x(x-12)$；整理：$x^2-36x=0$；$x(x-36)=0$，$x=0$ 或 $x=36$；$x=0$ 不合（水池的寬不能是 0 或負數）；答：$36$ 公尺。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 337 238\" width=\"337\" height=\"238\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"40\" y=\"34\" width=\"226.7\" height=\"170.0\" fill=\"#e9d8c4\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"68.3\" y=\"62.3\" width=\"170.0\" height=\"113.3\" fill=\"#bfe3f7\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"153.3\" y=\"124.0\" text-anchor=\"middle\">水池</text><text x=\"153.3\" y=\"26.0\" text-anchor=\"middle\"><tspan font-style=\"italic\">x</tspan>+12</text><text x=\"274.7\" y=\"124.0\" font-style=\"italic\">x</text><text x=\"252.5\" y=\"124.0\" text-anchor=\"middle\" font-size=\"12\">6</text><text x=\"153.3\" y=\"193.8\" text-anchor=\"middle\" font-size=\"12\">6</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "收費問題：列出方程式",
+      "objective": 1,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-6"
+      ],
+      "variants": [
+        {
+          "stem": "飯糰一個賣 $30$ 元，每天可賣 $100$ 個；每降價 $1$ 元，每天多賣 $5$ 個。設降價 $x$ 元，每天的總收入是 $3120$ 元，列出方程式並整理成 $x^2+bx+c=0$ 的形式（不用解）。",
+          "answer": "$(30-x)(100+5x)=3120$，整理成 $x^2-10x+24=0$",
+          "solution": "售價 $(30-x)$ 元、賣出 $(100+5x)$ 個，收入＝售價×數量：$(30-x)(100+5x)=3120$；展開、移項整理：$x^2-10x+24=0$。",
+          "space": 1
+        },
+        {
+          "stem": "鬆餅一個賣 $50$ 元，每天可賣 $40$ 個；每降價 $1$ 元，每天多賣 $4$ 個。設降價 $x$ 元，每天的總收入是 $2700$ 元，列出方程式並整理成 $x^2+bx+c=0$ 的形式（不用解）。",
+          "answer": "$(50-x)(40+4x)=2700$，整理成 $x^2-40x+175=0$",
+          "solution": "售價 $(50-x)$ 元、賣出 $(40+4x)$ 個，收入＝售價×數量：$(50-x)(40+4x)=2700$；展開、移項整理：$x^2-40x+175=0$。",
+          "space": 1
+        },
+        {
+          "stem": "奶茶一個賣 $45$ 元，每天可賣 $80$ 個；每降價 $1$ 元，每天多賣 $2$ 個。設降價 $x$ 元，每天的總收入是 $3600$ 元，列出方程式並整理成 $x^2+bx+c=0$ 的形式（不用解）。",
+          "answer": "$(45-x)(80+2x)=3600$，整理成 $x^2-5x=0$",
+          "solution": "售價 $(45-x)$ 元、賣出 $(80+2x)$ 個，收入＝售價×數量：$(45-x)(80+2x)=3600$；展開、移項整理：$x^2-5x=0$。",
+          "space": 1
+        },
+        {
+          "stem": "麵包一個賣 $35$ 元，每天可賣 $60$ 個；每降價 $1$ 元，每天多賣 $4$ 個。設降價 $x$ 元，每天的總收入是 $2400$ 元，列出方程式並整理成 $x^2+bx+c=0$ 的形式（不用解）。",
+          "answer": "$(35-x)(60+4x)=2400$，整理成 $x^2-20x+75=0$",
+          "solution": "售價 $(35-x)$ 元、賣出 $(60+4x)$ 個，收入＝售價×數量：$(35-x)(60+4x)=2400$；展開、移項整理：$x^2-20x+75=0$。",
+          "space": 1
+        },
+        {
+          "stem": "飲料一個賣 $50$ 元，每天可賣 $100$ 個；每降價 $1$ 元，每天多賣 $10$ 個。設降價 $x$ 元，每天的總收入是 $7560$ 元，列出方程式並整理成 $x^2+bx+c=0$ 的形式（不用解）。",
+          "answer": "$(50-x)(100+10x)=7560$，整理成 $x^2-40x+256=0$",
+          "solution": "售價 $(50-x)$ 元、賣出 $(100+10x)$ 個，收入＝售價×數量：$(50-x)(100+10x)=7560$；展開、移項整理：$x^2-40x+256=0$。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "收費問題：求售價",
+      "objective": 1,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-7"
+      ],
+      "variants": [
+        {
+          "stem": "禮盒一個賣 $120$ 元，每天可賣 $20$ 個；每降價 $1$ 元，每天多賣 $2$ 個。成本一個 $60$ 元，售價不得低於成本。若每天的總收入是 $6000$ 元，禮盒的售價是多少元？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$100$ 元",
+          "solution": "設降價 $x$ 元，售價 $(120-x)$ 元、賣出 $(20+2x)$ 個；$(120-x)(20+2x)=6000$；整理：$x^2-110x+1800=0$；$(x-20)(x-90)=0$，$x=20$ 或 $x=90$；$x=90$ 不合（售價低於成本）；答：$100$ 元。",
+          "space": 2
+        },
+        {
+          "stem": "便當一個賣 $60$ 元，每天可賣 $30$ 個；每降價 $1$ 元，每天多賣 $3$ 個。成本一個 $25$ 元，售價不得低於成本。若每天的總收入是 $3000$ 元，便當的售價是多少元？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$50$ 元",
+          "solution": "設降價 $x$ 元，售價 $(60-x)$ 元、賣出 $(30+3x)$ 個；$(60-x)(30+3x)=3000$；整理：$x^2-50x+400=0$；$(x-10)(x-40)=0$，$x=10$ 或 $x=40$；$x=40$ 不合（售價低於成本）；答：$50$ 元。",
+          "space": 2
+        },
+        {
+          "stem": "雨傘一把賣 $200$ 元，每週可賣 $50$ 把；每降價 $1$ 元，每週多賣 $1$ 把。成本一把 $100$ 元，售價不得低於成本。若每週的總收入是 $13600$ 元，雨傘的售價是多少元？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$170$ 元",
+          "solution": "設降價 $x$ 元，售價 $(200-x)$ 元、賣出 $(50+x)$ 把；$(200-x)(50+x)=13600$；整理：$x^2-150x+3600=0$；$(x-30)(x-120)=0$，$x=30$ 或 $x=120$；$x=120$ 不合（售價低於成本）；答：$170$ 元。",
+          "space": 2
+        },
+        {
+          "stem": "神祕福袋一個賣 $100$ 元，每小時可賣 $30$ 個；每降價 $1$ 元，每小時多賣 $10$ 個。成本一個 $50$ 元，售價不得低於成本。若每小時的總收入是 $11700$ 元，神祕福袋的售價是多少元？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$90$ 元",
+          "solution": "設降價 $x$ 元，售價 $(100-x)$ 元、賣出 $(30+10x)$ 個；$(100-x)(30+10x)=11700$；整理：$x^2-97x+870=0$；$(x-10)(x-87)=0$，$x=10$ 或 $x=87$；$x=87$ 不合（售價低於成本）；答：$90$ 元（課本 4-3 p.183 例 4）。",
+          "space": 2
+        },
+        {
+          "stem": "杯子一個賣 $50$ 元，每天可賣 $40$ 個；每降價 $1$ 元，每天多賣 $2$ 個。成本一個 $30$ 元，售價不得低於成本。若每天的總收入是 $2208$ 元，杯子的售價是多少元？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$46$ 元",
+          "solution": "設降價 $x$ 元，售價 $(50-x)$ 元、賣出 $(40+2x)$ 個；$(50-x)(40+2x)=2208$；整理：$x^2-30x+104=0$；$(x-4)(x-26)=0$，$x=4$ 或 $x=26$；$x=26$ 不合（售價低於成本）；答：$46$ 元。",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "超過預定數量的優惠",
+      "objective": 1,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-7"
+      ],
+      "variants": [
+        {
+          "stem": "畢業旅行預定 $20$ 人，每人 $1500$ 元；超過 $20$ 人時，每多 $1$ 人，每人就減少 $50$ 元。已知實際的人數超過 $20$ 人，總金額是 $31250$ 元，共有多少人參加？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$25$ 人",
+          "solution": "設多了 $x$ 人，共 $(20+x)$ 人，每人 $(1500-50x)$ 元；$(20+x)(1500-50x)=31250$；整理：$x^2-10x+25=0$；$(x-5)^2=0$，$x=5$（重根）；答：$25$ 人。",
+          "space": 2
+        },
+        {
+          "stem": "紀念品團購預定 $40$ 個，每個 $260$ 元；超過 $40$ 個時，每多 $1$ 個，每個就減少 $5$ 元。已知實際的個數超過 $40$ 個，總金額是 $10580$ 元，共有多少個被訂購？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$46$ 個",
+          "solution": "設多了 $x$ 個，共 $(40+x)$ 個，每個 $(260-5x)$ 元；$(40+x)(260-5x)=10580$；整理：$x^2-12x+36=0$；$(x-6)^2=0$，$x=6$（重根）；答：$46$ 個。",
+          "space": 2
+        },
+        {
+          "stem": "戶外教學預定 $30$ 人，每人 $460$ 元；超過 $30$ 人時，每多 $1$ 人，每人就減少 $20$ 元。已知實際的人數超過 $30$ 人，總金額是 $12600$ 元，共有多少人參加？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$35$ 人",
+          "solution": "設多了 $x$ 人，共 $(30+x)$ 人，每人 $(460-20x)$ 元；$(30+x)(460-20x)=12600$；整理：$x^2+7x-60=0$；$(x+12)(x-5)=0$，$x=-12$ 或 $x=5$；$x=-12$ 不合（不是超過 30 人）；答：$35$ 人。",
+          "space": 2
+        },
+        {
+          "stem": "旅行社的墾丁三天兩夜旅遊預定 $30$ 人，每人 $5000$ 元；超過 $30$ 人時，每多 $1$ 人，每人就減少 $100$ 元。已知實際的人數超過 $30$ 人，總金額是 $160000$ 元，共有多少人參加？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$40$ 人",
+          "solution": "設多了 $x$ 人，共 $(30+x)$ 人，每人 $(5000-100x)$ 元；$(30+x)(5000-100x)=160000$；整理：$x^2-20x+100=0$；$(x-10)^2=0$，$x=10$（重根）；答：$40$ 人（課本 4-3 p.183 隨堂）。",
+          "space": 2
+        },
+        {
+          "stem": "收納盒一次採購預定 $32$ 個，每個 $400$ 元；超過 $32$ 個時，每多 $1$ 個，每個就減少 $10$ 元。已知實際的個數超過 $32$ 個，總金額是 $12960$ 元，共有多少個被買走？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$36$ 個",
+          "solution": "設多了 $x$ 個，共 $(32+x)$ 個，每個 $(400-10x)$ 元；$(32+x)(400-10x)=12960$；整理：$x^2-8x+16=0$；$(x-4)^2=0$，$x=4$（重根）；答：$36$ 個（課本 4-3 p.187 自我評量第 4 題）。",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "路寬問題：不合理的解",
+      "objective": 2,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-7"
+      ],
+      "variants": [
+        {
+          "stem": "長 $34$ 公尺、寬 $22$ 公尺的長方形草地內，開闢一條等寬的十字形道路（與草地的長、寬平行），剩下的草地面積是 $589$ 平方公尺。設路寬 $x$ 公尺，列出方程式並解出 $x$。(1) 要捨去的解是多少？說明理由。(2) 路寬是多少公尺？",
+          "answer": "(1) 捨去 $x=53$；(2) $3$ 公尺",
+          "solution": "設路寬 $x$ 公尺，道路移到邊上，草地拼成長 $(34-x)$、寬 $(22-x)$ 的長方形；$(34-x)(22-x)=589$；整理：$x^2-56x+159=0$；$(x-3)(x-53)=0$，$x=3$ 或 $x=53$；$x=53$ 不合（路寬比草地的寬 22 公尺還大）。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 404 258\" width=\"404\" height=\"258\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"293.6\" height=\"190.0\" fill=\"#a5d6a7\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"163.9\" y=\"34\" width=\"25.9\" height=\"190.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"116.0\" width=\"293.6\" height=\"25.9\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34\" width=\"293.6\" height=\"190.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"176.8\" y=\"244.0\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"176.8\" y=\"26.0\" text-anchor=\"middle\">34 公尺</text><text x=\"331.6\" y=\"134.0\">22 公尺</text></svg>"
+        },
+        {
+          "stem": "如圖，在長 $30$ 公尺、寬 $24$ 公尺的長方形土地上開闢等寬的道路（直的 $2$ 條、橫的 $2$ 條），剩下的土地面積是 $352$ 平方公尺。設路寬 $x$ 公尺，列出方程式並解出 $x$。(1) 要捨去的解是多少？說明理由。(2) 路寬是多少公尺？",
+          "answer": "(1) 捨去 $x=23$；(2) $4$ 公尺",
+          "solution": "設路寬 $x$ 公尺，直的 $2$ 條、橫的 $2$ 條都移到邊上，剩下的拼成長 $(30-2x)$、寬 $(24-2x)$ 的長方形；$(30-2x)(24-2x)=352$；整理：$x^2-27x+92=0$；$(x-4)(x-23)=0$，$x=4$ 或 $x=23$；$x=23$ 不合（道路總寬比土地還大）。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 348 258\" width=\"348\" height=\"258\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"237.5\" height=\"190.0\" fill=\"#a5d6a7\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"88.1\" y=\"34\" width=\"31.7\" height=\"190.0\" fill=\"#d9b38c\"/><rect x=\"177.8\" y=\"34\" width=\"31.7\" height=\"190.0\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"76.2\" width=\"237.5\" height=\"31.7\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"150.1\" width=\"237.5\" height=\"31.7\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34\" width=\"237.5\" height=\"190.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"193.6\" y=\"244.0\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"148.8\" y=\"26.0\" text-anchor=\"middle\">30 公尺</text><text x=\"275.5\" y=\"134.0\">24 公尺</text></svg>"
+        },
+        {
+          "stem": "長 $18$ 公尺、寬 $12$ 公尺的長方形土地中間挖一個長方形水池，水池四周剩下的土地寬度都相等，水池面積是 $160$ 平方公尺。設四周寬 $x$ 公尺，列出方程式並解出 $x$。(1) 要捨去的解是多少？說明理由。(2) 四周土地的寬是多少公尺？",
+          "answer": "(1) 捨去 $x=14$；(2) $1$ 公尺",
+          "solution": "設四周寬 $x$ 公尺，水池長 $(18-2x)$、寬 $(12-2x)$；$(18-2x)(12-2x)=160$；整理：$x^2-15x+14=0$；$(x-1)(x-14)=0$，$x=1$ 或 $x=14$；$x=14$ 不合（水池的寬變成負的）。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 395 258\" width=\"395\" height=\"258\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"285.0\" height=\"190.0\" fill=\"#e9d8c4\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"45.8\" y=\"49.8\" width=\"253.3\" height=\"158.3\" fill=\"#bfe3f7\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"172.5\" y=\"134.0\" text-anchor=\"middle\">水池</text><text x=\"37.9\" y=\"134.0\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"172.5\" y=\"46.9\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"172.5\" y=\"26.0\" text-anchor=\"middle\">18 公尺</text><text x=\"323.0\" y=\"134.0\">12 公尺</text></svg>"
+        },
+        {
+          "stem": "長 $44$ 公尺、寬 $26$ 公尺的長方形草地內，開闢一條等寬的十字形道路（與草地的長、寬平行），剩下的草地面積是 $1008$ 平方公尺。設路寬 $x$ 公尺，列出方程式並解出 $x$。(1) 要捨去的解是多少？說明理由。(2) 路寬是多少公尺？",
+          "answer": "(1) 捨去 $x=68$；(2) $2$ 公尺",
+          "solution": "設路寬 $x$ 公尺，道路移到邊上，草地拼成長 $(44-x)$、寬 $(26-x)$ 的長方形；$(44-x)(26-x)=1008$；整理：$x^2-70x+136=0$；$(x-2)(x-68)=0$，$x=2$ 或 $x=68$；$x=68$ 不合（路寬比草地的寬 26 公尺還大）。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 245\" width=\"410\" height=\"245\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"300.0\" height=\"177.3\" fill=\"#a5d6a7\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"173.2\" y=\"34\" width=\"13.6\" height=\"177.3\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"115.8\" width=\"300.0\" height=\"13.6\" fill=\"#d9b38c\"/><rect x=\"30\" y=\"34\" width=\"300.0\" height=\"177.3\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"180.0\" y=\"231.3\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"180.0\" y=\"26.0\" text-anchor=\"middle\">44 公尺</text><text x=\"338.0\" y=\"127.6\">26 公尺</text></svg>"
+        },
+        {
+          "stem": "長 $22$ 公尺、寬 $16$ 公尺的長方形土地中間挖一個長方形水池，水池四周剩下的土地寬度都相等，水池面積是 $160$ 平方公尺。設四周寬 $x$ 公尺，列出方程式並解出 $x$。(1) 要捨去的解是多少？說明理由。(2) 四周土地的寬是多少公尺？",
+          "answer": "(1) 捨去 $x=16$；(2) $3$ 公尺",
+          "solution": "設四周寬 $x$ 公尺，水池長 $(22-2x)$、寬 $(16-2x)$；$(22-2x)(16-2x)=160$；整理：$x^2-19x+48=0$；$(x-3)(x-16)=0$，$x=3$ 或 $x=16$；$x=16$ 不合（水池的寬變成負的）。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 371 258\" width=\"371\" height=\"258\" font-family=\"Times New Roman, Microsoft JhengHei, serif\" font-size=\"15\"><rect x=\"30\" y=\"34\" width=\"261.2\" height=\"190.0\" fill=\"#e9d8c4\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"65.6\" y=\"69.6\" width=\"190.0\" height=\"118.8\" fill=\"#bfe3f7\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"160.6\" y=\"134.0\" text-anchor=\"middle\">水池</text><text x=\"47.8\" y=\"134.0\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"160.6\" y=\"56.8\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"160.6\" y=\"26.0\" text-anchor=\"middle\">22 公尺</text><text x=\"299.2\" y=\"134.0\">16 公尺</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "收費問題：賣出的數量",
+      "objective": 1,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-7"
+      ],
+      "variants": [
+        {
+          "stem": "蛋塔一個賣 $90$ 元，每天可賣 $40$ 個；每降價 $1$ 元，每天多賣 $4$ 個。成本一個 $40$ 元，售價不得低於成本。若每天的總收入是 $6400$ 元，每天賣出多少個？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$80$ 個",
+          "solution": "設降價 $x$ 元，售價 $(90-x)$ 元、賣出 $(40+4x)$ 個；$(90-x)(40+4x)=6400$；整理：$x^2-80x+700=0$；$(x-10)(x-70)=0$，$x=10$ 或 $x=70$；$x=70$ 不合（售價低於成本）；答：$80$ 個。",
+          "space": 2
+        },
+        {
+          "stem": "披薩一片賣 $150$ 元，每天可賣 $60$ 片；每降價 $1$ 元，每天多賣 $2$ 片。成本一片 $80$ 元，售價不得低於成本。若每天的總收入是 $13000$ 元，每天賣出多少片？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$100$ 片",
+          "solution": "設降價 $x$ 元，售價 $(150-x)$ 元、賣出 $(60+2x)$ 片；$(150-x)(60+2x)=13000$；整理：$x^2-120x+2000=0$；$(x-20)(x-100)=0$，$x=20$ 或 $x=100$；$x=100$ 不合（售價低於成本）；答：$100$ 片。",
+          "space": 2
+        },
+        {
+          "stem": "果汁一瓶賣 $40$ 元，每天可賣 $100$ 瓶；每降價 $1$ 元，每天多賣 $10$ 瓶。成本一瓶 $20$ 元，售價不得低於成本。若每天的總收入是 $5250$ 元，每天賣出多少瓶？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$150$ 瓶",
+          "solution": "設降價 $x$ 元，售價 $(40-x)$ 元、賣出 $(100+10x)$ 瓶；$(40-x)(100+10x)=5250$；整理：$x^2-30x+125=0$；$(x-5)(x-25)=0$，$x=5$ 或 $x=25$；$x=25$ 不合（售價低於成本）；答：$150$ 瓶。",
+          "space": 2
+        },
+        {
+          "stem": "餅乾一包賣 $80$ 元，每天可賣 $50$ 包；每降價 $1$ 元，每天多賣 $5$ 包。成本一包 $30$ 元，售價不得低於成本。若每天的總收入是 $7480$ 元，每天賣出多少包？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$110$ 包",
+          "solution": "設降價 $x$ 元，售價 $(80-x)$ 元、賣出 $(50+5x)$ 包；$(80-x)(50+5x)=7480$；整理：$x^2-70x+696=0$；$(x-12)(x-58)=0$，$x=12$ 或 $x=58$；$x=58$ 不合（售價低於成本）；答：$110$ 包。",
+          "space": 2
+        },
+        {
+          "stem": "蛋糕一個賣 $120$ 元，每天可賣 $40$ 個；每降價 $1$ 元，每天多賣 $2$ 個。成本一個 $50$ 元，售價不得低於成本。若每天的總收入是 $8000$ 元，每天賣出多少個？（寫出設的未知數、方程式、解與檢查）",
+          "answer": "$80$ 個",
+          "solution": "設降價 $x$ 元，售價 $(120-x)$ 元、賣出 $(40+2x)$ 個；$(120-x)(40+2x)=8000$；整理：$x^2-100x+1600=0$；$(x-20)(x-80)=0$，$x=20$ 或 $x=80$；$x=80$ 不合（售價低於成本）；答：$80$ 個。",
+          "space": 2
+        }
+      ]
+    }
+  ],
+  "links": {
+    "activities": {
+      "b-recall": [
+        "q2",
+        "q6"
+      ],
+      "b-predict": [
+        "q1"
+      ],
+      "b-road": [
+        "q2"
+      ],
+      "b-ex3": [
+        "q3"
+      ],
+      "b-ex3-faded": [
+        "q3"
+      ],
+      "b-ex3-practice": [
+        "q2",
+        "q5"
+      ],
+      "b-fee": [
+        "q7"
+      ],
+      "b-ex4": [
+        "q7"
+      ],
+      "b-ex4-faded": [
+        "q7"
+      ],
+      "b-ex4-practice": [
+        "q8"
+      ],
+      "b-error": [
+        "q1"
+      ]
+    },
+    "items": {
+      "b-recall": [
+        [
+          "q2"
+        ],
+        [],
+        [
+          "q6"
+        ]
+      ],
+      "b-ex3-practice": [
+        [
+          "q2"
+        ],
+        [
+          "q5"
+        ],
+        [
+          "q2"
+        ]
+      ],
+      "b-ex4-practice": [
+        [
+          "q8"
+        ],
+        [
+          "q8"
+        ],
+        [
+          "q8"
+        ]
+      ]
+    }
+  }
+}

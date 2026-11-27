@@ -1,0 +1,1918 @@
+{
+  "schemaVersion": 1,
+  "id": "g8-1-3a",
+  "title": "1-3 多項式的乘除（1）單項式的乘法與一次式相乘",
+  "description": "用交換律、結合律與指數律計算單項式的乘法，用分配律展開單項式乘以多項式、一次式乘以一次式。例題與隨堂皆附課本截圖。",
+  "subject": "數學・八年級 1-3",
+  "duration": 45,
+  "objectives": [
+    "能計算單項式乘以單項式",
+    "能用分配律計算單項式乘以多項式、一次式乘以一次式",
+    "能說明一次式乘以一次式展開後每一項的來源"
+  ],
+  "slides": [
+    {
+      "id": "a-recall",
+      "phase": "提取練習",
+      "eyebrow": "02 / 先想起七上",
+      "title": "指數記法與去括號",
+      "body": "今天要把式子乘開。先複習七上的指數記法和去括號。",
+      "source": "自編提取練習（複習七上 1-3 指數記法、3-1 式子的運算；課本 p.5 學習前哨站）",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 3.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 6,
+            "y": 3,
+            "text": "$2\\times2\\times2=2^3$",
+            "size": 26,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "text": "$a\\cdot a=a^2$",
+            "size": 24,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "text": "$3(x+4)=3x+12$",
+            "size": 24,
+            "color": "#5a3fd6",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          }
+        ],
+        "steps": [
+          "同一個數連乘：寫成指數",
+          "文字也可以：a 乘 a 寫成 a²",
+          "分配律：括號外的數乘進每一項"
+        ]
+      },
+      "activity": {
+        "id": "a-recall-q",
+        "type": "numeric",
+        "prompt": "暖身：直接寫出 □ 的數",
+        "items": [
+          {
+            "prompt": "$x\\cdot x\\cdot x=x^{\\square}$",
+            "answer": "3"
+          },
+          {
+            "prompt": "$-2(5x-3)=-10x+\\square$",
+            "answer": "6"
+          },
+          {
+            "prompt": "$(4x-1)-(x+7)=3x-\\square$",
+            "answer": "8"
+          }
+        ],
+        "explanation": "(1) $x\\cdot x\\cdot x=x^3$。(2) $-2\\cdot5x+(-2)\\cdot(-3)=-10x+6$。(3) $4x-1-x-7=3x-8$。"
+      },
+      "notes": "提取練習約 3 分鐘。第 2 題注意負數乘負數；第 3 題去括號要變號。"
+    },
+    {
+      "id": "a-predict",
+      "phase": "預測",
+      "eyebrow": "03 / 先猜再動手",
+      "title": "兩個單項式相乘",
+      "body": "4x 乘以 6x 會是什麼？先憑感覺選。下一頁用正方形磚拼另一個例子，再看課本的規則來驗證。",
+      "source": "自編預測題，對應課本 1-3 p.34 單項式乘以單項式",
+      "visual": "cards",
+      "activity": {
+        "id": "a-predict-q",
+        "type": "single",
+        "prompt": "$4x\\cdot6x$ 等於多少？",
+        "options": [
+          "$10x$",
+          "$24x$",
+          "$10x^2$",
+          "$24x^2$"
+        ],
+        "correct": [
+          3
+        ],
+        "explanation": "$4x\\cdot6x=4\\cdot6\\cdot x\\cdot x=24x^2$：係數相乘，$x$ 乘 $x$ 是 $x^2$。選 $10$ 的同學把係數相加了。"
+      },
+      "notes": "看票數後口頭報各選項人數，暫不按「公布結果」（按了會連正解與解析一起送出）；選 10x、10x² 的同學把係數相加；選 24x 的同學忘了 x 也要相乘。下一頁用正方形磚拼 2x 乘 4x，再到 a-rule 用課本的規則算 4x·6x，最後才公布。"
+    },
+    {
+      "id": "a-tiles",
+      "phase": "具體操作",
+      "eyebrow": "04 / 拼拼看",
+      "title": "長 □x、寬 □x 的長方形",
+      "body": "每一小格是邊長 x 的正方形（面積 x²）。拖拉長和寬，拼出一邊是 2x、面積是 8x² 的長方形再送出。",
+      "source": "自編操作，對應課本 1-3 p.34 單項式乘以單項式",
+      "interactive": {
+        "view": {
+          "xMin": -1.6,
+          "xMax": 8.999999999999998,
+          "yMin": -1.3,
+          "yMax": 5.499999999999999,
+          "aspect": "equal"
+        },
+        "params": [
+          {
+            "id": "a",
+            "label": "長是幾個 $x$",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "value": 3
+          },
+          {
+            "id": "b",
+            "label": "寬是幾個 $x$",
+            "min": 1,
+            "max": 3,
+            "step": 1,
+            "value": 1
+          }
+        ],
+        "shapes": [
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": 1.4,
+            "h": 1.4,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "a>0 && b>0"
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 1.4,
+            "w": 1.4,
+            "h": 1.4,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "a>0 && b>1"
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 2.8,
+            "w": 1.4,
+            "h": 1.4,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "a>0 && b>2"
+          },
+          {
+            "type": "rect",
+            "x": 1.4,
+            "y": 0,
+            "w": 1.4,
+            "h": 1.4,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "a>1 && b>0"
+          },
+          {
+            "type": "rect",
+            "x": 1.4,
+            "y": 1.4,
+            "w": 1.4,
+            "h": 1.4,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "a>1 && b>1"
+          },
+          {
+            "type": "rect",
+            "x": 1.4,
+            "y": 2.8,
+            "w": 1.4,
+            "h": 1.4,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "a>1 && b>2"
+          },
+          {
+            "type": "rect",
+            "x": 2.8,
+            "y": 0,
+            "w": 1.4,
+            "h": 1.4,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "a>2 && b>0"
+          },
+          {
+            "type": "rect",
+            "x": 2.8,
+            "y": 1.4,
+            "w": 1.4,
+            "h": 1.4,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "a>2 && b>1"
+          },
+          {
+            "type": "rect",
+            "x": 2.8,
+            "y": 2.8,
+            "w": 1.4,
+            "h": 1.4,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "a>2 && b>2"
+          },
+          {
+            "type": "rect",
+            "x": 4.199999999999999,
+            "y": 0,
+            "w": 1.4,
+            "h": 1.4,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "a>3 && b>0"
+          },
+          {
+            "type": "rect",
+            "x": 4.199999999999999,
+            "y": 1.4,
+            "w": 1.4,
+            "h": 1.4,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "a>3 && b>1"
+          },
+          {
+            "type": "rect",
+            "x": 4.199999999999999,
+            "y": 2.8,
+            "w": 1.4,
+            "h": 1.4,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "a>3 && b>2"
+          },
+          {
+            "type": "rect",
+            "x": 5.6,
+            "y": 0,
+            "w": 1.4,
+            "h": 1.4,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "a>4 && b>0"
+          },
+          {
+            "type": "rect",
+            "x": 5.6,
+            "y": 1.4,
+            "w": 1.4,
+            "h": 1.4,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "a>4 && b>1"
+          },
+          {
+            "type": "rect",
+            "x": 5.6,
+            "y": 2.8,
+            "w": 1.4,
+            "h": 1.4,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "a>4 && b>2"
+          },
+          {
+            "type": "rect",
+            "x": 7,
+            "y": 0,
+            "w": 1.4,
+            "h": 1.4,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "a>5 && b>0"
+          },
+          {
+            "type": "rect",
+            "x": 7,
+            "y": 1.4,
+            "w": 1.4,
+            "h": 1.4,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "a>5 && b>1"
+          },
+          {
+            "type": "rect",
+            "x": 7,
+            "y": 2.8,
+            "w": 1.4,
+            "h": 1.4,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "show": "a>5 && b>2"
+          },
+          {
+            "type": "text",
+            "x": 0.7,
+            "y": 0.7,
+            "text": "$x^2$",
+            "size": 13,
+            "color": "#5a3fd6",
+            "show": "a>0 && b>0"
+          },
+          {
+            "type": "text",
+            "x": 0.7,
+            "y": 2.0999999999999996,
+            "text": "$x^2$",
+            "size": 13,
+            "color": "#5a3fd6",
+            "show": "a>0 && b>1"
+          },
+          {
+            "type": "text",
+            "x": 0.7,
+            "y": 3.5,
+            "text": "$x^2$",
+            "size": 13,
+            "color": "#5a3fd6",
+            "show": "a>0 && b>2"
+          },
+          {
+            "type": "text",
+            "x": 2.0999999999999996,
+            "y": 0.7,
+            "text": "$x^2$",
+            "size": 13,
+            "color": "#5a3fd6",
+            "show": "a>1 && b>0"
+          },
+          {
+            "type": "text",
+            "x": 2.0999999999999996,
+            "y": 2.0999999999999996,
+            "text": "$x^2$",
+            "size": 13,
+            "color": "#5a3fd6",
+            "show": "a>1 && b>1"
+          },
+          {
+            "type": "text",
+            "x": 2.0999999999999996,
+            "y": 3.5,
+            "text": "$x^2$",
+            "size": 13,
+            "color": "#5a3fd6",
+            "show": "a>1 && b>2"
+          },
+          {
+            "type": "text",
+            "x": 3.5,
+            "y": 0.7,
+            "text": "$x^2$",
+            "size": 13,
+            "color": "#5a3fd6",
+            "show": "a>2 && b>0"
+          },
+          {
+            "type": "text",
+            "x": 3.5,
+            "y": 2.0999999999999996,
+            "text": "$x^2$",
+            "size": 13,
+            "color": "#5a3fd6",
+            "show": "a>2 && b>1"
+          },
+          {
+            "type": "text",
+            "x": 3.5,
+            "y": 3.5,
+            "text": "$x^2$",
+            "size": 13,
+            "color": "#5a3fd6",
+            "show": "a>2 && b>2"
+          },
+          {
+            "type": "text",
+            "x": 4.8999999999999995,
+            "y": 0.7,
+            "text": "$x^2$",
+            "size": 13,
+            "color": "#5a3fd6",
+            "show": "a>3 && b>0"
+          },
+          {
+            "type": "text",
+            "x": 4.8999999999999995,
+            "y": 2.0999999999999996,
+            "text": "$x^2$",
+            "size": 13,
+            "color": "#5a3fd6",
+            "show": "a>3 && b>1"
+          },
+          {
+            "type": "text",
+            "x": 4.8999999999999995,
+            "y": 3.5,
+            "text": "$x^2$",
+            "size": 13,
+            "color": "#5a3fd6",
+            "show": "a>3 && b>2"
+          },
+          {
+            "type": "text",
+            "x": 6.3,
+            "y": 0.7,
+            "text": "$x^2$",
+            "size": 13,
+            "color": "#5a3fd6",
+            "show": "a>4 && b>0"
+          },
+          {
+            "type": "text",
+            "x": 6.3,
+            "y": 2.0999999999999996,
+            "text": "$x^2$",
+            "size": 13,
+            "color": "#5a3fd6",
+            "show": "a>4 && b>1"
+          },
+          {
+            "type": "text",
+            "x": 6.3,
+            "y": 3.5,
+            "text": "$x^2$",
+            "size": 13,
+            "color": "#5a3fd6",
+            "show": "a>4 && b>2"
+          },
+          {
+            "type": "text",
+            "x": 7.699999999999999,
+            "y": 0.7,
+            "text": "$x^2$",
+            "size": 13,
+            "color": "#5a3fd6",
+            "show": "a>5 && b>0"
+          },
+          {
+            "type": "text",
+            "x": 7.699999999999999,
+            "y": 2.0999999999999996,
+            "text": "$x^2$",
+            "size": 13,
+            "color": "#5a3fd6",
+            "show": "a>5 && b>1"
+          },
+          {
+            "type": "text",
+            "x": 7.699999999999999,
+            "y": 3.5,
+            "text": "$x^2$",
+            "size": 13,
+            "color": "#5a3fd6",
+            "show": "a>5 && b>2"
+          },
+          {
+            "type": "brace",
+            "points": [
+              [
+                0,
+                "b*1.4"
+              ],
+              [
+                "a*1.4",
+                "b*1.4"
+              ]
+            ],
+            "text": "長 ${a}x$",
+            "show": "a>1"
+          },
+          {
+            "type": "brace",
+            "points": [
+              [
+                0,
+                "b*1.4"
+              ],
+              [
+                "a*1.4",
+                "b*1.4"
+              ]
+            ],
+            "text": "長 $x$",
+            "show": "a==1"
+          },
+          {
+            "type": "brace",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                "b*1.4"
+              ]
+            ],
+            "text": "寬 ${b}x$",
+            "show": "b>1"
+          },
+          {
+            "type": "brace",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                "b*1.4"
+              ]
+            ],
+            "text": "寬 $x$",
+            "show": "b==1"
+          },
+          {
+            "type": "text",
+            "x": 4.199999999999999,
+            "y": -0.75,
+            "text": "面積：${a*b}$ 個 $x^2$",
+            "size": 17,
+            "color": "#1f2a56"
+          }
+        ],
+        "readouts": [
+          {
+            "label": "$x^2$ 正方形的個數",
+            "expr": "a*b"
+          }
+        ],
+        "caption": "每一小格是邊長 x 的正方形（面積 x²）：數一數有幾格"
+      },
+      "activity": {
+        "id": "a-tiles-q",
+        "type": "manipulate",
+        "prompt": "拖拉長和寬，拼出一邊是 2x、面積是 8x² 的長方形，再按「送出我的操作」。",
+        "check": "a*b==8 && (a==2 || b==2)",
+        "record": [
+          "a",
+          "b"
+        ],
+        "explanation": "$4x\\cdot2x$：長 $4$ 格、寬 $2$ 格，共 $4\\times2=8$ 格，每格 $x^2$，面積 $8x^2$。係數相乘就是在數格子，$x\\cdot x$ 就是每一格的 $x^2$。"
+      },
+      "notes": "具體操作（CRA）。追問：長 4x、寬 2x 為什麼是 8 格而不是 6 格？（4＋2 是周長的一半，不是面積。）"
+    },
+    {
+      "id": "a-rule",
+      "phase": "圖式連結",
+      "eyebrow": "05 / 單項式的乘法",
+      "title": "係數乘係數，文字乘文字",
+      "body": "課本 p.34 用交換律、結合律把係數排在一起、文字排在一起。按「下一步」看 6x·3x。",
+      "source": "課本 1-3 p.34 單項式乘以單項式；IRS 為自編換數字",
+      "figures": [
+        {
+          "src": "g8-1-3/mono-rules.png",
+          "alt": "課本 p.34 單項式乘以單項式的三個例子"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 4.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 6,
+            "y": 4,
+            "text": "$6x\\cdot3x$",
+            "size": 26,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 3,
+            "text": "$=6\\cdot x\\cdot3\\cdot x$",
+            "size": 24,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "text": "$=\\textcolor{#2f80ed}{6\\cdot3}\\cdot\\textcolor{#7b61ff}{x\\cdot x}$",
+            "size": 24,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "text": "$=18x^2$",
+            "size": 24,
+            "color": "#5a3fd6",
+            "step": 3,
+            "focus": [
+              3
+            ]
+          }
+        ],
+        "steps": [
+          "題目",
+          "拆開：係數和文字",
+          "交換律、結合律：係數放一起、文字放一起",
+          "係數乘係數、文字乘文字"
+        ]
+      },
+      "activity": {
+        "id": "a-rule-q",
+        "type": "numeric",
+        "prompt": "用「係數乘係數、文字乘文字」填出 □",
+        "items": [
+          {
+            "prompt": "$7\\cdot2x^3=\\square x^3$",
+            "answer": "14"
+          },
+          {
+            "prompt": "$(-3x)\\cdot5x=\\square x^2$",
+            "answer": "-15"
+          },
+          {
+            "prompt": "$x^2\\cdot(-4x)=\\square x^3$",
+            "answer": "-4"
+          }
+        ],
+        "explanation": "(1) $7\\cdot2=14$。(2) $(-3)\\cdot5=-15$，$x\\cdot x=x^2$。(3) $1\\cdot(-4)=-4$，$x^2\\cdot x=x^3$。"
+      },
+      "notes": "圖式連結：藍色是係數、紫色是文字。第 3 題 x² 的係數是 1；x²·x＝x³（指數記法：x·x·x）。"
+    },
+    {
+      "id": "a-ex1",
+      "phase": "工作範例",
+      "eyebrow": "06 / 例 1 單項式的乘法",
+      "title": "單項式乘以多項式：用分配律",
+      "body": "先自己算例 1，再按「下一步」對照：括號外的單項式，要乘到括號裡的每一項。",
+      "source": "課本原題：1-3 p.34（改為數值填空）",
+      "figures": [
+        {
+          "src": "g8-1-3/ex1.png",
+          "alt": "課本 p.34 例 1 題目"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 4.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 2,
+            "y": 4,
+            "text": "(1) $(3x)^2$",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              9
+            ]
+          },
+          {
+            "type": "text",
+            "x": 2,
+            "y": 3,
+            "text": "$=3x\\cdot3x$",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              9
+            ]
+          },
+          {
+            "type": "text",
+            "x": 2,
+            "y": 2,
+            "text": "$=3\\cdot3\\cdot x\\cdot x$",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              9
+            ]
+          },
+          {
+            "type": "text",
+            "x": 2,
+            "y": 1,
+            "text": "$=9x^2$",
+            "size": 16,
+            "color": "#5a3fd6",
+            "step": 3,
+            "focus": [
+              3,
+              9
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4,
+                0.4
+              ],
+              [
+                4,
+                4.5
+              ]
+            ],
+            "color": "#c9d0ea",
+            "width": 1.2,
+            "dash": true,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 4,
+            "text": "(2) $2x\\cdot(3x+2)$",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 4,
+            "focus": [
+              4,
+              9
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 3,
+            "text": "$=2x\\cdot3x+2x\\cdot2$",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 5,
+            "focus": [
+              5,
+              9
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "text": "$=6x^2+4x$",
+            "size": 16,
+            "color": "#5a3fd6",
+            "step": 6,
+            "focus": [
+              6,
+              9
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                8,
+                0.4
+              ],
+              [
+                8,
+                4.5
+              ]
+            ],
+            "color": "#c9d0ea",
+            "width": 1.2,
+            "dash": true,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "type": "text",
+            "x": 10,
+            "y": 4,
+            "text": "(3) $(x+8)\\cdot(-3x)$",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 7,
+            "focus": [
+              7,
+              9
+            ]
+          },
+          {
+            "type": "text",
+            "x": 10,
+            "y": 3,
+            "text": "$=x\\cdot(-3x)+8\\cdot(-3x)$",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 8,
+            "focus": [
+              8,
+              9
+            ]
+          },
+          {
+            "type": "text",
+            "x": 10,
+            "y": 2,
+            "text": "$=-3x^2-24x$",
+            "size": 16,
+            "color": "#5a3fd6",
+            "step": 9,
+            "focus": [
+              9
+            ]
+          }
+        ],
+        "steps": [
+          "(1) 題目",
+          "平方：自己乘自己",
+          "係數放一起、文字放一起",
+          "係數乘係數、文字乘文字",
+          "(2) 題目",
+          "分配律：2x 乘到每一項",
+          "各自相乘",
+          "(3) 題目",
+          "分配律：−3x 乘到每一項",
+          "各自相乘（注意正負號）"
+        ]
+      },
+      "activity": {
+        "id": "a-ex1-q",
+        "type": "numeric",
+        "prompt": "先自己算例 1，再填 □",
+        "items": [
+          {
+            "prompt": "(1) $(3x)^2=\\square x^2$",
+            "answer": "9"
+          },
+          {
+            "prompt": "(2) $2x\\cdot(3x+2)=\\square x^2+4x$",
+            "answer": "6"
+          },
+          {
+            "prompt": "(3) $(x+8)\\cdot(-3x)=-3x^2+\\square x$",
+            "answer": "-24"
+          }
+        ],
+        "explanation": "(1) $3x\\cdot3x=9x^2$。(2) $2x\\cdot3x+2x\\cdot2=6x^2+4x$。(3) $x\\cdot(-3x)+8\\cdot(-3x)=-3x^2-24x$。"
+      },
+      "notes": "工作範例。(1) 答 3 或 6 的同學：(3x)² 的係數 3 也要平方。教學眉批：分配律也可以由後往前分配（(3) 的 −3x 在後面）。"
+    },
+    {
+      "id": "a-ex1-faded",
+      "phase": "半完成範例",
+      "eyebrow": "07 / 只剩最後一步",
+      "title": "分配好了，最後換你",
+      "body": "(2x−7)·5x 的分配已經寫好，最後一步算出 x 項：□ 是多少？",
+      "source": "自編半完成範例，對應課本 1-3 p.34 例 1",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 3.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 6,
+            "y": 3,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "$(2x-7)\\cdot5x$",
+            "size": 23,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "$=2x\\cdot5x-7\\cdot5x$",
+            "size": 22,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "$=10x^2-\\ ?\\ x$",
+            "size": 22,
+            "color": "#5a3fd6"
+          }
+        ],
+        "steps": [
+          "已完成分配與第一項，換你算第二項"
+        ]
+      },
+      "activity": {
+        "id": "a-ex1-faded-q",
+        "type": "numeric",
+        "prompt": "$(2x-7)\\cdot5x=10x^2-\\square x$，□ 是多少？",
+        "answer": "35",
+        "explanation": "$7\\cdot5x=35x$，所以 $(2x-7)\\cdot5x=10x^2-35x$。"
+      },
+      "notes": "半完成範例（fading）。答 −35 的同學：題目已經寫了「−」，□ 填正的 35。"
+    },
+    {
+      "id": "a-ex1-practice",
+      "phase": "隨堂練習",
+      "eyebrow": "08 / p.34 隨堂",
+      "title": "換你算：單項式乘以多項式",
+      "body": "三格都是課本隨堂，先在課本上寫過程。左圖用另一題示範。",
+      "source": "課本原題：1-3 p.34 隨堂練習（改為數值填空）；左圖示範為自編",
+      "figures": [
+        {
+          "src": "g8-1-3/ex1-practice.png",
+          "alt": "課本 p.34 隨堂練習"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 3.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 6,
+            "y": 3,
+            "text": "示範：$3x\\cdot(2x-5)$",
+            "size": 26,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "text": "$=3x\\cdot2x-3x\\cdot5$",
+            "size": 24,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "text": "$=6x^2-15x$",
+            "size": 24,
+            "color": "#5a3fd6",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          }
+        ],
+        "steps": [
+          "示範（另一題）",
+          "分配律",
+          "各自相乘"
+        ]
+      },
+      "activity": {
+        "id": "a-ex1-practice-q",
+        "type": "numeric",
+        "prompt": "先在課本上寫完整過程，再填出問的數（分數請用 a/b 輸入）",
+        "items": [
+          {
+            "prompt": "(1) $(-x)^2=\\square x^2$",
+            "answer": "1"
+          },
+          {
+            "prompt": "(2) $6x\\cdot(7x+1)=\\square x^2+6x$",
+            "answer": "42"
+          },
+          {
+            "prompt": "(3) $(-5x+1)\\cdot4x=\\square x^2+4x$",
+            "answer": "-20"
+          }
+        ],
+        "explanation": "(1) $(-x)\\cdot(-x)=x^2$。(2) $6x\\cdot7x+6x\\cdot1=42x^2+6x$。(3) $(-5x)\\cdot4x+1\\cdot4x=-20x^2+4x$。"
+      },
+      "notes": "鷹架安排：翻到這一頁前，先請學生在課本上獨立寫完整過程；寫完再開放 IRS，填的數只用來核對。答對不等於過程完整，請巡視或抽查紙筆。 教用版：(1) x²；(2) 42x²＋6x；(3) −20x²＋4x。(1) 答 −1 的同學：負負得正。"
+    },
+    {
+      "id": "a-ex2",
+      "phase": "工作範例",
+      "eyebrow": "09 / 例 2 一次式乘以一次式",
+      "title": "兩項乘兩項：四個乘積",
+      "body": "先自己算 (2x−3)(5x＋4)，再按「下一步」：面積圖的四格就是分配律的四個乘積。",
+      "source": "課本原題：1-3 p.35（改為數值填空）",
+      "figures": [
+        {
+          "src": "g8-1-3/ex2.png",
+          "alt": "課本 p.35 例 2 題目"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": -1.9,
+          "xMax": 16.6,
+          "yMin": -0.6,
+          "yMax": 4.7,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 3.5,
+            "color": "#1f2a56",
+            "width": 2,
+            "step": 0,
+            "focus": [
+              0,
+              5
+            ]
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 1.2999999999999998,
+            "w": 4.2,
+            "h": 2.2,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "step": 1,
+            "focus": [
+              1,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 2.1,
+            "y": 2.4,
+            "text": "$10x^2$",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              5
+            ]
+          },
+          {
+            "type": "rect",
+            "x": 4.2,
+            "y": 1.2999999999999998,
+            "w": 1.8,
+            "h": 2.2,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "step": 2,
+            "focus": [
+              2,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 5.1000000000000005,
+            "y": 2.4,
+            "text": "$8x$",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              5
+            ]
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": -2.220446049250313e-16,
+            "w": 4.2,
+            "h": 1.3,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "step": 3,
+            "focus": [
+              3,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 2.1,
+            "y": 0.6499999999999998,
+            "text": "$-15x$",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 3,
+            "focus": [
+              3,
+              5
+            ]
+          },
+          {
+            "type": "rect",
+            "x": 4.2,
+            "y": -2.220446049250313e-16,
+            "w": 1.8,
+            "h": 1.3,
+            "fill": "rgba(255,138,61,.32)",
+            "color": "#ff8a3d",
+            "step": 4,
+            "focus": [
+              4,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 5.1000000000000005,
+            "y": 0.6499999999999998,
+            "text": "$-12$",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 4,
+            "focus": [
+              4,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 2.1,
+            "y": 4.05,
+            "text": "$5x$",
+            "size": 18,
+            "color": "#2f80ed",
+            "step": 0,
+            "focus": [
+              0,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 5.1000000000000005,
+            "y": 4.05,
+            "text": "$+4$",
+            "size": 18,
+            "color": "#2f80ed",
+            "step": 0,
+            "focus": [
+              0,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": -0.85,
+            "y": 2.4,
+            "text": "$2x$",
+            "size": 18,
+            "color": "#ff8a3d",
+            "step": 0,
+            "focus": [
+              0,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": -0.85,
+            "y": 0.6499999999999998,
+            "text": "$-3$",
+            "size": 18,
+            "color": "#ff8a3d",
+            "step": 0,
+            "focus": [
+              0,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 11.4,
+            "y": 3.1,
+            "text": "$(2x-3)(5x+4)$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 5,
+            "focus": [
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 11.4,
+            "y": 2.1,
+            "text": "$=10x^2+8x-15x-12$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 5,
+            "focus": [
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 11.4,
+            "y": 1.1,
+            "text": "$=10x^2-7x-12$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 5,
+            "focus": [
+              5
+            ]
+          }
+        ],
+        "steps": [
+          "題目：兩個一次式相乘",
+          "2x × 5x",
+          "2x × 4",
+          "−3 × 5x",
+          "−3 × 4",
+          "四個乘積相加，合併同類項"
+        ],
+        "caption": "每一項都要和另一個括號的每一項相乘：2 × 2 ＝ 4 個乘積"
+      },
+      "activity": {
+        "id": "a-ex2-q",
+        "type": "numeric",
+        "prompt": "先自己算例 2：$(2x-3)(5x+4)$ 乘開、合併同類項後",
+        "items": [
+          {
+            "prompt": "$x$ 項的係數",
+            "answer": "-7"
+          },
+          {
+            "prompt": "常數項",
+            "answer": "-12"
+          }
+        ],
+        "explanation": "$2x\\cdot5x+2x\\cdot4-3\\cdot5x-3\\cdot4=10x^2+8x-15x-12=10x^2-7x-12$。"
+      },
+      "notes": "工作範例。課本解二是直式（下一堂會詳細練）：這裡先用橫式和面積圖。答 −23 的同學把 8x 當成 −8x；答 12 的同學 −3×4 的正負號錯了。"
+    },
+    {
+      "id": "a-ex2-faded",
+      "phase": "半完成範例",
+      "eyebrow": "10 / 只剩最後一步",
+      "title": "四個乘積寫好了，換你合併",
+      "body": "(3x＋2)(x−4) 的四個乘積已經寫好，最後合併同類項：x 項的係數 □ 是多少？",
+      "source": "自編半完成範例，對應課本 1-3 p.35 例 2",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 4.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 6,
+            "y": 4,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "$(3x+2)(x-4)$",
+            "size": 21,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 3,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "$=3x\\cdot x+3x\\cdot(-4)+2\\cdot x+2\\cdot(-4)$",
+            "size": 20,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "$=3x^2-12x+2x-8$",
+            "size": 20,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "$=3x^2+\\ ?\\ x-8$",
+            "size": 20,
+            "color": "#5a3fd6"
+          }
+        ],
+        "steps": [
+          "已乘出四個乘積，換你合併同類項"
+        ]
+      },
+      "activity": {
+        "id": "a-ex2-faded-q",
+        "type": "numeric",
+        "prompt": "$(3x+2)(x-4)=3x^2+\\square x-8$，□ 是多少？",
+        "answer": "-10",
+        "explanation": "$-12x+2x=-10x$，所以 $(3x+2)(x-4)=3x^2-10x-8$。"
+      },
+      "notes": "半完成範例。答 14 或 −14 的同學把 −12x 和 2x 的正負號弄錯。"
+    },
+    {
+      "id": "a-ex2-practice",
+      "phase": "隨堂練習",
+      "eyebrow": "11 / p.35 隨堂",
+      "title": "換你算：一次式乘以一次式",
+      "body": "前兩格是課本隨堂，第 3 格換數字。先在課本上寫過程。左圖用另一題示範。",
+      "source": "課本原題：1-3 p.35 隨堂練習（改為數值填空）；第 3 格與左圖示範為自編",
+      "figures": [
+        {
+          "src": "g8-1-3/ex2-practice.png",
+          "alt": "課本 p.35 隨堂練習"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": -1.9,
+          "xMax": 15,
+          "yMin": -0.6,
+          "yMax": 4.3,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": 4.4,
+            "h": 3.1,
+            "color": "#1f2a56",
+            "width": 2,
+            "step": 0,
+            "focus": [
+              0,
+              5
+            ]
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 1.5,
+            "w": 3.4,
+            "h": 1.6,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "step": 1,
+            "focus": [
+              1,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 1.7,
+            "y": 2.3,
+            "text": "$2x^2$",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              5
+            ]
+          },
+          {
+            "type": "rect",
+            "x": 3.4,
+            "y": 1.5,
+            "w": 1,
+            "h": 1.6,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "step": 2,
+            "focus": [
+              2,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.9,
+            "y": 2.3,
+            "text": "$-x$",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              5
+            ]
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": 3.4,
+            "h": 1.5,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "step": 3,
+            "focus": [
+              3,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 1.7,
+            "y": 0.75,
+            "text": "$6x$",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 3,
+            "focus": [
+              3,
+              5
+            ]
+          },
+          {
+            "type": "rect",
+            "x": 3.4,
+            "y": 0,
+            "w": 1,
+            "h": 1.5,
+            "fill": "rgba(255,138,61,.32)",
+            "color": "#ff8a3d",
+            "step": 4,
+            "focus": [
+              4,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.9,
+            "y": 0.75,
+            "text": "$-3$",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 4,
+            "focus": [
+              4,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 1.7,
+            "y": 3.6500000000000004,
+            "text": "$2x$",
+            "size": 18,
+            "color": "#2f80ed",
+            "step": 0,
+            "focus": [
+              0,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.9,
+            "y": 3.6500000000000004,
+            "text": "$-1$",
+            "size": 18,
+            "color": "#2f80ed",
+            "step": 0,
+            "focus": [
+              0,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": -0.85,
+            "y": 2.3,
+            "text": "$x$",
+            "size": 18,
+            "color": "#ff8a3d",
+            "step": 0,
+            "focus": [
+              0,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": -0.85,
+            "y": 0.75,
+            "text": "$+3$",
+            "size": 18,
+            "color": "#ff8a3d",
+            "step": 0,
+            "focus": [
+              0,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.8,
+            "y": 2.7,
+            "text": "示範：$(x+3)(2x-1)$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 5,
+            "focus": [
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.8,
+            "y": 1.7000000000000002,
+            "text": "$=2x^2-x+6x-3$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 5,
+            "focus": [
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.8,
+            "y": 0.7000000000000002,
+            "text": "$=2x^2+5x-3$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 5,
+            "focus": [
+              5
+            ]
+          }
+        ],
+        "steps": [
+          "示範（另一題）",
+          "x × 2x",
+          "x × (−1)",
+          "3 × 2x",
+          "3 × (−1)",
+          "合併同類項"
+        ]
+      },
+      "activity": {
+        "id": "a-ex2-practice-q",
+        "type": "numeric",
+        "prompt": "先在課本上寫完整過程，再填出問的數（分數請用 a/b 輸入）",
+        "items": [
+          {
+            "prompt": "(1) $(2x-1)(3x+5)=6x^2+\\square x-5$",
+            "answer": "7"
+          },
+          {
+            "prompt": "(2) $(x+2)(4x-3)=4x^2+\\square x-6$",
+            "answer": "5"
+          },
+          {
+            "prompt": "(3) $(4x-5)(x-2)=4x^2+\\square x+10$",
+            "answer": "-13"
+          }
+        ],
+        "explanation": "(1) $6x^2+10x-3x-5=6x^2+7x-5$。(2) $4x^2-3x+8x-6=4x^2+5x-6$。(3) $4x^2-8x-5x+10=4x^2-13x+10$。"
+      },
+      "notes": "鷹架安排：翻到這一頁前，先請學生在課本上獨立寫完整過程；寫完再開放 IRS，填的數只用來核對。答對不等於過程完整，請巡視或抽查紙筆。 教用版：(1) 6x²＋7x−5；(2) 4x²＋5x−6。第 3 格為自編換數字。"
+    },
+    {
+      "id": "a-error",
+      "phase": "錯誤分析",
+      "eyebrow": "12 / 當小老師",
+      "title": "小明從哪一步開始算錯？",
+      "body": "小明算 (3x−2)(x＋4)。在畫布圈出第一個錯的步驟、更正並驗算，也可以拍照。",
+      "source": "自編錯誤分析，對應課本 1-3 p.35 例 2",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 4.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 6,
+            "y": 4,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "小明：$(3x-2)(x+4)$",
+            "size": 23,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 3,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "① $=3x\\cdot x+(-2)\\cdot4$",
+            "size": 22,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "② $=3x^2-8$",
+            "size": 22,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "step": 0,
+            "focus": [
+              0
+            ],
+            "text": "正確：$(3x-2)(x+4)=\\ ?$",
+            "size": 22,
+            "color": "#5a3fd6"
+          }
+        ],
+        "steps": [
+          "小明的過程：找出第一個錯的步驟"
+        ]
+      },
+      "activity": {
+        "id": "a-error-q",
+        "type": "canvas",
+        "prompt": "小明算 (3x−2)(x＋4)：① ＝3x·x＋(−2)·4 ② ＝3x²−8。① 圈出第一個錯的步驟並說明錯在哪裡 ② 寫出正確的過程與結果 ③ 驗算你的答案（例如代 x＝1）",
+        "canvas": "grid",
+        "allowPhoto": true,
+        "aiAllowed": true,
+        "rubric": {
+          "criteria": [
+            {
+              "id": "find",
+              "label": "找出錯誤",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "只說有錯，或沒有指出錯誤的步驟"
+                },
+                {
+                  "score": 1,
+                  "description": "指出第一個錯誤的步驟"
+                },
+                {
+                  "score": 2,
+                  "description": "指出第一個錯誤的步驟，並說明錯誤的原因"
+                }
+              ]
+            },
+            {
+              "id": "fix",
+              "label": "更正",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有更正，或更正錯誤"
+                },
+                {
+                  "score": 1,
+                  "description": "更正了出錯的步驟，但沒有算完題目要求的答案"
+                },
+                {
+                  "score": 2,
+                  "description": "從出錯的步驟起重算，題目要求的每一個答案都正確"
+                }
+              ]
+            },
+            {
+              "id": "check",
+              "label": "驗算",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有驗算，或只寫要驗算卻沒有算"
+                },
+                {
+                  "score": 1,
+                  "description": "有一步可以核對的驗算，但只驗算了一部分"
+                },
+                {
+                  "score": 2,
+                  "description": "用代入數值、乘回去或其他方法完成驗算，計算正確"
+                }
+              ]
+            }
+          ],
+          "reference": "錯在第①步只乘了「頭×頭」「尾×尾」：(3x−2)(x＋4) 要用分配律乘出四個乘積。正確：3x·x＋3x·4＋(−2)·x＋(−2)·4＝3x²＋12x−2x−8＝3x²＋10x−8。驗算：x＝1 時原式＝1×5＝5，3＋10−8＝5。",
+          "graderNotes": "find 0 分（只說有錯，或沒有指出錯誤的步驟）：只寫「小明錯了」；find 0 分（只說有錯，或沒有指出錯誤的步驟）：只重述題幹「小明算 (3x−2)(x＋4)」；find 0 分（只說有錯，或沒有指出錯誤的步驟）：只照抄小明的過程，沒有圈出哪一步；find 1 分（指出第一個錯誤的步驟）：圈出第①步「3x·x＋(−2)·4」；find 2 分（指出第一個錯誤的步驟，並說明錯誤的原因）：圈出第①步，並說明 3x 也要乘 4、−2 也要乘 x，少了兩個乘積；fix 0 分（沒有更正，或更正錯誤）：照抄小明的 3x²−8；fix 1 分（更正了出錯的步驟，但沒有算完題目要求的答案）：寫出 3x·x＋3x·4＋(−2)·x＋(−2)·4，沒有合併同類項；fix 2 分（從出錯的步驟起重算，題目要求的每一個答案都正確）：寫出 3x²＋12x−2x−8＝3x²＋10x−8；check 0 分（沒有驗算，或只寫要驗算卻沒有算）：只寫「要驗算」；check 1 分（有一步可以核對的驗算，但只驗算了一部分）：只算出 x＝1 時原式 (3−2)(1＋4)＝5，沒有和答案比較；check 2 分（用代入數值、乘回去或其他方法完成驗算，計算正確）：代 x＝1：原式 1×5＝5，3＋10−8＝5，兩邊相等。"
+        }
+      },
+      "notes": "收件後按「AI 批改」，覆核後發回。公布後追問：少了哪兩個乘積？連結例 2 的面積圖（2 × 2 個格子）。"
+    },
+    {
+      "id": "a-exit",
+      "phase": "出場券",
+      "eyebrow": "13 / 用自己的話說",
+      "title": "為什麼是四個乘積？",
+      "body": "用一兩句話說明，並舉一個例子驗算。",
+      "source": "自編出場券，對應課本 1-3 p.34–35",
+      "visual": "steps",
+      "bullets": [
+        "每一項要乘到哪幾項？",
+        "分配律怎麼用兩次？",
+        "怎麼代數字檢查？"
+      ],
+      "activity": {
+        "id": "a-exit-q",
+        "type": "short",
+        "prompt": "兩個各有兩項的一次式相乘，例如 (a＋b)(c＋d)，用分配律展開後為什麼有四個乘積？請說明，並自己舉一個例子，代 x＝1 驗算。",
+        "aiAllowed": true,
+        "rubric": {
+          "criteria": [
+            {
+              "id": "explain",
+              "label": "說明",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有說明，或只重述題目、照抄頁面上的提示"
+                },
+                {
+                  "score": 1,
+                  "description": "有說明，但不完整或理由不清楚"
+                },
+                {
+                  "score": 2,
+                  "description": "依序完整說明，每一步都有理由"
+                }
+              ]
+            },
+            {
+              "id": "example",
+              "label": "舉例並驗證",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有例子，或只抄課本、前頁已公布的例子"
+                },
+                {
+                  "score": 1,
+                  "description": "舉出正確的例子，但沒有驗證"
+                },
+                {
+                  "score": 2,
+                  "description": "用自己選的數字舉例，並驗證結果正確"
+                }
+              ]
+            }
+          ],
+          "reference": "(a＋b)(c＋d)＝(a＋b)c＋(a＋b)d＝ac＋bc＋ad＋bd：a、b 各乘 c、d 一次，共 2×2＝4 個乘積。自編例：(x＋1)(x＋5)＝x²＋5x＋x＋5＝x²＋6x＋5；x＝1 時 2×6＝12，1＋6＋5＝12。",
+          "graderNotes": "explain 0 分（沒有說明，或只重述題目、照抄頁面上的提示）：只重述題目「展開後有四個乘積」；explain 0 分（沒有說明，或只重述題目、照抄頁面上的提示）：只照抄頁面提示「每一項要乘到哪幾項？」；explain 0 分（沒有說明，或只重述題目、照抄頁面上的提示）：只寫「因為兩項乘兩項」，沒有自己的算式；explain 1 分（有說明，但不完整或理由不清楚）：寫出 (x＋2)(x＋3)＝x·x＋x·3＋2·x＋2·3，但沒有說明分配律怎麼分；explain 2 分（依序完整說明，每一步都有理由）：說明先把 (x＋2) 當成一整個分配給 x 和 3，再各自分配，寫出 (x＋2)(x＋3)＝x·x＋x·3＋2·x＋2·3，x、2 各乘 x、3 一次，所以有 2×2＝4 個乘積；example 0 分（沒有例子，或只抄課本、前頁已公布的例子）：沒有舉例；example 0 分（沒有例子，或只抄課本、前頁已公布的例子）：只抄課本例 2 的 (2x−3)(5x＋4)；example 1 分（舉出正確的例子，但沒有驗證）：舉 (x＋1)(x＋5)＝x²＋6x＋5，沒有驗算；example 2 分（用自己選的數字舉例，並驗證結果正確）：舉 (x＋1)(x＋5)＝x²＋5x＋x＋5＝x²＋6x＋5，代 x＝1：2×6＝12，1＋6＋5＝12。"
+        }
+      }
+    },
+    {
+      "id": "a-reflect",
+      "phase": "後設認知",
+      "eyebrow": "最後 / 給自己打分數",
+      "title": "今天的內容，我掌握了多少？",
+      "body": "誠實評估，下一節課會從大家最沒把握的地方開始複習。",
+      "source": "自編自評，對應課本 1-3 p.34–35",
+      "visual": "cards",
+      "notes": "3 分以下的學生，下節課開頭用提取練習再做一次。",
+      "activity": {
+        "id": "a-reflect-q",
+        "type": "scale",
+        "prompt": "我能用分配律算單項式乘以多項式、一次式乘以一次式",
+        "min": 1,
+        "max": 5,
+        "minLabel": "還需要再看一次",
+        "maxLabel": "可以教別人"
+      }
+    }
+  ]
+}

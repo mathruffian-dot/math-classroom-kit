@@ -1,0 +1,26 @@
+{
+  "slides": [
+    {
+      "id": "warmup",
+      "phase": "暖身",
+      "eyebrow": "暖身 / 哪一個不一樣？",
+      "title": "哪一個不一樣？",
+      "body": "四張卡片都是 △ABC 中（D、E 在 AB、AC 上）的比例式。選一張和其他三張不一樣的，想好理由。",
+      "visual": "cards",
+      "activity": {
+        "id": "warmup-wodb",
+        "type": "single",
+        "prompt": "你選哪一張？準備說出你的理由。",
+        "options": [
+          "AD：DB＝AE：EC",
+          "AD：AB＝AE：AC",
+          "DE：BC＝AD：AB",
+          "AD：AB＝DE：EC"
+        ],
+        "explanation": "每一張都可以是答案：A 是唯一沒有用到任何一邊全長的；B 是唯一用到 AC 全長的；C 是唯一用到 DE、BC 而且 DE // BC 時一定成立的；D 是唯一在 DE // BC 時也不一定成立的。"
+      },
+      "notes": "沒有標準答案。公布結果後，每個選項各抽一位同學說理由；最少人選的那一張先講。\nA：是唯一沒有用到任何一邊全長的\nB：是唯一用到 AC 全長的\nC：是唯一用到 DE、BC 而且 DE // BC 時一定成立的\nD：是唯一在 DE // BC 時也不一定成立的",
+      "source": "暖身（自編）：哪一個不一樣（複習性質①②）"
+    }
+  ]
+}

@@ -1,0 +1,1880 @@
+{
+  "source": {
+    "pdf": "八年級/115上_國中_數學_教材資源_課本_學用PDF_二年級/04-115國中數學2上-課本-2-1-學用(115f231559).pdf",
+    "pages": {
+      "pdfPages": "1-19",
+      "printedPages": "54-72",
+      "printedPage": "pdfPage + 53（2-1 正文 p.58–72＝PDF 第 5–19 頁）"
+    },
+    "answers": "八年級/115上_國中_數學_教材資源_備課用書_備課PDF_二年級/03-115國中數學2上-備課-L02(115f231511).pdf（備課 PDF 第 15–29 頁＝課本 p.58–72，備課 PDF 第 n 頁＝課本 p.(n＋43)，pymupdf 0 起算的索引 i＝p－44；紅字解答、教學眉批、12 年國教、會考觀測站、數問速答）。每一題的官方答案都由 scripts/lessons-src/g8-2-1-check.py 用 SymPy 核對。",
+    "curriculum": "學習表現 n-IV-5（理解二次方根的意義、符號與根式的四則運算，並能運用到日常生活的情境解決問題）、n-IV-6（應用十分逼近法估算二次方根的近似值，並能應用計算機計算、驗證與估算，建立對二次方根的數感）、n-IV-9（使用計算機計算比值、複雜的數式、小數或根式等四則運算與三角比的近似值問題，並能理解計算機可能產生誤差）；學習內容 N-8-1（二次方根：二次方根的意義；根式的化簡及四則運算）、N-8-2（二次方根的近似值：二次方根的近似值；二次方根的整數部分；十分逼近法。使用計算機「√」鍵）：備課用書 01-115國中數學2上-備課-目次(115f231509).pdf 第 28 頁（教學活動連結分析表 2-1，授課 6 節）、03-…-L02 第 10 頁（本章學習內容解析）。",
+    "lessons": "6 節：(1) p.58–60 根號與 √a 的意義；(2) p.61–62 √(a²) 的值與完全平方數；(3) p.63 利用質因數分解；(4) p.64–66 十分逼近法與計算機；(5) p.67–68 平方根的意義；(6) p.69–72 平方根的應用、重點回顧、自我評量。",
+    "assessmentForms": "課堂作答形式與課本原題的差異：精確值一律改為數值填空（form＝simplest-radical；2-1 的根式答案根號內都沒有平方因數）；求平方根（±）改問「正平方根」或「負平方根」（一格一個數，課本上寫 ±）；比大小（＞、＜）與判別是否為平方根改為單選（兩格的組合成四個選項）；十分逼近法與計算機改問「較小／較大的整數或一位小數」「四捨五入到小數點後第一位」（不設 form、不設容差）；探索活動改為拖拉操作；p.62 隨堂 1(3) √289 因課本內文已寫出 289＝17² 不列入 IRS；其餘提問、操作、錯誤分析、出場券、自評與暖身皆為自編，各頁 source 欄有標示。",
+    "answerCheck": "自行計算（SymPy）與備課用書紅字一致。備課用書 p.130 會考觀測站 (2)(3) 的答案印反（(2) 225 的平方根印 ±9/7、(3) 1 32/49 的平方根印 ±15），盤點檔記正確值並註明；這兩題沒有用在課程。",
+    "pageImages": "八年級/115上_視覺化互動教學/textbook-pages/2-1/page-NN.png（NN＝PDF 頁）",
+    "crops": "public/lesson-assets/g8-2-1/，pymupdf 2.5x 渲染；box 見 scripts/textbook-crops/g8-2-1-boxes.json（以 927×1157 頁面預覽圖為準），33 張，例題只截題目框（學用版例題印有「解」，不截）；完全平方數表（p.62）、整理框（p.65）、計算機框（p.66，印著 √3 的近似值）、探索活動放大鏡圖（p.64，標著 1.7、1.8）不截。"
+  },
+  "items": [
+    {
+      "id": "p58-explore",
+      "page": 58,
+      "pdfPage": 5,
+      "type": "探索活動 正方形的邊長",
+      "crop": [
+        "squares"
+      ],
+      "lessons": [
+        "g8-2-1a"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "面積為 2 的藍色正方形，其邊長介於哪兩個連續整數之間？",
+          "answer": "1、2 之間",
+          "check": {
+            "kind": "floorint",
+            "expr": "sqrt(2)",
+            "note": "較小的整數 1"
+          },
+          "answerValue": "1"
+        },
+        {
+          "label": "(2)",
+          "question": "面積為 2 的藍色正方形，其邊長可能是 1.4 或 1.5 嗎？為什麼？",
+          "answer": "不可能，因為 (1.4)²＝1.96≠2，(1.5)²＝2.25≠2",
+          "check": {
+            "kind": "text"
+          }
+        },
+        {
+          "label": "(3)",
+          "question": "面積為 2 的藍色正方形，其邊長還可能是其他的小數或分數嗎？",
+          "answer": "不可能，因為小數的平方還是小數，分子分母互質的分數的平方還是分數",
+          "check": {
+            "kind": "text"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p59-practice",
+      "page": 59,
+      "pdfPage": 6,
+      "type": "隨堂練習",
+      "crop": [
+        "def-practice"
+      ],
+      "lessons": [
+        "g8-2-1a"
+      ],
+      "parts": [
+        {
+          "label": "1",
+          "question": "正方形的面積為 6，其邊長可記為＿。",
+          "answer": "√6",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(6)"
+          }
+        },
+        {
+          "label": "2",
+          "question": "邊長為 √17 的正方形，其面積為＿。",
+          "answer": "17",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(17)**2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p60-ex1",
+      "page": 60,
+      "pdfPage": 7,
+      "type": "例 1 √a 的平方",
+      "crop": [
+        "ex1"
+      ],
+      "lessons": [
+        "g8-2-1a"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "(√14)²",
+          "answer": "14",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(14)**2"
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "(√(2/3))²",
+          "answer": "2/3",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(Rational(2,3))**2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p60-practice1",
+      "page": 60,
+      "pdfPage": 7,
+      "type": "隨堂練習",
+      "crop": [
+        "ex1-practice"
+      ],
+      "lessons": [
+        "g8-2-1a"
+      ],
+      "parts": [
+        {
+          "label": "1(1)",
+          "question": "(√7)²＝",
+          "answer": "7",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(7)**2"
+          }
+        },
+        {
+          "label": "1(2)",
+          "question": "(√(1/5))²＝",
+          "answer": "1/5",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(Rational(1,5))**2"
+          }
+        },
+        {
+          "label": "2",
+          "question": "若 a＞0，且 a²＝13，則 a 可記為",
+          "answer": "√13",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(13)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p60-practice2",
+      "page": 60,
+      "pdfPage": 7,
+      "type": "隨堂練習（比大小）",
+      "crop": [
+        "compare-practice"
+      ],
+      "lessons": [
+        "g8-2-1a"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "√13 ＿ √16",
+          "answer": "＜",
+          "check": {
+            "kind": "cmp",
+            "pairs": [
+              [
+                "13",
+                "16"
+              ]
+            ],
+            "options": [
+              {
+                "rel": [
+                  "<"
+                ]
+              },
+              {
+                "rel": [
+                  ">"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "√(5/4) ＿ √(6/5)",
+          "answer": "＞",
+          "check": {
+            "kind": "cmp",
+            "pairs": [
+              [
+                "5/4",
+                "6/5"
+              ]
+            ],
+            "options": [
+              {
+                "rel": [
+                  ">"
+                ]
+              },
+              {
+                "rel": [
+                  "<"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p61-ex2",
+      "page": 61,
+      "pdfPage": 8,
+      "type": "例 2 求 √(a²) 的值",
+      "crop": [
+        "ex2"
+      ],
+      "lessons": [
+        "g8-2-1b"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "√(9²)",
+          "answer": "9",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(9**2)"
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "√(25/36)",
+          "answer": "5/6",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(Rational(25,36))"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p61-practice",
+      "page": 61,
+      "pdfPage": 8,
+      "type": "隨堂練習",
+      "crop": [
+        "ex2-practice"
+      ],
+      "lessons": [
+        "g8-2-1b"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "√((0.4)²)",
+          "answer": "0.4",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(Rational(4,10)**2)"
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "√49",
+          "answer": "7",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(49)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p61-supply",
+      "page": 61,
+      "pdfPage": 8,
+      "type": "補給站 √((−a)²) 的值",
+      "crop": [
+        "neg-box"
+      ],
+      "lessons": [
+        "g8-2-1b"
+      ],
+      "parts": [
+        {
+          "label": "例",
+          "question": "√((−2)²)",
+          "answer": "2",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt((-2)**2)"
+          }
+        },
+        {
+          "label": "例",
+          "question": "√((−1.1)²)",
+          "answer": "1.1",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(Rational(-11,10)**2)"
+          }
+        },
+        {
+          "label": "例",
+          "question": "√((−2/3)²)",
+          "answer": "2/3",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(Rational(-2,3)**2)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p62-practice1",
+      "page": 62,
+      "pdfPage": 9,
+      "type": "隨堂練習 1",
+      "crop": [
+        "perfect-practice"
+      ],
+      "lessons": [
+        "g8-2-1b"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "√196",
+          "answer": "14",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(196)"
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "√225",
+          "answer": "15",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(225)"
+          }
+        },
+        {
+          "label": "(3)",
+          "question": "√289",
+          "answer": "17",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(289)"
+          }
+        },
+        {
+          "label": "(4)",
+          "question": "√361",
+          "answer": "19",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(361)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p62-practice2",
+      "page": 62,
+      "pdfPage": 9,
+      "type": "隨堂練習 2（圍棋）",
+      "crop": [
+        "go"
+      ],
+      "lessons": [
+        "g8-2-1b"
+      ],
+      "parts": [
+        {
+          "label": "",
+          "question": "圍棋棋盤上有 324 個邊長都是 1 的小正方形方格，則盤面上方格所構成之最大正方形的邊長是多少？",
+          "answer": "18",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(324)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p63-ex3",
+      "page": 63,
+      "pdfPage": 10,
+      "type": "例 3 利用質因數分解求 √(a²) 的值",
+      "crop": [
+        "ex3"
+      ],
+      "lessons": [
+        "g8-2-1c"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "√784",
+          "answer": "28",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(784)"
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "√(2⁴×3²×7²)",
+          "answer": "84",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(2**4*3**2*7**2)"
+          }
+        },
+        {
+          "label": "(3)",
+          "question": "√1.96",
+          "answer": "1.4",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(Rational(196,100))"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p63-practice",
+      "page": 63,
+      "pdfPage": 10,
+      "type": "隨堂練習",
+      "crop": [
+        "ex3-practice"
+      ],
+      "lessons": [
+        "g8-2-1c"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "√576",
+          "answer": "24",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(576)"
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "√(2²×3⁴×5⁴)",
+          "answer": "450",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(2**2*3**4*5**4)"
+          }
+        },
+        {
+          "label": "(3)",
+          "question": "√4.41",
+          "answer": "2.1",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(Rational(441,100))"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p64-explore",
+      "page": 64,
+      "pdfPage": 11,
+      "type": "探索活動 十分逼近法",
+      "crop": [
+        "approx-intro",
+        "explore10"
+      ],
+      "lessons": [
+        "g8-2-1d"
+      ],
+      "parts": [
+        {
+          "label": "1 (1.1)²",
+          "question": "(1.1)²",
+          "answer": "1.21",
+          "check": {
+            "kind": "value",
+            "expr": "Rational(11,10)**2"
+          }
+        },
+        {
+          "label": "1 (1.2)²",
+          "question": "(1.2)²",
+          "answer": "1.44",
+          "check": {
+            "kind": "value",
+            "expr": "Rational(12,10)**2"
+          }
+        },
+        {
+          "label": "1 (1.3)²",
+          "question": "(1.3)²",
+          "answer": "1.69",
+          "check": {
+            "kind": "value",
+            "expr": "Rational(13,10)**2"
+          }
+        },
+        {
+          "label": "1 (1.4)²",
+          "question": "(1.4)²",
+          "answer": "1.96",
+          "check": {
+            "kind": "value",
+            "expr": "Rational(14,10)**2"
+          }
+        },
+        {
+          "label": "1 (1.5)²",
+          "question": "(1.5)²",
+          "answer": "2.25",
+          "check": {
+            "kind": "value",
+            "expr": "Rational(15,10)**2"
+          }
+        },
+        {
+          "label": "1 (1.6)²",
+          "question": "(1.6)²",
+          "answer": "2.56",
+          "check": {
+            "kind": "value",
+            "expr": "Rational(16,10)**2"
+          }
+        },
+        {
+          "label": "1 (1.7)²",
+          "question": "(1.7)²",
+          "answer": "2.89",
+          "check": {
+            "kind": "value",
+            "expr": "Rational(17,10)**2"
+          }
+        },
+        {
+          "label": "1 (1.8)²",
+          "question": "(1.8)²",
+          "answer": "3.24",
+          "check": {
+            "kind": "value",
+            "expr": "Rational(18,10)**2"
+          }
+        },
+        {
+          "label": "1 (1.9)²",
+          "question": "(1.9)²",
+          "answer": "3.61",
+          "check": {
+            "kind": "value",
+            "expr": "Rational(19,10)**2"
+          }
+        },
+        {
+          "label": "2",
+          "question": "3 介於第 1 題中哪兩個平方數之間？",
+          "answer": "2.89 和 3.24 之間",
+          "check": {
+            "kind": "text"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p65-text",
+      "page": 65,
+      "pdfPage": 12,
+      "type": "課文 十分逼近法",
+      "crop": [],
+      "lessons": [
+        "g8-2-1d"
+      ],
+      "parts": [
+        {
+          "label": "",
+          "question": "(1.75)²",
+          "answer": "3.0625",
+          "check": {
+            "kind": "value",
+            "expr": "Rational(175,100)**2"
+          }
+        },
+        {
+          "label": "",
+          "question": "√3 四捨五入到小數點後第一位",
+          "answer": "1.7",
+          "check": {
+            "kind": "round1",
+            "expr": "sqrt(3)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p66-practice1",
+      "page": 66,
+      "pdfPage": 13,
+      "type": "隨堂練習（√7 的近似值）",
+      "crop": [
+        "sqrt7"
+      ],
+      "lessons": [
+        "g8-2-1d"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "√7 在哪兩個連續整數之間？",
+          "answer": "2＜√7＜3",
+          "check": {
+            "kind": "floorint",
+            "expr": "sqrt(7)"
+          },
+          "answerValue": "2"
+        },
+        {
+          "label": "(2)",
+          "question": "√7 在哪兩個連續一位小數之間？",
+          "answer": "2.6＜√7＜2.7",
+          "check": {
+            "kind": "floor1",
+            "expr": "sqrt(7)"
+          },
+          "answerValue": "2.6"
+        },
+        {
+          "label": "(3)",
+          "question": "根據 (2.65)²＝7.0225，比較 √7 和 2.65 的大小關係",
+          "answer": "√7＜2.65",
+          "check": {
+            "kind": "cmp",
+            "pairs": [
+              [
+                "√7",
+                "2.65"
+              ]
+            ],
+            "options": [
+              {
+                "rel": [
+                  "<"
+                ]
+              },
+              {
+                "rel": [
+                  ">"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "(4)",
+          "question": "以四捨五入法求 √7 的近似值到小數點後第一位",
+          "answer": "2.6",
+          "check": {
+            "kind": "round1",
+            "expr": "sqrt(7)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p66-practice2",
+      "page": 66,
+      "pdfPage": 13,
+      "type": "隨堂練習（計算機）",
+      "crop": [
+        "calc-practice"
+      ],
+      "lessons": [
+        "g8-2-1d"
+      ],
+      "parts": [
+        {
+          "label": "",
+          "question": "利用計算機計算 √16.81 的值",
+          "answer": "4.1",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(Rational(1681,100))"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p67-practice",
+      "page": 67,
+      "pdfPage": 14,
+      "type": "隨堂練習（判別平方根）",
+      "crop": [
+        "judge"
+      ],
+      "lessons": [
+        "g8-2-1e"
+      ],
+      "parts": [
+        {
+          "label": "1",
+          "question": "判別 15 是否為 225 的平方根？",
+          "answer": "15²＝225，所以 15 是 225 的平方根",
+          "check": {
+            "kind": "tf",
+            "options": [
+              {
+                "text": "是",
+                "truth": true,
+                "spec": "eq(15**2, 225)"
+              }
+            ]
+          }
+        },
+        {
+          "label": "2",
+          "question": "判別 −15 是否為 225 的平方根？",
+          "answer": "(−15)²＝225，所以 −15 是 225 的平方根",
+          "check": {
+            "kind": "tf",
+            "options": [
+              {
+                "text": "是",
+                "truth": true,
+                "spec": "eq((-15)**2, 225)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p68-ex4",
+      "page": 68,
+      "pdfPage": 15,
+      "type": "例 4 求平方根",
+      "crop": [
+        "ex4"
+      ],
+      "lessons": [
+        "g8-2-1e"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "19 的平方根",
+          "answer": "±√19",
+          "check": {
+            "kind": "pm",
+            "expr": "19"
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "196 的平方根",
+          "answer": "±14",
+          "check": {
+            "kind": "pm",
+            "expr": "196"
+          }
+        },
+        {
+          "label": "(3)",
+          "question": "3 1/16 的平方根",
+          "answer": "±7/4",
+          "check": {
+            "kind": "pm",
+            "expr": "3+Rational(1,16)"
+          }
+        },
+        {
+          "label": "(4)",
+          "question": "2.25 的平方根",
+          "answer": "±3/2",
+          "check": {
+            "kind": "pm",
+            "expr": "Rational(225,100)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p68-practice",
+      "page": 68,
+      "pdfPage": 15,
+      "type": "隨堂練習",
+      "crop": [
+        "ex4-practice"
+      ],
+      "lessons": [
+        "g8-2-1e"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "29 的平方根",
+          "answer": "±√29",
+          "check": {
+            "kind": "pm",
+            "expr": "29"
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "144 的平方根",
+          "answer": "±12",
+          "check": {
+            "kind": "pm",
+            "expr": "144"
+          }
+        },
+        {
+          "label": "(3)",
+          "question": "1 7/9 的平方根",
+          "answer": "±4/3",
+          "check": {
+            "kind": "pm",
+            "expr": "1+Rational(7,9)"
+          }
+        },
+        {
+          "label": "(4)",
+          "question": "1.21 的平方根",
+          "answer": "±11/10（或 ±1.1）",
+          "check": {
+            "kind": "pm",
+            "expr": "Rational(121,100)"
+          },
+          "answerValue": "±11/10"
+        }
+      ]
+    },
+    {
+      "id": "p69-ex5",
+      "page": 69,
+      "pdfPage": 16,
+      "type": "例 5 平方根的應用",
+      "crop": [
+        "ex5"
+      ],
+      "lessons": [
+        "g8-2-1f"
+      ],
+      "parts": [
+        {
+          "label": "1",
+          "question": "若 14 是 a 的正平方根，則 a＝？",
+          "answer": "196",
+          "check": {
+            "kind": "solve",
+            "expr": "14**2-a"
+          }
+        },
+        {
+          "label": "2",
+          "question": "若 −8 是 5x＋4 的負平方根，則 x＝？",
+          "answer": "12",
+          "check": {
+            "kind": "solve",
+            "expr": "(-8)**2-(5*x+4)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p69-practice",
+      "page": 69,
+      "pdfPage": 16,
+      "type": "隨堂練習",
+      "crop": [
+        "ex5-practice"
+      ],
+      "lessons": [
+        "g8-2-1f"
+      ],
+      "parts": [
+        {
+          "label": "1",
+          "question": "若 −5 是 a 的負平方根，則 a＝？",
+          "answer": "25",
+          "check": {
+            "kind": "solve",
+            "expr": "(-5)**2-a"
+          }
+        },
+        {
+          "label": "2",
+          "question": "若 6 是 2x−8 的正平方根，則 x＝？",
+          "answer": "22",
+          "check": {
+            "kind": "solve",
+            "expr": "6**2-(2*x-8)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p71-self1",
+      "page": 71,
+      "pdfPage": 18,
+      "type": "自我評量第 1 題",
+      "crop": [
+        "self1"
+      ],
+      "lessons": [
+        "g8-2-1f",
+        "作業"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "(−√18)²",
+          "answer": "18",
+          "check": {
+            "kind": "value",
+            "expr": "(-sqrt(18))**2"
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "(√(3/5))²",
+          "answer": "3/5",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(Rational(3,5))**2"
+          }
+        },
+        {
+          "label": "(3)",
+          "question": "(√16)²",
+          "answer": "16",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(16)**2"
+          }
+        },
+        {
+          "label": "(4)",
+          "question": "(−√1.3)²",
+          "answer": "1.3",
+          "check": {
+            "kind": "value",
+            "expr": "(-sqrt(Rational(13,10)))**2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p71-self2",
+      "page": 71,
+      "pdfPage": 18,
+      "type": "自我評量第 2 題",
+      "crop": [],
+      "lessons": [
+        "課後檢核、作業"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "√35 ＿ √37",
+          "answer": "＜",
+          "check": {
+            "kind": "cmp",
+            "pairs": [
+              [
+                "35",
+                "37"
+              ]
+            ],
+            "options": [
+              {
+                "rel": [
+                  "<"
+                ]
+              },
+              {
+                "rel": [
+                  ">"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "√(12/13) ＿ √(11/12)",
+          "answer": "＞",
+          "check": {
+            "kind": "cmp",
+            "pairs": [
+              [
+                "12/13",
+                "11/12"
+              ]
+            ],
+            "options": [
+              {
+                "rel": [
+                  ">"
+                ]
+              },
+              {
+                "rel": [
+                  "<"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "p71-self3",
+      "page": 71,
+      "pdfPage": 18,
+      "type": "自我評量第 3 題",
+      "crop": [
+        "self3"
+      ],
+      "lessons": [
+        "g8-2-1b",
+        "g8-2-1c"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "−√(16/49)",
+          "answer": "−4/7",
+          "check": {
+            "kind": "value",
+            "expr": "-sqrt(Rational(16,49))"
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "√(1 11/25)",
+          "answer": "6/5",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(1+Rational(11,25))"
+          }
+        },
+        {
+          "label": "(3)",
+          "question": "√10000",
+          "answer": "100",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(10000)"
+          }
+        },
+        {
+          "label": "(4)",
+          "question": "−√6.25",
+          "answer": "−2.5",
+          "check": {
+            "kind": "value",
+            "expr": "-sqrt(Rational(625,100))"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p71-self4",
+      "page": 71,
+      "pdfPage": 18,
+      "type": "自我評量第 4 題（√11 的近似值）",
+      "crop": [],
+      "lessons": [
+        "作業"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "√11 在哪兩個連續整數之間？",
+          "answer": "3＜√11＜4",
+          "check": {
+            "kind": "floorint",
+            "expr": "sqrt(11)"
+          },
+          "answerValue": "3"
+        },
+        {
+          "label": "(2)",
+          "question": "√11 在哪兩個連續一位小數之間？",
+          "answer": "3.3＜√11＜3.4",
+          "check": {
+            "kind": "floor1",
+            "expr": "sqrt(11)"
+          },
+          "answerValue": "3.3"
+        },
+        {
+          "label": "(3)",
+          "question": "根據 (3.35)²＝11.2225，比較 √11 和 3.35",
+          "answer": "√11＜3.35",
+          "check": {
+            "kind": "cmp",
+            "pairs": [
+              [
+                "√11",
+                "3.35"
+              ]
+            ],
+            "options": [
+              {
+                "rel": [
+                  "<"
+                ]
+              },
+              {
+                "rel": [
+                  ">"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "(4)",
+          "question": "√11 四捨五入到小數點後第一位",
+          "answer": "3.3",
+          "check": {
+            "kind": "round1",
+            "expr": "sqrt(11)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p72-self5",
+      "page": 72,
+      "pdfPage": 19,
+      "type": "自我評量第 5 題（計算機）",
+      "crop": [],
+      "lessons": [
+        "g8-2-1d"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "√230≒",
+          "answer": "15.2",
+          "check": {
+            "kind": "round1",
+            "expr": "sqrt(230)"
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "√841＝",
+          "answer": "29",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(841)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p72-self6",
+      "page": 72,
+      "pdfPage": 19,
+      "type": "自我評量第 6 題",
+      "crop": [
+        "self6"
+      ],
+      "lessons": [
+        "g8-2-1e",
+        "作業"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "6 的平方根",
+          "answer": "±√6",
+          "check": {
+            "kind": "pm",
+            "expr": "6"
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "1 9/16 的平方根",
+          "answer": "±5/4",
+          "check": {
+            "kind": "pm",
+            "expr": "1+Rational(9,16)"
+          }
+        },
+        {
+          "label": "(3)",
+          "question": "6.76 的平方根",
+          "answer": "±2.6",
+          "check": {
+            "kind": "pm",
+            "expr": "Rational(676,100)"
+          }
+        },
+        {
+          "label": "(4)",
+          "question": "2⁴×3⁴×5² 的平方根",
+          "answer": "±180",
+          "check": {
+            "kind": "pm",
+            "expr": "2**4*3**4*5**2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p72-self7",
+      "page": 72,
+      "pdfPage": 19,
+      "type": "自我評量第 7 題",
+      "crop": [
+        "self7"
+      ],
+      "lessons": [
+        "g8-2-1f"
+      ],
+      "parts": [
+        {
+          "label": "",
+          "question": "若 ±16 是 3x−5 的平方根，則 x＝？",
+          "answer": "87",
+          "check": {
+            "kind": "solve",
+            "expr": "16**2-(3*x-5)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bk121-kao",
+      "page": 59,
+      "pdfPage": null,
+      "type": "備課用書 p.121 會考觀測站",
+      "crop": [],
+      "lessons": [
+        "課後檢核、作業"
+      ],
+      "parts": [
+        {
+          "label": "1(1)",
+          "question": "(√31)²",
+          "answer": "31",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(31)**2"
+          }
+        },
+        {
+          "label": "1(2)",
+          "question": "(√(3/5))²",
+          "answer": "3/5",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(Rational(3,5))**2"
+          }
+        },
+        {
+          "label": "2",
+          "question": "若正方形面積為 37，其邊長為",
+          "answer": "√37",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(37)"
+          }
+        },
+        {
+          "label": "3",
+          "question": "邊長為 √7 的正方形，其面積為",
+          "answer": "7",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(7)**2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bk120-kao",
+      "page": 58,
+      "pdfPage": null,
+      "type": "備課用書 p.120 會考觀測站",
+      "crop": [],
+      "lessons": [
+        "課後檢核"
+      ],
+      "parts": [
+        {
+          "label": "",
+          "question": "面積為 5 的正方形，其邊長會介於哪兩個連續整數之間？",
+          "answer": "(B) 2 和 3",
+          "check": {
+            "kind": "floorint",
+            "expr": "sqrt(5)"
+          },
+          "answerValue": "2"
+        }
+      ]
+    },
+    {
+      "id": "bk122-kao",
+      "page": 60,
+      "pdfPage": null,
+      "type": "備課用書 p.122 會考觀測站",
+      "crop": [],
+      "lessons": [
+        "課後檢核、作業"
+      ],
+      "parts": [
+        {
+          "label": "1(1)",
+          "question": "(√23)²",
+          "answer": "23",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(23)**2"
+          }
+        },
+        {
+          "label": "1(2)",
+          "question": "(√36)²",
+          "answer": "36",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(36)**2"
+          }
+        },
+        {
+          "label": "1(3)",
+          "question": "(√(5/7))²",
+          "answer": "5/7",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(Rational(5,7))**2"
+          }
+        },
+        {
+          "label": "1(4)",
+          "question": "(√(8/3))²",
+          "answer": "8/3",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(Rational(8,3))**2"
+          }
+        },
+        {
+          "label": "2",
+          "question": "若甲數＞0，且(甲數)²＝19，則甲數可記為",
+          "answer": "√19",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(19)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bk123-kao",
+      "page": 61,
+      "pdfPage": null,
+      "type": "備課用書 p.123 會考觀測站",
+      "crop": [],
+      "lessons": [
+        "課後檢核、作業"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "√64",
+          "answer": "8",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(64)"
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "√841",
+          "answer": "29",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(841)"
+          }
+        },
+        {
+          "label": "(3)",
+          "question": "√5.76",
+          "answer": "2.4",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(Rational(576,100))"
+          }
+        },
+        {
+          "label": "(4)",
+          "question": "√(225/676)",
+          "answer": "15/26",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(Rational(225,676))"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bk124-kao",
+      "page": 62,
+      "pdfPage": null,
+      "type": "備課用書 p.124 會考觀測站",
+      "crop": [],
+      "lessons": [
+        "課後檢核"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "√169",
+          "answer": "13",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(169)"
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "√256",
+          "answer": "16",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(256)"
+          }
+        },
+        {
+          "label": "(3)",
+          "question": "√121",
+          "answer": "11",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(121)"
+          }
+        },
+        {
+          "label": "(4)",
+          "question": "√324",
+          "answer": "18",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(324)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bk125-kao",
+      "page": 63,
+      "pdfPage": null,
+      "type": "備課用書 p.125 會考觀測站",
+      "crop": [],
+      "lessons": [
+        "課後檢核、作業"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "√441",
+          "answer": "21",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(441)"
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "√3025",
+          "answer": "55",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(3025)"
+          }
+        },
+        {
+          "label": "(3)",
+          "question": "√289",
+          "answer": "17",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(289)"
+          }
+        },
+        {
+          "label": "(4)",
+          "question": "√20.25",
+          "answer": "4.5",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(Rational(2025,100))"
+          }
+        },
+        {
+          "label": "(5)",
+          "question": "√(3⁴×7²)",
+          "answer": "63",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(3**4*7**2)"
+          }
+        },
+        {
+          "label": "(6)",
+          "question": "√(3⁴×7⁴×11²)",
+          "answer": "4851",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(3**4*7**4*11**2)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bk126-kao",
+      "page": 64,
+      "pdfPage": null,
+      "type": "備課用書 p.126 111 會考第 6 題",
+      "crop": [],
+      "lessons": [
+        "課後檢核、魔王戰"
+      ],
+      "parts": [
+        {
+          "label": "",
+          "question": "√2022 的值介於下列哪兩個數之間？(A) 25、30 (B) 30、35 (C) 35、40 (D) 40、45",
+          "answer": "(D) 40、45",
+          "check": {
+            "kind": "floorint",
+            "expr": "sqrt(2022)"
+          },
+          "answerValue": "44"
+        }
+      ]
+    },
+    {
+      "id": "bk127-kao",
+      "page": 65,
+      "pdfPage": null,
+      "type": "備課用書 p.127 會考觀測站（√13）",
+      "crop": [],
+      "lessons": [
+        "g8-2-1d 錯誤分析"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "√13 在哪兩個連續整數之間？",
+          "answer": "3＜√13＜4",
+          "check": {
+            "kind": "floorint",
+            "expr": "sqrt(13)"
+          },
+          "answerValue": "3"
+        },
+        {
+          "label": "(2)",
+          "question": "√13 在哪兩個連續一位小數之間？",
+          "answer": "3.6＜√13＜3.7",
+          "check": {
+            "kind": "floor1",
+            "expr": "sqrt(13)"
+          },
+          "answerValue": "3.6"
+        }
+      ]
+    },
+    {
+      "id": "bk128-kao",
+      "page": 66,
+      "pdfPage": null,
+      "type": "備課用書 p.128 會考觀測站（計算機按鍵）",
+      "crop": [],
+      "lessons": [
+        "只登記"
+      ],
+      "parts": [
+        {
+          "label": "",
+          "question": "螢幕 64，依序按 √、1/x、x² 輪流按，第 100 下後螢幕顯示？",
+          "answer": "(A) 0.125",
+          "check": {
+            "kind": "value",
+            "expr": "1/sqrt(64)"
+          },
+          "answerValue": "0.125"
+        }
+      ]
+    },
+    {
+      "id": "bk129-kao",
+      "page": 67,
+      "pdfPage": null,
+      "type": "備課用書 p.129 會考觀測站",
+      "crop": [],
+      "lessons": [
+        "課後檢核"
+      ],
+      "parts": [
+        {
+          "label": "",
+          "question": "下列哪一個數值最接近 450 的正平方根？(A) 21 (B) 22 (C) 23 (D) 24",
+          "answer": "(A) 21",
+          "check": {
+            "kind": "roundint",
+            "expr": "sqrt(450)"
+          },
+          "answerValue": "21"
+        }
+      ]
+    },
+    {
+      "id": "bk130-kao",
+      "page": 68,
+      "pdfPage": null,
+      "type": "備課用書 p.130 會考觀測站",
+      "crop": [],
+      "lessons": [
+        "課後檢核、作業"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "21 的平方根",
+          "answer": "±√21",
+          "check": {
+            "kind": "pm",
+            "expr": "21"
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "225 的平方根（原書印 ±9/7，應為 ±15）",
+          "answer": "±15",
+          "check": {
+            "kind": "pm",
+            "expr": "225"
+          }
+        },
+        {
+          "label": "(3)",
+          "question": "1 32/49 的平方根（原書印 ±15，應為 ±9/7）",
+          "answer": "±9/7",
+          "check": {
+            "kind": "pm",
+            "expr": "1+Rational(32,49)"
+          }
+        },
+        {
+          "label": "(4)",
+          "question": "3.24 的平方根",
+          "answer": "±9/5",
+          "check": {
+            "kind": "pm",
+            "expr": "Rational(324,100)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bk131-kao",
+      "page": 69,
+      "pdfPage": null,
+      "type": "備課用書 p.131 97 基測 II 第 12 題",
+      "crop": [],
+      "lessons": [
+        "g8-2-1f"
+      ],
+      "parts": [
+        {
+          "label": "",
+          "question": "若 a 是 200.4 的正平方根，則下列關係式何者正確？(A) 14＜a＜15",
+          "answer": "(A) 14＜a＜15",
+          "check": {
+            "kind": "floorint",
+            "expr": "sqrt(Rational(2004,10))"
+          },
+          "answerValue": "14"
+        }
+      ]
+    },
+    {
+      "id": "bk133-kao",
+      "page": 71,
+      "pdfPage": null,
+      "type": "備課用書 p.133 會考觀測站",
+      "crop": [],
+      "lessons": [
+        "課後檢核"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "√(729/961)",
+          "answer": "27/31",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(Rational(729,961))"
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "√(1 27/169)",
+          "answer": "14/13",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(1+Rational(27,169))"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bk134-kao",
+      "page": 72,
+      "pdfPage": null,
+      "type": "備課用書 p.134 會考觀測站",
+      "crop": [],
+      "lessons": [
+        "g8-2-1f（半完成範例）、魔王戰"
+      ],
+      "parts": [
+        {
+          "label": "1",
+          "question": "若 9 是 2x＋1 的正平方根，則 x＝",
+          "answer": "40",
+          "check": {
+            "kind": "solve",
+            "expr": "9**2-(2*x+1)"
+          }
+        },
+        {
+          "label": "2(1)",
+          "question": "x、y 為整數，(2x＋3y－3)²＋√((3x－4y－13)²)＝0，則 x＝",
+          "answer": "3",
+          "check": {
+            "kind": "value",
+            "expr": "3"
+          }
+        },
+        {
+          "label": "2(1)",
+          "question": "承上，y＝",
+          "answer": "−1",
+          "check": {
+            "kind": "value",
+            "expr": "-1"
+          }
+        },
+        {
+          "label": "2(2)",
+          "question": "√(2x＋2y)＝",
+          "answer": "2",
+          "check": {
+            "kind": "value",
+            "expr": "sqrt(2*3+2*(-1))"
+          }
+        },
+        {
+          "label": "2(3)",
+          "question": "2x＋2y 的平方根為",
+          "answer": "±2",
+          "check": {
+            "kind": "pm",
+            "expr": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bk132-quick",
+      "page": 70,
+      "pdfPage": null,
+      "type": "備課用書 p.132 數問速答",
+      "crop": [],
+      "lessons": [
+        "g8-2-1f"
+      ],
+      "parts": [
+        {
+          "label": "(1)",
+          "question": "(√50)²＝50",
+          "answer": "○",
+          "check": {
+            "kind": "tf",
+            "options": [
+              {
+                "text": "(√50)²＝50",
+                "truth": true,
+                "spec": "eq(sqrt(50)**2, 50)"
+              }
+            ]
+          }
+        },
+        {
+          "label": "(2)",
+          "question": "√100＝±10",
+          "answer": "×",
+          "check": {
+            "kind": "text"
+          }
+        },
+        {
+          "label": "(3)",
+          "question": "1 9/16 的平方根為 1 3/4 和 −1 3/4",
+          "answer": "×",
+          "check": {
+            "kind": "tf",
+            "options": [
+              {
+                "text": "(1 3/4)²＝1 9/16",
+                "truth": false,
+                "spec": "eq((1+Rational(3,4))**2, 1+Rational(9,16))"
+              }
+            ]
+          }
+        },
+        {
+          "label": "(4)",
+          "question": "21 的正平方根為 √21",
+          "answer": "○",
+          "check": {
+            "kind": "text"
+          }
+        },
+        {
+          "label": "(5)",
+          "question": "√16 的負平方根為 −4",
+          "answer": "×",
+          "check": {
+            "kind": "tf",
+            "options": [
+              {
+                "text": "(−4)²＝√16",
+                "truth": false,
+                "spec": "eq((-4)**2, sqrt(16))"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

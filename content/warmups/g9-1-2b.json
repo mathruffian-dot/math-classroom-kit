@@ -1,0 +1,27 @@
+{
+  "slides": [
+    {
+      "id": "warmup",
+      "phase": "暖身",
+      "eyebrow": "暖身 / 估一估",
+      "title": "估一估：平行線截出的線段",
+      "body": "DE // BC，AD＝7、DB＝5、AE＝9。不用計算機，估 EC 的長。",
+      "visual": "steps",
+      "bullets": [
+        "DE // BC 時，AD：DB 和 AE：EC 有什麼關係？",
+        "EC 比 AE 長還是短？為什麼？",
+        "5÷7 大約是多少？"
+      ],
+      "activity": {
+        "id": "warmup-est",
+        "type": "numeric",
+        "prompt": "EC 大約是多少？（誤差 0.5 以內都算對）",
+        "answer": "45/7",
+        "tolerance": 0.5,
+        "explanation": "$\\overline{AD}：\\overline{DB}=\\overline{AE}：\\overline{EC}$，$\\overline{EC}=9\\times\\frac{5}{7}=\\frac{45}{7}\\approx6.4$。"
+      },
+      "notes": "容許誤差 ±0.5：6.2、6.4、6.5、6.8 都算對。先看全班答案的分布，再請估得最近、最遠的同學說怎麼想。",
+      "source": "暖身（自編）：估一估（複習平行線截比例線段性質①）"
+    }
+  ]
+}

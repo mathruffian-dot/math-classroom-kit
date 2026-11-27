@@ -17,6 +17,8 @@ import {
   ExprError,
   compile,
   evaluate,
+  compareRadical,
+  isExactRadical,
   isSimplestRadical,
   parseNumberAnswer,
   variablesOf,
@@ -332,7 +334,7 @@ export function validateActivity(input: unknown, interactive?: Interactive): Act
         throw new HttpError(400, `${name}「${answer}」無法解析`);
       }
       assert(
-        out.form !== 'simplest-radical' || isSimplestRadical(answer),
+        out.form !== 'simplest-radical' || (isSimplestRadical(answer) && isExactRadical(answer)),
         `${name}「${answer}」不是最簡根式，請改寫標準答案`,
       );
       return answer;
@@ -734,7 +736,7 @@ export function validateAnswer(a: Activity, value: unknown, restore = false): An
       try {
         parseNumberAnswer(text);
       } catch {
-        throw new HttpError(400, '請輸入數字、分數或算式，例如 12、-3/4、2√3');
+        throw new HttpError(400, '請輸入數字、分數或算式（分數用 a/b、根號用 √）');
       }
       return text;
     };
@@ -782,7 +784,12 @@ function numericVerdict(
   const got = parseNumberAnswer(given),
     want = parseNumberAnswer(answer),
     tol = Math.max(tolerance, 1e-9 * Math.max(1, Math.abs(want)));
-  if (Math.abs(got - want) > tol) return { ok: false };
+  // 最簡根式題先做精確比對：精確相等就不受浮點誤差影響；任何一項用小數近似（2.236…、−4√2＋1.732…）都不算。
+  const exact = a.form === 'simplest-radical' ? compareRadical(given, answer) : 'unknown';
+  if (exact === 'approx') return { ok: false, note: '請寫出根式，不要用小數近似值' };
+  if (exact === 'differ') return { ok: false };
+  if (exact === 'unsupported') return { ok: false, note: '請寫成最簡根式' };
+  if (exact !== 'exact' && Math.abs(got - want) > tol) return { ok: false };
   if (a.form === 'simplest-radical' && !isSimplestRadical(given))
     return { ok: false, note: '數值正確，但還沒化成最簡根式' };
   return { ok: true };

@@ -62,7 +62,7 @@ test('phone keypad: √ and fraction keys type textbook answers without the syst
   const teacher = await surface(browser, 1440, 900);
   await loginTeacher(teacher.page);
   await setRequireCode(teacher.page, false);
-  await teacher.page.getByTestId('lesson-card').filter({ hasText: '最簡根式' }).getByRole('button', { name: '開始上課' }).click();
+  await teacher.page.getByTestId('lesson-card').filter({ hasText: '最簡根式與分母有理化' }).getByRole('button', { name: '開始上課' }).click();
   await teacher.page.locator('#start-form select').selectOption('demo-class');
   await teacher.page.locator('#start-form').getByRole('button', { name: '開始上課' }).click();
   await expect(teacher.page.getByTestId('session-slide')).toBeVisible();

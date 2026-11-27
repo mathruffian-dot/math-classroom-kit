@@ -1,0 +1,409 @@
+{
+  "lessonId": "g8-1-1d",
+  "title": "1-1 乘法公式（4）平方差公式 課後檢核",
+  "source": "依課本 1-1 p.16–18（平方差公式、例 4、例 5、Thinking 與隨堂）、p.20–21 自我評量自編換數字題",
+  "slots": [
+    {
+      "id": "q1",
+      "topic": "兩數相乘：平方差",
+      "variants": [
+        {
+          "stem": "利用平方差公式，$102\\times98$ 的值是多少？",
+          "options": [
+            "$9996$",
+            "$10004$",
+            "$9604$",
+            "$9992$"
+          ],
+          "answer": 0,
+          "explanation": "$102\\times98=(100+2)(100-2)=100^2-2^2=10000-4=9996$。"
+        },
+        {
+          "stem": "利用平方差公式，$61\\times59$ 的值是多少？",
+          "options": [
+            "$3599$",
+            "$3601$",
+            "$3481$",
+            "$3598$"
+          ],
+          "answer": 0,
+          "explanation": "$61\\times59=(60+1)(60-1)=60^2-1^2=3600-1=3599$。"
+        },
+        {
+          "stem": "利用平方差公式，$1007\\times993$ 的值是多少？",
+          "options": [
+            "$999951$",
+            "$1000049$",
+            "$986049$",
+            "$999902$"
+          ],
+          "answer": 0,
+          "explanation": "$1007\\times993=(1000+7)(1000-7)=1000^2-7^2=1000000-49=999951$。"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "兩個平方相減",
+      "variants": [
+        {
+          "stem": "利用平方差公式，$58^2-42^2$ 的值是多少？",
+          "options": [
+            "$1600$",
+            "$256$",
+            "$16$",
+            "$3200$"
+          ],
+          "answer": 0,
+          "explanation": "$58^2-42^2=(58+42)(58-42)=100\\times16=1600$。"
+        },
+        {
+          "stem": "利用平方差公式，$125^2-25^2$ 的值是多少？",
+          "options": [
+            "$15000$",
+            "$10000$",
+            "$100$",
+            "$30000$"
+          ],
+          "answer": 0,
+          "explanation": "$125^2-25^2=(125+25)(125-25)=150\\times100=15000$。"
+        },
+        {
+          "stem": "利用平方差公式，$73^2-27^2$ 的值是多少？",
+          "options": [
+            "$4600$",
+            "$2116$",
+            "$46$",
+            "$9200$"
+          ],
+          "answer": 0,
+          "explanation": "$73^2-27^2=(73+27)(73-27)=100\\times46=4600$。"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "找出 a、b",
+      "variants": [
+        {
+          "stem": "用平方差公式計算 $106\\times94$，寫成 $(a+b)(a-b)$，令 $a+b=106$、$a-b=94$，$b$ 是多少？",
+          "options": [
+            "$6$",
+            "$100$",
+            "$12$",
+            "$3$"
+          ],
+          "answer": 0,
+          "explanation": "$a+b=106$、$a-b=94$，所以 $a=(106+94)\\div2=100$、$b=(106-94)\\div2=6$：$106\\times94=100^2-6^2$。"
+        },
+        {
+          "stem": "用平方差公式計算 $85\\times75$，寫成 $(a+b)(a-b)$，令 $a+b=85$、$a-b=75$，$a$ 是多少？",
+          "options": [
+            "$80$",
+            "$5$",
+            "$10$",
+            "$160$"
+          ],
+          "answer": 0,
+          "explanation": "$a+b=85$、$a-b=75$，所以 $a=(85+75)\\div2=80$、$b=(85-75)\\div2=5$：$85\\times75=80^2-5^2$。"
+        },
+        {
+          "stem": "用平方差公式計算 $4.2\\times3.8$，寫成 $(a+b)(a-b)$，令 $a+b=4.2$、$a-b=3.8$，$b$ 是多少？",
+          "options": [
+            "$0.2$",
+            "$4$",
+            "$0.4$",
+            "$0.1$"
+          ],
+          "answer": 0,
+          "explanation": "$a+b=4.2$、$a-b=3.8$，所以 $a=(4.2+3.8)\\div2=4$、$b=(4.2-3.8)\\div2=0.2$：$4.2\\times3.8=4^2-0.2^2$。"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "比較面積",
+      "variants": [
+        {
+          "stem": "如圖，甲是邊長 $70$ 的正方形，乙是長 $79$、寬 $61$ 的長方形。甲的面積比乙大多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 433 193\" width=\"433\" height=\"193\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"50.0\" y=\"40.0\" width=\"132.9\" height=\"132.9\" fill=\"#e6dff8\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"116.5\" y=\"112.5\" text-anchor=\"middle\" fill=\"#1f2a56\">甲</text><line x1=\"50.0\" y1=\"26.0\" x2=\"182.9\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"50.0\" y1=\"32.0\" x2=\"50.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"182.9\" y1=\"32.0\" x2=\"182.9\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"116.5\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">70</text><line x1=\"36.0\" y1=\"40.0\" x2=\"36.0\" y2=\"172.9\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"30.0\" y1=\"40.0\" x2=\"42.0\" y2=\"40.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"30.0\" y1=\"172.9\" x2=\"42.0\" y2=\"172.9\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"28.0\" y=\"112.5\" text-anchor=\"end\" fill=\"#1f2a56\">70</text><rect x=\"252.9\" y=\"40.0\" width=\"150.0\" height=\"115.8\" fill=\"#ffe6d3\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"327.9\" y=\"103.9\" text-anchor=\"middle\" fill=\"#1f2a56\">乙</text><line x1=\"252.9\" y1=\"26.0\" x2=\"402.9\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"252.9\" y1=\"32.0\" x2=\"252.9\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"402.9\" y1=\"32.0\" x2=\"402.9\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"327.9\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">79</text><line x1=\"238.9\" y1=\"40.0\" x2=\"238.9\" y2=\"155.8\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"232.9\" y1=\"40.0\" x2=\"244.9\" y2=\"40.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"232.9\" y1=\"155.8\" x2=\"244.9\" y2=\"155.8\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"230.9\" y=\"103.9\" text-anchor=\"end\" fill=\"#1f2a56\">61</text></svg>",
+          "options": [
+            "$81$",
+            "$0$",
+            "$18$",
+            "$324$"
+          ],
+          "answer": 0,
+          "explanation": "乙 $=79\\times61=(70+9)(70-9)=70^2-9^2$，所以甲比乙大 $9^2=81$。周長一樣，面積不一定一樣。"
+        },
+        {
+          "stem": "如圖，甲是邊長 $40$ 的正方形，乙是長 $45$、寬 $35$ 的長方形。甲的面積比乙大多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 433 193\" width=\"433\" height=\"193\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"50.0\" y=\"40.0\" width=\"133.3\" height=\"133.3\" fill=\"#e6dff8\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"116.7\" y=\"112.7\" text-anchor=\"middle\" fill=\"#1f2a56\">甲</text><line x1=\"50.0\" y1=\"26.0\" x2=\"183.3\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"50.0\" y1=\"32.0\" x2=\"50.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"183.3\" y1=\"32.0\" x2=\"183.3\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"116.7\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">40</text><line x1=\"36.0\" y1=\"40.0\" x2=\"36.0\" y2=\"173.3\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"30.0\" y1=\"40.0\" x2=\"42.0\" y2=\"40.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"30.0\" y1=\"173.3\" x2=\"42.0\" y2=\"173.3\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"28.0\" y=\"112.7\" text-anchor=\"end\" fill=\"#1f2a56\">40</text><rect x=\"253.3\" y=\"40.0\" width=\"150.0\" height=\"116.7\" fill=\"#ffe6d3\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"328.3\" y=\"104.3\" text-anchor=\"middle\" fill=\"#1f2a56\">乙</text><line x1=\"253.3\" y1=\"26.0\" x2=\"403.3\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"253.3\" y1=\"32.0\" x2=\"253.3\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"403.3\" y1=\"32.0\" x2=\"403.3\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"328.3\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">45</text><line x1=\"239.3\" y1=\"40.0\" x2=\"239.3\" y2=\"156.7\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"233.3\" y1=\"40.0\" x2=\"245.3\" y2=\"40.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"233.3\" y1=\"156.7\" x2=\"245.3\" y2=\"156.7\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"231.3\" y=\"104.3\" text-anchor=\"end\" fill=\"#1f2a56\">35</text></svg>",
+          "options": [
+            "$25$",
+            "$0$",
+            "$10$",
+            "$100$"
+          ],
+          "answer": 0,
+          "explanation": "乙 $=45\\times35=(40+5)(40-5)=40^2-5^2$，所以甲比乙大 $5^2=25$。周長一樣，面積不一定一樣。"
+        },
+        {
+          "stem": "如圖，甲是邊長 $120$ 的正方形，乙是長 $121$、寬 $119$ 的長方形。甲的面積比乙大多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 449 209\" width=\"449\" height=\"209\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"50.0\" y=\"40.0\" width=\"148.8\" height=\"148.8\" fill=\"#e6dff8\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"124.4\" y=\"120.4\" text-anchor=\"middle\" fill=\"#1f2a56\">甲</text><line x1=\"50.0\" y1=\"26.0\" x2=\"198.8\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"50.0\" y1=\"32.0\" x2=\"50.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"198.8\" y1=\"32.0\" x2=\"198.8\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"124.4\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">120</text><line x1=\"36.0\" y1=\"40.0\" x2=\"36.0\" y2=\"188.8\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"30.0\" y1=\"40.0\" x2=\"42.0\" y2=\"40.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"30.0\" y1=\"188.8\" x2=\"42.0\" y2=\"188.8\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"28.0\" y=\"120.4\" text-anchor=\"end\" fill=\"#1f2a56\">120</text><rect x=\"268.8\" y=\"40.0\" width=\"150.0\" height=\"147.5\" fill=\"#ffe6d3\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><text x=\"343.8\" y=\"119.8\" text-anchor=\"middle\" fill=\"#1f2a56\">乙</text><line x1=\"268.8\" y1=\"26.0\" x2=\"418.8\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"268.8\" y1=\"32.0\" x2=\"268.8\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"418.8\" y1=\"32.0\" x2=\"418.8\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"343.8\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">121</text><line x1=\"254.8\" y1=\"40.0\" x2=\"254.8\" y2=\"187.5\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"248.8\" y1=\"40.0\" x2=\"260.8\" y2=\"40.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"248.8\" y1=\"187.5\" x2=\"260.8\" y2=\"187.5\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"246.8\" y=\"119.8\" text-anchor=\"end\" fill=\"#1f2a56\">119</text></svg>",
+          "options": [
+            "$1$",
+            "$0$",
+            "$2$",
+            "$4$"
+          ],
+          "answer": 0,
+          "explanation": "乙 $=121\\times119=(120+1)(120-1)=120^2-1^2$，所以甲比乙大 $1^2=1$。周長一樣，面積不一定一樣。"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "剪角的面積",
+      "variants": [
+        {
+          "stem": "如圖，邊長 $15.5$ 公分的正方形色紙，剪去兩個腰長 $4.5$ 公分的等腰直角三角形。剩下的色紙面積是多少平方公分？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 334\" width=\"340\" height=\"334\" font-family=\"Times New Roman, serif\" font-size=\"17\"><polygon points=\"123.9,290.0 280.0,290.0 280.0,133.9 216.1,70.0 60.0,70.0 60.0,226.1\" fill=\"#f0dcf0\" stroke=\"#8e4f8e\" stroke-width=\"1.8\"/><polygon points=\"60.0,226.1 60.0,290.0 123.9,290.0\" fill=\"none\" stroke=\"#8e4f8e\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><polygon points=\"216.1,70.0 280.0,70.0 280.0,133.9\" fill=\"none\" stroke=\"#8e4f8e\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"60.0\" y1=\"56.0\" x2=\"280.0\" y2=\"56.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"62.0\" x2=\"60.0\" y2=\"50.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"280.0\" y1=\"62.0\" x2=\"280.0\" y2=\"50.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"170.0\" y=\"48.0\" text-anchor=\"middle\" fill=\"#1f2a56\">15.5</text><line x1=\"60.0\" y1=\"306.0\" x2=\"123.9\" y2=\"306.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"300.0\" x2=\"60.0\" y2=\"312.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"123.9\" y1=\"300.0\" x2=\"123.9\" y2=\"312.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"91.9\" y=\"326.0\" text-anchor=\"middle\" fill=\"#1f2a56\">4.5</text><line x1=\"46.0\" y1=\"226.1\" x2=\"46.0\" y2=\"290.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"226.1\" x2=\"52.0\" y2=\"226.1\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"290.0\" x2=\"52.0\" y2=\"290.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"264.1\" text-anchor=\"end\" fill=\"#1f2a56\">4.5</text><line x1=\"216.1\" y1=\"30.0\" x2=\"280.0\" y2=\"30.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"216.1\" y1=\"36.0\" x2=\"216.1\" y2=\"24.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"280.0\" y1=\"36.0\" x2=\"280.0\" y2=\"24.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"248.1\" y=\"22.0\" text-anchor=\"middle\" fill=\"#1f2a56\">4.5</text><line x1=\"294.0\" y1=\"70.0\" x2=\"294.0\" y2=\"133.9\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"288.0\" y1=\"70.0\" x2=\"300.0\" y2=\"70.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"288.0\" y1=\"133.9\" x2=\"300.0\" y2=\"133.9\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"302.0\" y=\"107.9\" text-anchor=\"start\" fill=\"#1f2a56\">4.5</text></svg>",
+          "options": [
+            "$220$",
+            "$230.125$",
+            "$199.75$",
+            "$121$"
+          ],
+          "answer": 0,
+          "explanation": "兩個等腰直角三角形拼成邊長 $4.5$ 的正方形：$(15.5)^2-(4.5)^2=(15.5+4.5)(15.5-4.5)=20\\times11=220$。"
+        },
+        {
+          "stem": "如圖，邊長 $12.5$ 公分的正方形色紙，剪去兩個腰長 $2.5$ 公分的等腰直角三角形。剩下的色紙面積是多少平方公分？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 334\" width=\"340\" height=\"334\" font-family=\"Times New Roman, serif\" font-size=\"17\"><polygon points=\"104.0,290.0 280.0,290.0 280.0,114.0 236.0,70.0 60.0,70.0 60.0,246.0\" fill=\"#f0dcf0\" stroke=\"#8e4f8e\" stroke-width=\"1.8\"/><polygon points=\"60.0,246.0 60.0,290.0 104.0,290.0\" fill=\"none\" stroke=\"#8e4f8e\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><polygon points=\"236.0,70.0 280.0,70.0 280.0,114.0\" fill=\"none\" stroke=\"#8e4f8e\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"60.0\" y1=\"56.0\" x2=\"280.0\" y2=\"56.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"62.0\" x2=\"60.0\" y2=\"50.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"280.0\" y1=\"62.0\" x2=\"280.0\" y2=\"50.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"170.0\" y=\"48.0\" text-anchor=\"middle\" fill=\"#1f2a56\">12.5</text><line x1=\"60.0\" y1=\"306.0\" x2=\"104.0\" y2=\"306.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"300.0\" x2=\"60.0\" y2=\"312.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"104.0\" y1=\"300.0\" x2=\"104.0\" y2=\"312.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"82.0\" y=\"326.0\" text-anchor=\"middle\" fill=\"#1f2a56\">2.5</text><line x1=\"46.0\" y1=\"246.0\" x2=\"46.0\" y2=\"290.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"246.0\" x2=\"52.0\" y2=\"246.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"290.0\" x2=\"52.0\" y2=\"290.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"274.0\" text-anchor=\"end\" fill=\"#1f2a56\">2.5</text><line x1=\"236.0\" y1=\"30.0\" x2=\"280.0\" y2=\"30.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"236.0\" y1=\"36.0\" x2=\"236.0\" y2=\"24.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"280.0\" y1=\"36.0\" x2=\"280.0\" y2=\"24.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"258.0\" y=\"22.0\" text-anchor=\"middle\" fill=\"#1f2a56\">2.5</text><line x1=\"294.0\" y1=\"70.0\" x2=\"294.0\" y2=\"114.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"288.0\" y1=\"70.0\" x2=\"300.0\" y2=\"70.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"288.0\" y1=\"114.0\" x2=\"300.0\" y2=\"114.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"302.0\" y=\"98.0\" text-anchor=\"start\" fill=\"#1f2a56\">2.5</text></svg>",
+          "options": [
+            "$150$",
+            "$153.125$",
+            "$143.75$",
+            "$100$"
+          ],
+          "answer": 0,
+          "explanation": "兩個等腰直角三角形拼成邊長 $2.5$ 的正方形：$(12.5)^2-(2.5)^2=(12.5+2.5)(12.5-2.5)=15\\times10=150$。"
+        },
+        {
+          "stem": "如圖，邊長 $16.5$ 公分的正方形色紙，剪去兩個腰長 $3.5$ 公分的等腰直角三角形。剩下的色紙面積是多少平方公分？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 334\" width=\"340\" height=\"334\" font-family=\"Times New Roman, serif\" font-size=\"17\"><polygon points=\"106.7,290.0 280.0,290.0 280.0,116.7 233.3,70.0 60.0,70.0 60.0,243.3\" fill=\"#f0dcf0\" stroke=\"#8e4f8e\" stroke-width=\"1.8\"/><polygon points=\"60.0,243.3 60.0,290.0 106.7,290.0\" fill=\"none\" stroke=\"#8e4f8e\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><polygon points=\"233.3,70.0 280.0,70.0 280.0,116.7\" fill=\"none\" stroke=\"#8e4f8e\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"60.0\" y1=\"56.0\" x2=\"280.0\" y2=\"56.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"62.0\" x2=\"60.0\" y2=\"50.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"280.0\" y1=\"62.0\" x2=\"280.0\" y2=\"50.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"170.0\" y=\"48.0\" text-anchor=\"middle\" fill=\"#1f2a56\">16.5</text><line x1=\"60.0\" y1=\"306.0\" x2=\"106.7\" y2=\"306.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"300.0\" x2=\"60.0\" y2=\"312.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"106.7\" y1=\"300.0\" x2=\"106.7\" y2=\"312.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"83.3\" y=\"326.0\" text-anchor=\"middle\" fill=\"#1f2a56\">3.5</text><line x1=\"46.0\" y1=\"243.3\" x2=\"46.0\" y2=\"290.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"243.3\" x2=\"52.0\" y2=\"243.3\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"290.0\" x2=\"52.0\" y2=\"290.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"272.7\" text-anchor=\"end\" fill=\"#1f2a56\">3.5</text><line x1=\"233.3\" y1=\"30.0\" x2=\"280.0\" y2=\"30.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"233.3\" y1=\"36.0\" x2=\"233.3\" y2=\"24.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"280.0\" y1=\"36.0\" x2=\"280.0\" y2=\"24.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"256.7\" y=\"22.0\" text-anchor=\"middle\" fill=\"#1f2a56\">3.5</text><line x1=\"294.0\" y1=\"70.0\" x2=\"294.0\" y2=\"116.7\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"288.0\" y1=\"70.0\" x2=\"300.0\" y2=\"70.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"288.0\" y1=\"116.7\" x2=\"300.0\" y2=\"116.7\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"302.0\" y=\"99.3\" text-anchor=\"start\" fill=\"#1f2a56\">3.5</text></svg>",
+          "options": [
+            "$260$",
+            "$266.125$",
+            "$247.75$",
+            "$169$"
+          ],
+          "answer": 0,
+          "explanation": "兩個等腰直角三角形拼成邊長 $3.5$ 的正方形：$(16.5)^2-(3.5)^2=(16.5+3.5)(16.5-3.5)=20\\times13=260$。"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "邊框的面積",
+      "variants": [
+        {
+          "stem": "如圖，邊長 $38$ 公分的大正方形中間放一個邊長 $32$ 公分的小正方形。圖中藍色邊框的面積是多少平方公分？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 280\" width=\"310\" height=\"280\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"60.0\" y=\"40.0\" width=\"220.0\" height=\"220.0\" fill=\"#9fc3f2\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"77.4\" y=\"57.4\" width=\"185.3\" height=\"185.3\" fill=\"#ffffff\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"280.0\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"32.0\" x2=\"60.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"280.0\" y1=\"32.0\" x2=\"280.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"170.0\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">38</text><line x1=\"85.4\" y1=\"150.0\" x2=\"254.6\" y2=\"150.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"85.4\" y1=\"156.0\" x2=\"85.4\" y2=\"144.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"254.6\" y1=\"156.0\" x2=\"254.6\" y2=\"144.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"170.0\" y=\"142.0\" text-anchor=\"middle\" fill=\"#1f2a56\">32</text></svg>",
+          "options": [
+            "$420$",
+            "$36$",
+            "$24$",
+            "$228$"
+          ],
+          "answer": 0,
+          "explanation": "$38^2-32^2=(38+32)(38-32)=70\\times6=420$。"
+        },
+        {
+          "stem": "如圖，邊長 $55$ 公分的大正方形中間放一個邊長 $45$ 公分的小正方形。圖中藍色邊框的面積是多少平方公分？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 280\" width=\"310\" height=\"280\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"60.0\" y=\"40.0\" width=\"220.0\" height=\"220.0\" fill=\"#9fc3f2\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"80.0\" y=\"60.0\" width=\"180.0\" height=\"180.0\" fill=\"#ffffff\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"280.0\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"32.0\" x2=\"60.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"280.0\" y1=\"32.0\" x2=\"280.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"170.0\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">55</text><line x1=\"88.0\" y1=\"150.0\" x2=\"252.0\" y2=\"150.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"88.0\" y1=\"156.0\" x2=\"88.0\" y2=\"144.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"252.0\" y1=\"156.0\" x2=\"252.0\" y2=\"144.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"170.0\" y=\"142.0\" text-anchor=\"middle\" fill=\"#1f2a56\">45</text></svg>",
+          "options": [
+            "$1000$",
+            "$100$",
+            "$40$",
+            "$550$"
+          ],
+          "answer": 0,
+          "explanation": "$55^2-45^2=(55+45)(55-45)=100\\times10=1000$。"
+        },
+        {
+          "stem": "如圖，邊長 $29$ 公分的大正方形中間放一個邊長 $21$ 公分的小正方形。圖中藍色邊框的面積是多少平方公分？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 280\" width=\"310\" height=\"280\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"60.0\" y=\"40.0\" width=\"220.0\" height=\"220.0\" fill=\"#9fc3f2\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"90.3\" y=\"70.3\" width=\"159.3\" height=\"159.3\" fill=\"#ffffff\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"280.0\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"32.0\" x2=\"60.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"280.0\" y1=\"32.0\" x2=\"280.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"170.0\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">29</text><line x1=\"98.3\" y1=\"150.0\" x2=\"241.7\" y2=\"150.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"98.3\" y1=\"156.0\" x2=\"98.3\" y2=\"144.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"241.7\" y1=\"156.0\" x2=\"241.7\" y2=\"144.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"170.0\" y=\"142.0\" text-anchor=\"middle\" fill=\"#1f2a56\">21</text></svg>",
+          "options": [
+            "$400$",
+            "$64$",
+            "$32$",
+            "$232$"
+          ],
+          "answer": 0,
+          "explanation": "$29^2-21^2=(29+21)(29-21)=50\\times8=400$。"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "帶分數的平方差",
+      "variants": [
+        {
+          "stem": "利用平方差公式，$50\\dfrac{1}{2}\\times49\\dfrac{1}{2}$ 的值是多少？",
+          "options": [
+            "$2499\\dfrac{3}{4}$",
+            "$2500\\dfrac{1}{4}$",
+            "$2500$",
+            "$2499\\dfrac{1}{2}$"
+          ],
+          "answer": 0,
+          "explanation": "$=\\left(50+\\dfrac{1}{2}\\right)\\left(50-\\dfrac{1}{2}\\right)=50^2-\\left(\\dfrac{1}{2}\\right)^2=2500-\\dfrac{1}{4}=2499\\dfrac{3}{4}$。"
+        },
+        {
+          "stem": "利用平方差公式，$20\\dfrac{1}{3}\\times19\\dfrac{2}{3}$ 的值是多少？",
+          "options": [
+            "$399\\dfrac{8}{9}$",
+            "$400\\dfrac{1}{9}$",
+            "$400$",
+            "$399\\dfrac{2}{3}$"
+          ],
+          "answer": 0,
+          "explanation": "$=\\left(20+\\dfrac{1}{3}\\right)\\left(20-\\dfrac{1}{3}\\right)=20^2-\\left(\\dfrac{1}{3}\\right)^2=400-\\dfrac{1}{9}=399\\dfrac{8}{9}$。"
+        },
+        {
+          "stem": "利用平方差公式，$30\\dfrac{1}{4}\\times29\\dfrac{3}{4}$ 的值是多少？",
+          "options": [
+            "$899\\dfrac{15}{16}$",
+            "$900\\dfrac{1}{16}$",
+            "$900$",
+            "$899\\dfrac{3}{4}$"
+          ],
+          "answer": 0,
+          "explanation": "$=\\left(30+\\dfrac{1}{4}\\right)\\left(30-\\dfrac{1}{4}\\right)=30^2-\\left(\\dfrac{1}{4}\\right)^2=900-\\dfrac{1}{16}=899\\dfrac{15}{16}$。"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "小數的平方差",
+      "variants": [
+        {
+          "stem": "利用平方差公式，$40.2\\times39.8$ 的值是多少？",
+          "options": [
+            "$1599.96$",
+            "$1600.04$",
+            "$1599.8$",
+            "$1584$"
+          ],
+          "answer": 0,
+          "explanation": "$=(40+0.2)(40-0.2)=40^2-(0.2)^2=1600-0.04=1599.96$。注意 $(0.2)^2=0.04$。"
+        },
+        {
+          "stem": "利用平方差公式，$7.1\\times6.9$ 的值是多少？",
+          "options": [
+            "$48.99$",
+            "$49.01$",
+            "$48.9$",
+            "$47.6$"
+          ],
+          "answer": 0,
+          "explanation": "$=(7+0.1)(7-0.1)=7^2-(0.1)^2=49-0.01=48.99$。注意 $(0.1)^2=0.01$。"
+        },
+        {
+          "stem": "利用平方差公式，$100.3\\times99.7$ 的值是多少？",
+          "options": [
+            "$9999.91$",
+            "$10000.09$",
+            "$9999.7$",
+            "$9940$"
+          ],
+          "answer": 0,
+          "explanation": "$=(100+0.3)(100-0.3)=100^2-(0.3)^2=10000-0.09=9999.91$。注意 $(0.3)^2=0.09$。"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "相等的式子",
+      "variants": [
+        {
+          "stem": "下列哪一個等於 $105^2-95^2$？",
+          "options": [
+            "$(105+95)(105-95)$",
+            "$(105-95)^2$",
+            "$(100+5)(100-5)$",
+            "$105^2-95$"
+          ],
+          "answer": 0,
+          "explanation": "平方差公式：$105^2-95^2=(105+95)(105-95)$。$(100+5)(100-5)=105\\times95$，是 $105$ 和 $95$ 相乘，不是兩個平方相減。"
+        },
+        {
+          "stem": "下列哪一個等於 $203^2-197^2$？",
+          "options": [
+            "$(203+197)(203-197)$",
+            "$(203-197)^2$",
+            "$(200+3)(200-3)$",
+            "$203^2-197$"
+          ],
+          "answer": 0,
+          "explanation": "平方差公式：$203^2-197^2=(203+197)(203-197)$。$(200+3)(200-3)=203\\times197$，是 $203$ 和 $197$ 相乘，不是兩個平方相減。"
+        },
+        {
+          "stem": "下列哪一個等於 $56^2-44^2$？",
+          "options": [
+            "$(56+44)(56-44)$",
+            "$(56-44)^2$",
+            "$(50+6)(50-6)$",
+            "$56^2-44$"
+          ],
+          "answer": 0,
+          "explanation": "平方差公式：$56^2-44^2=(56+44)(56-44)$。$(50+6)(50-6)=56\\times44$，是 $56$ 和 $44$ 相乘，不是兩個平方相減。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "三角板的面積",
+      "variants": [
+        {
+          "stem": "如圖，三角板是腰長 $12.5$ 公分的等腰直角三角形，中間挖空一個腰長 $4.5$ 公分的等腰直角三角形。三角板不含中空部分的面積是多少平方公分？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 274\" width=\"310\" height=\"274\" font-family=\"Times New Roman, serif\" font-size=\"17\"><polygon points=\"60.0,30.0 60.0,250.0 280.0,250.0\" fill=\"#cfe9dc\" stroke=\"#2e7d5b\" stroke-width=\"2\"/><polygon points=\"86.0,134.8 86.0,214.0 165.2,214.0\" fill=\"#ffffff\" stroke=\"#2e7d5b\" stroke-width=\"1.6\"/><polyline points=\"60.0,240.0 70.0,240.0 70.0,250.0\" fill=\"none\" stroke=\"#2e7d5b\" stroke-width=\"1.2\"/><polyline points=\"86.0,205.0 95.0,205.0 95.0,214.0\" fill=\"none\" stroke=\"#2e7d5b\" stroke-width=\"1.2\"/><line x1=\"46.0\" y1=\"30.0\" x2=\"46.0\" y2=\"250.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"30.0\" x2=\"52.0\" y2=\"30.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"250.0\" x2=\"52.0\" y2=\"250.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"146.0\" text-anchor=\"end\" fill=\"#1f2a56\">12.5</text><line x1=\"86.0\" y1=\"223.0\" x2=\"165.2\" y2=\"223.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"86.0\" y1=\"217.0\" x2=\"86.0\" y2=\"229.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"165.2\" y1=\"217.0\" x2=\"165.2\" y2=\"229.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"125.6\" y=\"243.0\" text-anchor=\"middle\" fill=\"#1f2a56\">4.5</text></svg>",
+          "options": [
+            "$68$",
+            "$136$",
+            "$32$",
+            "$75.875$"
+          ],
+          "answer": 0,
+          "explanation": "$\\dfrac{1}{2}\\times(12.5)^2-\\dfrac{1}{2}\\times(4.5)^2=\\dfrac{1}{2}(12.5+4.5)(12.5-4.5)=\\dfrac{1}{2}\\times17\\times8=68$。"
+        },
+        {
+          "stem": "如圖，三角板是腰長 $9.5$ 公分的等腰直角三角形，中間挖空一個腰長 $3.5$ 公分的等腰直角三角形。三角板不含中空部分的面積是多少平方公分？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 274\" width=\"310\" height=\"274\" font-family=\"Times New Roman, serif\" font-size=\"17\"><polygon points=\"60.0,30.0 60.0,250.0 280.0,250.0\" fill=\"#cfe9dc\" stroke=\"#2e7d5b\" stroke-width=\"2\"/><polygon points=\"86.0,132.9 86.0,214.0 167.1,214.0\" fill=\"#ffffff\" stroke=\"#2e7d5b\" stroke-width=\"1.6\"/><polyline points=\"60.0,240.0 70.0,240.0 70.0,250.0\" fill=\"none\" stroke=\"#2e7d5b\" stroke-width=\"1.2\"/><polyline points=\"86.0,205.0 95.0,205.0 95.0,214.0\" fill=\"none\" stroke=\"#2e7d5b\" stroke-width=\"1.2\"/><line x1=\"46.0\" y1=\"30.0\" x2=\"46.0\" y2=\"250.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"30.0\" x2=\"52.0\" y2=\"30.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"250.0\" x2=\"52.0\" y2=\"250.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"146.0\" text-anchor=\"end\" fill=\"#1f2a56\">9.5</text><line x1=\"86.0\" y1=\"223.0\" x2=\"167.1\" y2=\"223.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"86.0\" y1=\"217.0\" x2=\"86.0\" y2=\"229.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"167.1\" y1=\"217.0\" x2=\"167.1\" y2=\"229.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"126.5\" y=\"243.0\" text-anchor=\"middle\" fill=\"#1f2a56\">3.5</text></svg>",
+          "options": [
+            "$39$",
+            "$78$",
+            "$18$",
+            "$43.375$"
+          ],
+          "answer": 0,
+          "explanation": "$\\dfrac{1}{2}\\times(9.5)^2-\\dfrac{1}{2}\\times(3.5)^2=\\dfrac{1}{2}(9.5+3.5)(9.5-3.5)=\\dfrac{1}{2}\\times13\\times6=39$。"
+        },
+        {
+          "stem": "如圖，三角板是腰長 $14.5$ 公分的等腰直角三角形，中間挖空一個腰長 $4.5$ 公分的等腰直角三角形。三角板不含中空部分的面積是多少平方公分？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 274\" width=\"310\" height=\"274\" font-family=\"Times New Roman, serif\" font-size=\"17\"><polygon points=\"60.0,30.0 60.0,250.0 280.0,250.0\" fill=\"#cfe9dc\" stroke=\"#2e7d5b\" stroke-width=\"2\"/><polygon points=\"86.0,145.7 86.0,214.0 154.3,214.0\" fill=\"#ffffff\" stroke=\"#2e7d5b\" stroke-width=\"1.6\"/><polyline points=\"60.0,240.0 70.0,240.0 70.0,250.0\" fill=\"none\" stroke=\"#2e7d5b\" stroke-width=\"1.2\"/><polyline points=\"86.0,205.0 95.0,205.0 95.0,214.0\" fill=\"none\" stroke=\"#2e7d5b\" stroke-width=\"1.2\"/><line x1=\"46.0\" y1=\"30.0\" x2=\"46.0\" y2=\"250.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"30.0\" x2=\"52.0\" y2=\"30.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"250.0\" x2=\"52.0\" y2=\"250.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"146.0\" text-anchor=\"end\" fill=\"#1f2a56\">14.5</text><line x1=\"86.0\" y1=\"223.0\" x2=\"154.3\" y2=\"223.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"86.0\" y1=\"217.0\" x2=\"86.0\" y2=\"229.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"154.3\" y1=\"217.0\" x2=\"154.3\" y2=\"229.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"120.1\" y=\"243.0\" text-anchor=\"middle\" fill=\"#1f2a56\">4.5</text></svg>",
+          "options": [
+            "$95$",
+            "$190$",
+            "$50$",
+            "$102.875$"
+          ],
+          "answer": 0,
+          "explanation": "$\\dfrac{1}{2}\\times(14.5)^2-\\dfrac{1}{2}\\times(4.5)^2=\\dfrac{1}{2}(14.5+4.5)(14.5-4.5)=\\dfrac{1}{2}\\times19\\times10=95$。"
+        }
+      ]
+    }
+  ]
+}

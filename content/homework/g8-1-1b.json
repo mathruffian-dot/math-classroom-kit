@@ -1,0 +1,524 @@
+{
+  "lessonId": "g8-1-1b",
+  "section": "8-1-1",
+  "title": "1-1(2) 和的平方公式",
+  "source": "八上課本 1-1 p.12–13（探索活動、和的平方公式、例 2 與隨堂）、p.21 自我評量第 3 題 (1)(2)；備課用書 01-115國中數學2上-備課-目次(115f231509).pdf p.26–27（教學活動連結分析表 1-1：學習表現 a-IV-5，學習內容 A-8-1）；備課用書 02-115國中數學2上-備課-L01(115f231510).pdf 第 14–15 頁",
+  "curriculum": {
+    "performance": [
+      {
+        "code": "a-IV-5",
+        "text": "認識多項式及相關名詞，並熟練多項式的四則運算及運用乘法公式。"
+      }
+    ],
+    "content": [
+      {
+        "code": "A-8-1",
+        "text": "二次式的乘法公式：(a＋b)²＝a²＋2ab＋b²；(a−b)²＝a²−2ab＋b²；(a＋b)(a−b)＝a²−b²；(a＋b)(c＋d)＝ac＋ad＋bc＋bd。"
+      }
+    ]
+  },
+  "slots": [
+    {
+      "id": "q1",
+      "topic": "和的平方求值",
+      "objective": 2,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "利用和的平方公式計算 $106^2$，寫出過程。",
+          "answer": "$11236$",
+          "solution": "$106^2=(100+6)^2=100^2+2\\times100\\times6+6^2=10000+1200+36=11236$。",
+          "space": 2
+        },
+        {
+          "stem": "利用和的平方公式計算 $203^2$，寫出過程。",
+          "answer": "$41209$",
+          "solution": "$203^2=(200+3)^2=200^2+2\\times200\\times3+3^2=40000+1200+9=41209$。",
+          "space": 2
+        },
+        {
+          "stem": "利用和的平方公式計算 $501^2$，寫出過程。",
+          "answer": "$251001$",
+          "solution": "$501^2=(500+1)^2=500^2+2\\times500\\times1+1^2=250000+1000+1=251001$。",
+          "space": 2
+        },
+        {
+          "stem": "利用和的平方公式計算 $301^2$，寫出過程。",
+          "answer": "$90601$",
+          "solution": "$301^2=(300+1)^2=300^2+2\\times300\\times1+1^2=90000+600+1=90601$。",
+          "space": 2
+        },
+        {
+          "stem": "利用和的平方公式計算 $103^2$，寫出過程。",
+          "answer": "$10609$",
+          "solution": "$103^2=(100+3)^2=100^2+2\\times100\\times3+3^2=10000+600+9=10609$。（課本 1-1 p.19 重點回顧的例）",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "合成 (a＋b)²",
+      "objective": 2,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "利用和的平方公式計算 $87^2+2\\times87\\times3+3^2$。",
+          "answer": "$8100$",
+          "solution": "這是 $a^2+2ab+b^2$ 的樣子（$a=87$、$b=3$），合成 $(87+3)^2=90^2=8100$。",
+          "space": 1
+        },
+        {
+          "stem": "利用和的平方公式計算 $595^2+2\\times595\\times5+5^2$。",
+          "answer": "$360000$",
+          "solution": "這是 $a^2+2ab+b^2$ 的樣子（$a=595$、$b=5$），合成 $(595+5)^2=600^2=360000$。",
+          "space": 1
+        },
+        {
+          "stem": "利用和的平方公式計算 $797^2+2\\times797\\times3+3^2$。",
+          "answer": "$640000$",
+          "solution": "這是 $a^2+2ab+b^2$ 的樣子（$a=797$、$b=3$），合成 $(797+3)^2=800^2=640000$。",
+          "space": 1
+        },
+        {
+          "stem": "利用和的平方公式計算 $118^2+2\\times118\\times2+2^2$。",
+          "answer": "$14400$",
+          "solution": "這是 $a^2+2ab+b^2$ 的樣子（$a=118$、$b=2$），合成 $(118+2)^2=120^2=14400$。",
+          "space": 1
+        },
+        {
+          "stem": "利用和的平方公式計算 $695^2+2\\times695\\times5+5^2$。",
+          "answer": "$490000$",
+          "solution": "這是 $a^2+2ab+b^2$ 的樣子（$a=695$、$b=5$），合成 $(695+5)^2=700^2=490000$。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "和的平方展開式",
+      "objective": 0,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "利用和的平方公式，把 $(300+4)^2$ 寫成 $a^2+2ab+b^2$ 的形式（寫出每一項），再求值。",
+          "answer": "$300^2+2\\times300\\times4+4^2=92416$",
+          "solution": "$(300+4)^2=300^2+2\\times300\\times4+4^2=90000+2400+16=92416$。三項都要有，中間項是 $2$ 倍的乘積。",
+          "space": 1
+        },
+        {
+          "stem": "利用和的平方公式，把 $(50+7)^2$ 寫成 $a^2+2ab+b^2$ 的形式（寫出每一項），再求值。",
+          "answer": "$50^2+2\\times50\\times7+7^2=3249$",
+          "solution": "$(50+7)^2=50^2+2\\times50\\times7+7^2=2500+700+49=3249$。三項都要有，中間項是 $2$ 倍的乘積。",
+          "space": 1
+        },
+        {
+          "stem": "利用和的平方公式，把 $(600+3)^2$ 寫成 $a^2+2ab+b^2$ 的形式（寫出每一項），再求值。",
+          "answer": "$600^2+2\\times600\\times3+3^2=363609$",
+          "solution": "$(600+3)^2=600^2+2\\times600\\times3+3^2=360000+3600+9=363609$。三項都要有，中間項是 $2$ 倍的乘積。",
+          "space": 1
+        },
+        {
+          "stem": "利用和的平方公式，把 $(700+6)^2$ 寫成 $a^2+2ab+b^2$ 的形式（寫出每一項），再求值。",
+          "answer": "$700^2+2\\times700\\times6+6^2=498436$",
+          "solution": "$(700+6)^2=700^2+2\\times700\\times6+6^2=490000+8400+36=498436$。三項都要有，中間項是 $2$ 倍的乘積。",
+          "space": 1
+        },
+        {
+          "stem": "利用和的平方公式，把 $(80+9)^2$ 寫成 $a^2+2ab+b^2$ 的形式（寫出每一項），再求值。",
+          "answer": "$80^2+2\\times80\\times9+9^2=7921$",
+          "solution": "$(80+9)^2=80^2+2\\times80\\times9+9^2=6400+1440+81=7921$。三項都要有，中間項是 $2$ 倍的乘積。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "正方形切割圖",
+      "objective": 0,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "如圖，邊長 $40+5$ 的正方形被切成四塊。求兩塊深藍色長方形的面積合計。",
+          "answer": "$400$",
+          "solution": "每一塊深藍色長方形長 $40$、寬 $5$，面積 $200$；兩塊合計 $2\\times40\\times5=400$，就是公式的中間項 $2ab$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 300\" width=\"330\" height=\"300\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"60.0\" y=\"40.0\" width=\"213.3\" height=\"213.3\" fill=\"#e6dff8\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"273.3\" y=\"40.0\" width=\"26.7\" height=\"213.3\" fill=\"#9fc3f2\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"60.0\" y=\"253.3\" width=\"213.3\" height=\"26.7\" fill=\"#9fc3f2\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"273.3\" y=\"253.3\" width=\"26.7\" height=\"26.7\" fill=\"#ffe6d3\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"273.3\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"32.0\" x2=\"60.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"273.3\" y1=\"32.0\" x2=\"273.3\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"166.7\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">40</text><line x1=\"273.3\" y1=\"26.0\" x2=\"300.0\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"273.3\" y1=\"32.0\" x2=\"273.3\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"300.0\" y1=\"32.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"286.7\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">5</text><line x1=\"46.0\" y1=\"40.0\" x2=\"46.0\" y2=\"253.3\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"40.0\" x2=\"52.0\" y2=\"40.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"253.3\" x2=\"52.0\" y2=\"253.3\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"152.7\" text-anchor=\"end\" fill=\"#1f2a56\">40</text><line x1=\"46.0\" y1=\"253.3\" x2=\"46.0\" y2=\"280.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"253.3\" x2=\"52.0\" y2=\"253.3\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"280.0\" x2=\"52.0\" y2=\"280.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"272.7\" text-anchor=\"end\" fill=\"#1f2a56\">5</text></svg>"
+        },
+        {
+          "stem": "如圖，邊長 $30+7$ 的正方形被切成四塊。求大正方形的面積，並寫出四塊面積相加的算式。",
+          "answer": "$1369$",
+          "solution": "四塊相加：$900+210+210+49=1369$，也就是 $(30+7)^2=37^2$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 300\" width=\"330\" height=\"300\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"60.0\" y=\"40.0\" width=\"194.6\" height=\"194.6\" fill=\"#e6dff8\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"254.6\" y=\"40.0\" width=\"45.4\" height=\"194.6\" fill=\"#dbe8fb\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"60.0\" y=\"234.6\" width=\"194.6\" height=\"45.4\" fill=\"#dbe8fb\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"254.6\" y=\"234.6\" width=\"45.4\" height=\"45.4\" fill=\"#ffe6d3\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"254.6\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"32.0\" x2=\"60.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"254.6\" y1=\"32.0\" x2=\"254.6\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"157.3\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">30</text><line x1=\"254.6\" y1=\"26.0\" x2=\"300.0\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"254.6\" y1=\"32.0\" x2=\"254.6\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"300.0\" y1=\"32.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"277.3\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">7</text><line x1=\"46.0\" y1=\"40.0\" x2=\"46.0\" y2=\"234.6\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"40.0\" x2=\"52.0\" y2=\"40.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"234.6\" x2=\"52.0\" y2=\"234.6\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"143.3\" text-anchor=\"end\" fill=\"#1f2a56\">30</text><line x1=\"46.0\" y1=\"234.6\" x2=\"46.0\" y2=\"280.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"234.6\" x2=\"52.0\" y2=\"234.6\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"280.0\" x2=\"52.0\" y2=\"280.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"263.3\" text-anchor=\"end\" fill=\"#1f2a56\">7</text></svg>"
+        },
+        {
+          "stem": "如圖，邊長 $50+9$ 的正方形被切成四塊。求兩塊深藍色長方形的面積合計。",
+          "answer": "$900$",
+          "solution": "每一塊深藍色長方形長 $50$、寬 $9$，面積 $450$；兩塊合計 $2\\times50\\times9=900$，就是公式的中間項 $2ab$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 300\" width=\"330\" height=\"300\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"60.0\" y=\"40.0\" width=\"203.4\" height=\"203.4\" fill=\"#e6dff8\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"263.4\" y=\"40.0\" width=\"36.6\" height=\"203.4\" fill=\"#9fc3f2\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"60.0\" y=\"243.4\" width=\"203.4\" height=\"36.6\" fill=\"#9fc3f2\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"263.4\" y=\"243.4\" width=\"36.6\" height=\"36.6\" fill=\"#ffe6d3\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"263.4\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"32.0\" x2=\"60.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"263.4\" y1=\"32.0\" x2=\"263.4\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"161.7\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">50</text><line x1=\"263.4\" y1=\"26.0\" x2=\"300.0\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"263.4\" y1=\"32.0\" x2=\"263.4\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"300.0\" y1=\"32.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"281.7\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">9</text><line x1=\"46.0\" y1=\"40.0\" x2=\"46.0\" y2=\"243.4\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"40.0\" x2=\"52.0\" y2=\"40.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"243.4\" x2=\"52.0\" y2=\"243.4\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"147.7\" text-anchor=\"end\" fill=\"#1f2a56\">50</text><line x1=\"46.0\" y1=\"243.4\" x2=\"46.0\" y2=\"280.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"243.4\" x2=\"52.0\" y2=\"243.4\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"280.0\" x2=\"52.0\" y2=\"280.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"267.7\" text-anchor=\"end\" fill=\"#1f2a56\">9</text></svg>"
+        },
+        {
+          "stem": "如圖，邊長 $50+8$ 的正方形被切成四塊。求大正方形的面積，並寫出四塊面積相加的算式。",
+          "answer": "$3364$",
+          "solution": "四塊相加：$2500+400+400+64=3364$，也就是 $(50+8)^2=58^2$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 300\" width=\"330\" height=\"300\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"60.0\" y=\"40.0\" width=\"206.9\" height=\"206.9\" fill=\"#e6dff8\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"266.9\" y=\"40.0\" width=\"33.1\" height=\"206.9\" fill=\"#dbe8fb\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"60.0\" y=\"246.9\" width=\"206.9\" height=\"33.1\" fill=\"#dbe8fb\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"266.9\" y=\"246.9\" width=\"33.1\" height=\"33.1\" fill=\"#ffe6d3\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"266.9\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"32.0\" x2=\"60.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"266.9\" y1=\"32.0\" x2=\"266.9\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"163.4\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">50</text><line x1=\"266.9\" y1=\"26.0\" x2=\"300.0\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"266.9\" y1=\"32.0\" x2=\"266.9\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"300.0\" y1=\"32.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"283.4\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">8</text><line x1=\"46.0\" y1=\"40.0\" x2=\"46.0\" y2=\"246.9\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"40.0\" x2=\"52.0\" y2=\"40.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"246.9\" x2=\"52.0\" y2=\"246.9\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"149.4\" text-anchor=\"end\" fill=\"#1f2a56\">50</text><line x1=\"46.0\" y1=\"246.9\" x2=\"46.0\" y2=\"280.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"246.9\" x2=\"52.0\" y2=\"246.9\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"280.0\" x2=\"52.0\" y2=\"280.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"269.4\" text-anchor=\"end\" fill=\"#1f2a56\">8</text></svg>"
+        },
+        {
+          "stem": "如圖，邊長 $25+4$ 的正方形被切成四塊。求兩塊深藍色長方形的面積合計。",
+          "answer": "$200$",
+          "solution": "每一塊深藍色長方形長 $25$、寬 $4$，面積 $100$；兩塊合計 $2\\times25\\times4=200$，就是公式的中間項 $2ab$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 300\" width=\"330\" height=\"300\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"60.0\" y=\"40.0\" width=\"206.9\" height=\"206.9\" fill=\"#e6dff8\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"266.9\" y=\"40.0\" width=\"33.1\" height=\"206.9\" fill=\"#9fc3f2\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"60.0\" y=\"246.9\" width=\"206.9\" height=\"33.1\" fill=\"#9fc3f2\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"266.9\" y=\"246.9\" width=\"33.1\" height=\"33.1\" fill=\"#ffe6d3\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"266.9\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"32.0\" x2=\"60.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"266.9\" y1=\"32.0\" x2=\"266.9\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"163.4\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">25</text><line x1=\"266.9\" y1=\"26.0\" x2=\"300.0\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"266.9\" y1=\"32.0\" x2=\"266.9\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"300.0\" y1=\"32.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"283.4\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">4</text><line x1=\"46.0\" y1=\"40.0\" x2=\"46.0\" y2=\"246.9\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"40.0\" x2=\"52.0\" y2=\"40.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"246.9\" x2=\"52.0\" y2=\"246.9\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"149.4\" text-anchor=\"end\" fill=\"#1f2a56\">25</text><line x1=\"46.0\" y1=\"246.9\" x2=\"46.0\" y2=\"280.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"246.9\" x2=\"52.0\" y2=\"246.9\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"280.0\" x2=\"52.0\" y2=\"280.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"269.4\" text-anchor=\"end\" fill=\"#1f2a56\">4</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "拆數後的 2ab",
+      "objective": 2,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "把 $803^2$ 寫成 $(800+3)^2$，用和的平方公式展開成三項。求中間那一項的值，再求 $803^2$。",
+          "answer": "中間項 $4800$，$803^2=644809$",
+          "solution": "$(800+3)^2=800^2+2\\times800\\times3+3^2$，中間項 $2\\times800\\times3=4800$。",
+          "space": 1
+        },
+        {
+          "stem": "把 $65^2$ 寫成 $(60+5)^2$，用和的平方公式展開成三項。求中間那一項的值，再求 $65^2$。",
+          "answer": "中間項 $600$，$65^2=4225$",
+          "solution": "$(60+5)^2=60^2+2\\times60\\times5+5^2$，中間項 $2\\times60\\times5=600$。",
+          "space": 1
+        },
+        {
+          "stem": "把 $1002^2$ 寫成 $(1000+2)^2$，用和的平方公式展開成三項。求中間那一項的值，再求 $1002^2$。",
+          "answer": "中間項 $4000$，$1002^2=1004004$",
+          "solution": "$(1000+2)^2=1000^2+2\\times1000\\times2+2^2$，中間項 $2\\times1000\\times2=4000$。",
+          "space": 1
+        },
+        {
+          "stem": "把 $905^2$ 寫成 $(900+5)^2$，用和的平方公式展開成三項。求中間那一項的值，再求 $905^2$。",
+          "answer": "中間項 $9000$，$905^2=819025$",
+          "solution": "$(900+5)^2=900^2+2\\times900\\times5+5^2$，中間項 $2\\times900\\times5=9000$。",
+          "space": 1
+        },
+        {
+          "stem": "把 $43^2$ 寫成 $(40+3)^2$，用和的平方公式展開成三項。求中間那一項的值，再求 $43^2$。",
+          "answer": "中間項 $240$，$43^2=1849$",
+          "solution": "$(40+3)^2=40^2+2\\times40\\times3+3^2$，中間項 $2\\times40\\times3=240$。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "填空：中間項",
+      "objective": 2,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "$(500+3)^2=500^2+\\square+3^2$，求 □ 的值。",
+          "answer": "$3000$",
+          "solution": "中間項是 $2\\times500\\times3=3000$（兩塊長方形）。",
+          "space": 1
+        },
+        {
+          "stem": "$(70+4)^2=70^2+\\square+4^2$，求 □ 的值。",
+          "answer": "$560$",
+          "solution": "中間項是 $2\\times70\\times4=560$（兩塊長方形）。",
+          "space": 1
+        },
+        {
+          "stem": "$(900+2)^2=900^2+\\square+2^2$，求 □ 的值。",
+          "answer": "$3600$",
+          "solution": "中間項是 $2\\times900\\times2=3600$（兩塊長方形）。",
+          "space": 1
+        },
+        {
+          "stem": "$(600+8)^2=600^2+\\square+8^2$，求 □ 的值。",
+          "answer": "$9600$",
+          "solution": "中間項是 $2\\times600\\times8=9600$（兩塊長方形）。",
+          "space": 1
+        },
+        {
+          "stem": "$(40+9)^2=40^2+\\square+9^2$，求 □ 的值。",
+          "answer": "$720$",
+          "solution": "中間項是 $2\\times40\\times9=720$（兩塊長方形）。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "小數的和的平方",
+      "objective": 2,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "利用和的平方公式計算 $(20.1)^2$，寫出過程。",
+          "answer": "$404.01$",
+          "solution": "$(20+0.1)^2=20^2+2\\times20\\times0.1+(0.1)^2=400+4+0.01=404.01$。注意 $(0.1)^2=0.01$。",
+          "space": 2
+        },
+        {
+          "stem": "利用和的平方公式計算 $(30.5)^2$，寫出過程。",
+          "answer": "$930.25$",
+          "solution": "$(30+0.5)^2=30^2+2\\times30\\times0.5+(0.5)^2=900+30+0.25=930.25$。注意 $(0.5)^2=0.25$。",
+          "space": 2
+        },
+        {
+          "stem": "利用和的平方公式計算 $(3.02)^2$，寫出過程。",
+          "answer": "$9.1204$",
+          "solution": "$(3+0.02)^2=3^2+2\\times3\\times0.02+(0.02)^2=9+0.12+0.0004=9.1204$。注意 $(0.02)^2=0.0004$。",
+          "space": 2
+        },
+        {
+          "stem": "利用和的平方公式計算 $(40.2)^2$，寫出過程。",
+          "answer": "$1616.04$",
+          "solution": "$(40+0.2)^2=40^2+2\\times40\\times0.2+(0.2)^2=1600+16+0.04=1616.04$。注意 $(0.2)^2=0.04$。",
+          "space": 2
+        },
+        {
+          "stem": "利用和的平方公式計算 $(5.1)^2$，寫出過程。",
+          "answer": "$26.01$",
+          "solution": "$(5+0.1)^2=5^2+2\\times5\\times0.1+(0.1)^2=25+1+0.01=26.01$。注意 $(0.1)^2=0.01$。",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "合成（小數）",
+      "objective": 2,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "利用和的平方公式計算 $(14.6)^2+2\\times14.6\\times0.4+(0.4)^2$。",
+          "answer": "$225$",
+          "solution": "合成 $(14.6+0.4)^2=15^2=225$。",
+          "space": 1
+        },
+        {
+          "stem": "利用和的平方公式計算 $(15.8)^2+2\\times15.8\\times0.2+(0.2)^2$。",
+          "answer": "$256$",
+          "solution": "合成 $(15.8+0.2)^2=16^2=256$。",
+          "space": 1
+        },
+        {
+          "stem": "利用和的平方公式計算 $(8.6)^2+2\\times8.6\\times0.4+(0.4)^2$。",
+          "answer": "$81$",
+          "solution": "合成 $(8.6+0.4)^2=9^2=81$。",
+          "space": 1
+        },
+        {
+          "stem": "利用和的平方公式計算 $(12.6)^2+2\\times12.6\\times0.4+(0.4)^2$。",
+          "answer": "$169$",
+          "solution": "合成 $(12.6+0.4)^2=13^2=169$。",
+          "space": 1
+        },
+        {
+          "stem": "利用和的平方公式計算 $(13.8)^2+2\\times13.8\\times0.2+(0.2)^2$。",
+          "answer": "$196$",
+          "solution": "合成 $(13.8+0.2)^2=14^2=196$。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "(a＋b)² 比 a²＋b² 多多少",
+      "objective": 0,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "$(30+5)^2$ 比 $30^2+5^2$ 多多少？用和的平方公式說明。",
+          "answer": "$300$",
+          "solution": "$(30+5)^2=30^2+2\\times30\\times5+5^2$，多了中間項 $2\\times30\\times5=300$（兩塊長方形）。",
+          "space": 1
+        },
+        {
+          "stem": "$(60+9)^2$ 比 $60^2+9^2$ 多多少？用和的平方公式說明。",
+          "answer": "$1080$",
+          "solution": "$(60+9)^2=60^2+2\\times60\\times9+9^2$，多了中間項 $2\\times60\\times9=1080$（兩塊長方形）。",
+          "space": 1
+        },
+        {
+          "stem": "$(200+8)^2$ 比 $200^2+8^2$ 多多少？用和的平方公式說明。",
+          "answer": "$3200$",
+          "solution": "$(200+8)^2=200^2+2\\times200\\times8+8^2$，多了中間項 $2\\times200\\times8=3200$（兩塊長方形）。",
+          "space": 1
+        },
+        {
+          "stem": "$(80+7)^2$ 比 $80^2+7^2$ 多多少？用和的平方公式說明。",
+          "answer": "$1120$",
+          "solution": "$(80+7)^2=80^2+2\\times80\\times7+7^2$，多了中間項 $2\\times80\\times7=1120$（兩塊長方形）。",
+          "space": 1
+        },
+        {
+          "stem": "$(500+6)^2$ 比 $500^2+6^2$ 多多少？用和的平方公式說明。",
+          "answer": "$6000$",
+          "solution": "$(500+6)^2=500^2+2\\times500\\times6+6^2$，多了中間項 $2\\times500\\times6=6000$（兩塊長方形）。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "帶分數的和的平方",
+      "objective": 2,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "利用和的平方公式計算 $\\left(20+\\dfrac{1}{2}\\right)^2$，答案寫成帶分數。",
+          "answer": "$420\\dfrac{1}{4}$",
+          "solution": "$=20^2+2\\times20\\times\\dfrac{1}{2}+\\left(\\dfrac{1}{2}\\right)^2=400+20+\\dfrac{1}{4}=420\\dfrac{1}{4}$。",
+          "space": 2
+        },
+        {
+          "stem": "利用和的平方公式計算 $\\left(10+\\dfrac{1}{3}\\right)^2$，答案寫成帶分數。",
+          "answer": "$106\\dfrac{7}{9}$",
+          "solution": "$=10^2+2\\times10\\times\\dfrac{1}{3}+\\left(\\dfrac{1}{3}\\right)^2=100+6\\dfrac{2}{3}+\\dfrac{1}{9}=106\\dfrac{7}{9}$。",
+          "space": 2
+        },
+        {
+          "stem": "利用和的平方公式計算 $\\left(30+\\dfrac{1}{4}\\right)^2$，答案寫成帶分數。",
+          "answer": "$915\\dfrac{1}{16}$",
+          "solution": "$=30^2+2\\times30\\times\\dfrac{1}{4}+\\left(\\dfrac{1}{4}\\right)^2=900+15+\\dfrac{1}{16}=915\\dfrac{1}{16}$。",
+          "space": 2
+        },
+        {
+          "stem": "利用和的平方公式計算 $\\left(40+\\dfrac{1}{2}\\right)^2$，答案寫成帶分數。",
+          "answer": "$1640\\dfrac{1}{4}$",
+          "solution": "$=40^2+2\\times40\\times\\dfrac{1}{2}+\\left(\\dfrac{1}{2}\\right)^2=1600+40+\\dfrac{1}{4}=1640\\dfrac{1}{4}$。",
+          "space": 2
+        },
+        {
+          "stem": "利用和的平方公式計算 $\\left(60+\\dfrac{1}{3}\\right)^2$，答案寫成帶分數。",
+          "answer": "$3640\\dfrac{1}{9}$",
+          "solution": "$=60^2+2\\times60\\times\\dfrac{1}{3}+\\left(\\dfrac{1}{3}\\right)^2=3600+40+\\dfrac{1}{9}=3640\\dfrac{1}{9}$。",
+          "space": 2
+        }
+      ]
+    }
+  ],
+  "links": {
+    "activities": {
+      "b-recall": [
+        "q5"
+      ],
+      "b-explore": [
+        "q4"
+      ],
+      "b-schema": [
+        "q5"
+      ],
+      "b-derive": [
+        "q3"
+      ],
+      "b-ex2": [
+        "q1"
+      ],
+      "b-ex2b": [
+        "q2"
+      ],
+      "b-faded": [
+        "q6"
+      ],
+      "b-practice": [
+        "q9",
+        "q2"
+      ],
+      "b-mix": [
+        "q9",
+        "q2"
+      ],
+      "b-error": [
+        "q1"
+      ],
+      "b-exit": [
+        "q9"
+      ]
+    },
+    "items": {
+      "b-recall": [
+        [],
+        [
+          "q5"
+        ],
+        []
+      ],
+      "b-practice": [
+        [
+          "q9"
+        ],
+        [
+          "q2"
+        ],
+        [
+          "q9"
+        ]
+      ],
+      "b-mix": [
+        [
+          "q9"
+        ],
+        [
+          "q2"
+        ]
+      ]
+    }
+  }
+}

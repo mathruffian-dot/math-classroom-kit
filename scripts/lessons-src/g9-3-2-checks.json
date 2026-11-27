@@ -1,0 +1,338 @@
+[
+ {
+  "id": "a-retrieve-q#1",
+  "prompt": "P 在 AB 的中垂線上，PA＝7，PB＝？",
+  "answer": "7",
+  "check": "7"
+ },
+ {
+  "id": "a-retrieve-q#2",
+  "prompt": "圓 O 中，圓周角 ∠BAC＝35°，同弧所對的圓心角 ∠BOC＝？ 度",
+  "answer": "70",
+  "check": "2*35"
+ },
+ {
+  "id": "a-ex1-q#1",
+  "prompt": "∠BOC＝？ 度",
+  "answer": "130",
+  "check": "2*65"
+ },
+ {
+  "id": "a-semi-q#1",
+  "prompt": "∠OBC＝？ 度",
+  "answer": "20",
+  "check": "(180-2*70)/2"
+ },
+ {
+  "id": "a-ex1-practice-q#1",
+  "prompt": "(1) ∠ABC＝？ 度",
+  "answer": "50",
+  "check": "100/2"
+ },
+ {
+  "id": "a-ex1-practice-q#2",
+  "prompt": "(2) 若 ∠ABO＝30°，∠AOB＝？ 度",
+  "answer": "120",
+  "check": "180-2*30"
+ },
+ {
+  "id": "a-ex1-practice-q#3",
+  "prompt": "(3) 承(2)，∠ACB＝？ 度",
+  "answer": "60",
+  "check": "(180-2*30)/2"
+ },
+ {
+  "id": "b-retrieve-q#1",
+  "prompt": "銳角 △ABC 的外心是 O，∠A＝48°，∠BOC＝？ 度",
+  "answer": "96",
+  "check": "2*48"
+ },
+ {
+  "id": "b-retrieve-q#2",
+  "prompt": "直角三角形兩股是 8、15，斜邊＝？",
+  "answer": "17",
+  "check": "sqrt(8**2+15**2)"
+ },
+ {
+  "id": "b-retrieve-q#3",
+  "prompt": "解方程式 x²＝(x－3)²＋9²，x＝？",
+  "answer": "15",
+  "check": "solve(Eq(x**2,(x-3)**2+81),x)[0]"
+ },
+ {
+  "id": "b-ex2-q#1",
+  "prompt": "優弧 BDC＝？ 度",
+  "answer": "220",
+  "check": "2*110"
+ },
+ {
+  "id": "b-ex2-practice-q#1",
+  "prompt": "若 ∠BAC 是銳角，∠BAC＝？ 度",
+  "answer": "64",
+  "check": "128/2"
+ },
+ {
+  "id": "b-ex2-practice-q#2",
+  "prompt": "若 ∠BAC 是鈍角，∠BAC＝？ 度",
+  "answer": "116",
+  "check": "(360-128)/2"
+ },
+ {
+  "id": "b-ex3-q#1",
+  "prompt": "外接圓半徑＝？",
+  "answer": "5",
+  "check": "sqrt(6**2+8**2)/2"
+ },
+ {
+  "id": "b-ex3-practice-q#1",
+  "prompt": "△ABC 的面積＝？",
+  "answer": "18√3",
+  "check": "6*sqrt(12**2-6**2)/2"
+ },
+ {
+  "id": "b-ex4-q#1",
+  "prompt": "外接圓半徑＝？（可寫分數 a/b）",
+  "answer": "169/10",
+  "check": "solve(Eq(x**2,(x-5)**2+12**2),x)[0]"
+ },
+ {
+  "id": "b-semi-q#1",
+  "prompt": "r＝？（可寫分數 a/b）",
+  "answer": "169/24",
+  "check": "solve(Eq(r**2,(12-r)**2+5**2),r)[0]"
+ },
+ {
+  "id": "b-ex4-practice-q#1",
+  "prompt": "外接圓半徑＝？（可寫分數 a/b）",
+  "answer": "25/8",
+  "check": "solve(Eq(r**2,(4-r)**2+3**2),r)[0]"
+ },
+ {
+  "id": "c-retrieve-q#1",
+  "prompt": "P 在 ∠BAC 的角平分線上，P 到 AB 的距離是 4，P 到 AC 的距離＝？",
+  "answer": "4",
+  "check": "4"
+ },
+ {
+  "id": "c-retrieve-q#2",
+  "prompt": "△ABC 中 ∠A＝64°，∠ABC＋∠ACB＝？ 度",
+  "answer": "116",
+  "check": "180-64"
+ },
+ {
+  "id": "c-retrieve-q#3",
+  "prompt": "承上，½(∠ABC＋∠ACB)＝？ 度",
+  "answer": "58",
+  "check": "(180-64)/2"
+ },
+ {
+  "id": "c-compare-q#1",
+  "prompt": "I 到 BC 的距離＝？",
+  "answer": "8",
+  "check": "incircle_r(30,30,48)"
+ },
+ {
+  "id": "c-compare-q#2",
+  "prompt": "OC＝？",
+  "answer": "25",
+  "check": "circum_R(30,30,48)"
+ },
+ {
+  "id": "c-ex5-q#1",
+  "prompt": "∠BIC＝？ 度",
+  "answer": "130",
+  "check": "180-(180-80)/2"
+ },
+ {
+  "id": "c-semi-q#1",
+  "prompt": "∠BIC＝？ 度",
+  "answer": "115",
+  "check": "180-(180-50)/2"
+ },
+ {
+  "id": "c-ex5-practice-q#1",
+  "prompt": "1. ∠A＝100°，∠BIC＝？ 度",
+  "answer": "140",
+  "check": "180-(180-100)/2"
+ },
+ {
+  "id": "c-ex5-practice-q#2",
+  "prompt": "2. ∠BIC＝150°，∠BAC＝？ 度",
+  "answer": "120",
+  "check": "180-2*(180-150)"
+ },
+ {
+  "id": "d-retrieve-q#1",
+  "prompt": "I 是 △ABC 的內心，∠A＝64°，∠BIC＝？ 度",
+  "answer": "122",
+  "check": "180-(180-64)/2"
+ },
+ {
+  "id": "d-retrieve-q#2",
+  "prompt": "三角形的底是 14、高是 3，面積＝？",
+  "answer": "21",
+  "check": "14*3/2"
+ },
+ {
+  "id": "d-retrieve-q#3",
+  "prompt": "直角三角形斜邊 25、一股 7，另一股＝？",
+  "answer": "24",
+  "check": "sqrt(25**2-7**2)"
+ },
+ {
+  "id": "d-ex6-practice-q#1",
+  "prompt": "△ABI 的面積＝？",
+  "answer": "10",
+  "check": "10*24/(10+8+6)"
+ },
+ {
+  "id": "d-ex7-q#1",
+  "prompt": "三邊 8、15、17 的三角形，周長 40、內切圓半徑 3，面積＝？",
+  "answer": "60",
+  "check": "Rational(1,2)*incircle_r(8,15,17)*40"
+ },
+ {
+  "id": "d-semi-q#1",
+  "prompt": "r＝？",
+  "answer": "4",
+  "check": "solve(Eq(84,Rational(1,2)*r*42),r)[0]"
+ },
+ {
+  "id": "d-ex7-practice-q#1",
+  "prompt": "內切圓半徑＝？",
+  "answer": "3",
+  "check": "2*(12*8/2)/32"
+ },
+ {
+  "id": "d-ex8-practice-q#1",
+  "prompt": "內切圓半徑＝？",
+  "answer": "4",
+  "check": "(10+sqrt(26**2-10**2)-26)/2"
+ },
+ {
+  "id": "e-retrieve-q#1",
+  "prompt": "M、N 是 AB、AC 的中點，BC＝26，MN＝？",
+  "answer": "13",
+  "check": "26/2"
+ },
+ {
+  "id": "e-retrieve-q#2",
+  "prompt": "△DEG∼△ABG，DE：AB＝1：2，DG＝11，AG＝？",
+  "answer": "22",
+  "check": "2*11"
+ },
+ {
+  "id": "e-median-q#1",
+  "prompt": "AG＝？",
+  "answer": "10",
+  "check": "Rational(2,3)*15"
+ },
+ {
+  "id": "e-median-q#2",
+  "prompt": "GD＝？",
+  "answer": "5",
+  "check": "Rational(1,3)*15"
+ },
+ {
+  "id": "e-proof-q#1",
+  "prompt": "中線 AD＝21，重心 G，DG＝？",
+  "answer": "7",
+  "check": "Rational(1,3)*21"
+ },
+ {
+  "id": "e-ex-q#1",
+  "prompt": "GD＝？",
+  "answer": "28",
+  "check": "56/2"
+ },
+ {
+  "id": "e-ex-q#2",
+  "prompt": "AD＝？",
+  "answer": "84",
+  "check": "56+56/2"
+ },
+ {
+  "id": "e-semi-q#1",
+  "prompt": "GF＝？",
+  "answer": "17",
+  "check": "34/2"
+ },
+ {
+  "id": "e-semi-q#2",
+  "prompt": "CF＝？",
+  "answer": "51",
+  "check": "34+34/2"
+ },
+ {
+  "id": "e-practice-q#1",
+  "prompt": "AG＋BG＋CG＝？",
+  "answer": "30",
+  "check": "Rational(2,3)*(18+12+15)"
+ },
+ {
+  "id": "f-retrieve-q#1",
+  "prompt": "G 是重心，中線 BE＝27，BG＝？",
+  "answer": "18",
+  "check": "Rational(2,3)*27"
+ },
+ {
+  "id": "f-retrieve-q#2",
+  "prompt": "D 在 BC 上且 BD＝CD，△ABD 面積 15，△ACD 面積＝？",
+  "answer": "15",
+  "check": "15"
+ },
+ {
+  "id": "f-ex9-q#1",
+  "prompt": "△ABC 面積 36，G 是重心，△ABG 面積＝？",
+  "answer": "12",
+  "check": "36/3"
+ },
+ {
+  "id": "f-ex9-practice-q#1",
+  "prompt": "△GBD 面積是 △ABC 面積的幾分之幾？（填分數或等值算式都可以）",
+  "answer": "1/6",
+  "check": "Rational(1,3)*Rational(1,2)"
+ },
+ {
+  "id": "f-ex10-q#1",
+  "prompt": "△ACG 面積＝？",
+  "answer": "8",
+  "check": "(sqrt(10**2-8**2)*8/2)/3"
+ },
+ {
+  "id": "f-ex10-practice-q#1",
+  "prompt": "△AGE 面積＝？",
+  "answer": "2",
+  "check": "(6*4/2)/6"
+ },
+ {
+  "id": "f-ex11-q#1",
+  "prompt": "(1) BD＝？",
+  "answer": "30",
+  "check": "2*(2*5+5)"
+ },
+ {
+  "id": "f-ex11-q#2",
+  "prompt": "(2) △AGO 面積是平行四邊形 ABCD 面積的幾分之幾？（填分數或等值算式都可以）",
+  "answer": "1/12",
+  "check": "Rational(1,6)*Rational(1,2)"
+ },
+ {
+  "id": "f-ex11-practice-q#1",
+  "prompt": "平行四邊形 ABCD 的面積＝？",
+  "answer": "36",
+  "check": "2*6*3"
+ },
+ {
+  "id": "f-ex12-q#1",
+  "prompt": "EG＝？",
+  "answer": "4",
+  "check": "24/2/3"
+ },
+ {
+  "id": "f-ex12-practice-q#1",
+  "prompt": "AC＝？",
+  "answer": "96",
+  "check": "2*3*16"
+ }
+]

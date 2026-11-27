@@ -1,0 +1,10 @@
+{
+ "_note": "九上 1-3 回家作業／課後檢核的題型家族：同一種圖形關係（含正向、反向互推）的題位同一家族；one＝單一參數就決定整個圖形的題位。g9-1-3-hwsample.mjs 與 g9-1-3-dupcheck.py 共用。",
+ "family": {
+  "a": {"q1": "a-scale", "q5": "a-scale", "q2": "a-ratio", "q10": "a-ratio", "q3": "a-ang", "q8": "a-def", "q9": "a-def", "q4": "a-perim", "q6": "a-reg", "q7": "a-reg"},
+  "b": {"q1": "b-def", "q8": "b-def", "q10": "b-def", "q2": "b-ang", "q9": "b-ang", "q3": "b-side", "q4": "b-side", "q5": "b-side", "q6": "b-side", "q7": "b-rect"},
+  "c": {"q1": "c-ang", "q2": "c-ang", "q10": "c-def", "q8": "c-def", "q3": "c-par", "q4": "c-par", "q5": "c-cross", "q6": "c-cross", "q7": "c-rect", "q9": "c-bow"},
+  "d": {"q1": "d-nest", "q3": "d-nest", "q2": "d-bow", "q10": "d-bow", "q4": "d-sss", "q5": "d-sss", "q6": "d-sss", "q7": "d-def", "q8": "d-sas", "q9": "d-ang"}
+ },
+ "one": {"a": [], "b": [], "c": [], "d": []}
+}

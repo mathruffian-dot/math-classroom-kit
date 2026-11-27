@@ -1,0 +1,1597 @@
+{
+ "data": {
+  "jia": {
+   "counts": [
+    3,
+    7,
+    8,
+    5,
+    2
+   ],
+   "lo": 50,
+   "w": 10,
+   "what": "八年甲班英文成績",
+   "unit": "分",
+   "src": "課本 p.196–205"
+  },
+  "yi": {
+   "counts": [
+    3,
+    4,
+    12,
+    6,
+    5
+   ],
+   "lo": 50,
+   "w": 10,
+   "what": "八年乙班英文成績",
+   "unit": "分",
+   "src": "課本 p.196–197"
+  },
+  "miaoli": {
+   "counts": [
+    1,
+    4,
+    7,
+    6,
+    2
+   ],
+   "lo": 45,
+   "w": 5,
+   "what": "妙麗班上同學體重",
+   "unit": "公斤",
+   "src": "課本 p.198、201、205 隨堂"
+  },
+  "forest": {
+   "counts": [
+    200,
+    800,
+    600,
+    400
+   ],
+   "lo": 0,
+   "w": 2,
+   "what": "遊客停留時間",
+   "unit": "小時",
+   "src": "課本 p.199 例 1"
+  },
+  "review": {
+   "counts": [
+    6,
+    12,
+    10,
+    8,
+    4
+   ],
+   "lo": 50,
+   "w": 10,
+   "what": "數學成績",
+   "unit": "分",
+   "src": "課本 p.207 重點回顧"
+  },
+  "wu": {
+   "counts": [
+    1,
+    4,
+    6,
+    6,
+    4,
+    3,
+    1
+   ],
+   "lo": 150,
+   "w": 5,
+   "what": "八年戊班身高",
+   "unit": "公分",
+   "src": "備課用書 p.289–293 會考觀測站"
+  },
+  "aManip": {
+   "counts": [
+    1,
+    5,
+    8,
+    5,
+    1
+   ],
+   "lo": 0,
+   "w": 2,
+   "what": "社團同學每週運動時間",
+   "unit": "小時",
+   "src": "自編"
+  },
+  "bing": {
+   "counts": [
+    1,
+    3,
+    8,
+    5,
+    3
+   ],
+   "lo": 50,
+   "w": 10,
+   "what": "丙班數學成績",
+   "unit": "分",
+   "src": "自編"
+  },
+  "ding": {
+   "counts": [
+    2,
+    10,
+    12,
+    10,
+    6
+   ],
+   "lo": 50,
+   "w": 10,
+   "what": "丁班數學成績",
+   "unit": "分",
+   "src": "自編"
+  },
+  "aFaded": {
+   "counts": [
+    4,
+    9,
+    17,
+    13,
+    7
+   ],
+   "lo": 60,
+   "w": 20,
+   "what": "八年級一分鐘跳繩次數",
+   "unit": "下",
+   "src": "自編"
+  },
+  "aError": {
+   "counts": [
+    2,
+    5,
+    8,
+    4,
+    1
+   ],
+   "lo": 150,
+   "w": 10,
+   "what": "立定跳遠成績",
+   "unit": "公分",
+   "src": "自編"
+  },
+  "bManip": {
+   "counts": [
+    3,
+    6,
+    8,
+    5,
+    2
+   ],
+   "lo": 0,
+   "w": 10,
+   "what": "上學通勤時間",
+   "unit": "分鐘",
+   "src": "自編"
+  },
+  "bFaded": {
+   "counts": [
+    2,
+    7,
+    10,
+    8,
+    3
+   ],
+   "lo": 4,
+   "w": 1,
+   "what": "每天睡眠時間",
+   "unit": "小時",
+   "src": "自編"
+  },
+  "bError": {
+   "counts": [
+    4,
+    6,
+    9,
+    5,
+    1
+   ],
+   "lo": 0,
+   "w": 2,
+   "what": "每週閱讀時間",
+   "unit": "小時",
+   "src": "自編"
+  },
+  "cManip": {
+   "counts": [
+    4,
+    6,
+    12,
+    5,
+    3
+   ],
+   "lo": 0,
+   "w": 10,
+   "what": "每天練琴時間",
+   "unit": "分鐘",
+   "src": "自編"
+  },
+  "bExit": {
+   "counts": [
+    7,
+    12,
+    14,
+    18,
+    11
+   ],
+   "lo": 10,
+   "w": 10,
+   "what": "一分鐘仰臥起坐次數",
+   "unit": "下",
+   "src": "自編"
+  },
+  "cFaded": {
+   "counts": [
+    3,
+    7,
+    8,
+    14,
+    12,
+    6
+   ],
+   "lo": 30,
+   "w": 10,
+   "what": "八年丙班數學成績",
+   "unit": "分",
+   "src": "自編"
+  },
+  "dManip": {
+   "counts": [
+    3,
+    5,
+    8,
+    3,
+    1
+   ],
+   "lo": 0,
+   "w": 1,
+   "what": "每週做家事時間",
+   "unit": "小時",
+   "src": "自編"
+  },
+  "dFaded": {
+   "counts": [
+    5,
+    9,
+    16,
+    12,
+    8
+   ],
+   "lo": 30,
+   "w": 10,
+   "what": "八年級體適能仰臥起坐次數",
+   "unit": "下",
+   "src": "自編"
+  },
+  "ex2": {
+   "graph": {
+    "x": [
+     10,
+     20,
+     30,
+     40,
+     50
+    ],
+    "ys": {
+     "A 款": [
+      0,
+      300,
+      750,
+      950,
+      1000
+     ],
+     "B 款": [
+      0,
+      100,
+      400,
+      800,
+      1000
+     ]
+    }
+   },
+   "what": "好 FUN 遊戲公司 A、B 兩款遊戲玩家年齡",
+   "unit": "歲",
+   "src": "課本 p.202 例 2"
+  },
+  "anwen": {
+   "graph": {
+    "x": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ys": {
+     "累積": [
+      0,
+      10,
+      40,
+      70,
+      100,
+      150
+     ]
+    }
+   },
+   "what": "安文國中八年級學生假日閱讀時間",
+   "unit": "小時",
+   "src": "課本 p.203 隨堂"
+  },
+  "tongli": {
+   "graph": {
+    "x": [
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     100
+    ],
+    "ys": {
+     "累積": [
+      0,
+      2,
+      6,
+      12,
+      24,
+      54,
+      90,
+      176,
+      200
+     ]
+    }
+   },
+   "what": "同立國中八年級數學競賽成績",
+   "unit": "分",
+   "src": "課本 p.211 一題多解"
+  },
+  "huiwen": {
+   "graph": {
+    "x": [
+     140,
+     150,
+     160,
+     170,
+     180,
+     190
+    ],
+    "ys": {
+     "累積": [
+      0,
+      2,
+      5,
+      13,
+      18,
+      20
+     ]
+    }
+   },
+   "what": "惠雯班上同學身高",
+   "unit": "公分",
+   "src": "課本 p.209 自我評量第 3 題"
+  },
+  "bmi": {
+   "graph": {
+    "x": [
+     18,
+     20,
+     22,
+     24,
+     26,
+     28,
+     30,
+     32
+    ],
+    "ys": {
+     "男": [
+      0,
+      4,
+      18,
+      38,
+      54,
+      76,
+      94,
+      100
+     ],
+     "女": [
+      0,
+      12,
+      28,
+      52,
+      70,
+      88,
+      96,
+      100
+     ]
+    }
+   },
+   "what": "大豐國中男、女生 BMI",
+   "unit": "",
+   "src": "課本 p.206 隨堂"
+  },
+  "mrt": {
+   "graph": {
+    "x": [
+     0,
+     10,
+     20,
+     30,
+     40,
+     50,
+     60
+    ],
+    "ys": {
+     "1 月": [
+      0,
+      24,
+      36,
+      48,
+      62,
+      88,
+      100
+     ],
+     "2 月": [
+      0,
+      10,
+      48,
+      52,
+      58,
+      84,
+      100
+     ]
+    }
+   },
+   "what": "使用悠遊卡搭乘捷運次數",
+   "unit": "次",
+   "src": "課本 p.209 自我評量第 4 題"
+  },
+  "yicheng": {
+   "graph": {
+    "x": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ys": {
+     "七年級": [
+      0,
+      5,
+      12,
+      40,
+      80,
+      100
+     ],
+     "八年級": [
+      0,
+      5,
+      25,
+      67,
+      88,
+      100
+     ],
+     "九年級": [
+      0,
+      4,
+      16,
+      45,
+      80,
+      100
+     ]
+    }
+   },
+   "what": "宜誠國中學生每週使用手機時間",
+   "unit": "小時",
+   "src": "課本 p.206 例 3（讀圖近似值）"
+  },
+  "cErrorG": {
+   "graph": {
+    "x": [
+     150,
+     160,
+     170,
+     180,
+     190,
+     200
+    ],
+    "ys": {
+     "累積": [
+      0,
+      5,
+      12,
+      26,
+      35,
+      43
+     ]
+    }
+   },
+   "what": "八年級立定跳遠成績（累積）",
+   "unit": "公分",
+   "src": "自編"
+  },
+  "cExit": {
+   "graph": {
+    "x": [
+     0,
+     10,
+     20,
+     30,
+     40,
+     50
+    ],
+    "ys": {
+     "累積": [
+      0,
+      5,
+      14,
+      33,
+      39,
+      42
+     ]
+    }
+   },
+   "what": "每天看影片時間",
+   "unit": "分鐘",
+   "src": "自編"
+  },
+  "dError": {
+   "graph": {
+    "x": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ys": {
+     "累積相對": [
+      0,
+      10,
+      30,
+      53,
+      80,
+      100
+     ]
+    }
+   },
+   "what": "每天做運動時間",
+   "unit": "小時",
+   "src": "自編"
+  },
+  "dExit": {
+   "graph": {
+    "x": [
+     0,
+     10,
+     20,
+     30,
+     40,
+     50,
+     60
+    ],
+    "ys": {
+     "累積相對": [
+      0,
+      6,
+      19,
+      42,
+      71,
+      89,
+      100
+     ]
+    }
+   },
+   "what": "每月閱讀時間",
+   "unit": "小時",
+   "src": "自編"
+  },
+  "cManipT": {
+   "graph": {
+    "x": [
+     0,
+     10,
+     20,
+     30,
+     40,
+     50
+    ],
+    "ys": {
+     "累積": [
+      0,
+      4,
+      10,
+      22,
+      27,
+      30
+     ]
+    }
+   },
+   "what": "每天練琴時間（目標折線）",
+   "unit": "分鐘",
+   "src": "自編"
+  }
+ },
+ "checks": [
+  {
+   "id": "a-recall-q#1",
+   "answer": "24",
+   "kind": "pct",
+   "c": 6,
+   "n": 25,
+   "key": null
+  },
+  {
+   "id": "a-recall-q#2",
+   "answer": "145",
+   "kind": "mid",
+   "a": 140,
+   "b": 150
+  },
+  {
+   "id": "a-recall-q#3",
+   "answer": "30",
+   "kind": "expr",
+   "expr": "4+9+12+5",
+   "key": null
+  },
+  {
+   "id": "a-define-q#1",
+   "answer": "12",
+   "kind": "rel",
+   "key": "jia",
+   "k": 0,
+   "digits": 0
+  },
+  {
+   "id": "a-define-q#2",
+   "answer": "10",
+   "kind": "rel",
+   "key": "yi",
+   "k": 0,
+   "digits": 0
+  },
+  {
+   "id": "a-ex1-q#1",
+   "answer": "28",
+   "kind": "rel",
+   "key": "jia",
+   "k": 1,
+   "digits": 0
+  },
+  {
+   "id": "a-ex1-q#2",
+   "answer": "20",
+   "kind": "rel",
+   "key": "jia",
+   "k": 3,
+   "digits": 0
+  },
+  {
+   "id": "a-ex2-q",
+   "kind": "single",
+   "key": null,
+   "truths": [
+    "True",
+    "False",
+    "False",
+    "False"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "a-compare-q",
+   "kind": "single",
+   "key": null,
+   "truths": [
+    "12>8 and 8*40>12*20",
+    "12*20>8*40",
+    "1==2",
+    "(5+3)*40>(10+6)*20"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "a-faded-q",
+   "answer": "14",
+   "kind": "rel",
+   "key": "aFaded",
+   "k": 4,
+   "digits": 0
+  },
+  {
+   "id": "a-practice-q#1",
+   "answer": "35",
+   "kind": "rel",
+   "key": "miaoli",
+   "k": 2,
+   "digits": 0
+  },
+  {
+   "id": "a-practice-q#2",
+   "answer": "30",
+   "kind": "rel",
+   "key": "miaoli",
+   "k": 3,
+   "digits": 0
+  },
+  {
+   "id": "a-practice-q#3",
+   "answer": "75",
+   "kind": "pct",
+   "c": 12,
+   "n": 16,
+   "key": null
+  },
+  {
+   "id": "b-recall-q#1",
+   "answer": "25",
+   "kind": "pct",
+   "c": 9,
+   "n": 36,
+   "key": null
+  },
+  {
+   "id": "b-recall-q#2",
+   "answer": "10",
+   "kind": "expr",
+   "expr": "100-15-30-25-20",
+   "key": null
+  },
+  {
+   "id": "b-recall-q#3",
+   "answer": "75",
+   "kind": "mid",
+   "a": 70,
+   "b": 80
+  },
+  {
+   "id": "b-ex1-q#1",
+   "answer": "1000",
+   "kind": "cum",
+   "key": "forest",
+   "k": 1
+  },
+  {
+   "id": "b-ex1-q#2",
+   "answer": "1600",
+   "kind": "cum",
+   "key": "forest",
+   "k": 2
+  },
+  {
+   "id": "b-ex2-q#1",
+   "answer": "18",
+   "kind": "below",
+   "key": "jia",
+   "k": 3
+  },
+  {
+   "id": "b-ex2-q#2",
+   "answer": "7",
+   "kind": "above",
+   "key": "jia",
+   "k": 3
+  },
+  {
+   "id": "b-point-q",
+   "kind": "single",
+   "key": null,
+   "truths": [
+    "sum(C[\"wu\"][:3])==11",
+    "False",
+    "C[\"wu\"][2]==11",
+    "sum(C[\"wu\"][3:])==11"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "b-faded-q",
+   "answer": "27",
+   "kind": "cum",
+   "key": "bFaded",
+   "k": 3
+  },
+  {
+   "id": "b-practice-q#1",
+   "answer": "12",
+   "kind": "cum",
+   "key": "miaoli",
+   "k": 2
+  },
+  {
+   "id": "b-practice-q#2",
+   "answer": "18",
+   "kind": "cum",
+   "key": "miaoli",
+   "k": 3
+  },
+  {
+   "id": "b-practice-q#3",
+   "answer": "17",
+   "kind": "expr",
+   "expr": "2+6+9",
+   "key": null
+  },
+  {
+   "id": "c-recall-q#1",
+   "answer": "20",
+   "kind": "expr",
+   "expr": "4+7+9",
+   "key": null
+  },
+  {
+   "id": "c-recall-q#2",
+   "answer": "22",
+   "kind": "expr",
+   "expr": "30-8",
+   "key": null
+  },
+  {
+   "id": "c-recall-q#3",
+   "answer": "25",
+   "kind": "pct",
+   "c": 5,
+   "n": 20,
+   "key": null
+  },
+  {
+   "id": "c-tongli-q#1",
+   "answer": "86",
+   "kind": "gdiff",
+   "key": "tongli",
+   "s": "累積",
+   "i": 7
+  },
+  {
+   "id": "c-tongli-q#2",
+   "answer": "36",
+   "kind": "gdiff",
+   "key": "tongli",
+   "s": "累積",
+   "i": 6
+  },
+  {
+   "id": "c-ex2-q#1",
+   "answer": "750",
+   "kind": "gread",
+   "key": "ex2",
+   "s": "A 款",
+   "i": 2
+  },
+  {
+   "id": "c-ex2-q#2",
+   "answer": "400",
+   "kind": "gread",
+   "key": "ex2",
+   "s": "B 款",
+   "i": 2
+  },
+  {
+   "id": "c-ex2-q#3",
+   "answer": "150",
+   "kind": "expr",
+   "expr": "(750-300)-(400-100)",
+   "key": "ex2"
+  },
+  {
+   "id": "c-ex2b-q",
+   "kind": "single",
+   "key": null,
+   "truths": [
+    "argmaxdiff(G[\"ex2\"][\"B 款\"])==3",
+    "argmaxdiff(G[\"ex2\"][\"B 款\"])==4",
+    "argmaxdiff(G[\"ex2\"][\"B 款\"])==2",
+    "argmaxdiff(G[\"ex2\"][\"B 款\"])==1"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "c-faded-q",
+   "answer": "32",
+   "kind": "above",
+   "key": "cFaded",
+   "k": 3
+  },
+  {
+   "id": "c-practice-q#1",
+   "answer": "10",
+   "kind": "gread",
+   "key": "anwen",
+   "s": "累積",
+   "i": 1
+  },
+  {
+   "id": "c-practice-q#2",
+   "answer": "80",
+   "kind": "gabove",
+   "key": "anwen",
+   "s": "累積",
+   "i": 3
+  },
+  {
+   "id": "c-practice-q#3",
+   "answer": "60",
+   "kind": "grange",
+   "key": "anwen",
+   "s": "累積",
+   "i": 2,
+   "j": 4
+  },
+  {
+   "id": "c-self3-q#1",
+   "answer": "8",
+   "kind": "gdiff",
+   "key": "huiwen",
+   "s": "累積",
+   "i": 3
+  },
+  {
+   "id": "c-self3-q#2",
+   "answer": "5",
+   "kind": "gdiff",
+   "key": "huiwen",
+   "s": "累積",
+   "i": 4
+  },
+  {
+   "id": "c-self3-q#3",
+   "answer": "2",
+   "kind": "gdiff",
+   "key": "huiwen",
+   "s": "累積",
+   "i": 1
+  },
+  {
+   "id": "d-recall-q#1",
+   "answer": "17",
+   "kind": "expr",
+   "expr": "2+6+9",
+   "key": null
+  },
+  {
+   "id": "d-recall-q#2",
+   "answer": "30",
+   "kind": "pct",
+   "c": 9,
+   "n": 30,
+   "key": null
+  },
+  {
+   "id": "d-recall-q#3",
+   "answer": "7",
+   "kind": "expr",
+   "expr": "11-4",
+   "key": null
+  },
+  {
+   "id": "d-ex1-q#1",
+   "answer": "72",
+   "kind": "cumrel",
+   "key": "jia",
+   "k": 2
+  },
+  {
+   "id": "d-ex1-q#2",
+   "answer": "92",
+   "kind": "cumrel",
+   "key": "jia",
+   "k": 3
+  },
+  {
+   "id": "d-method-q#1",
+   "answer": "45",
+   "kind": "cumrel",
+   "key": "review",
+   "k": 1
+  },
+  {
+   "id": "d-method-q#2",
+   "answer": "70",
+   "kind": "cumrel",
+   "key": "review",
+   "k": 2
+  },
+  {
+   "id": "d-faded-q",
+   "answer": "84",
+   "kind": "cumrel",
+   "key": "dFaded",
+   "k": 3
+  },
+  {
+   "id": "d-practice-q#1",
+   "answer": "25",
+   "kind": "cumrel",
+   "key": "miaoli",
+   "k": 1
+  },
+  {
+   "id": "d-practice-q#2",
+   "answer": "90",
+   "kind": "cumrel",
+   "key": "miaoli",
+   "k": 3
+  },
+  {
+   "id": "d-practice-q#3",
+   "answer": "65",
+   "kind": "expr",
+   "expr": "12+18+35",
+   "key": null
+  },
+  {
+   "id": "d-ex3a-q",
+   "kind": "single",
+   "key": null,
+   "truths": [
+    "best(G[\"yicheng\"], 2, False)==\"八年級\"",
+    "best(G[\"yicheng\"], 2, False)==\"七年級\"",
+    "best(G[\"yicheng\"], 2, False)==\"九年級\"",
+    "False"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "d-ex3b-q",
+   "kind": "single",
+   "key": null,
+   "truths": [
+    "best(G[\"yicheng\"], 3, True)==\"七年級\"",
+    "best(G[\"yicheng\"], 3, True)==\"八年級\"",
+    "best(G[\"yicheng\"], 3, True)==\"九年級\"",
+    "False"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "d-bmi-q#1",
+   "answer": "18",
+   "kind": "gread",
+   "key": "bmi",
+   "s": "男",
+   "i": 2
+  },
+  {
+   "id": "d-bmi-q#2",
+   "answer": "24",
+   "kind": "gabove",
+   "key": "bmi",
+   "s": "男",
+   "i": 5
+  },
+  {
+   "id": "d-bmi-q#3",
+   "answer": "12",
+   "kind": "gabove",
+   "key": "bmi",
+   "s": "女",
+   "i": 5
+  },
+  {
+   "id": "d-self4-q#1",
+   "answer": "64",
+   "kind": "gabove",
+   "key": "mrt",
+   "s": "1 月",
+   "i": 2
+  },
+  {
+   "id": "d-self4-q#2",
+   "answer": "90",
+   "kind": "gabove",
+   "key": "mrt",
+   "s": "2 月",
+   "i": 1
+  }
+ ],
+ "facts": {
+  "a-define": {
+   "pre": [
+    "jia|freq|0",
+    "jia|freq|1",
+    "jia|freq|2",
+    "jia|freq|3",
+    "jia|freq|4",
+    "yi|freq|0",
+    "yi|freq|1",
+    "yi|freq|2",
+    "yi|freq|3",
+    "yi|freq|4"
+   ],
+   "post": [
+    "jia|rel|0",
+    "yi|rel|0"
+   ]
+  },
+  "a-ex1": {
+   "pre": [],
+   "post": [
+    "jia|rel|0",
+    "jia|rel|1",
+    "jia|rel|2",
+    "jia|rel|3",
+    "jia|rel|4"
+   ]
+  },
+  "a-ex2": {
+   "pre": [
+    "jia|rel|2"
+   ],
+   "post": [
+    "jia|rel|0",
+    "jia|rel|1",
+    "jia|rel|2",
+    "jia|rel|3",
+    "jia|rel|4"
+   ]
+  },
+  "a-compare": {
+   "pre": [
+    "bing|rel|0",
+    "bing|rel|1",
+    "bing|rel|2",
+    "bing|rel|3",
+    "bing|rel|4",
+    "ding|rel|0",
+    "ding|rel|1",
+    "ding|rel|2",
+    "ding|rel|3",
+    "ding|rel|4"
+   ],
+   "post": []
+  },
+  "a-faded": {
+   "pre": [
+    "aFaded|rel|0",
+    "aFaded|rel|1",
+    "aFaded|rel|2",
+    "aFaded|rel|3"
+   ],
+   "post": [
+    "aFaded|rel|4"
+   ]
+  },
+  "a-manip": {
+   "pre": [],
+   "post": [
+    "aManip|rel|0",
+    "aManip|rel|1",
+    "aManip|rel|2",
+    "aManip|rel|3",
+    "aManip|rel|4"
+   ]
+  },
+  "a-practice": {
+   "pre": [],
+   "post": [
+    "miaoli|rel|0",
+    "miaoli|rel|1",
+    "miaoli|rel|2",
+    "miaoli|rel|3",
+    "miaoli|rel|4"
+   ]
+  },
+  "a-error": {
+   "pre": [
+    "aError|rel|0",
+    "aError|rel|1",
+    "aError|rel|2",
+    "aError|rel|3",
+    "aError|rel|4"
+   ],
+   "post": []
+  },
+  "a-predict": {
+   "pre": [
+    "jia|freq|0",
+    "jia|freq|1",
+    "jia|freq|2",
+    "jia|freq|3",
+    "jia|freq|4",
+    "yi|freq|0",
+    "yi|freq|1",
+    "yi|freq|2",
+    "yi|freq|3",
+    "yi|freq|4"
+   ],
+   "post": []
+  },
+  "b-predict": {
+   "pre": [
+    "forest|freq|0",
+    "forest|freq|1",
+    "forest|freq|2",
+    "forest|freq|3"
+   ],
+   "post": []
+  },
+  "b-ex1": {
+   "pre": [
+    "forest|freq|0",
+    "forest|freq|1",
+    "forest|freq|2",
+    "forest|freq|3"
+   ],
+   "post": [
+    "forest|cum|0",
+    "forest|cum|1",
+    "forest|cum|2",
+    "forest|cum|3"
+   ]
+  },
+  "b-manip": {
+   "pre": [
+    "bManip|freq|0",
+    "bManip|freq|1",
+    "bManip|freq|2",
+    "bManip|freq|3",
+    "bManip|freq|4"
+   ],
+   "post": [
+    "bManip|cum|0",
+    "bManip|cum|1",
+    "bManip|cum|2",
+    "bManip|cum|3",
+    "bManip|cum|4"
+   ]
+  },
+  "b-ex2": {
+   "pre": [
+    "jia|freq|0",
+    "jia|freq|1",
+    "jia|freq|2",
+    "jia|freq|3",
+    "jia|freq|4"
+   ],
+   "post": [
+    "jia|cum|0",
+    "jia|cum|1",
+    "jia|cum|2",
+    "jia|cum|3",
+    "jia|cum|4"
+   ]
+  },
+  "b-point": {
+   "pre": [
+    "wu|cum|0",
+    "wu|cum|1",
+    "wu|cum|2",
+    "wu|cum|3",
+    "wu|cum|4",
+    "wu|cum|5",
+    "wu|cum|6"
+   ],
+   "post": []
+  },
+  "b-faded": {
+   "pre": [
+    "bFaded|cum|0",
+    "bFaded|cum|1",
+    "bFaded|cum|2",
+    "bFaded|cum|4"
+   ],
+   "post": [
+    "bFaded|cum|3"
+   ]
+  },
+  "b-practice": {
+   "pre": [
+    "miaoli|freq|0",
+    "miaoli|freq|1",
+    "miaoli|freq|2",
+    "miaoli|freq|3",
+    "miaoli|freq|4"
+   ],
+   "post": [
+    "miaoli|cum|0",
+    "miaoli|cum|1",
+    "miaoli|cum|2",
+    "miaoli|cum|3",
+    "miaoli|cum|4"
+   ]
+  },
+  "b-error": {
+   "pre": [
+    "bError|cum|0",
+    "bError|cum|1",
+    "bError|cum|2",
+    "bError|cum|3",
+    "bError|cum|4"
+   ],
+   "post": []
+  },
+  "c-predict": {
+   "pre": [
+    "tongli|gread|0",
+    "tongli|gread|1",
+    "tongli|gread|2",
+    "tongli|gread|3",
+    "tongli|gread|4",
+    "tongli|gread|5",
+    "tongli|gread|6",
+    "tongli|gread|7",
+    "tongli|gread|8"
+   ],
+   "post": []
+  },
+  "c-tongli": {
+   "pre": [
+    "tongli|gread|0",
+    "tongli|gread|1",
+    "tongli|gread|2",
+    "tongli|gread|3",
+    "tongli|gread|4",
+    "tongli|gread|5",
+    "tongli|gread|6",
+    "tongli|gread|7",
+    "tongli|gread|8"
+   ],
+   "post": [
+    "tongli|gdiff|6",
+    "tongli|gdiff|7"
+   ]
+  },
+  "c-manip": {
+   "pre": [
+    "cManipT|gread|0",
+    "cManipT|gread|1",
+    "cManipT|gread|2",
+    "cManipT|gread|3",
+    "cManipT|gread|4",
+    "cManipT|gread|5"
+   ],
+   "post": [
+    "cManip|freq|0",
+    "cManip|freq|1",
+    "cManip|freq|2",
+    "cManip|freq|3",
+    "cManip|freq|4"
+   ]
+  },
+  "c-ex2": {
+   "pre": [
+    "ex2|gread|0",
+    "ex2|gread|1",
+    "ex2|gread|2",
+    "ex2|gread|3",
+    "ex2|gread|4"
+   ],
+   "post": [
+    "ex2|gdiff|2"
+   ]
+  },
+  "c-ex2b": {
+   "pre": [
+    "ex2|gread|0",
+    "ex2|gread|1",
+    "ex2|gread|2",
+    "ex2|gread|3",
+    "ex2|gread|4"
+   ],
+   "post": [
+    "ex2|gdiff|1",
+    "ex2|gdiff|2",
+    "ex2|gdiff|3",
+    "ex2|gdiff|4"
+   ]
+  },
+  "c-faded": {
+   "pre": [
+    "cFaded|cum|0",
+    "cFaded|cum|1",
+    "cFaded|cum|2",
+    "cFaded|cum|3",
+    "cFaded|cum|4",
+    "cFaded|cum|5"
+   ],
+   "post": [
+    "cFaded|above|3"
+   ]
+  },
+  "c-practice": {
+   "pre": [
+    "anwen|gread|0",
+    "anwen|gread|1",
+    "anwen|gread|2",
+    "anwen|gread|3",
+    "anwen|gread|4",
+    "anwen|gread|5"
+   ],
+   "post": []
+  },
+  "c-self3": {
+   "pre": [
+    "huiwen|gread|0",
+    "huiwen|gread|1",
+    "huiwen|gread|2",
+    "huiwen|gread|3",
+    "huiwen|gread|4",
+    "huiwen|gread|5"
+   ],
+   "post": [
+    "huiwen|gdiff|1",
+    "huiwen|gdiff|2",
+    "huiwen|gdiff|3",
+    "huiwen|gdiff|4",
+    "huiwen|gdiff|5"
+   ]
+  },
+  "c-error": {
+   "pre": [
+    "cErrorG|gread|0",
+    "cErrorG|gread|1",
+    "cErrorG|gread|2",
+    "cErrorG|gread|3",
+    "cErrorG|gread|4",
+    "cErrorG|gread|5"
+   ],
+   "post": []
+  },
+  "c-exit": {
+   "pre": [
+    "cExit|gread|0",
+    "cExit|gread|1",
+    "cExit|gread|2",
+    "cExit|gread|3",
+    "cExit|gread|4",
+    "cExit|gread|5"
+   ],
+   "post": []
+  },
+  "d-ex1": {
+   "pre": [
+    "jia|rel|0",
+    "jia|rel|1",
+    "jia|rel|2",
+    "jia|rel|3",
+    "jia|rel|4"
+   ],
+   "post": [
+    "jia|cumrel|0",
+    "jia|cumrel|1",
+    "jia|cumrel|2",
+    "jia|cumrel|3",
+    "jia|cumrel|4"
+   ]
+  },
+  "d-manip": {
+   "pre": [
+    "dManip|freq|0",
+    "dManip|freq|1",
+    "dManip|freq|2",
+    "dManip|freq|3",
+    "dManip|freq|4",
+    "dManip|rel|0",
+    "dManip|rel|1",
+    "dManip|rel|2",
+    "dManip|rel|3",
+    "dManip|rel|4"
+   ],
+   "post": [
+    "dManip|cumrel|0",
+    "dManip|cumrel|1",
+    "dManip|cumrel|2",
+    "dManip|cumrel|3",
+    "dManip|cumrel|4"
+   ]
+  },
+  "d-method": {
+   "pre": [
+    "review|freq|0",
+    "review|freq|1",
+    "review|freq|2",
+    "review|freq|3",
+    "review|freq|4",
+    "review|cum|0",
+    "review|cum|1",
+    "review|cum|2",
+    "review|cum|3",
+    "review|cum|4"
+   ],
+   "post": [
+    "review|cumrel|0",
+    "review|cumrel|1",
+    "review|cumrel|2",
+    "review|cumrel|3",
+    "review|cumrel|4",
+    "review|rel|0",
+    "review|rel|1",
+    "review|rel|2",
+    "review|rel|3",
+    "review|rel|4"
+   ]
+  },
+  "d-faded": {
+   "pre": [
+    "dFaded|rel|0",
+    "dFaded|rel|1",
+    "dFaded|rel|2",
+    "dFaded|rel|3",
+    "dFaded|rel|4",
+    "dFaded|cumrel|0",
+    "dFaded|cumrel|1",
+    "dFaded|cumrel|2",
+    "dFaded|cumrel|4"
+   ],
+   "post": [
+    "dFaded|cumrel|3"
+   ]
+  },
+  "d-practice": {
+   "pre": [
+    "miaoli|freq|0",
+    "miaoli|freq|1",
+    "miaoli|freq|2",
+    "miaoli|freq|3",
+    "miaoli|freq|4"
+   ],
+   "post": [
+    "miaoli|cumrel|0",
+    "miaoli|cumrel|1",
+    "miaoli|cumrel|2",
+    "miaoli|cumrel|3",
+    "miaoli|cumrel|4"
+   ]
+  },
+  "d-bmi": {
+   "pre": [
+    "bmi|gread|0",
+    "bmi|gread|1",
+    "bmi|gread|2",
+    "bmi|gread|3",
+    "bmi|gread|4",
+    "bmi|gread|5",
+    "bmi|gread|6",
+    "bmi|gread|7"
+   ],
+   "post": []
+  },
+  "d-self4": {
+   "pre": [
+    "mrt|gread|0",
+    "mrt|gread|1",
+    "mrt|gread|2",
+    "mrt|gread|3",
+    "mrt|gread|4",
+    "mrt|gread|5",
+    "mrt|gread|6"
+   ],
+   "post": []
+  },
+  "d-error": {
+   "pre": [
+    "dError|gread|0",
+    "dError|gread|1",
+    "dError|gread|2",
+    "dError|gread|3",
+    "dError|gread|4",
+    "dError|gread|5"
+   ],
+   "post": []
+  },
+  "d-exit": {
+   "pre": [
+    "dExit|gread|0",
+    "dExit|gread|1",
+    "dExit|gread|2",
+    "dExit|gread|3",
+    "dExit|gread|4",
+    "dExit|gread|5",
+    "dExit|gread|6"
+   ],
+   "post": []
+  }
+ }
+}

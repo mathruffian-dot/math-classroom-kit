@@ -1,0 +1,278 @@
+[
+ {
+  "id": "a-retrieve-q#1",
+  "prompt": "長 3.5 公分、寬 2 公分的長方形，畫成 2 倍的放大圖，長變成？ 公分",
+  "answer": "7",
+  "check": "3.5*2"
+ },
+ {
+  "id": "a-retrieve-q#2",
+  "prompt": "六邊形的內角和＝？ 度",
+  "answer": "720",
+  "check": "(6-2)*180"
+ },
+ {
+  "id": "a-retrieve-q#3",
+  "prompt": "兩平行線被一直線所截，一個同位角是 65°，和它同位的另一個角＝？ 度",
+  "answer": "65",
+  "check": "65"
+ },
+ {
+  "id": "a-segment-q#1",
+  "prompt": "上圖中，A′B′ 是 AB 的幾倍？",
+  "answer": "2",
+  "check": "2"
+ },
+ {
+  "id": "a-segment-q#2",
+  "prompt": "以 O 為中心把 CD 縮放 4 倍得到 C′D′。若 CD＝6，C′D′＝？",
+  "answer": "24",
+  "check": "4*6"
+ },
+ {
+  "id": "a-seg-practice-q#1",
+  "prompt": "A′ 在 O 的右方幾格？",
+  "answer": "4",
+  "check": "8/2"
+ },
+ {
+  "id": "a-seg-practice-q#2",
+  "prompt": "A′ 在 O 的上方幾格？",
+  "answer": "1",
+  "check": "2/2"
+ },
+ {
+  "id": "a-seg-practice-q#3",
+  "prompt": "B′ 在 O 的下方幾格？",
+  "answer": "2",
+  "check": "4/2"
+ },
+ {
+  "id": "a-ex1-q#1",
+  "prompt": "△A′B′C′ 的周長＝？",
+  "answer": "23",
+  "check": "2*(3+4+4.5)"
+ },
+ {
+  "id": "a-ex2-q#1",
+  "prompt": "邊長＝？ 公分",
+  "answer": "2.5",
+  "check": "1*2.5"
+ },
+ {
+  "id": "a-ex2-q#2",
+  "prompt": "一個內角＝？ 度",
+  "answer": "108",
+  "check": "180*(5-2)/5"
+ },
+ {
+  "id": "a-semi-q#1",
+  "prompt": "一個內角＝？ 度",
+  "answer": "135",
+  "check": "180*(8-2)/8"
+ },
+ {
+  "id": "a-ex2-practice-q#1",
+  "prompt": "縮放後是正幾邊形？（填邊數）",
+  "answer": "12",
+  "check": "12"
+ },
+ {
+  "id": "a-ex2-practice-q#2",
+  "prompt": "縮放後的邊長＝？ 公分",
+  "answer": "12",
+  "check": "2*6"
+ },
+ {
+  "id": "a-ex2-practice-q#3",
+  "prompt": "一個內角＝？ 度",
+  "answer": "150",
+  "check": "180*(12-2)/12"
+ },
+ {
+  "id": "b-retrieve-q#1",
+  "prompt": "邊長 4 的正方形縮放 3.5 倍，新的邊長＝？",
+  "answer": "14",
+  "check": "4*3.5"
+ },
+ {
+  "id": "b-retrieve-q#2",
+  "prompt": "比例式 8：6＝20：x，x＝？",
+  "answer": "15",
+  "check": "6*20/8"
+ },
+ {
+  "id": "b-retrieve-q#3",
+  "prompt": "四邊形的三個內角是 80°、100°、70°，第四個內角＝？ 度",
+  "answer": "110",
+  "check": "360-80-100-70"
+ },
+ {
+  "id": "b-practice1-q#1",
+  "prompt": "AB÷FG＝？",
+  "answer": "2",
+  "check": "10/5"
+ },
+ {
+  "id": "b-practice1-q#2",
+  "prompt": "CD÷HI＝？",
+  "answer": "2",
+  "check": "8/4"
+ },
+ {
+  "id": "b-practice1-q#3",
+  "prompt": "EA÷JF＝？",
+  "answer": "2",
+  "check": "4/2"
+ },
+ {
+  "id": "b-ex3-practice-q#1",
+  "prompt": "長方形 ABCD 的 AB÷AD＝？",
+  "answer": "3/5",
+  "check": "Rational(6,10)"
+ },
+ {
+  "id": "b-ex3-practice-q#2",
+  "prompt": "長方形 AEFD 的 AE÷AD＝？",
+  "answer": "3/10",
+  "check": "Rational(3,10)"
+ },
+ {
+  "id": "b-ex4-q#1",
+  "prompt": "∠F＝？ 度",
+  "answer": "65",
+  "check": "65"
+ },
+ {
+  "id": "b-ex4-q#2",
+  "prompt": "∠H＝？ 度",
+  "answer": "155",
+  "check": "360-90-65-50"
+ },
+ {
+  "id": "b-ex4-q#3",
+  "prompt": "FG＝？",
+  "answer": "20/3",
+  "check": "Rational(40,6)"
+ },
+ {
+  "id": "b-semi-q#1",
+  "prompt": "RS＝？",
+  "answer": "8",
+  "check": "Rational(6*12,9)"
+ },
+ {
+  "id": "b-ex4-practice-q#1",
+  "prompt": "∠C＝？ 度",
+  "answer": "120",
+  "check": "120"
+ },
+ {
+  "id": "b-ex4-practice-q#2",
+  "prompt": "PQ＝？",
+  "answer": "17",
+  "check": "2*8.5"
+ },
+ {
+  "id": "c-retrieve-q#1",
+  "prompt": "△ABC 中 D、E 分別在 AB、AC 上，DE // BC，AD＝2、DB＝11、AE＝4，EC＝？",
+  "answer": "22",
+  "check": "11*4/2"
+ },
+ {
+  "id": "c-retrieve-q#2",
+  "prompt": "三角形的兩個內角是 40°、75°，第三個內角＝？ 度",
+  "answer": "65",
+  "check": "180-40-75"
+ },
+ {
+  "id": "c-retrieve-q#3",
+  "prompt": "△ABC∼△DEF（依對應順序），AB＝4、DE＝6、BC＝7，EF＝？",
+  "answer": "21/2",
+  "check": "Rational(6*7,4)"
+ },
+ {
+  "id": "c-aaa-q#1",
+  "prompt": "疊合後，若 AB＝4、PQ＝6、AC＝5，PR＝？",
+  "answer": "7.5",
+  "check": "6*5/4"
+ },
+ {
+  "id": "c-ex5-q#1",
+  "prompt": "BC＝？",
+  "answer": "9",
+  "check": "6*6/4"
+ },
+ {
+  "id": "c-semi-q#1",
+  "prompt": "BC＝？",
+  "answer": "10",
+  "check": "6*5/3"
+ },
+ {
+  "id": "c-ex5-practice-q#1",
+  "prompt": "BD＝？",
+  "answer": "12",
+  "check": "4*7/2-2"
+ },
+ {
+  "id": "c-ex5-practice-q#2",
+  "prompt": "（鷹架）AB＝？",
+  "answer": "14",
+  "check": "4*7/2"
+ },
+ {
+  "id": "c-mix-q#1",
+  "prompt": "BE＝？",
+  "answer": "9/2",
+  "check": "Rational(36,8)"
+ },
+ {
+  "id": "d-retrieve-q#1",
+  "prompt": "15：10 的比值＝？",
+  "answer": "3/2",
+  "check": "Rational(15,10)"
+ },
+ {
+  "id": "d-retrieve-q#2",
+  "prompt": "△ABC∼△DEF（依對應順序），AB＝4、DE＝6、BC＝9，EF＝？",
+  "answer": "27/2",
+  "check": "Rational(6*9,4)"
+ },
+ {
+  "id": "d-retrieve-q#3",
+  "prompt": "△ABC 中 DE // BC，D、E 在 AB、AC 上，AD＝4、AB＝10、DE＝6，BC＝？",
+  "answer": "15",
+  "check": "6*10/4"
+ },
+ {
+  "id": "d-sas-q#1",
+  "prompt": "∠A＝∠P，AB＝6、AC＝7、PQ＝9。PR＝？ 時，△ABC∼△PQR（SAS）",
+  "answer": "21/2",
+  "check": "Rational(9*7,6)"
+ },
+ {
+  "id": "d-ex6-q#1",
+  "prompt": "AE＝？",
+  "answer": "6",
+  "check": "10*3/5"
+ },
+ {
+  "id": "d-semi-q#1",
+  "prompt": "BC＝？",
+  "answer": "8",
+  "check": "2*4"
+ },
+ {
+  "id": "d-ex6-practice-q#1",
+  "prompt": "DE＝？",
+  "answer": "14",
+  "check": "7*2"
+ },
+ {
+  "id": "d-sss-q#1",
+  "prompt": "△ABC 三邊是 4、5、7。△PQR 和它相似（SSS），最短邊是 10，最長邊＝？",
+  "answer": "35/2",
+  "check": "Rational(7*10,4)"
+ }
+]

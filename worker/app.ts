@@ -2335,6 +2335,8 @@ export async function handleApi(request: Request, ctx: AppContext): Promise<Resp
           '時間到，作答已鎖定',
           409,
         );
+        // 老師按「公布結果」後，正解與解析已送到學生端：這一輪不再收新的作答（收回公布即可重新開放）。
+        assert(!session.resultsVisible, '已公布結果，這一題停止收件', 409);
         assert(
           s.answers.filter((a) => a.userId === user.id && a.activityId === activityId).length < 20,
           '每題最多提交 20 次',

@@ -1,0 +1,2876 @@
+{
+  "schemaVersion": 1,
+  "id": "g9-3-2e",
+  "title": "3-2 三角形的外心、內心與重心（5）重心的意義與性質",
+  "description": "物體的重心是平衡的位置。用懸吊法找三角形紙板的平衡點，認識中線與重心，再用「兩邊中點連線段」與 AA 相似說明重心在中線上的位置。",
+  "subject": "數學・九年級 3-2",
+  "duration": 45,
+  "objectives": [
+    "能說出三角形中線與重心的意義，知道重心是平衡點",
+    "能說明重心的意義，以及重心在中線上的位置",
+    "能利用重心在中線上的比例求中線上的長度"
+  ],
+  "slides": [
+    {
+      "id": "e-retrieve",
+      "phase": "提取練習",
+      "eyebrow": "01 / 先想起中點連線與相似",
+      "title": "兩邊中點連線段、相似三角形",
+      "body": "今天說明重心時會用到：兩邊中點的連線平行第三邊、長度是一半；相似三角形的對應邊成比例。",
+      "source": "對應課本 3-2 p.162 學習時光機（IRS 數字為自編）",
+      "figures": [
+        {
+          "src": "g9-3-2/midpoint-review.png",
+          "alt": "課本 p.162 學習時光機：三角形兩邊中點連線段性質"
+        }
+      ],
+      "activity": {
+        "id": "e-retrieve-q",
+        "type": "numeric",
+        "prompt": "先想起兩個舊工具",
+        "items": [
+          {
+            "prompt": "M、N 是 AB、AC 的中點，BC＝26，MN＝？",
+            "answer": "13"
+          },
+          {
+            "prompt": "△DEG∼△ABG，DE：AB＝1：2，DG＝11，AG＝？",
+            "answer": "22"
+          }
+        ],
+        "explanation": "(1) MN＝½BC＝13。(2) DG：AG＝DE：AB＝1：2，AG＝2×11＝22。"
+      }
+    },
+    {
+      "id": "e-predict",
+      "phase": "預測",
+      "eyebrow": "02 / 先猜",
+      "title": "筆尖頂在哪裡，紙板才不會掉？",
+      "body": "小妍用一枝筆頂住筆記本就能平衡。一張均勻的三角形厚紙板，先猜：筆尖要頂在哪一點？",
+      "source": "對應課本 3-2 p.160 物體的重心（選項為自編）",
+      "figures": [
+        {
+          "src": "g9-3-2/notebook.png",
+          "alt": "課本 p.160 用筆頂住筆記本"
+        },
+        {
+          "src": "g9-3-2/hang.png",
+          "alt": "課本 p.160 懸吊找重心"
+        }
+      ],
+      "activity": {
+        "id": "e-predict-q",
+        "type": "single",
+        "prompt": "筆尖要頂在哪一點？",
+        "options": [
+          "三個頂點和對邊中點連線的交點",
+          "三邊中垂線的交點（外心）",
+          "三內角平分線的交點（內心）",
+          "最長邊的中點"
+        ],
+        "explanation": "先看全班的猜法。下一頁拖拖看，自己驗證。"
+      },
+      "notes": "先公布統計、不公布答案。有附件 9 的話，可以讓學生實際懸吊（課本 p.161 問題探索）。"
+    },
+    {
+      "id": "e-explore",
+      "phase": "具體操作",
+      "eyebrow": "03 / 拉拉看",
+      "title": "三條中線交在 AD 的哪裡？",
+      "body": "紅點 P 在中線 AD 上（AD 分成 12 格）。拉 k，讓 P 落在三條中線的交點上；再拖 A 換一個三角形試試。",
+      "source": "對應課本 3-2 p.161 問題探索（可操作的三角形為自編）",
+      "figures": [
+        {
+          "src": "g9-3-2/explore-steps.png",
+          "alt": "課本 p.161 問題探索：懸吊三次"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "points": [
+          {
+            "id": "A",
+            "x": 4,
+            "y": 8,
+            "snap": 0.5,
+            "minX": -0.5,
+            "maxX": 10.5,
+            "minY": 2.5,
+            "maxY": 10,
+            "color": "#ff7a45"
+          }
+        ],
+        "params": [
+          {
+            "id": "k",
+            "label": "AP 走了幾格 k",
+            "min": 0,
+            "max": 12,
+            "step": 1,
+            "value": 4
+          }
+        ],
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                "Ax",
+                "Ay"
+              ],
+              [
+                1,
+                1.5
+              ],
+              [
+                9,
+                1.5
+              ]
+            ],
+            "fill": "rgba(22,130,79,.14)",
+            "color": "#1f2a56",
+            "width": 2.2
+          },
+          {
+            "type": "text",
+            "x": "Ax",
+            "y": "Ay+0.55",
+            "text": "A",
+            "size": 17,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 0.55,
+            "y": 1.05,
+            "text": "B",
+            "size": 17,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 9.45,
+            "y": 1.05,
+            "text": "C",
+            "size": 17,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                "Ax",
+                "Ay"
+              ],
+              [
+                5,
+                1.5
+              ]
+            ],
+            "color": "#7b61ff",
+            "width": 2
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1,
+                1.5
+              ],
+              [
+                "(Ax+9)/2",
+                "(Ay+1.5)/2"
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 1.6
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                9,
+                1.5
+              ],
+              [
+                "(Ax+1)/2",
+                "(Ay+1.5)/2"
+              ]
+            ],
+            "color": "#12a39a",
+            "width": 1.6
+          },
+          {
+            "type": "point",
+            "x": 5,
+            "y": 1.5,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "point",
+            "x": "(Ax+9)/2",
+            "y": "(Ay+1.5)/2",
+            "color": "#1f2a56"
+          },
+          {
+            "type": "point",
+            "x": "(Ax+1)/2",
+            "y": "(Ay+1.5)/2",
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 5,
+            "y": 1,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": "(Ax+9)/2+0.45",
+            "y": "(Ay+1.5)/2+0.2",
+            "text": "E",
+            "size": 16,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": "(Ax+1)/2-0.45",
+            "y": "(Ay+1.5)/2+0.2",
+            "text": "F",
+            "size": 16,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "point",
+            "x": "Ax+(5-Ax)*k/12",
+            "y": "Ay+(1.5-Ay)*k/12",
+            "color": "#e5484d"
+          },
+          {
+            "type": "text",
+            "x": "Ax+(5-Ax)*k/12+0.45",
+            "y": "Ay+(1.5-Ay)*k/12",
+            "text": "P",
+            "size": 17,
+            "color": "#e5484d"
+          },
+          {
+            "type": "text",
+            "x": 15.2,
+            "y": 10,
+            "text": "$\\overline{AP}:\\overline{PD}$ ＝ {k} : {12-k}",
+            "size": 18,
+            "color": "#e5484d"
+          },
+          {
+            "type": "text",
+            "x": 15.2,
+            "y": 8.6,
+            "text": "P 就是三中線的交點！",
+            "size": 18,
+            "color": "#16824f",
+            "show": "hypot((Ax+(5-Ax)*k/12)-((Ax+10)/3),(Ay+(1.5-Ay)*k/12)-((Ay+3)/3))<0.01"
+          },
+          {
+            "type": "text",
+            "x": 15.2,
+            "y": 8.6,
+            "text": "P 還不在三中線的交點",
+            "size": 16,
+            "color": "#6b7394",
+            "show": "!(hypot((Ax+(5-Ax)*k/12)-((Ax+10)/3),(Ay+(1.5-Ay)*k/12)-((Ay+3)/3))<0.01)"
+          },
+          {
+            "type": "text",
+            "x": 15.2,
+            "y": 6.9,
+            "text": "$\\overline{BE}$、$\\overline{CF}$ 的交點到 B：{round(hypot(((Ax+10)/3)-1,((Ay+3)/3)-1.5)*100)/100}",
+            "size": 14,
+            "color": "#1d4fa3"
+          },
+          {
+            "type": "text",
+            "x": 15.2,
+            "y": 6,
+            "text": "$\\overline{BE}$ 的長：{round(hypot(((Ax+9)/2)-1,((Ay+1.5)/2)-1.5)*100)/100}",
+            "size": 14,
+            "color": "#1d4fa3"
+          },
+          {
+            "type": "text",
+            "x": 15.2,
+            "y": 4.4,
+            "text": "D、E、F 是三邊的中點",
+            "size": 14,
+            "color": "#6b7394"
+          },
+          {
+            "type": "text",
+            "x": 15.2,
+            "y": 3.5,
+            "text": "紫、藍、綠：三條中線",
+            "size": 14,
+            "color": "#6b7394"
+          }
+        ],
+        "readouts": [
+          {
+            "label": "AP",
+            "expr": "hypot((Ax+(5-Ax)*k/12)-Ax,(Ay+(1.5-Ay)*k/12)-Ay)",
+            "digits": 2
+          },
+          {
+            "label": "PD",
+            "expr": "hypot((Ax+(5-Ax)*k/12)-5,(Ay+(1.5-Ay)*k/12)-1.5)",
+            "digits": 2
+          }
+        ],
+        "caption": "拉動 k 讓紅點 P 沿著中線 AD 走；拖橘點 A 換一個三角形，交點的位置在 AD 的第幾格會變嗎？"
+      },
+      "activity": {
+        "id": "e-explore-q",
+        "type": "manipulate",
+        "prompt": "拉 k，讓紅點 P 落在三條中線的交點上，再按「送出我的操作」。",
+        "check": "k==8",
+        "record": [
+          "k",
+          "Ax",
+          "Ay"
+        ],
+        "explanation": "P 在第 8 格：AP：PD＝8：4＝2：1。換成別的三角形也是第 8 格，三條中線交點到頂點的距離是到對邊中點的 2 倍。"
+      },
+      "notes": "具體操作（CRA）：對照課本問題探索 (1)～(4) 的答案都是「是」。追問：拖 A 之後要重新調 k 嗎？（不用，永遠是第 8 格）"
+    },
+    {
+      "id": "e-median",
+      "phase": "圖式連結",
+      "eyebrow": "04 / 中線與重心",
+      "title": "中線：頂點連到對邊中點",
+      "body": "三角形任一頂點和對邊中點的連線段叫中線。三中線交於一點 G，叫重心；G 到頂點是到對邊中點的 2 倍。",
+      "source": "對應課本 3-2 p.162（IRS 數字為自編）",
+      "figures": [
+        {
+          "src": "g9-3-2/median-def.png",
+          "alt": "課本 p.162 中線與重心"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                1.6,
+                8.8
+              ],
+              [
+                0.8,
+                1.6
+              ],
+              [
+                9,
+                1.6
+              ]
+            ],
+            "fill": "rgba(22,130,79,.14)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 1.6,
+            "y": 9.25,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.35,
+            "y": 1.35,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.45,
+            "y": 1.35,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                2.85,
+                1.3
+              ],
+              [
+                2.85,
+                1.9
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                6.95,
+                1.3
+              ],
+              [
+                6.95,
+                1.9
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                7.43,
+                3.55
+              ],
+              [
+                7.01,
+                3.12
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                7.29,
+                3.68
+              ],
+              [
+                6.87,
+                3.25
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.73,
+                7.15
+              ],
+              [
+                3.31,
+                6.72
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.59,
+                7.28
+              ],
+              [
+                3.17,
+                6.85
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1.12,
+                7.23
+              ],
+              [
+                1.72,
+                7.17
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1.1,
+                7.03
+              ],
+              [
+                1.7,
+                6.97
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1.08,
+                6.83
+              ],
+              [
+                1.68,
+                6.77
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                0.72,
+                3.63
+              ],
+              [
+                1.32,
+                3.57
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                0.7,
+                3.43
+              ],
+              [
+                1.3,
+                3.37
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                0.68,
+                3.23
+              ],
+              [
+                1.28,
+                3.17
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.9,
+            "y": 1.1,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 5.75,
+            "y": 5.35,
+            "text": "E",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.75,
+            "y": 5.35,
+            "text": "F",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1.6,
+                8.8
+              ],
+              [
+                4.9,
+                1.6
+              ]
+            ],
+            "color": "#7b61ff",
+            "width": 1.6,
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                0.8,
+                1.6
+              ],
+              [
+                5.3,
+                5.2
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 1.6,
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                9,
+                1.6
+              ],
+              [
+                1.2,
+                5.2
+              ]
+            ],
+            "color": "#12a39a",
+            "width": 1.6,
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "point",
+            "x": 3.8,
+            "y": 4,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.2,
+            "y": 4.35,
+            "text": "G",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "point",
+            "x": 3.8,
+            "y": 4,
+            "color": "#e5484d",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1.6,
+                8.8
+              ],
+              [
+                3.8,
+                4
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 4.5,
+            "step": 2,
+            "focus": [
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.8,
+                4
+              ],
+              [
+                4.9,
+                1.6
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5,
+            "step": 2,
+            "focus": [
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9,
+            "text": "$\\overline{AD}$、$\\overline{BE}$、$\\overline{CF}$：三中線",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7,
+            "text": "交於一點 G：重心",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 5,
+            "text": "$\\overline{AG}$＝2$\\overline{GD}$",
+            "size": 15,
+            "color": "#5a3fd6",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          }
+        ],
+        "steps": [
+          "D、E、F 是三邊的中點（等長記號）",
+          "三中線交於一點，就是重心",
+          "紅色是藍色的 2 倍：AG：GD＝2：1"
+        ]
+      },
+      "activity": {
+        "id": "e-median-q",
+        "type": "numeric",
+        "prompt": "G 是 △ABC 的重心，中線 AD＝15",
+        "items": [
+          {
+            "prompt": "AG＝？",
+            "answer": "10"
+          },
+          {
+            "prompt": "GD＝？",
+            "answer": "5"
+          }
+        ],
+        "explanation": "AG：GD＝2：1，AD 分成 3 份，每份 5：AG＝10、GD＝5。"
+      },
+      "notes": "課本 p.162：「從問題探索可以得到」的兩個結論。下一頁說明為什麼對任意三角形都成立。"
+    },
+    {
+      "id": "e-proof",
+      "phase": "圖式連結",
+      "eyebrow": "05 / 為什麼是 2：1",
+      "title": "中點連線＋相似，說明 2：1",
+      "body": "兩條中線 AD、BE 交於 G。連接 DE，用兩邊中點連線段的性質與 AA 相似。按「下一步」。",
+      "source": "對應課本 3-2 p.162 說明（IRS 數字為自編）",
+      "figures": [
+        {
+          "src": "g9-3-2/centroid-proof.png",
+          "alt": "課本 p.162 說明：三中線交於一點"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                1,
+                1.6
+              ],
+              [
+                8.8,
+                1.6
+              ],
+              [
+                6.8,
+                9.4
+              ]
+            ],
+            "fill": "rgba(22,130,79,.14)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.55,
+            "y": 1.4,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.25,
+            "y": 1.35,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 7,
+            "y": 9.85,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1,
+                1.6
+              ],
+              [
+                7.8,
+                5.5
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.6,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                8.8,
+                1.6
+              ],
+              [
+                3.9,
+                5.5
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.6,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "point",
+            "x": 5.53,
+            "y": 4.2,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 5.63,
+            "y": 3.7,
+            "text": "G",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.25,
+            "y": 5.5,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.45,
+            "y": 5.6,
+            "text": "E",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                7.8,
+                5.5
+              ],
+              [
+                3.9,
+                5.5
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 4.5,
+            "step": 0,
+            "focus": [
+              0,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1,
+                1.6
+              ],
+              [
+                8.8,
+                1.6
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 4.5,
+            "step": 0,
+            "focus": [
+              0,
+              4
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                7.8,
+                5.5
+              ],
+              [
+                3.9,
+                5.5
+              ],
+              [
+                5.53,
+                4.2
+              ]
+            ],
+            "text": "1",
+            "color": "#e5484d",
+            "step": 1,
+            "focus": [
+              1,
+              4
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                3.9,
+                5.5
+              ],
+              [
+                8.8,
+                1.6
+              ],
+              [
+                1,
+                1.6
+              ]
+            ],
+            "text": "2",
+            "color": "#e5484d",
+            "step": 1,
+            "focus": [
+              1,
+              4
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                5.53,
+                4.2
+              ],
+              [
+                7.8,
+                5.5
+              ],
+              [
+                3.9,
+                5.5
+              ]
+            ],
+            "text": "3",
+            "color": "#2f80ed",
+            "step": 1,
+            "focus": [
+              1,
+              4
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                8.8,
+                1.6
+              ],
+              [
+                1,
+                1.6
+              ],
+              [
+                5.53,
+                4.2
+              ]
+            ],
+            "text": "4",
+            "color": "#2f80ed",
+            "step": 1,
+            "focus": [
+              1,
+              4
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                7.8,
+                5.5
+              ],
+              [
+                3.9,
+                5.5
+              ],
+              [
+                5.53,
+                4.2
+              ]
+            ],
+            "fill": "rgba(255,138,61,.26)",
+            "color": "rgba(0,0,0,0)",
+            "width": 0.5,
+            "step": 2,
+            "focus": [
+              2,
+              4
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                1,
+                1.6
+              ],
+              [
+                8.8,
+                1.6
+              ],
+              [
+                5.53,
+                4.2
+              ]
+            ],
+            "fill": "rgba(47,128,237,.22)",
+            "color": "rgba(0,0,0,0)",
+            "width": 0.5,
+            "step": 2,
+            "focus": [
+              2,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1,
+                1.6
+              ],
+              [
+                5.53,
+                4.2
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 4.5,
+            "step": 3,
+            "focus": [
+              3,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                5.53,
+                4.2
+              ],
+              [
+                7.8,
+                5.5
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5,
+            "step": 3,
+            "focus": [
+              3,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                6.8,
+                9.4
+              ],
+              [
+                4.9,
+                1.6
+              ]
+            ],
+            "color": "#12a39a",
+            "width": 2.4,
+            "step": 4,
+            "focus": [
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9.6,
+            "text": "$\\overline{DE}$ // $\\overline{AB}$，$\\overline{DE}$：$\\overline{AB}$＝1：2",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 8,
+            "text": "內錯角：∠1＝∠2、∠3＝∠4",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 6.3999999999999995,
+            "text": "$\\triangle DEG$∼$\\triangle ABG$（AA）",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 4.799999999999999,
+            "text": "$\\overline{DG}$：$\\overline{AG}$＝1：2，$\\overline{AG}$＝$\\tfrac{2}{3}$$\\overline{AD}$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 3,
+            "focus": [
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 3.1999999999999993,
+            "text": "$\\overline{CF}$ 也交 $\\overline{AD}$ 於 $\\tfrac{2}{3}$ 處：同一點",
+            "size": 15,
+            "color": "#5a3fd6",
+            "step": 4,
+            "focus": [
+              4
+            ]
+          }
+        ],
+        "steps": [
+          "D、E 是兩邊中點：DE 平行 AB 且是它的一半",
+          "DE // AB，內錯角相等",
+          "兩組角相等，AA 相似",
+          "對應邊成比例：DG 是 AG 的一半",
+          "換成中線 CF，交點也在 AD 的 ⅔ 處，所以三中線交於一點"
+        ]
+      },
+      "activity": {
+        "id": "e-proof-q",
+        "type": "numeric",
+        "prompt": "用這個結論算一題",
+        "items": [
+          {
+            "prompt": "中線 AD＝21，重心 G，DG＝？",
+            "answer": "7"
+          }
+        ],
+        "explanation": "DG：AG＝1：2，DG＝⅓AD＝7。"
+      },
+      "notes": "課本 p.162 說明。強調第 5 行：交點都在 AD 的 ⅔ 處，所以是同一點。"
+    },
+    {
+      "id": "e-compare",
+      "phase": "圖式連結",
+      "eyebrow": "06 / 三個心",
+      "title": "外心、內心、重心的位置",
+      "body": "同一個鈍角三角形的外心、內心、重心，各在哪裡？按「下一步」一個一個看。",
+      "source": "對應課本 3-2 p.163 重心性質①（IRS 為課本 p.168 自我檢核 4 改寫）",
+      "figures": [
+        {
+          "src": "g9-3-2/centroid-table.png",
+          "alt": "課本 p.163 三種三角形的重心"
+        },
+        {
+          "src": "g9-3-2/centroid-key.png",
+          "alt": "課本 p.163 Key point 重心性質①"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                1.5,
+                4.9
+              ],
+              [
+                9,
+                4.9
+              ],
+              [
+                4.49,
+                6.98
+              ]
+            ],
+            "fill": "rgba(22,130,79,.12)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 1.05,
+            "y": 4.65,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.45,
+            "y": 4.65,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.49,
+            "y": 7.43,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "point",
+            "x": 5.25,
+            "y": 2.7,
+            "color": "#e5484d",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 5.65,
+            "y": 2.4,
+            "text": "O",
+            "size": 16,
+            "color": "#e5484d",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "point",
+            "x": 4.59,
+            "y": 5.87,
+            "color": "#2f80ed",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.29,
+            "y": 6.27,
+            "text": "I",
+            "size": 16,
+            "color": "#2f80ed",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "point",
+            "x": 5,
+            "y": 5.59,
+            "color": "#16824f",
+            "step": 3,
+            "focus": [
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 5.35,
+            "y": 5.94,
+            "text": "G",
+            "size": 16,
+            "color": "#16824f",
+            "step": 3,
+            "focus": [
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9.2,
+            "text": "∠C＝120°",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7.199999999999999,
+            "text": "外心 O（中垂線）",
+            "size": 15,
+            "color": "#b4541a",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 5.199999999999999,
+            "text": "內心 I（角平分線）",
+            "size": 15,
+            "color": "#1d4fa3",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 3.1999999999999993,
+            "text": "重心 G（中線）",
+            "size": 15,
+            "color": "#16824f",
+            "step": 3,
+            "focus": [
+              3
+            ]
+          }
+        ],
+        "steps": [
+          "∠C 是鈍角：三個「心」各在哪裡？",
+          "鈍角三角形的外心在外部",
+          "內心一定在內部",
+          "重心一定在內部"
+        ]
+      },
+      "activity": {
+        "id": "e-compare-q",
+        "type": "single",
+        "prompt": "∠C＝120° 的 △ABC，三個「心」哪些在三角形外部？",
+        "options": [
+          "外心和重心",
+          "只有內心",
+          "三個都在內部",
+          "只有外心"
+        ],
+        "correct": [
+          3
+        ],
+        "explanation": "鈍角三角形的外心在外部；內心、重心一定在內部（課本 p.168 自我檢核 4）。"
+      },
+      "notes": "課本 p.163：找重心只要作兩條中線；重心一定在內部。"
+    },
+    {
+      "id": "e-ex",
+      "phase": "工作範例",
+      "eyebrow": "07 / 工作範例",
+      "title": "由 AG 求 GD 和中線長",
+      "body": "先自己算：G 是 △ABC 的重心，AG＝56。GD、AD 各是多少？",
+      "source": "對應課本 3-2 p.163（自編工作範例，對應重心性質①）",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                3.4,
+                9.2
+              ],
+              [
+                0.8,
+                1.6
+              ],
+              [
+                9.2,
+                1.6
+              ]
+            ],
+            "fill": "rgba(22,130,79,.14)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.4,
+            "y": 9.65,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.35,
+            "y": 1.35,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.65,
+            "y": 1.35,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.4,
+                9.2
+              ],
+              [
+                5,
+                1.6
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.6,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "point",
+            "x": 4.47,
+            "y": 4.13,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.87,
+            "y": 4.33,
+            "text": "G",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 5,
+            "y": 1.1,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.38,
+            "y": 6.76,
+            "text": "56",
+            "size": 15,
+            "color": "#e5484d",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.4,
+                9.2
+              ],
+              [
+                4.47,
+                4.13
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 4.5,
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.47,
+                4.13
+              ],
+              [
+                5,
+                1.6
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5,
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.47,
+                4.13
+              ],
+              [
+                5,
+                1.6
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5,
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.4,
+                9.2
+              ],
+              [
+                5,
+                1.6
+              ]
+            ],
+            "color": "#7b61ff",
+            "width": 3,
+            "step": 2,
+            "focus": [
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9,
+            "text": "$\\overline{AG}$：$\\overline{GD}$＝2：1",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7,
+            "text": "$\\overline{GD}$＝$\\tfrac{1}{2}$$\\overline{AG}$＝28",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 5,
+            "text": "$\\overline{AD}$＝56＋28＝84",
+            "size": 15,
+            "color": "#5a3fd6",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          }
+        ],
+        "steps": [
+          "重心把中線分成 2：1",
+          "GD 是 AG 的一半",
+          "中線＝兩段相加"
+        ]
+      },
+      "activity": {
+        "id": "e-ex-q",
+        "type": "numeric",
+        "prompt": "G 是重心，AG＝56",
+        "items": [
+          {
+            "prompt": "GD＝？",
+            "answer": "28"
+          },
+          {
+            "prompt": "AD＝？",
+            "answer": "84"
+          }
+        ],
+        "explanation": "AG：GD＝2：1，GD＝28，AD＝84（也可以用 AG＝⅔AD）。"
+      },
+      "notes": "鷹架安排：工作範例先讓學生看圖、自己試算並作答，再按「下一步」一行一行對答案；每一行都問「這一行用到哪一個性質？」。"
+    },
+    {
+      "id": "e-semi",
+      "phase": "半完成範例",
+      "eyebrow": "08 / 換你完成",
+      "title": "由 CG 求 GF 和中線 CF",
+      "body": "G 是重心，CG＝34。步驟寫好了，把兩個「？」算出來。",
+      "source": "對應課本 3-2 p.163（自編半完成範例）",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                3.4,
+                9.2
+              ],
+              [
+                0.8,
+                1.6
+              ],
+              [
+                9.2,
+                1.6
+              ]
+            ],
+            "fill": "rgba(22,130,79,.14)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.4,
+            "y": 9.65,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.35,
+            "y": 1.35,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.65,
+            "y": 1.35,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                9.2,
+                1.6
+              ],
+              [
+                2.1,
+                5.4
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.6,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "point",
+            "x": 4.47,
+            "y": 4.13,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.57,
+            "y": 4.58,
+            "text": "G",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 1.65,
+            "y": 5.5,
+            "text": "F",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                9.2,
+                1.6
+              ],
+              [
+                4.47,
+                4.13
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 4.5,
+            "step": 0,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.47,
+                4.13
+              ],
+              [
+                2.1,
+                5.4
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5,
+            "step": 0,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9.2,
+            "text": "$\\overline{CG}$：$\\overline{GF}$＝2：1",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7.3999999999999995,
+            "text": "$\\overline{GF}$＝$\\tfrac{1}{2}$×34＝？",
+            "size": 15,
+            "color": "#e5484d",
+            "step": 0,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 5.6,
+            "text": "$\\overline{CF}$＝34＋$\\overline{GF}$＝？",
+            "size": 15,
+            "color": "#e5484d",
+            "step": 0,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 3.799999999999999,
+            "text": "$\\overline{GF}$＝17，$\\overline{CF}$＝51",
+            "size": 15,
+            "color": "#5a3fd6",
+            "step": 1,
+            "focus": [
+              1
+            ]
+          }
+        ],
+        "steps": [
+          "已寫好的步驟：把兩個「？」算出來",
+          "答案"
+        ]
+      },
+      "activity": {
+        "id": "e-semi-q",
+        "type": "numeric",
+        "prompt": "G 是重心，CG＝34",
+        "items": [
+          {
+            "prompt": "GF＝？",
+            "answer": "17"
+          },
+          {
+            "prompt": "CF＝？",
+            "answer": "51"
+          }
+        ],
+        "explanation": "GF＝½CG＝17，CF＝CG＋GF＝51。"
+      },
+      "notes": "半完成範例：已完成的步驟在公布前就看得到，只留兩個「？」。"
+    },
+    {
+      "id": "e-practice",
+      "phase": "隨堂練習",
+      "eyebrow": "09 / 隨堂練習",
+      "title": "隨堂：三段加起來",
+      "body": "先在課本上寫完再作答。左圖示範 AD＝24、BE＝15、CF＝21。",
+      "source": "對應課本 3-2 p.163（IRS 是課本原題；左圖的示範數字為自編）",
+      "figures": [
+        {
+          "src": "g9-3-2/centroid-practice.png",
+          "alt": "課本 p.163 隨堂練習"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                1.27,
+                9.76
+              ],
+              [
+                0.8,
+                1.6
+              ],
+              [
+                7.4,
+                1.6
+              ]
+            ],
+            "fill": "rgba(47,128,237,.22)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 1.27,
+            "y": 10.21,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.35,
+            "y": 1.35,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 7.85,
+            "y": 1.35,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1.27,
+                9.76
+              ],
+              [
+                4.1,
+                1.6
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.6,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                0.8,
+                1.6
+              ],
+              [
+                4.34,
+                5.68
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.6,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                7.4,
+                1.6
+              ],
+              [
+                1.04,
+                5.68
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.6,
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "point",
+            "x": 3.16,
+            "y": 4.32,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.56,
+            "y": 4.67,
+            "text": "G",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.1,
+            "y": 1.1,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.79,
+            "y": 5.83,
+            "text": "E",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.59,
+            "y": 5.83,
+            "text": "F",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1.27,
+                9.76
+              ],
+              [
+                3.16,
+                4.32
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 4.5,
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                0.8,
+                1.6
+              ],
+              [
+                3.16,
+                4.32
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 4.5,
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                7.4,
+                1.6
+              ],
+              [
+                3.16,
+                4.32
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 4.5,
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9,
+            "text": "$\\overline{AG}$＋$\\overline{BG}$＋$\\overline{CG}$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7,
+            "text": "＝$\\tfrac{2}{3}$($\\overline{AD}$＋$\\overline{BE}$＋$\\overline{CF}$)",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 5,
+            "text": "＝$\\tfrac{2}{3}$×(24＋15＋21)＝40",
+            "size": 15,
+            "color": "#5a3fd6",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          }
+        ],
+        "steps": [
+          "三段都是從頂點到重心",
+          "每一段都是所在中線的 ⅔",
+          "提出 ⅔ 再相加"
+        ]
+      },
+      "activity": {
+        "id": "e-practice-q",
+        "type": "numeric",
+        "prompt": "隨堂（AD＝18、BE＝12、CF＝15）",
+        "items": [
+          {
+            "prompt": "AG＋BG＋CG＝？",
+            "answer": "30"
+          }
+        ],
+        "explanation": "AG＋BG＋CG＝⅔(18＋12＋15)＝⅔×45＝30。"
+      },
+      "notes": "課本 p.163 隨堂，教用答案 30。鷹架安排：隨堂先請學生在課本上獨立寫完，再開放 IRS；左圖是另一組數字的示範，寫完再看。"
+    },
+    {
+      "id": "e-error",
+      "phase": "錯誤分析",
+      "eyebrow": "10 / 找錯",
+      "title": "小翔的 AG 對嗎？",
+      "body": "G 是 △ABC 的重心，中線 AD＝18。小翔的寫法如右。找出錯在哪一行，寫出更正和理由。",
+      "source": "對應課本 3-2 p.163（自編錯誤分析）",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                3.4,
+                9.2
+              ],
+              [
+                0.8,
+                1.6
+              ],
+              [
+                9.2,
+                1.6
+              ]
+            ],
+            "fill": "rgba(22,130,79,.14)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.4,
+            "y": 9.65,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.35,
+            "y": 1.35,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.65,
+            "y": 1.35,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.4,
+                9.2
+              ],
+              [
+                5,
+                1.6
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.6,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "point",
+            "x": 4.47,
+            "y": 4.13,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.87,
+            "y": 4.33,
+            "text": "G",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 5,
+            "y": 1.1,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9.4,
+            "text": "小翔：",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7.7,
+            "text": "① G 在中線 $\\overline{AD}$ 上",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 6,
+            "text": "② G 是 $\\overline{AD}$ 的中點",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 4.300000000000001,
+            "text": "③ $\\overline{AG}$＝$\\tfrac{1}{2}$×18＝9",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 2.6000000000000005,
+            "text": "哪一行開始錯？",
+            "size": 15,
+            "color": "#e5484d",
+            "step": 1,
+            "focus": [
+              1
+            ]
+          }
+        ],
+        "steps": [
+          "小翔的三行",
+          "找出開始錯的那一行"
+        ]
+      },
+      "activity": {
+        "id": "e-error-q",
+        "type": "canvas",
+        "prompt": "小翔從哪一行開始錯？寫出更正後的式子、理由和 AG 的長。",
+        "canvas": "grid",
+        "allowPhoto": true,
+        "aiAllowed": true,
+        "rubric": {
+          "criteria": [
+            {
+              "id": "find",
+              "label": "找出錯誤",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有指出錯誤，或只說有錯"
+                },
+                {
+                  "score": 1,
+                  "description": "指出第一個出錯的步驟"
+                },
+                {
+                  "score": 2,
+                  "description": "指出第一個出錯的步驟，並說明出錯的原因"
+                }
+              ]
+            },
+            {
+              "id": "fix",
+              "label": "更正與理由",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有更正，或更正錯誤"
+                },
+                {
+                  "score": 1,
+                  "description": "寫出正確的更正，但沒有理由"
+                },
+                {
+                  "score": 2,
+                  "description": "寫出重心分中線的比、理由並算出答案"
+                }
+              ]
+            }
+          ],
+          "reference": "第②行錯：重心不是中線的中點，AG：GD＝2：1，AG＝⅔AD＝⅔×18＝12。",
+          "graderNotes": "寫 AG＝2GD、GD＝6 再得 AG＝12 也給滿分。 給分舉例：找出錯誤：「AG 算錯」0 分（沒有指出哪一步）；找出錯誤：「第②行開始錯」1 分；找出錯誤：「第②行錯，重心把中線分成 2：1，不是剛好在正中間」2 分；更正與理由：「AG＝⅓×18＝6」0 分；更正與理由：「AG＝12」1 分；更正與理由：「AG：GD＝2：1，AG 占中線的三分之二，18×⅔＝12」2 分。"
+        }
+      },
+      "notes": "常見迷思：以為重心在中線的正中間（或把 2：1 記成 1：2）。收件後按「AI 批改」，覆核後發回。挑一兩份典型的寫法投影出來，請全班說出「哪一行、為什麼、怎麼改」。"
+    },
+    {
+      "id": "e-exit",
+      "phase": "出場券",
+      "eyebrow": "11 / 出場券",
+      "title": "三個心，一張表",
+      "body": "用自己的話整理外心、內心、重心。",
+      "source": "對應課本 3-2 p.149、155、163 Key point（自編出場券）",
+      "activity": {
+        "id": "e-exit-q",
+        "type": "short",
+        "prompt": "外心、內心、重心各是哪三條線的交點？各有什麼性質（等距或比例）？哪些一定在三角形內部？",
+        "aiAllowed": true,
+        "rubric": {
+          "criteria": [
+            {
+              "id": "def",
+              "label": "交點",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有說明"
+                },
+                {
+                  "score": 1,
+                  "description": "說對一到兩個"
+                },
+                {
+                  "score": 2,
+                  "description": "三個心的交點都說對"
+                }
+              ]
+            },
+            {
+              "id": "prop",
+              "label": "性質與位置",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有說明"
+                },
+                {
+                  "score": 1,
+                  "description": "說對部分"
+                },
+                {
+                  "score": 2,
+                  "description": "三個心的性質與位置都說對"
+                }
+              ]
+            }
+          ],
+          "reference": "外心：三邊中垂線的交點，到三頂點等距，可能在外部。內心：三內角平分線的交點，到三邊等距，一定在內部。重心：三中線的交點，把中線分成 2：1（頂點那段是 2），一定在內部。",
+          "graderNotes": "給分舉例：交點：「三個心都在三角形中間」0 分；交點：「重心是頂點和對邊中點連線交出來的點」1 分；交點：「外心：三條中垂線；內心：三條角平分線；重心：三條中線（頂點連對邊中點）」2 分；性質與位置：「重心到三頂點一樣遠」0 分；性質與位置：「外心到三頂點一樣遠，內心到三邊一樣遠」1 分；性質與位置：「外心到三頂點一樣遠、可能在外面；內心到三邊一樣遠、在裡面；重心把中線切成 2：1、在裡面」2 分。"
+        }
+      }
+    },
+    {
+      "id": "e-reflect",
+      "phase": "後設認知",
+      "eyebrow": "最後 / 給自己打分數",
+      "title": "今天的內容，我掌握了多少？",
+      "body": "誠實評估，下一節課會從大家最沒把握的地方開始複習。",
+      "source": "自編自評：對應課本 3-2 p.160–163 重點",
+      "visual": "cards",
+      "notes": "3 分以下的學生，下節課開頭用提取練習再做一次；可以請 4、5 分的同學上台說明「為什麼」。",
+      "activity": {
+        "id": "e-reflect-q",
+        "type": "scale",
+        "prompt": "我能說明重心的意義，並用 2：1 求中線上的長度",
+        "min": 1,
+        "max": 5,
+        "minLabel": "還需要再看一次",
+        "maxLabel": "可以教別人"
+      }
+    }
+  ]
+}

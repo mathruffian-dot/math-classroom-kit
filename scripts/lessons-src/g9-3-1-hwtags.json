@@ -1,0 +1,1870 @@
+{
+ "g9-3-1a:q1#0": {
+  "cfg": "isoM",
+  "ask": [
+   "isoM:gp"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q1#1": {
+  "cfg": "par",
+  "ask": [
+   "par:gp"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q1#2": {
+  "cfg": "cross",
+  "ask": [
+   "cross:gp"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q1#3": {
+  "cfg": "alt",
+  "ask": [
+   "alt:gp"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q1#4": {
+  "cfg": "isobis",
+  "ask": [
+   "isobis:gp"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q2#0": {
+  "cfg": "critSAS",
+  "ask": [
+   "critSAS:crit"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q2#1": {
+  "cfg": "critAAS",
+  "ask": [
+   "critAAS:crit"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q2#2": {
+  "cfg": "critRHS",
+  "ask": [
+   "critRHS:crit"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q2#3": {
+  "cfg": "critASA",
+  "ask": [
+   "critASA:crit"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q2#4": {
+  "cfg": "critSSS",
+  "ask": [
+   "critSSS:crit"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q3#0": {
+  "cfg": "kitePQRS",
+  "ask": [
+   "kitePQRS:reason"
+  ],
+  "give": [
+   "kitePQRS:tri"
+  ]
+ },
+ "g9-3-1a:q3#1": {
+  "cfg": "isoKLM",
+  "ask": [
+   "isoKLM:reason"
+  ],
+  "give": [
+   "isoKLM:tri"
+  ]
+ },
+ "g9-3-1a:q3#2": {
+  "cfg": "bowGO",
+  "ask": [
+   "bowGO:reason"
+  ],
+  "give": [
+   "bowGO:tri"
+  ]
+ },
+ "g9-3-1a:q3#3": {
+  "cfg": "triLMN",
+  "ask": [
+   "triLMN:reason"
+  ],
+  "give": [
+   "triLMN:tri"
+  ]
+ },
+ "g9-3-1a:q3#4": {
+  "cfg": "triDEF",
+  "ask": [
+   "triDEF:reason"
+  ],
+  "give": [
+   "triDEF:tri"
+  ]
+ },
+ "g9-3-1a:q4#0": {
+  "cfg": "base",
+  "ask": [
+   "base:crit",
+   "base:tri"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q4#1": {
+  "cfg": "kite",
+  "ask": [
+   "kite:crit",
+   "kite:tri"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q4#2": {
+  "cfg": "third",
+  "ask": [
+   "third:crit",
+   "third:tri"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q4#3": {
+  "cfg": "par",
+  "ask": [
+   "par:crit",
+   "par:tri"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q4#4": {
+  "cfg": "pgramO",
+  "ask": [
+   "pgramO:crit",
+   "pgramO:tri"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q5#0": {
+  "cfg": "zxKLMN",
+  "ask": [
+   "zxKLMN:crit",
+   "zxKLMN:proof",
+   "zxKLMN:tri"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q5#1": {
+  "cfg": "rectWXYZ",
+  "ask": [
+   "rectWXYZ:crit",
+   "rectWXYZ:proof",
+   "rectWXYZ:tri"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q5#2": {
+  "cfg": "rhombEFGH",
+  "ask": [
+   "rhombEFGH:crit",
+   "rhombEFGH:proof",
+   "rhombEFGH:tri"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q5#3": {
+  "cfg": "cross",
+  "ask": [
+   "cross:crit",
+   "cross:proof",
+   "cross:tri"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q5#4": {
+  "cfg": "self1",
+  "ask": [
+   "self1:crit",
+   "self1:proof",
+   "self1:tri"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q6#0": {
+  "cfg": "alt",
+  "ask": [
+   "alt:CE(10,12)"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q6#1": {
+  "cfg": "alt",
+  "ask": [
+   "alt:CE(5,6)"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q6#2": {
+  "cfg": "alt",
+  "ask": [
+   "alt:CE(25,14)"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q6#3": {
+  "cfg": "alt",
+  "ask": [
+   "alt:CE(17,16)"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q6#4": {
+  "cfg": "alt",
+  "ask": [
+   "alt:CE(13,10)"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q7#0": {
+  "cfg": "mid",
+  "ask": [
+   "mid:AE,BD(1/2,12)"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q7#1": {
+  "cfg": "frac",
+  "ask": [
+   "frac:AE,BD(1/3,12)"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q7#2": {
+  "cfg": "frac",
+  "ask": [
+   "frac:EC(1/4,16)"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q7#3": {
+  "cfg": "mid",
+  "ask": [
+   "mid:EC(1/2,14)"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q7#4": {
+  "cfg": "frac",
+  "ask": [
+   "frac:AE,BD(2/3,9)"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q8#0": {
+  "cfg": "isobis",
+  "ask": [
+   "concept:example"
+  ],
+  "give": [
+   "isobis:claim"
+  ]
+ },
+ "g9-3-1a:q8#1": {
+  "cfg": "isobis",
+  "ask": [
+   "concept:need-proof"
+  ],
+  "give": [
+   "isobis:claim"
+  ]
+ },
+ "g9-3-1a:q8#2": {
+  "cfg": "isobis",
+  "ask": [
+   "concept:reasons"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q8#3": {
+  "cfg": "isobis",
+  "ask": [
+   "concept:circular"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q8#4": {
+  "cfg": "isobis",
+  "ask": [
+   "concept:analysis-vs-writing"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q9#0": {
+  "cfg": "trapWXYZ",
+  "ask": [
+   "trapWXYZ:err"
+  ],
+  "give": [
+   "trapWXYZ:tri"
+  ]
+ },
+ "g9-3-1a:q9#1": {
+  "cfg": "triGHI",
+  "ask": [
+   "triGHI:err"
+  ],
+  "give": [
+   "triGHI:tri"
+  ]
+ },
+ "g9-3-1a:q9#2": {
+  "cfg": "triPQR",
+  "ask": [
+   "triPQR:err"
+  ],
+  "give": [
+   "triPQR:crit",
+   "triPQR:tri"
+  ]
+ },
+ "g9-3-1a:q9#3": {
+  "cfg": "triSTU",
+  "ask": [
+   "triSTU:err"
+  ],
+  "give": [
+   "triSTU:tri"
+  ]
+ },
+ "g9-3-1a:q9#4": {
+  "cfg": "triEFG",
+  "ask": [
+   "triEFG:err"
+  ],
+  "give": [
+   "triEFG:tri"
+  ]
+ },
+ "g9-3-1a:q10#0": {
+  "cfg": "parlines",
+  "ask": [
+   "parlines:angle(62corr)"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q10#1": {
+  "cfg": "parlines",
+  "ask": [
+   "parlines:angle(55alt)"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q10#2": {
+  "cfg": "parlines",
+  "ask": [
+   "parlines:angle(70co)"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q10#3": {
+  "cfg": "parlines",
+  "ask": [
+   "parlines:angle(48alt)"
+  ],
+  "give": []
+ },
+ "g9-3-1a:q10#4": {
+  "cfg": "parlines",
+  "ask": [
+   "parlines:angle(66co)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q1#0": {
+  "cfg": "outsq",
+  "ask": [
+   "outsq:EAC(40)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q1#1": {
+  "cfg": "outsq",
+  "ask": [
+   "outsq:EAC(55)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q1#2": {
+  "cfg": "outsq",
+  "ask": [
+   "outsq:EAC(70)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q1#3": {
+  "cfg": "outsq",
+  "ask": [
+   "outsq:EAC(35)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q1#4": {
+  "cfg": "outsq",
+  "ask": [
+   "outsq:EAC(62)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q2#0": {
+  "cfg": "sq2",
+  "ask": [
+   "sq2:BG(9,2)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q2#1": {
+  "cfg": "sq2",
+  "ask": [
+   "sq2:BG(6,2)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q2#2": {
+  "cfg": "sq2",
+  "ask": [
+   "sq2:BG(5,2)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q2#3": {
+  "cfg": "sq2",
+  "ask": [
+   "sq2:BG(8,6)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q2#4": {
+  "cfg": "sq2",
+  "ask": [
+   "sq2:BG(7,3)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q3#0": {
+  "cfg": "sq2",
+  "ask": [
+   "sq2:crit",
+   "sq2:proof",
+   "sq2:tri"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q3#1": {
+  "cfg": "sqbf",
+  "ask": [
+   "sqbf:crit",
+   "sqbf:proof",
+   "sqbf:tri"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q3#2": {
+  "cfg": "rhomb",
+  "ask": [
+   "rhomb:crit",
+   "rhomb:proof",
+   "rhomb:tri"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q3#3": {
+  "cfg": "eqout40",
+  "ask": [
+   "eqout40:BAE=100",
+   "eqout40:crit",
+   "eqout40:proof",
+   "eqout40:tri"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q3#4": {
+  "cfg": "outsq",
+  "ask": [
+   "outsq:crit",
+   "outsq:proof",
+   "outsq:tri"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q4#0": {
+  "cfg": "eqout",
+  "ask": [
+   "eqout:BAE(58)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q4#1": {
+  "cfg": "eqout",
+  "ask": [
+   "eqout:BAE(50)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q4#2": {
+  "cfg": "eqout",
+  "ask": [
+   "eqout:BAE(76)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q4#3": {
+  "cfg": "eqout",
+  "ask": [
+   "eqout:BAE(44)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q4#4": {
+  "cfg": "eqout",
+  "ask": [
+   "eqout:BAE(72)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q5#0": {
+  "cfg": "rect",
+  "ask": [
+   "rect:angle(28,3)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q5#1": {
+  "cfg": "rect",
+  "ask": [
+   "rect:angle(37,EFC)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q5#2": {
+  "cfg": "rect",
+  "ask": [
+   "rect:angle(40,2)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q5#3": {
+  "cfg": "rect",
+  "ask": [
+   "rect:angle(22,3)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q5#4": {
+  "cfg": "rect",
+  "ask": [
+   "rect:angle(50,2)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q6#0": {
+  "cfg": "rect",
+  "ask": [
+   "rect:CF(6,4,6)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q6#1": {
+  "cfg": "rect",
+  "ask": [
+   "rect:CF(8,3,8)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q6#2": {
+  "cfg": "rect",
+  "ask": [
+   "rect:CF(9,6,6)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q6#3": {
+  "cfg": "rect",
+  "ask": [
+   "rect:CF(12,4,9)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q6#4": {
+  "cfg": "rect",
+  "ask": [
+   "rect:CF(10,5,6)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q7#0": {
+  "cfg": "eqapq",
+  "ask": [
+   "eqapq:angle(25,QPC)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q7#1": {
+  "cfg": "eqapq",
+  "ask": [
+   "eqapq:angle(40,PQC)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q7#2": {
+  "cfg": "eqapq",
+  "ask": [
+   "eqapq:angle(35,APB)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q7#3": {
+  "cfg": "eqapq",
+  "ask": [
+   "eqapq:angle(18,QPC)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q7#4": {
+  "cfg": "eqapq",
+  "ask": [
+   "eqapq:angle(50,PQC)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q8#0": {
+  "cfg": "eqapq",
+  "ask": [
+   "eqapq:CQ(9,3)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q8#1": {
+  "cfg": "eqapq",
+  "ask": [
+   "eqapq:CQ(12,4)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q8#2": {
+  "cfg": "eqapq",
+  "ask": [
+   "eqapq:CQ(10,5)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q8#3": {
+  "cfg": "eqapq",
+  "ask": [
+   "eqapq:CQ(8,2)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q8#4": {
+  "cfg": "eqapq",
+  "ask": [
+   "eqapq:CQ(15,5)"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q9#0": {
+  "cfg": "ade",
+  "ask": [
+   "ade:sim"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q9#1": {
+  "cfg": "adb",
+  "ask": [
+   "adb:sim"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q9#2": {
+  "cfg": "parbow",
+  "ask": [
+   "parbow:sim"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q9#3": {
+  "cfg": "alt2",
+  "ask": [
+   "alt2:sim"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q9#4": {
+  "cfg": "simDEF",
+  "ask": [
+   "simDEF:sim"
+  ],
+  "give": []
+ },
+ "g9-3-1b:q10#0": {
+  "cfg": "simKLM",
+  "ask": [
+   "simKLM:err"
+  ],
+  "give": [
+   "simKLM:wrongsim"
+  ]
+ },
+ "g9-3-1b:q10#1": {
+  "cfg": "kiteEFGH",
+  "ask": [
+   "kiteEFGH:err"
+  ],
+  "give": [
+   "kiteEFGH:tri"
+  ]
+ },
+ "g9-3-1b:q10#2": {
+  "cfg": "simPQR",
+  "ask": [
+   "simPQR:err"
+  ],
+  "give": [
+   "simPQR:claim"
+  ]
+ },
+ "g9-3-1b:q10#3": {
+  "cfg": "altright",
+  "ask": [
+   "altright:AD",
+   "altright:err"
+  ],
+  "give": [
+   "altright:sim"
+  ]
+ },
+ "g9-3-1b:q10#4": {
+  "cfg": "rtXYZ",
+  "ask": [
+   "rtXYZ:err"
+  ],
+  "give": [
+   "rtXYZ:tri"
+  ]
+ },
+ "g9-3-1c:q1#0": {
+  "cfg": "quad",
+  "ask": [
+   "cond:twoang"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q1#1": {
+  "cfg": "quad",
+  "ask": [
+   "cond:opp"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q1#2": {
+  "cfg": "quad",
+  "ask": [
+   "cond:adj"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q1#3": {
+  "cfg": "quad",
+  "ask": [
+   "cond:ab"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q1#4": {
+  "cfg": "quad",
+  "ask": [
+   "cond:onepar"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q2#0": {
+  "cfg": "ex4",
+  "ask": [
+   "ex4:AD(8,1)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q2#1": {
+  "cfg": "ex4",
+  "ask": [
+   "ex4:AD(5,2)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q2#2": {
+  "cfg": "ex4",
+  "ask": [
+   "ex4:AD(6,3/2)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q2#3": {
+  "cfg": "ex4",
+  "ask": [
+   "ex4:AD(9,1)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q2#4": {
+  "cfg": "ex4",
+  "ask": [
+   "ex4:AD(4,3)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q2#5": {
+  "cfg": "ex4",
+  "ask": [
+   "cond:pe",
+   "ex4:proof",
+   "step:ex4:AD//BC",
+   "step:ex4:AD=BC"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q3#0": {
+  "cfg": "sameh",
+  "ask": [
+   "sameh:area(1,2)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q3#1": {
+  "cfg": "sameh",
+  "ask": [
+   "sameh:area(3,3)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q3#2": {
+  "cfg": "sameh",
+  "ask": [
+   "sameh:area(3,5)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q3#3": {
+  "cfg": "sameh",
+  "ask": [
+   "sameh:area(2,3)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q3#4": {
+  "cfg": "sameh",
+  "ask": [
+   "sameh:area(4,1)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q4#0": {
+  "cfg": "diag4",
+  "ask": [
+   "diag4:len(sum)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q4#1": {
+  "cfg": "diag4",
+  "ask": [
+   "diag4:len(ao)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q4#2": {
+  "cfg": "diag4",
+  "ask": [
+   "diag4:len(od)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q4#3": {
+  "cfg": "diag4",
+  "ask": [
+   "diag4:len(AC+BO)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q4#4": {
+  "cfg": "diag4",
+  "ask": [
+   "cond:bis",
+   "diag4:proof",
+   "step:diag:AO=CO",
+   "step:diag:BO=DO"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q5#0": {
+  "cfg": "r30",
+  "ask": [
+   "r30:side(hyp)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q5#1": {
+  "cfg": "r30",
+  "ask": [
+   "r30:side(long)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q5#2": {
+  "cfg": "r30",
+  "ask": [
+   "r30:side(short)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q5#3": {
+  "cfg": "r30",
+  "ask": [
+   "r30:side(7,hyp)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q5#4": {
+  "cfg": "r30",
+  "ask": [
+   "r30:side(5,long)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q6#0": {
+  "cfg": "fold",
+  "ask": [
+   "fold:QE(16)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q6#1": {
+  "cfg": "fold",
+  "ask": [
+   "fold:QE(28)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q6#2": {
+  "cfg": "fold",
+  "ask": [
+   "fold:QE(10)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q6#3": {
+  "cfg": "fold",
+  "ask": [
+   "fold:QE(20)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q6#4": {
+  "cfg": "fold",
+  "ask": [
+   "fold:QE(8)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q7#0": {
+  "cfg": "fold",
+  "ask": [
+   "fold:angle(ABE)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q7#1": {
+  "cfg": "fold",
+  "ask": [
+   "fold:angle(ECD)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q7#2": {
+  "cfg": "fold",
+  "ask": [
+   "fold:angle(CED)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q7#3": {
+  "cfg": "fold",
+  "ask": [
+   "fold:angle(EAD)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q7#4": {
+  "cfg": "fold",
+  "ask": [
+   "fold:angle(AED)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q8#0": {
+  "cfg": "fold",
+  "ask": [
+   "fold:len(15,BR)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q8#1": {
+  "cfg": "fold",
+  "ask": [
+   "fold:len(9,ER)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q8#2": {
+  "cfg": "fold",
+  "ask": [
+   "fold:len(3,BR)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q8#3": {
+  "cfg": "fold",
+  "ask": [
+   "fold:len(12,ER)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q8#4": {
+  "cfg": "fold",
+  "ask": [
+   "fold:len(21,BR)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q9#0": {
+  "cfg": "equi",
+  "ask": [
+   "equi:equi(1)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q9#1": {
+  "cfg": "equi",
+  "ask": [
+   "equi:equi(2)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q9#2": {
+  "cfg": "equi",
+  "ask": [
+   "equi:equi(3)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q9#3": {
+  "cfg": "equi",
+  "ask": [
+   "equi:equi(4)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q9#4": {
+  "cfg": "equi",
+  "ask": [
+   "equi:equi(5)"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q10#0": {
+  "cfg": "quad",
+  "ask": [
+   "cond:area"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q10#1": {
+  "cfg": "quad",
+  "ask": [
+   "cond:deq"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q10#2": {
+  "cfg": "quad",
+  "ask": [
+   "cond:perp"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q10#3": {
+  "cfg": "quad",
+  "ask": [
+   "cond:half"
+  ],
+  "give": []
+ },
+ "g9-3-1c:q10#4": {
+  "cfg": "quad",
+  "ask": [
+   "cond:oneang"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q1#0": {
+  "cfg": "alg",
+  "ask": [
+   "par:2a+5"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q1#1": {
+  "cfg": "alg",
+  "ask": [
+   "par:6a-2"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q1#2": {
+  "cfg": "alg",
+  "ask": [
+   "par:3a+1"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q1#3": {
+  "cfg": "alg",
+  "ask": [
+   "par:a+1"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q1#4": {
+  "cfg": "alg",
+  "ask": [
+   "par:2(2a-1)"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q2#0": {
+  "cfg": "alg",
+  "ask": [
+   "rep:2k+7"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q2#1": {
+  "cfg": "alg",
+  "ask": [
+   "rep:4k+1"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q2#2": {
+  "cfg": "alg",
+  "ask": [
+   "rep:2k+6"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q2#3": {
+  "cfg": "alg",
+  "ask": [
+   "rep:4k+2"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q2#4": {
+  "cfg": "alg",
+  "ask": [
+   "rep:4k"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q3#0": {
+  "cfg": "alg",
+  "ask": [
+   "pair:ee",
+   "proof:ee-sum",
+   "setup:ee-sum"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q3#1": {
+  "cfg": "alg",
+  "ask": [
+   "pair:eo",
+   "proof:eo-prod",
+   "setup:eo-prod"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q3#2": {
+  "cfg": "alg",
+  "ask": [
+   "pair:ooo",
+   "proof:ooo-sum",
+   "setup:ooo-sum"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q3#3": {
+  "cfg": "alg",
+  "ask": [
+   "pair:eeo",
+   "proof:eeo-sum",
+   "setup:eeo-sum"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q3#4": {
+  "cfg": "alg",
+  "ask": [
+   "pair:ooe",
+   "proof:ooe-sum",
+   "setup:ooe-sum"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q4#0": {
+  "cfg": "alg",
+  "ask": [
+   "pair:oo",
+   "setup:oo-diff"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q4#1": {
+  "cfg": "alg",
+  "ask": [
+   "pair:ee",
+   "setup:ee-diff"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q4#2": {
+  "cfg": "alg",
+  "ask": [
+   "pair:oo",
+   "setup:oo-prod"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q4#3": {
+  "cfg": "alg",
+  "ask": [
+   "pair:eee",
+   "setup:eee-sum"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q4#4": {
+  "cfg": "alg",
+  "ask": [
+   "pair:eo",
+   "setup:eo-sum"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q5#0": {
+  "cfg": "alg",
+  "ask": [
+   "proof:sq(2k+9)"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q5#1": {
+  "cfg": "alg",
+  "ask": [
+   "proof:sq(2k-1)"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q5#2": {
+  "cfg": "alg",
+  "ask": [
+   "proof:sq(2k+3)"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q5#3": {
+  "cfg": "alg",
+  "ask": [
+   "proof:sq(2k+5)"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q5#4": {
+  "cfg": "alg",
+  "ask": [
+   "proof:sq(2k-3)"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q6#0": {
+  "cfg": "alg",
+  "ask": [
+   "proof:even-a4"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q6#1": {
+  "cfg": "alg",
+  "ask": [
+   "proof:even-a2+2a"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q6#2": {
+  "cfg": "alg",
+  "ask": [
+   "proof:even-a2+a"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q6#3": {
+  "cfg": "alg",
+  "ask": [
+   "proof:even-3a2"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q6#4": {
+  "cfg": "alg",
+  "ask": [
+   "proof:even-a2-a"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q7#0": {
+  "cfg": "alg",
+  "ask": [
+   "proof:(2m+1)(2m+3)"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q7#1": {
+  "cfg": "alg",
+  "ask": [
+   "proof:(2m-1)(2m+1)"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q7#2": {
+  "cfg": "alg",
+  "ask": [
+   "proof:(4m+1)(4n+3)"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q7#3": {
+  "cfg": "alg",
+  "ask": [
+   "proof:(4m+3)(4n+3)"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q7#4": {
+  "cfg": "alg",
+  "ask": [
+   "proof:(6m+1)(6n+5)"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q8#0": {
+  "cfg": "alg",
+  "ask": [
+   "counter:oo-sum-odd"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q8#1": {
+  "cfg": "alg",
+  "ask": [
+   "counter:a+3"
+  ],
+  "give": [
+   "par:a+3"
+  ]
+ },
+ "g9-3-1d:q8#2": {
+  "cfg": "alg",
+  "ask": [
+   "counter:a+2"
+  ],
+  "give": [
+   "par:a+2"
+  ]
+ },
+ "g9-3-1d:q8#3": {
+  "cfg": "alg",
+  "ask": [
+   "counter:oo-prod-3"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q8#4": {
+  "cfg": "alg",
+  "ask": [
+   "counter:4a+1-mult3"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q9#0": {
+  "cfg": "alg",
+  "ask": [
+   "proof:n+(n+1)"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q9#1": {
+  "cfg": "alg",
+  "ask": [
+   "proof:n(n+1)"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q9#2": {
+  "cfg": "alg",
+  "ask": [
+   "proof:2n2+2n+1"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q9#3": {
+  "cfg": "alg",
+  "ask": [
+   "proof:4n2+1"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q9#4": {
+  "cfg": "alg",
+  "ask": [
+   "proof:(2n+1)+(2n+3)"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q10#0": {
+  "cfg": "alg",
+  "ask": [
+   "proof:sum3-consec"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q10#1": {
+  "cfg": "alg",
+  "ask": [
+   "proof:even-sq-4"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q10#2": {
+  "cfg": "alg",
+  "ask": [
+   "proof:5odd+1"
+  ],
+  "give": []
+ },
+ "g9-3-1d:q10#3": {
+  "cfg": "alg",
+  "ask": [
+   "proof:odd-cube"
+  ],
+  "give": [
+   "setup:odd-cube"
+  ]
+ },
+ "g9-3-1d:q10#4": {
+  "cfg": "alg",
+  "ask": [
+   "pair:ee",
+   "proof:ee-prod-4",
+   "setup:ee-prod-4"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q1#0": {
+  "cfg": "alg",
+  "ask": [
+   "sqdiff:37,33"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q1#1": {
+  "cfg": "alg",
+  "ask": [
+   "sqdiff:101,99"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q1#2": {
+  "cfg": "alg",
+  "ask": [
+   "sqdiff:65,35"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q1#3": {
+  "cfg": "alg",
+  "ask": [
+   "sqdiff:83,17"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q1#4": {
+  "cfg": "alg",
+  "ask": [
+   "sqdiff:205,195"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q2#0": {
+  "cfg": "ex7",
+  "ask": [
+   "ex7:times(12,35,37)"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q2#1": {
+  "cfg": "ex7",
+  "ask": [
+   "ex7:times(9,40,41)"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q2#2": {
+  "cfg": "ex7",
+  "ask": [
+   "ex7:times(20,21,29)"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q2#3": {
+  "cfg": "ex7",
+  "ask": [
+   "ex7:times(11,60,61)"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q2#4": {
+  "cfg": "ex7",
+  "ask": [
+   "ex7:times(13,84,85)"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q3#0": {
+  "cfg": "alg",
+  "ask": [
+   "mult:(k+7)^2-k^2"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q3#1": {
+  "cfg": "alg",
+  "ask": [
+   "mult:(k+11)^2-k^2"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q3#2": {
+  "cfg": "alg",
+  "ask": [
+   "mult:(k+4)^2-k^2"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q3#3": {
+  "cfg": "alg",
+  "ask": [
+   "mult:(k+5)^2-k^2"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q3#4": {
+  "cfg": "alg",
+  "ask": [
+   "mult:(k+6)^2-k^2"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q4#0": {
+  "cfg": "alg",
+  "ask": [
+   "mult:(5p+2)^2-44"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q4#1": {
+  "cfg": "alg",
+  "ask": [
+   "mult:(3p+1)^2-1"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q4#2": {
+  "cfg": "alg",
+  "ask": [
+   "mult:(4p+3)^2-9"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q4#3": {
+  "cfg": "alg",
+  "ask": [
+   "mult:(6p+1)^2-25"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q4#4": {
+  "cfg": "alg",
+  "ask": [
+   "mult:(2p+7)^2-9"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q5#0": {
+  "cfg": "alg",
+  "ask": [
+   "proof:plus5"
+  ],
+  "give": [
+   "thm:plus5"
+  ]
+ },
+ "g9-3-1e:q5#1": {
+  "cfg": "alg",
+  "ask": [
+   "proof:minus7"
+  ],
+  "give": [
+   "thm:minus7"
+  ]
+ },
+ "g9-3-1e:q5#2": {
+  "cfg": "alg",
+  "ask": [
+   "proof:plus1"
+  ],
+  "give": [
+   "thm:plus1"
+  ]
+ },
+ "g9-3-1e:q5#3": {
+  "cfg": "alg",
+  "ask": [
+   "proof:minus3"
+  ],
+  "give": [
+   "thm:minus3"
+  ]
+ },
+ "g9-3-1e:q5#4": {
+  "cfg": "alg",
+  "ask": [
+   "proof:pos-gt"
+  ],
+  "give": [
+   "thm:pos-gt"
+  ]
+ },
+ "g9-3-1e:q6#0": {
+  "cfg": "alg",
+  "ask": [
+   "counter:b=-6"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q6#1": {
+  "cfg": "alg",
+  "ask": [
+   "counter:b=-4"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q6#2": {
+  "cfg": "alg",
+  "ask": [
+   "counter:b=-3"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q6#3": {
+  "cfg": "alg",
+  "ask": [
+   "counter:b=-1"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q6#4": {
+  "cfg": "alg",
+  "ask": [
+   "counter:b=-5"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q7#0": {
+  "cfg": "alg",
+  "ask": [
+   "cmp:pos-sqeq"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q7#1": {
+  "cfg": "alg",
+  "ask": [
+   "cmp:neg-sqeq"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q7#2": {
+  "cfg": "alg",
+  "ask": [
+   "cmp:mixed1"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q7#3": {
+  "cfg": "alg",
+  "ask": [
+   "cmp:mixed2"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q7#4": {
+  "cfg": "alg",
+  "ask": [
+   "cmp:num(7,3)"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q8#0": {
+  "cfg": "alg",
+  "ask": [
+   "dsign:pn"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q8#1": {
+  "cfg": "alg",
+  "ask": [
+   "dsign:nn"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q8#2": {
+  "cfg": "alg",
+  "ask": [
+   "dsign:np"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q8#3": {
+  "cfg": "alg",
+  "ask": [
+   "dsign:pp"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q8#4": {
+  "cfg": "alg",
+  "ask": [
+   "dsign:zero"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q9#0": {
+  "cfg": "alg",
+  "ask": [
+   "mult:(2k+1)^2-(2k-1)^2"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q9#1": {
+  "cfg": "alg",
+  "ask": [
+   "mult:(2k+2)^2-(2k)^2"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q9#2": {
+  "cfg": "alg",
+  "ask": [
+   "mult:(2k+5)^2-(2k-1)^2"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q9#3": {
+  "cfg": "alg",
+  "ask": [
+   "mult:(2k+4)^2-(2k)^2"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q9#4": {
+  "cfg": "alg",
+  "ask": [
+   "mult:(k+9)^2-(k-1)^2"
+  ],
+  "give": []
+ },
+ "g9-3-1e:q10#0": {
+  "cfg": "e10",
+  "ask": [
+   "e10:sim(2,3)"
+  ],
+  "give": [
+   "e10:ratio(2,3)"
+  ]
+ },
+ "g9-3-1e:q10#1": {
+  "cfg": "e10",
+  "ask": [
+   "e10:sim(3,5)"
+  ],
+  "give": [
+   "e10:ratio(3,5)"
+  ]
+ },
+ "g9-3-1e:q10#2": {
+  "cfg": "e10",
+  "ask": [
+   "e10:sim(1,2)"
+  ],
+  "give": [
+   "e10:ratio(1,2)"
+  ]
+ },
+ "g9-3-1e:q10#3": {
+  "cfg": "e10",
+  "ask": [
+   "e10:sim(3,4)"
+  ],
+  "give": [
+   "e10:ratio(3,4)"
+  ]
+ },
+ "g9-3-1e:q10#4": {
+  "cfg": "e10",
+  "ask": [
+   "e10:sim(2,5)"
+  ],
+  "give": [
+   "e10:ratio(2,5)"
+  ]
+ }
+}
