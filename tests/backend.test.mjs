@@ -3451,3 +3451,21 @@ test('R2 round 10: an old correction sheet first graded by the teacher (jobAt, n
   r2b.get=get;
   assert.equal(storedHw(g.f,other.id).sheets['2'].submissions,1);
 });
+
+test('練功坊問身分（/api/practice/_whoami）：老師拿自己的班級，學生拿自己的班，沒登入 401',async()=>{
+  const f=fixture();
+  assert.equal((await f.call('/api/practice/_whoami','GET',null,'nobody')).status,401);
+  await f.call('/api/login','POST',TEACHER);
+  const t=await f.call('/api/practice/_whoami');
+  assert.equal(t.status,200);
+  assert.equal(t.body.who.user.role,'teacher');
+  const demo=t.body.who.classes.find(c=>c.name.includes('DEMO')||c.seats===40);
+  assert.ok(demo&&demo.seats>0);
+  assert.equal(t.body.who.classroom,undefined);
+  await f.call('/api/login','POST',{role:'student',classCode:'DEMO801',seat:5},'s5');
+  const s=await f.call('/api/practice/_whoami','GET',null,'s5');
+  assert.equal(s.status,200);
+  assert.equal(s.body.who.user.seat,5);
+  assert.equal(s.body.who.classroom.id,s.body.who.user.classId);
+  assert.equal(s.body.who.classes,undefined,'學生拿不到班級清單');
+});

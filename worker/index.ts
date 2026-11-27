@@ -22,6 +22,8 @@ import {
 import type { Vault } from './ai';
 import { checkOrigin, hash } from './security';
 import { HttpError, assert } from './validation';
+import { handleWorkshop, type D1Like, type WorkshopWho } from './workshop';
+import type { R2Like } from './photos';
 
 /** Cloudflare 執行環境提供的 WebSocket 介面（只宣告這裡用到的部分）。 */
 interface LiveSocket {
@@ -48,6 +50,9 @@ interface Namespace {
 interface Env extends StorageEnv {
   CLASSROOM: Namespace;
   ASSETS: { fetch(request: Request): Promise<Response> };
+  /** 數感練功坊的資料庫（wrangler.jsonc 的 d1_databases）。 */
+  DB?: D1Like;
+  PHOTOS?: R2Like;
 }
 const LIVE_PATH = '/api/live';
 const AI_LAST_ERROR = 'ai-last-error';
@@ -425,16 +430,30 @@ export class ClassroomDurableObject {
   }
 }
 
+/** 練功坊問身分：帶著原本的 cookie 問 Durable Object（共用老師登入、班級座號登入與撤銷）。沒登入回 null。 */
+async function practiceWhoami(request: Request, stub: { fetch(request: Request): Promise<Response> }): Promise<WorkshopWho | null> {
+  const headers = new Headers();
+  const cookie = request.headers.get('Cookie');
+  if (cookie) headers.set('Cookie', cookie);
+  const r = await stub.fetch(new Request(new URL('/api/practice/_whoami', request.url), { headers }));
+  if (r.status === 401) return null;
+  const data = (await r.json().catch(() => ({}))) as { who?: WorkshopWho; error?: string };
+  if (!r.ok) throw new HttpError(r.status, data.error || '登入檢查失敗');
+  return data.who ?? null;
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     // 課本截圖只能經由 /api/assets（需登入）讀取。
     if (url.pathname.startsWith('/lesson-assets/')) return new Response('Not found', { status: 404 });
-    const response = url.pathname.startsWith('/api/')
-      ? await env.CLASSROOM.get(env.CLASSROOM.idFromName(env.APP_INSTANCE || 'default')).fetch(
-          request,
-        )
-      : await env.ASSETS.fetch(request);
+    const classroom = () => env.CLASSROOM.get(env.CLASSROOM.idFromName(env.APP_INSTANCE || 'default'));
+    // 數感練功坊：在 Worker 裡處理（D1），不進課堂的 Durable Object 佇列；身分照樣問 Durable Object
+    const response = url.pathname.startsWith('/api/practice/')
+      ? await handleWorkshop(request, { env, whoami: () => practiceWhoami(request, classroom()) })
+      : url.pathname.startsWith('/api/')
+        ? await classroom().fetch(request)
+        : await env.ASSETS.fetch(request);
     // WebSocket 升級回應必須原樣傳回，不能重新包裝。
     if (response.status === 101) return response;
     const secured = new Response(response.body, response);
@@ -458,7 +477,8 @@ export default {
     if (
       url.pathname.startsWith('/api/') &&
       !url.pathname.startsWith('/api/images/') &&
-      !url.pathname.startsWith('/api/assets/')
+      !url.pathname.startsWith('/api/assets/') &&
+      !url.pathname.startsWith('/api/practice/images/')
     )
       secured.headers.set('Cache-Control', 'no-store');
     return secured;

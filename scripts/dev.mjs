@@ -20,6 +20,26 @@ build.on('exit', (code) => {
     process.exitCode = code || 1;
     return;
   }
+  // 數感練功坊：本機 D1 先套用 migrations（已套用的不會重做）。
+  // MCK_BANK_SRC：e2e 測試用，啟動前把這個資料夾的題庫匯入本機 D1／R2（例如 tests/fixtures/practice-bank）。
+  const persist = process.env.MCK_PERSIST_DIR ? ['--persist-to', process.env.MCK_PERSIST_DIR] : [];
+  const migrate = spawnSync(process.execPath, [path.join(root, 'node_modules/wrangler/bin/wrangler.js'), 'd1', 'migrations', 'apply', 'math-classroom-db', '--local', ...persist], {
+    cwd: root,
+    stdio: 'inherit',
+    windowsHide: true,
+    env: { ...process.env, CI: '1' },
+  });
+  if (migrate.status !== 0) {
+    process.exitCode = migrate.status || 1;
+    return;
+  }
+  if (process.env.MCK_BANK_SRC) {
+    const seed = spawnSync(process.execPath, [path.join(root, 'scripts/bank-sync.mjs'), '--local', '--src', process.env.MCK_BANK_SRC, ...persist], { cwd: root, stdio: 'inherit', windowsHide: true });
+    if (seed.status !== 0) {
+      process.exitCode = seed.status || 1;
+      return;
+    }
+  }
   const worker = spawn(
     process.execPath,
     [

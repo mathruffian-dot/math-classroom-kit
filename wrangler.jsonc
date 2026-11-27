@@ -17,6 +17,9 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ClassroomDurableObject"] }],
   // 照片（課堂作答照片、回家作業照片）存 R2。本機開發是模擬的 bucket，不連到雲端。
   "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "math-classroom-photos" }],
+  // 數感練功坊的資料（題庫、考卷、派卷、作答）存 D1，見 docs/PRACTICE.md。本機開發用模擬的 D1（.wrangler/state），不連到雲端。
+  // database_id：2026-11-26 用 npx wrangler d1 create math-classroom-db 建立（帳號 b87e54ac…）。
+  "d1_databases": [{ "binding": "DB", "database_name": "math-classroom-db", "database_id": "edc6f797-960a-4de4-bee7-6bcb8fed3bdb", "migrations_dir": "migrations" }],
   // 本機開發：示範模式（只允許 127.0.0.1）。
   "vars": {
     "APP_MODE": "demo",
@@ -35,6 +38,8 @@
       },
       // 正式站的照片 bucket：部署前要先建立（npx wrangler r2 bucket create math-classroom-photos），見 docs/DEPLOYMENT.md
       "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "math-classroom-photos" }],
+      // 練功坊：和頂層同一個 D1（部署前要先套用 migrations、匯入題庫，見 docs/PRACTICE.md）
+      "d1_databases": [{ "binding": "DB", "database_name": "math-classroom-db", "database_id": "edc6f797-960a-4de4-bee7-6bcb8fed3bdb", "migrations_dir": "migrations" }],
       "vars": {
         "APP_MODE": "cloudflare",
         "APP_INSTANCE": "default",

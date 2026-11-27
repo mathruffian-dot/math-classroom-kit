@@ -1,0 +1,586 @@
+/* 數感練功坊：老師後台與學生作答。學生畫面沿用「整頁固定在一個視窗高度、捲動只在面板內」的規則。 */
+.ws-text {
+  white-space: pre-line;
+}
+.ws-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.ws-tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+.ws-tab.selected {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* ───── 題庫組卷 ───── */
+.ws-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 240px) minmax(0, 1fr) minmax(240px, 300px);
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 1100px) {
+  .ws-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+  }
+  .ws-filter-panel {
+    grid-column: 1 / -1;
+  }
+}
+.ws-filters {
+  display: grid;
+  gap: 8px;
+}
+.ws-filters label {
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.ws-filters select,
+.ws-filters input {
+  min-height: 38px;
+  width: 100%;
+  color: var(--ink);
+}
+@media (max-width: 1100px) {
+  .ws-filters {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    align-items: end;
+  }
+}
+.ws-list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.ws-pager {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ws-q-list {
+  display: grid;
+  gap: 10px;
+}
+.ws-q {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.ws-q.picked {
+  border-color: var(--green);
+  box-shadow: inset 4px 0 0 var(--green);
+}
+.ws-thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  cursor: zoom-in;
+  overflow: hidden;
+  max-height: 260px;
+}
+.ws-thumb img {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  object-position: left top;
+}
+.ws-thumb {
+  grid-column: 1 / -1;
+}
+.ws-q-body p {
+  margin: 4px 0 0;
+}
+.ws-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.ws-cart {
+  position: sticky;
+  top: 0;
+  display: grid;
+  gap: 10px;
+}
+.ws-cart h2 {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  font-size: 18px;
+}
+.ws-cart label {
+  display: grid;
+  gap: 2px;
+}
+.ws-cart-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 40vh;
+  overflow: auto;
+}
+.ws-cart-list li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+.ws-cart-list li.muted {
+  display: block;
+}
+.ws-n {
+  font-weight: 700;
+  color: var(--muted);
+}
+.ws-cart-id {
+  display: grid;
+  min-width: 0;
+}
+.ws-cart-id small {
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ws-cart-btns {
+  display: flex;
+}
+.ws-cart-btns .icon-btn {
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+}
+.ws-random {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.ws-random .inline-field {
+  white-space: nowrap;
+}
+.ws-random input,
+.ws-cart .inline-field input {
+  width: 72px;
+}
+.ws-full {
+  display: block;
+  max-width: 100%;
+  margin: 8px auto;
+  background: #fff;
+  border-radius: 8px;
+}
+.ws-dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 14px;
+  margin: 10px 0;
+}
+.ws-dl dt {
+  font-weight: 700;
+  color: var(--muted);
+}
+.ws-dl dd {
+  margin: 0;
+}
+.ws-dl ol {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.ws-assign {
+  display: grid;
+  gap: 12px;
+}
+.ws-assign fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+.ws-check {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 40px;
+}
+
+/* ───── 成績 ───── */
+.ws-grade-wrap {
+  max-height: 62vh;
+  overflow: auto;
+}
+.ws-grades th,
+.ws-grades td {
+  text-align: center;
+  white-space: nowrap;
+  padding: 6px 8px;
+}
+.ws-grades thead th small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+.ws-cell.ok {
+  color: var(--green);
+  font-weight: 700;
+}
+.ws-cell.no {
+  color: var(--red);
+  background: #e5484d12;
+}
+.ws-rate {
+  background: color-mix(in srgb, var(--green) calc(var(--r) * 40%), transparent);
+  font-weight: 700;
+}
+.ws-pick-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ws-picks {
+  display: inline-flex;
+  gap: 6px;
+  margin-left: 10px;
+}
+.ws-picks i {
+  font-style: normal;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--paper);
+}
+.ws-picks i.ok {
+  background: #1f9d6322;
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* ───── 列印 ───── */
+#app.ws-print-page {
+  overflow: auto;
+  background: #fff;
+}
+.ws-print-bar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  z-index: 1;
+}
+.ws-print-sheet {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  color: #000;
+}
+.ws-print-sheet h1 {
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+.ws-print-q {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 6px;
+  padding: 10px 0;
+  border-bottom: 1px dashed #ccc;
+  break-inside: avoid;
+}
+.ws-print-q img {
+  max-width: 100%;
+}
+.ws-print-num {
+  font-weight: 700;
+}
+.ws-print-num small {
+  display: block;
+  font-weight: 400;
+  font-size: 11px;
+}
+.ws-key-line {
+  font-weight: 700;
+  line-height: 1.8;
+}
+@media print {
+  html,
+  body,
+  #app.ws-print-page {
+    height: auto;
+    overflow: visible;
+  }
+  .no-print,
+  #toast-root,
+  #modal-root {
+    display: none !important;
+  }
+  .ws-print-sheet {
+    max-width: none;
+    padding: 0;
+  }
+}
+
+/* ───── 學生：等待室清單 ───── */
+.ws-mine {
+  text-align: left;
+  width: min(520px, 92vw);
+  justify-self: center;
+}
+.ws-mine h2 {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.ws-mine ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ws-mine li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ws-mine a {
+  display: grid;
+  min-height: var(--tap);
+  align-content: center;
+  color: var(--ink);
+}
+.ws-mine small {
+  color: var(--muted);
+}
+
+/* ───── 學生：作答與結果（一個視窗高度，不捲整頁） ───── */
+#app.ws-student {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.ws-bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+.ws-bar strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ws-timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.ws-timer.warn {
+  color: var(--red);
+}
+.ws-score {
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--accent-ink);
+}
+.ws-student-main {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow: auto;
+}
+.ws-intro {
+  width: min(520px, 94vw);
+  display: grid;
+  gap: 10px;
+}
+.ws-intro h1 {
+  margin: 0;
+  font-size: clamp(22px, 4vw, 30px);
+}
+.ws-take,
+.ws-result {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 8px;
+  padding: 8px 12px 10px;
+  min-height: 0;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+}
+.ws-result {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+.ws-qhead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+}
+.ws-qhead strong {
+  font-size: 18px;
+}
+.ws-img {
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px;
+  overflow: hidden;
+}
+.ws-img img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.ws-choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.ws-choice {
+  min-height: 56px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ws-choice.selected {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+.ws-nav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+.ws-result .ws-nav {
+  grid-template-columns: 1fr 1fr;
+}
+.ws-dots {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 2px;
+  scrollbar-width: thin;
+}
+.ws-dot {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ws-dot.done {
+  background: #2f80ed22;
+  border-color: var(--blue);
+}
+.ws-dot.ok {
+  background: #1f9d6326;
+  border-color: var(--green);
+  color: var(--green);
+}
+.ws-dot.no {
+  background: #e5484d1f;
+  border-color: var(--red);
+  color: var(--red);
+}
+.ws-dot.current {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+.ws-sum {
+  margin: 0;
+  font-weight: 700;
+}
+.ws-result-body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 6px;
+  min-height: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.ws-result-scroll {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ws-verdict {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  font-weight: 800;
+}
+.ws-verdict svg {
+  width: 18px;
+  height: 18px;
+}
+.ws-verdict.ok {
+  color: var(--green);
+}
+.ws-verdict.no {
+  color: var(--red);
+}
+@media (max-width: 560px) {
+  .ws-nav .btn span {
+    display: none;
+  }
+  .ws-choice {
+    min-height: 50px;
+  }
+}

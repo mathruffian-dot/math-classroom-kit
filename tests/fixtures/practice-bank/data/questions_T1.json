@@ -1,0 +1,156 @@
+[
+ {
+  "id": "T1-01",
+  "year": "T1",
+  "num": 1,
+  "type": "choice",
+  "img": "01_題目圖片/T/T1-01.png",
+  "answer": "B",
+  "codes": [
+   "N-7-3"
+  ],
+  "perf": [
+   "n-IV-2"
+  ],
+  "book": "B1",
+  "chapter": "第1章 整數的運算",
+  "topic": "測試：1+1=？",
+  "difficulty": "易",
+  "solution": "測試詳解：1+1=？ 答案 (B)",
+  "steps": [
+   "先看題目",
+   "算出答案"
+  ],
+  "trap": "測試易錯提醒",
+  "_stem": "1+1=？",
+  "_opts": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "source": "自編（測試）"
+ },
+ {
+  "id": "T1-02",
+  "year": "T1",
+  "num": 2,
+  "type": "choice",
+  "img": "01_題目圖片/T/T1-02.png",
+  "answer": "B",
+  "codes": [
+   "A-7-5"
+  ],
+  "perf": [
+   "a-IV-4"
+  ],
+  "book": "B2",
+  "chapter": "第1章 二元一次聯立方程式",
+  "topic": "測試：2×3=？",
+  "difficulty": "中",
+  "solution": "測試詳解：2×3=？ 答案 (B)",
+  "steps": [
+   "先看題目",
+   "算出答案"
+  ],
+  "trap": "測試易錯提醒",
+  "_stem": "2×3=？",
+  "_opts": [
+   "5",
+   "6",
+   "8",
+   "9"
+  ],
+  "source": "自編（測試）"
+ },
+ {
+  "id": "T1-03",
+  "year": "T1",
+  "num": 3,
+  "type": "choice",
+  "img": "01_題目圖片/T/T1-03.png",
+  "answer": "A",
+  "codes": [
+   "N-7-3"
+  ],
+  "perf": [
+   "n-IV-2"
+  ],
+  "book": "B1",
+  "chapter": "第1章 整數的運算",
+  "topic": "測試：10−4=？",
+  "difficulty": "易",
+  "solution": "測試詳解：10−4=？ 答案 (A)",
+  "steps": [
+   "先看題目",
+   "算出答案"
+  ],
+  "trap": "測試易錯提醒",
+  "_stem": "10−4=？",
+  "_opts": [
+   "6",
+   "5",
+   "4",
+   "14"
+  ],
+  "source": "自編（測試）"
+ },
+ {
+  "id": "T1-04",
+  "year": "T1",
+  "num": 4,
+  "type": "choice",
+  "img": "01_題目圖片/T/T1-04.png",
+  "answer": "D",
+  "codes": [
+   "N-7-3"
+  ],
+  "perf": [
+   "n-IV-2"
+  ],
+  "book": "B1",
+  "chapter": "第1章 整數的運算",
+  "topic": "測試：9÷3=？",
+  "difficulty": "難",
+  "solution": "測試詳解：9÷3=？ 答案 (D)",
+  "steps": [
+   "先看題目",
+   "算出答案"
+  ],
+  "trap": "測試易錯提醒",
+  "_stem": "9÷3=？",
+  "_opts": [
+   "2",
+   "6",
+   "27",
+   "3"
+  ],
+  "source": "自編（測試）"
+ },
+ {
+  "id": "T1-N1",
+  "year": "T1",
+  "num": 26,
+  "type": "essay",
+  "img": "01_題目圖片/T/T1-N1.png",
+  "answer": "(1) 3 (2) 5",
+  "codes": [
+   "N-7-3"
+  ],
+  "perf": [
+   "n-IV-2"
+  ],
+  "book": "B1",
+  "chapter": "第1章 整數的運算",
+  "topic": "測試非選",
+  "difficulty": "中",
+  "solution": "測試非選詳解",
+  "steps": [
+   "一",
+   "二"
+  ],
+  "trap": "",
+  "source": "自編（測試）",
+  "_stem": "寫出過程"
+ }
+]

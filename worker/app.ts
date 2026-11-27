@@ -1346,6 +1346,23 @@ export async function handleApi(request: Request, ctx: AppContext): Promise<Resp
     if (path === '/api/me' && method === 'GET') return json({ user: auth?.user || null });
     assert(auth, '請先登入', 401);
     const { user } = auth;
+    // 數感練功坊（worker/workshop.ts，在 Worker 裡執行、資料存 D1）問身分用。外面的 /api/practice/* 請求都被 Worker 先接走，
+    // 這個路徑只有 Worker 自己會打進來；回的內容和 /api/me、/api/dashboard 已經給得到的一樣（自己的班級）。
+    if (path === '/api/practice/_whoami' && method === 'GET') {
+      if (user.role === 'teacher')
+        return json({
+          who: {
+            user,
+            classes: Object.values(state.classes)
+              .filter((c) => c.ownerId === user.id)
+              .map((c) => ({ id: c.classroom.id, name: c.classroom.name, seats: c.classroom.seats })),
+          },
+        });
+      const cl = user.classId ? state.classes[user.classId] : undefined;
+      // 班級刪掉了：當成沒登入
+      assert(cl, '請先登入', 401);
+      return json({ who: { user, classroom: { id: cl.classroom.id, name: cl.classroom.name, seats: cl.classroom.seats } } });
+    }
     // 這個請求用到的封存課堂先載入（其他封存的課不讀，請求才快）
     const imageMatch = path.match(/^\/api\/images\/([\w-]+)$/);
     await hydrateSession(state, ctx.loadSession, path.match(/^\/api\/sessions\/([\w-]+)/)?.[1] ?? body.sessionId ?? (imageMatch ? state.images[imageMatch[1]]?.sessionId : undefined));

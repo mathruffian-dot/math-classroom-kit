@@ -5,7 +5,8 @@ import path from 'node:path';
 // 自己啟動的測試伺服器用一個全新的暫存資料夾存 Durable Object 資料，不受本機舊課堂影響。
 // MCK_PORT 可換連接埠（本機已經有別的開發伺服器在 8787 時用）。
 const port = process.env.MCK_PORT || '8787';
-const persistDir = process.env.MCK_PERSIST_DIR || path.join(os.tmpdir(), `mck-e2e-${Date.now()}`);
+// 一律在新的子資料夾：e2e 會把測試題庫（自編假題目）匯入，不能碰到外面指定的資料夾裡既有的題庫
+const persistDir = path.join(process.env.MCK_PERSIST_DIR || os.tmpdir(), `mck-e2e-${Date.now()}`);
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -18,7 +19,8 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never' }]],
   webServer: process.env.E2E_BASE_URL ? undefined : {
     command: 'npm run dev',
-    env: { MCK_PERSIST_DIR: persistDir, MCK_PORT: port },
+    // MCK_BANK_SRC：練功坊的測試題庫（自編的假題目）在啟動前匯入暫存的本機 D1／R2
+    env: { MCK_PERSIST_DIR: persistDir, MCK_PORT: port, MCK_BANK_SRC: 'tests/fixtures/practice-bank' },
     url: `http://127.0.0.1:${port}/api/config`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
