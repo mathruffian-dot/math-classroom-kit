@@ -1,0 +1,400 @@
+{
+  "lessonId": "g8-4-2b",
+  "title": "4-2 配方法與公式解（2）x²＋mx 的配方 課後檢核",
+  "source": "依課本 4-2 p.163–165（拼正方形、例 3 與隨堂、結論）、p.178 自我評量第 2 題、備課用書 p.245–247、p.259 題型自編換數字題",
+  "slots": [
+    {
+      "id": "q1",
+      "topic": "x²＋mx 配方（m 是偶數）",
+      "variants": [
+        {
+          "stem": "$x^2+74x+\\square$ 是一個完全平方式，□ 是多少？",
+          "options": [
+            "$1369$",
+            "$74$",
+            "$37$",
+            "$5476$"
+          ],
+          "answer": 0,
+          "explanation": "一次項係數 $74$ 的一半是 $37$，□＝$\\left(37\\right)^2=1369$：$x^2+74x+1369=(x+37)^2$。"
+        },
+        {
+          "stem": "$x^2-158x+\\square$ 是一個完全平方式，□ 是多少？",
+          "options": [
+            "$6241$",
+            "$158$",
+            "$79$",
+            "$24964$"
+          ],
+          "answer": 0,
+          "explanation": "一次項係數 $-158$ 的一半是 $-79$，□＝$\\left(79\\right)^2=6241$：$x^2-158x+6241=(x-79)^2$。"
+        },
+        {
+          "stem": "$x^2+32x+\\square$ 是一個完全平方式，□ 是多少？",
+          "options": [
+            "$256$",
+            "$32$",
+            "$16$",
+            "$1024$"
+          ],
+          "answer": 0,
+          "explanation": "一次項係數 $32$ 的一半是 $16$，□＝$\\left(16\\right)^2=256$：$x^2+32x+256=(x+16)^2$。"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "x²＋mx 配方（m 是奇數）",
+      "variants": [
+        {
+          "stem": "$x^2+13x+\\square$ 是一個完全平方式，□ 是多少？",
+          "options": [
+            "$\\dfrac{169}{4}$",
+            "$13$",
+            "$\\dfrac{13}{2}$",
+            "$169$"
+          ],
+          "answer": 0,
+          "explanation": "一次項係數 $13$ 的一半是 $\\dfrac{13}{2}$，□＝$\\left(\\dfrac{13}{2}\\right)^2=\\dfrac{169}{4}$：$x^2+13x+\\dfrac{169}{4}=(x+\\dfrac{13}{2})^2$。"
+        },
+        {
+          "stem": "$x^2-15x+\\square$ 是一個完全平方式，□ 是多少？",
+          "options": [
+            "$\\dfrac{225}{4}$",
+            "$15$",
+            "$\\dfrac{15}{2}$",
+            "$225$"
+          ],
+          "answer": 0,
+          "explanation": "一次項係數 $-15$ 的一半是 $-\\dfrac{15}{2}$，□＝$\\left(\\dfrac{15}{2}\\right)^2=\\dfrac{225}{4}$：$x^2-15x+\\dfrac{225}{4}=(x-\\dfrac{15}{2})^2$。"
+        },
+        {
+          "stem": "$x^2+17x+\\square$ 是一個完全平方式，□ 是多少？",
+          "options": [
+            "$\\dfrac{289}{4}$",
+            "$17$",
+            "$\\dfrac{17}{2}$",
+            "$289$"
+          ],
+          "answer": 0,
+          "explanation": "一次項係數 $17$ 的一半是 $\\dfrac{17}{2}$，□＝$\\left(\\dfrac{17}{2}\\right)^2=\\dfrac{289}{4}$：$x^2+17x+\\dfrac{289}{4}=(x+\\dfrac{17}{2})^2$。"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "x²＋mx 配方（m 是分數）",
+      "variants": [
+        {
+          "stem": "$x^2+\\dfrac{2}{11}x+\\square$ 是一個完全平方式，□ 是多少？",
+          "options": [
+            "$\\dfrac{1}{121}$",
+            "$\\dfrac{2}{11}$",
+            "$\\dfrac{1}{11}$",
+            "$\\dfrac{4}{121}$"
+          ],
+          "answer": 0,
+          "explanation": "一次項係數 $\\dfrac{2}{11}$ 的一半是 $\\dfrac{1}{11}$，□＝$\\left(\\dfrac{1}{11}\\right)^2=\\dfrac{1}{121}$：$x^2+\\dfrac{2}{11}x+\\dfrac{1}{121}=(x+\\dfrac{1}{11})^2$。"
+        },
+        {
+          "stem": "$x^2-\\dfrac{1}{2}x+\\square$ 是一個完全平方式，□ 是多少？",
+          "options": [
+            "$\\dfrac{1}{16}$",
+            "$\\dfrac{1}{2}$",
+            "$\\dfrac{1}{4}$",
+            "$1$"
+          ],
+          "answer": 0,
+          "explanation": "一次項係數 $-\\dfrac{1}{2}$ 的一半是 $-\\dfrac{1}{4}$，□＝$\\left(\\dfrac{1}{4}\\right)^2=\\dfrac{1}{16}$：$x^2-\\dfrac{1}{2}x+\\dfrac{1}{16}=(x-\\dfrac{1}{4})^2$。"
+        },
+        {
+          "stem": "$x^2+\\dfrac{6}{5}x+\\square$ 是一個完全平方式，□ 是多少？",
+          "options": [
+            "$\\dfrac{9}{25}$",
+            "$\\dfrac{6}{5}$",
+            "$\\dfrac{3}{5}$",
+            "$\\dfrac{36}{25}$"
+          ],
+          "answer": 0,
+          "explanation": "一次項係數 $\\dfrac{6}{5}$ 的一半是 $\\dfrac{3}{5}$，□＝$\\left(\\dfrac{3}{5}\\right)^2=\\dfrac{9}{25}$：$x^2+\\dfrac{6}{5}x+\\dfrac{9}{25}=(x+\\dfrac{3}{5})^2$。"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "配成 (x±△)² 的 △",
+      "variants": [
+        {
+          "stem": "$x^2+40x+400=(x+\\triangle)^2$，$\\triangle$ 是多少？",
+          "options": [
+            "$20$",
+            "$400$",
+            "$40$",
+            "$80$"
+          ],
+          "answer": 0,
+          "explanation": "$x^2+40x+400=x^2+2\\cdot x\\cdot20+\\left(20\\right)^2=(x+20)^2$，$\\triangle=20$。"
+        },
+        {
+          "stem": "$x^2-\\dfrac{4}{5}x+\\dfrac{4}{25}=(x-\\triangle)^2$，$\\triangle$ 是多少？",
+          "options": [
+            "$\\dfrac{2}{5}$",
+            "$\\dfrac{4}{25}$",
+            "$\\dfrac{4}{5}$",
+            "$\\dfrac{8}{5}$"
+          ],
+          "answer": 0,
+          "explanation": "$x^2-\\dfrac{4}{5}x+\\dfrac{4}{25}=x^2-2\\cdot x\\cdot\\dfrac{2}{5}+\\left(\\dfrac{2}{5}\\right)^2=(x-\\dfrac{2}{5})^2$，$\\triangle=\\dfrac{2}{5}$。"
+        },
+        {
+          "stem": "$x^2-\\dfrac{8}{3}x+\\dfrac{16}{9}=(x-\\triangle)^2$，$\\triangle$ 是多少？",
+          "options": [
+            "$\\dfrac{4}{3}$",
+            "$\\dfrac{16}{9}$",
+            "$\\dfrac{8}{3}$",
+            "$\\dfrac{16}{3}$"
+          ],
+          "answer": 0,
+          "explanation": "$x^2-\\dfrac{8}{3}x+\\dfrac{16}{9}=x^2-2\\cdot x\\cdot\\dfrac{4}{3}+\\left(\\dfrac{4}{3}\\right)^2=(x-\\dfrac{4}{3})^2$，$\\triangle=\\dfrac{4}{3}$。"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "反推一次項係數",
+      "variants": [
+        {
+          "stem": "若 $x^2+mx+196$ 是一個完全平方式，$m$ 的正值是多少？",
+          "options": [
+            "$28$",
+            "$14$",
+            "$196$",
+            "$392$"
+          ],
+          "answer": 0,
+          "explanation": "$196=\\left(14\\right)^2$，$x^2\\pm2\\cdot x\\cdot14+\\left(14\\right)^2=(x\\pm14)^2$，$m=\\pm28$，正值是 $28$。"
+        },
+        {
+          "stem": "若 $x^2+mx+324$ 是一個完全平方式，$m$ 的正值是多少？",
+          "options": [
+            "$36$",
+            "$18$",
+            "$324$",
+            "$648$"
+          ],
+          "answer": 0,
+          "explanation": "$324=\\left(18\\right)^2$，$x^2\\pm2\\cdot x\\cdot18+\\left(18\\right)^2=(x\\pm18)^2$，$m=\\pm36$，正值是 $36$。"
+        },
+        {
+          "stem": "若 $x^2+mx+\\dfrac{25}{16}$ 是一個完全平方式，$m$ 的正值是多少？",
+          "options": [
+            "$\\dfrac{5}{2}$",
+            "$\\dfrac{5}{4}$",
+            "$\\dfrac{25}{16}$",
+            "$\\dfrac{25}{8}$"
+          ],
+          "answer": 0,
+          "explanation": "$\\dfrac{25}{16}=\\left(\\dfrac{5}{4}\\right)^2$，$x^2\\pm2\\cdot x\\cdot\\dfrac{5}{4}+\\left(\\dfrac{5}{4}\\right)^2=(x\\pm\\dfrac{5}{4})^2$，$m=\\pm\\dfrac{5}{2}$，正值是 $\\dfrac{5}{2}$。"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "x² 的係數不是 1 的完全平方式",
+      "variants": [
+        {
+          "stem": "$9x^2+198x+\\square$ 是一個完全平方式，□ 是多少？",
+          "options": [
+            "$1089$",
+            "$99$",
+            "$9801$",
+            "$121$"
+          ],
+          "answer": 0,
+          "explanation": "$9x^2=(3x)^2$，$198x=2\\cdot3x\\cdot33$，□＝$\\left(33\\right)^2=1089$。"
+        },
+        {
+          "stem": "$25x^2-350x+\\square$ 是一個完全平方式，□ 是多少？",
+          "options": [
+            "$1225$",
+            "$175$",
+            "$30625$",
+            "$49$"
+          ],
+          "answer": 0,
+          "explanation": "$25x^2=(5x)^2$，$-350x=-2\\cdot5x\\cdot35$，□＝$\\left(35\\right)^2=1225$。"
+        },
+        {
+          "stem": "$16x^2+200x+\\square$ 是一個完全平方式，□ 是多少？",
+          "options": [
+            "$625$",
+            "$100$",
+            "$10000$",
+            "$\\dfrac{625}{16}$"
+          ],
+          "answer": 0,
+          "explanation": "$16x^2=(4x)^2$，$200x=2\\cdot4x\\cdot25$，□＝$\\left(25\\right)^2=625$。"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "拼成大正方形",
+      "variants": [
+        {
+          "stem": "有 $1$ 個邊長為 $x$ 的正方形與 $116$ 個長為 $x$、寬為 $1$ 的長方形。把長方形平分成兩組，分別排在正方形相鄰的兩邊（如課本 p.163 的拼法），還需要幾個邊長為 $1$ 的小正方形，才能把角落補成一個大的正方形？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2520 90\" width=\"2520\" height=\"90\" font-family=\"Times New Roman, serif\" font-size=\"16\"><rect x=\"20\" y=\"20\" width=\"52\" height=\"52\" fill=\"#ecdff3\" stroke=\"#1f2a56\" stroke-width=\"1.5\"/><text x=\"46.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\">x²</text><text x=\"46.0\" y=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">x</text><text x=\"86\" y=\"52.0\" text-anchor=\"middle\" font-size=\"20\">+</text><rect x=\"100\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"107.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"120\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"127.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"140\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"147.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"160\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"167.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"180\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"187.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"200\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"207.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"220\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"227.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"240\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"247.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"260\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"267.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"280\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"287.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"300\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"307.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"320\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"327.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"340\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"347.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"360\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"367.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"380\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"387.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"400\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"407.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"420\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"427.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"440\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"447.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"460\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"467.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"480\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"487.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"500\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"507.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"520\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"527.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"540\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"547.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"560\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"567.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"580\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"587.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"600\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"607.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"620\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"627.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"640\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"647.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"660\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"667.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"680\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"687.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"700\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"707.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"720\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"727.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"740\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"747.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"760\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"767.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"780\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"787.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"800\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"807.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"820\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"827.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"840\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"847.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"860\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"867.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"880\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"887.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"900\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"907.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"920\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"927.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"940\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"947.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"960\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"967.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"980\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"987.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1000\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1007.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1020\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1027.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1040\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1047.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1060\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1067.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1080\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1087.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1100\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1107.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1120\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1127.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1140\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1147.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1160\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1167.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1180\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1187.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1200\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1207.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1220\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1227.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1240\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1247.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1260\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1267.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1280\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1287.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1300\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1307.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1320\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1327.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1340\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1347.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1360\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1367.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1380\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1387.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1400\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1407.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1420\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1427.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1440\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1447.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1460\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1467.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1480\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1487.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1500\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1507.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1520\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1527.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1540\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1547.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1560\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1567.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1580\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1587.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1600\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1607.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1620\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1627.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1640\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1647.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1660\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1667.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1680\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1687.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1700\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1707.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1720\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1727.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1740\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1747.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1760\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1767.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1780\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1787.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1800\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1807.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1820\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1827.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1840\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1847.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1860\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1867.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1880\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1887.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1900\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1907.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1920\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1927.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1940\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1947.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1960\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1967.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1980\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1987.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2000\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2007.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2020\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2027.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2040\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2047.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2060\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2067.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2080\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2087.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2100\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2107.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2120\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2127.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2140\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2147.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2160\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2167.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2180\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2187.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2200\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2207.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2220\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2227.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2240\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2247.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2260\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2267.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2280\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2287.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2300\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2307.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2320\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2327.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2340\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2347.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2360\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2367.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2380\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2387.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2400\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2407.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><text x=\"107.0\" y=\"14\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"2428\" y=\"52.0\" text-anchor=\"middle\" font-size=\"20\">+</text><rect x=\"2442\" y=\"38.0\" width=\"16\" height=\"16\" fill=\"#d6f0ec\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2450\" y=\"51.0\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"2466\" y=\"52.0\" font-size=\"15\">幾個？</text></svg>",
+          "options": [
+            "$3364$",
+            "$116$",
+            "$58$",
+            "$13456$"
+          ],
+          "answer": 0,
+          "explanation": "長方形平分成兩組，每組 $58$ 個放在正方形的兩側，角落缺 $58\\times58=3364$ 個小正方形：$x^2+116x+3364=(x+58)^2$。"
+        },
+        {
+          "stem": "有 $1$ 個邊長為 $x$ 的正方形與 $68$ 個長為 $x$、寬為 $1$ 的長方形。把長方形平分成兩組，分別排在正方形相鄰的兩邊（如課本 p.163 的拼法），還需要幾個邊長為 $1$ 的小正方形，才能把角落補成一個大的正方形？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1560 90\" width=\"1560\" height=\"90\" font-family=\"Times New Roman, serif\" font-size=\"16\"><rect x=\"20\" y=\"20\" width=\"52\" height=\"52\" fill=\"#ecdff3\" stroke=\"#1f2a56\" stroke-width=\"1.5\"/><text x=\"46.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\">x²</text><text x=\"46.0\" y=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">x</text><text x=\"86\" y=\"52.0\" text-anchor=\"middle\" font-size=\"20\">+</text><rect x=\"100\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"107.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"120\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"127.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"140\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"147.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"160\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"167.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"180\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"187.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"200\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"207.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"220\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"227.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"240\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"247.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"260\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"267.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"280\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"287.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"300\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"307.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"320\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"327.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"340\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"347.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"360\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"367.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"380\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"387.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"400\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"407.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"420\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"427.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"440\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"447.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"460\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"467.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"480\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"487.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"500\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"507.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"520\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"527.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"540\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"547.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"560\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"567.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"580\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"587.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"600\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"607.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"620\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"627.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"640\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"647.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"660\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"667.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"680\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"687.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"700\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"707.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"720\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"727.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"740\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"747.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"760\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"767.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"780\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"787.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"800\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"807.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"820\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"827.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"840\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"847.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"860\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"867.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"880\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"887.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"900\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"907.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"920\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"927.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"940\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"947.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"960\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"967.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"980\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"987.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1000\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1007.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1020\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1027.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1040\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1047.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1060\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1067.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1080\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1087.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1100\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1107.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1120\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1127.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1140\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1147.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1160\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1167.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1180\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1187.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1200\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1207.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1220\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1227.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1240\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1247.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1260\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1267.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1280\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1287.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1300\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1307.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1320\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1327.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1340\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1347.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1360\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1367.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1380\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1387.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1400\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1407.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1420\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1427.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1440\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1447.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><text x=\"107.0\" y=\"14\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"1468\" y=\"52.0\" text-anchor=\"middle\" font-size=\"20\">+</text><rect x=\"1482\" y=\"38.0\" width=\"16\" height=\"16\" fill=\"#d6f0ec\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1490\" y=\"51.0\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"1506\" y=\"52.0\" font-size=\"15\">幾個？</text></svg>",
+          "options": [
+            "$1156$",
+            "$68$",
+            "$34$",
+            "$4624$"
+          ],
+          "answer": 0,
+          "explanation": "長方形平分成兩組，每組 $34$ 個放在正方形的兩側，角落缺 $34\\times34=1156$ 個小正方形：$x^2+68x+1156=(x+34)^2$。"
+        },
+        {
+          "stem": "有 $1$ 個邊長為 $x$ 的正方形與 $20$ 個長為 $x$、寬為 $1$ 的長方形。把長方形平分成兩組，分別排在正方形相鄰的兩邊（如課本 p.163 的拼法），還需要幾個邊長為 $1$ 的小正方形，才能把角落補成一個大的正方形？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 90\" width=\"600\" height=\"90\" font-family=\"Times New Roman, serif\" font-size=\"16\"><rect x=\"20\" y=\"20\" width=\"52\" height=\"52\" fill=\"#ecdff3\" stroke=\"#1f2a56\" stroke-width=\"1.5\"/><text x=\"46.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\">x²</text><text x=\"46.0\" y=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">x</text><text x=\"86\" y=\"52.0\" text-anchor=\"middle\" font-size=\"20\">+</text><rect x=\"100\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"107.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"120\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"127.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"140\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"147.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"160\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"167.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"180\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"187.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"200\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"207.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"220\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"227.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"240\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"247.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"260\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"267.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"280\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"287.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"300\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"307.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"320\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"327.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"340\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"347.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"360\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"367.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"380\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"387.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"400\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"407.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"420\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"427.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"440\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"447.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"460\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"467.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"480\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"487.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><text x=\"107.0\" y=\"14\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"508\" y=\"52.0\" text-anchor=\"middle\" font-size=\"20\">+</text><rect x=\"522\" y=\"38.0\" width=\"16\" height=\"16\" fill=\"#d6f0ec\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"530\" y=\"51.0\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"546\" y=\"52.0\" font-size=\"15\">幾個？</text></svg>",
+          "options": [
+            "$100$",
+            "$20$",
+            "$10$",
+            "$400$"
+          ],
+          "answer": 0,
+          "explanation": "長方形平分成兩組，每組 $10$ 個放在正方形的兩側，角落缺 $10\\times10=100$ 個小正方形：$x^2+20x+100=(x+10)^2$。"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "再加上一個數配方",
+      "variants": [
+        {
+          "stem": "若 $x^2-58x+800$ 再加上常數 $k$ 後，可以配成完全平方式，$k$ 是多少？",
+          "options": [
+            "$41$",
+            "$841$",
+            "$1641$",
+            "$-41$"
+          ],
+          "answer": 0,
+          "explanation": "$x^2-58x+841=(x-29)^2$，所以 $800+k=841$，$k=41$。（備課用書 p.247 會考觀測站的型）"
+        },
+        {
+          "stem": "若 $x^2-62x+900$ 再加上常數 $k$ 後，可以配成完全平方式，$k$ 是多少？",
+          "options": [
+            "$61$",
+            "$961$",
+            "$1861$",
+            "$-61$"
+          ],
+          "answer": 0,
+          "explanation": "$x^2-62x+961=(x-31)^2$，所以 $900+k=961$，$k=61$。（備課用書 p.247 會考觀測站的型）"
+        },
+        {
+          "stem": "若 $x^2+138x+4770$ 再加上常數 $k$ 後，可以配成完全平方式，$k$ 是多少？",
+          "options": [
+            "$-9$",
+            "$4761$",
+            "$9531$",
+            "$9$"
+          ],
+          "answer": 0,
+          "explanation": "$x^2+138x+4761=(x+69)^2$，所以 $4770+k=4761$，$k=-9$。（備課用書 p.247 會考觀測站的型）"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "認出完全平方式",
+      "variants": [
+        {
+          "stem": "下列哪一個是完全平方式？",
+          "options": [
+            "$x^2+34x+289$",
+            "$x^2+34x+578$",
+            "$x^2+17x+289$",
+            "$x^2+34x+34$"
+          ],
+          "answer": 0,
+          "explanation": "$x^2+34x+289=(x+17)^2$：常數項是一次項係數一半的平方。其他的常數項都不是一次項係數一半的平方。"
+        },
+        {
+          "stem": "下列哪一個是完全平方式？",
+          "options": [
+            "$x^2+16x+64$",
+            "$x^2+16x+256$",
+            "$x^2+8x+64$",
+            "$x^2+16x+32$"
+          ],
+          "answer": 0,
+          "explanation": "$x^2+16x+64=(x+8)^2$：常數項是一次項係數一半的平方。其他的常數項都不是一次項係數一半的平方。"
+        },
+        {
+          "stem": "下列哪一個是完全平方式？",
+          "options": [
+            "$x^2-38x+361$",
+            "$x^2-38x+722$",
+            "$x^2-19x+361$",
+            "$x^2-38x+38$"
+          ],
+          "answer": 0,
+          "explanation": "$x^2-38x+361=(x-19)^2$：常數項是一次項係數一半的平方。其他的常數項都不是一次項係數一半的平方。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "完全平方式的 m",
+      "variants": [
+        {
+          "stem": "若 $x^2+mx+484$ 可以配成完全平方式，則下列何者正確？",
+          "options": [
+            "$m=\\pm44$",
+            "$m=44$",
+            "$m=\\pm22$",
+            "$m=484$"
+          ],
+          "answer": 0,
+          "explanation": "$(x+22)^2$ 與 $(x-22)^2$ 都可以：$m=44$ 或 $m=-44$，寫成 $m=\\pm44$。（備課用書 p.259 數問速答的型）"
+        },
+        {
+          "stem": "若 $x^2+mx+4489$ 可以配成完全平方式，則下列何者正確？",
+          "options": [
+            "$m=\\pm134$",
+            "$m=134$",
+            "$m=\\pm67$",
+            "$m=4489$"
+          ],
+          "answer": 0,
+          "explanation": "$(x+67)^2$ 與 $(x-67)^2$ 都可以：$m=134$ 或 $m=-134$，寫成 $m=\\pm134$。（備課用書 p.259 數問速答的型）"
+        },
+        {
+          "stem": "若 $x^2+mx+441$ 可以配成完全平方式，則下列何者正確？",
+          "options": [
+            "$m=\\pm42$",
+            "$m=42$",
+            "$m=\\pm21$",
+            "$m=441$"
+          ],
+          "answer": 0,
+          "explanation": "$(x+21)^2$ 與 $(x-21)^2$ 都可以：$m=42$ 或 $m=-42$，寫成 $m=\\pm42$。（備課用書 p.259 數問速答的型）"
+        }
+      ]
+    }
+  ]
+}

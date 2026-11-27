@@ -1,0 +1,391 @@
+{
+  "unit": "g9-1-3",
+  "title": "九上 1-3 縮放與相似",
+  "sources": {
+    "student": "九年級/01_115國中數學3上課本PDF/02_115國中數學3上課本PDF(學)/03_115國中數學3上課本_1-3 縮放與相似(學).pdf",
+    "teacher": "九年級/01_115國中數學3上課本PDF/01_115國中數學3上課本PDF(教)/03_115國中數學3上課本_1-3 縮放與相似(教).pdf",
+    "pageMap": "PDF 第 n 頁＝課本 p.(n＋38)；共 23 頁（p.39–61）。官方答案以教用版紅字為準（渲染成圖確認）。截圖一律用學用版（沒有紅字）。",
+    "curriculum": "頁邊學習內容：S-9-1（縮放、相似多邊形，p.44 例 1、p.46 例 2、p.49 例 3、p.50 例 4）、S-9-2（相似三角形判別，p.53 例 5、p.55 例 6、p.57 例 7）"
+  },
+  "lessons": {
+    "g9-1-3a": "p.39–46 縮放圖形：縮放倍率、線段的縮放（問題探索、隨堂）、角的縮放（問題探索）、多邊形的縮放、例 1、表 1、表 2、Key point、例 2 與隨堂；p.59 自我檢核 1",
+    "g9-1-3b": "p.47–50 相似多邊形：定義與記法、Key point、隨堂 1、2、例 3 與隨堂、例 4 與隨堂；p.59 自我檢核 2、3；p.60 自我評量 2",
+    "g9-1-3c": "p.51–53 AAA（AA）相似性質：說明、動動腦、Key point、例 5 與隨堂；p.59 自我檢核 4；p.61 自我評量 4",
+    "g9-1-3d": "p.54–57 SAS、SSS 相似性質：說明、Key point、例 6 與隨堂、兩個動動腦、例 7 與隨堂；p.58–61 重點整理、自我檢核、自我評量 1、3、5、挑錯題"
+  },
+  "items": [
+    {
+      "id": "intro",
+      "page": 39,
+      "pdf": 1,
+      "kind": "引例／學習時光機",
+      "text": "手電筒照圖形與影子；以 O 為中心，OA′＝3OA，縮放倍率 3；國小放大圖、縮圖",
+      "answer": "—",
+      "crop": "review、scale-def"
+    },
+    {
+      "id": "explore-seg",
+      "page": 40,
+      "pdf": 2,
+      "kind": "問題探索",
+      "text": "線段的縮放：OA、OB 縮放 2 倍，OA：OA′、OB：OB′ 是否相等？A′B′ 與 AB 是否平行？A′B′ 是 AB 的幾倍？OP′ 是 OP 的幾倍？",
+      "answer": "是，都是 1：2；平行；2 倍；2 倍；是；2 倍",
+      "crop": "seg-explore"
+    },
+    {
+      "id": "seg-p",
+      "page": 41,
+      "pdf": 3,
+      "kind": "隨堂",
+      "text": "畫出以 O 為中心，將 AB 縮放 ½ 倍後的圖形（方格：A 在 O 右 8 上 2、B 在 O 右 4 下 4）",
+      "answer": "A′B′ 即為所求（A′ 在 O 右 4 上 1、B′ 在 O 右 2 下 2）",
+      "check": [
+        "8/2",
+        "2/2",
+        "4/2"
+      ],
+      "crop": "seg-practice"
+    },
+    {
+      "id": "seg-key",
+      "page": 41,
+      "pdf": 3,
+      "kind": "Key point",
+      "text": "線段縮放後仍是線段、與原線段平行（或在同一直線上）、長度 r 倍；中心在線段上的情形（圖 6）",
+      "answer": "—"
+    },
+    {
+      "id": "explore-angle",
+      "page": 42,
+      "pdf": 4,
+      "kind": "問題探索",
+      "text": "角的縮放：∠ACB 以 O 為中心縮放 3 倍，兩邊是否平行？∠1 與 ∠3、∠2 與 ∠4、∠A′C′B′ 與 ∠ACB 度數是否相同？",
+      "answer": "CA // C′A′、CB // C′B′；∠1＝∠3、∠2＝∠4（同位角相等）；∠A′C′B′＝∠ACB",
+      "crop": "angle-explore"
+    },
+    {
+      "id": "poly",
+      "page": 43,
+      "pdf": 5,
+      "kind": "說明",
+      "text": "多邊形的縮放：縮放各頂點再連線；△ABC 縮放 2 倍得 △DEF",
+      "answer": "—"
+    },
+    {
+      "id": "ex1",
+      "page": 44,
+      "pdf": 6,
+      "kind": "例 1",
+      "text": "O 在 △ABC 外部，△A′B′C′ 是 △ABC 縮放 2 倍的圖形。說明 (1) 對應邊成比例 (2) 對應角相等",
+      "answer": "(1) A′B′＝2AB、B′C′＝2BC、A′C′＝2AC (2) ∠A′＝∠A、∠B′＝∠B、∠C′＝∠C"
+    },
+    {
+      "id": "scale-key",
+      "page": 45,
+      "pdf": 7,
+      "kind": "表 2／Key point",
+      "text": "四邊形縮放 ½ 倍，中心在外部、內部、頂點、邊上，縮放圖形全等；n 邊形縮放後仍為 n 邊形，對應邊成比例、對應角相等",
+      "answer": "—"
+    },
+    {
+      "id": "ex2",
+      "page": 46,
+      "pdf": 8,
+      "kind": "例 2",
+      "text": "邊長 1 公分的正五邊形縮放 2.5 倍，邊長與一內角度數？",
+      "answer": "2.5 公分、108°",
+      "check": [
+        "1*2.5",
+        "180*(5-2)/5"
+      ],
+      "crop": "ex2"
+    },
+    {
+      "id": "ex2-p",
+      "page": 46,
+      "pdf": 8,
+      "kind": "隨堂",
+      "text": "邊長 2 公分的正十二邊形縮放 6 倍，會變成什麼圖形？邊長與一內角？",
+      "answer": "正十二邊形、12 公分、150°",
+      "check": [
+        "12",
+        "2*6",
+        "180*(12-2)/12"
+      ],
+      "crop": "ex2-practice"
+    },
+    {
+      "id": "sim-def",
+      "page": 47,
+      "pdf": 9,
+      "kind": "定義／Key point",
+      "text": "兩個邊數相同的多邊形，對應邊成比例且對應角相等，稱為相似，記作 ∼（本書依對應順序）",
+      "answer": "—",
+      "crop": "sim-def"
+    },
+    {
+      "id": "sim-p1",
+      "page": 48,
+      "pdf": 10,
+      "kind": "隨堂 1",
+      "text": "五邊形甲（AB＝10、BC＝6、CD＝8、DE＝5、EA＝4）與乙（FG＝5、GH＝3、HI＝4、IJ＝2.5、JF＝2），對應角相等。(1) 對應邊是否成比例？對應角是否相等？(2) 是否相似？",
+      "answer": "(1) 比值都是 2，對應角相等 (2) 相似",
+      "check": [
+        "10/5",
+        "8/4",
+        "4/2"
+      ],
+      "crop": "sim-practice1"
+    },
+    {
+      "id": "sim-p2",
+      "page": 48,
+      "pdf": 10,
+      "kind": "隨堂 2",
+      "text": "多邊形丙、丁都是正多邊形且邊數相同，會相似嗎？",
+      "answer": "會；對應邊成比例且對應角相等",
+      "crop": "sim-practice2"
+    },
+    {
+      "id": "ex3",
+      "page": 49,
+      "pdf": 11,
+      "kind": "例 3",
+      "text": "(1) 長方形與正方形是否一定相似？(2) 菱形與正方形是否一定相似？",
+      "answer": "(1)(2) 都不一定相似",
+      "crop": "ex3"
+    },
+    {
+      "id": "ex3-p",
+      "page": 49,
+      "pdf": 11,
+      "kind": "隨堂",
+      "text": "長方形 ABCD，AB＝6、AD＝10，E、F 為 AB、CD 中點，ABCD 與 AEFD 是否相似？",
+      "answer": "AE＝3；兩種對應都不成比例（6/3≠10/10、6/10≠10/3），不相似",
+      "check": [
+        "Rational(6,10)",
+        "Rational(3,10)"
+      ],
+      "crop": "ex3-practice"
+    },
+    {
+      "id": "ex4",
+      "page": 50,
+      "pdf": 12,
+      "kind": "例 4",
+      "text": "四邊形 ABCD∼四邊形 EFGH。(1) ∠A＝90°、∠B＝65°、∠C＝50°，∠F、∠H？(2) AB＝6、EF＝4、BC＝10，FG？",
+      "answer": "(1) 65°、155° (2) 20/3",
+      "check": [
+        "65",
+        "360-90-65-50",
+        "Rational(40,6)"
+      ],
+      "crop": "ex4"
+    },
+    {
+      "id": "ex4-p",
+      "page": 50,
+      "pdf": 12,
+      "kind": "隨堂",
+      "text": "五邊形 ABCDE∼五邊形 PQRST，∠R＝120°、AB＝8.5、ST/DE＝2，(1) ∠C (2) PQ",
+      "answer": "(1) 120° (2) 17",
+      "check": [
+        "120",
+        "2*8.5"
+      ],
+      "crop": "ex4-practice"
+    },
+    {
+      "id": "aaa",
+      "page": 51,
+      "pdf": 13,
+      "kind": "說明",
+      "text": "三組對應角相等的兩個三角形是否相似？疊合 ∠A、∠P，BC // QR，平行線截比例線段",
+      "answer": "相似（AAA 相似性質）",
+      "crop": "aaa"
+    },
+    {
+      "id": "aa",
+      "page": 52,
+      "pdf": 14,
+      "kind": "說明／動動腦／Key point",
+      "text": "兩組對應角相等也相似（AA）；只有一組對應角相等是否相似？",
+      "answer": "AA 相似性質；動動腦：否（正三角形 △ABC 與 △ADC 只有一組角相等）"
+    },
+    {
+      "id": "ex5",
+      "page": 53,
+      "pdf": 15,
+      "kind": "例 5",
+      "text": "DE // BC，(1) △ADE 與 △ABC 是否相似？(2) AD＝DE＝6、AE＝4、EC＝2，BC？",
+      "answer": "(1) 相似（AA）(2) 9",
+      "check": [
+        "6*6/4"
+      ],
+      "crop": "ex5"
+    },
+    {
+      "id": "ex5-p",
+      "page": 53,
+      "pdf": 15,
+      "kind": "隨堂",
+      "text": "∠B＝∠AED，(1) △ABC 與 △AED 是否相似？(2) AD＝2、AE＝4、EC＝3，BD？",
+      "answer": "(1) 相似（AA）(2) AB＝14，BD＝12",
+      "check": [
+        "4*7/2",
+        "4*7/2-2"
+      ],
+      "crop": "ex5-practice"
+    },
+    {
+      "id": "sas",
+      "page": 54,
+      "pdf": 16,
+      "kind": "說明／Key point",
+      "text": "∠A＝∠P 且 AB/PQ＝AC/PR，是否相似？疊合後 BC // QR，同位角相等，由 AAA",
+      "answer": "相似（SAS 相似性質）",
+      "crop": "sas-key"
+    },
+    {
+      "id": "ex6",
+      "page": 55,
+      "pdf": 17,
+      "kind": "例 6",
+      "text": "剪刀：AC、ED 交於 B，AB＝BE＝10、CB＝BD＝5。(1) △ABE 與 △CBD 是否相似？(2) CD＝3，AE？",
+      "answer": "(1) 相似（SAS）(2) 6",
+      "check": [
+        "10*3/5"
+      ],
+      "crop": "ex6"
+    },
+    {
+      "id": "ex6-p",
+      "page": 55,
+      "pdf": 17,
+      "kind": "隨堂",
+      "text": "AE、BD 交於 C，AB＝7、BC＝3、AC＝5、CD＝10、CE＝6。(1) △ABC 與 △DEC 是否相似？(2) DE？",
+      "answer": "(1) 相似（SAS）(2) 14",
+      "check": [
+        "7*2"
+      ],
+      "crop": "ex6-practice"
+    },
+    {
+      "id": "think-sas",
+      "page": 55,
+      "pdf": 17,
+      "kind": "動動腦",
+      "text": "∠A＝∠D，AB：DE＝BC：EF，△ABC 與 △DEF 是否一定相似？",
+      "answer": "不一定（附反例圖）",
+      "crop": "think-sas"
+    },
+    {
+      "id": "sss",
+      "page": 56,
+      "pdf": 18,
+      "kind": "說明／動動腦",
+      "text": "PQ/AB＝PR/AC＝QR/BC＝r，是否相似？縮放 r 倍＋SSS 全等；動動腦：只有兩組對應邊成比例是否相似？",
+      "answer": "相似（SSS 相似性質）；動動腦：否（例如正三角形與等腰直角三角形）",
+      "crop": "sss-key"
+    },
+    {
+      "id": "ex7",
+      "page": 57,
+      "pdf": 19,
+      "kind": "例 7",
+      "text": "四邊形 ABCD，AB＝3、BC＝12、CD＝10、AD＝5、BD＝6。(1) △ABD 與 △DBC 是否相似？(2) ∠A 與 △DBC 中哪一個內角相等？",
+      "answer": "(1) 相似（SSS）(2) ∠A＝∠BDC",
+      "check": [
+        "Rational(3,6)",
+        "Rational(5,10)",
+        "Rational(6,12)"
+      ],
+      "crop": "ex7"
+    },
+    {
+      "id": "ex7-p",
+      "page": 57,
+      "pdf": 19,
+      "kind": "隨堂",
+      "text": "AB＝2、BC＝3、CA＝4，(A) 4、5、6 (B) 4、6、8 (C) 6、9、12 哪些相似？",
+      "answer": "(B)、(C)",
+      "crop": "ex7-practice"
+    },
+    {
+      "id": "summary",
+      "page": 58,
+      "pdf": 20,
+      "kind": "重點整理",
+      "text": "縮放圖形、相似多邊形、相似三角形性質",
+      "answer": "—"
+    },
+    {
+      "id": "selfcheck",
+      "page": 59,
+      "pdf": 21,
+      "kind": "自我檢核",
+      "text": "1 ∠A＝45° 縮放 2 倍得 ∠A′＝90°？2 對應角相等的多邊形一定相似？3 兩個正五邊形必定相似？4 每組對應角都相等的兩三角形一定相似？",
+      "answer": "1 否 2 否 3 是 4 是",
+      "crop": "selfcheck"
+    },
+    {
+      "id": "sa1",
+      "page": 60,
+      "pdf": 22,
+      "kind": "自我評量 1",
+      "text": "畫出以 O 為中心，將五邊形 ABCDE 縮放 2 倍的圖形",
+      "answer": "作圖（教用版紅色圖）"
+    },
+    {
+      "id": "sa2",
+      "page": 60,
+      "pdf": 22,
+      "kind": "自我評量 2",
+      "text": "長方形 ABCD∼長方形 EFGH，EF＝3、EH＝6，AD 比 EH 多 2，AB 比 EF 多幾公分？",
+      "answer": "1 公分",
+      "check": [
+        "3*8/6-3"
+      ]
+    },
+    {
+      "id": "sa3",
+      "page": 60,
+      "pdf": 22,
+      "kind": "自我評量 3",
+      "text": "六個三角形判斷相似與依據",
+      "answer": "甲與戊 AAA（AA）；乙與丁 SAS、AAA（AA）；丙與己 SSS",
+      "crop": "sa3"
+    },
+    {
+      "id": "sa4",
+      "page": 61,
+      "pdf": 23,
+      "kind": "自我評量 4",
+      "text": "長方形 ABCD，E 在 BC 上，AE ⊥ BD，AB＝6、AD＝8。(1) △ABE 與 △DAB 是否相似？(2) BE？",
+      "answer": "(1) 相似（AA）(2) 9/2",
+      "check": [
+        "Rational(36,8)"
+      ]
+    },
+    {
+      "id": "sa5",
+      "page": 61,
+      "pdf": 23,
+      "kind": "自我評量 5",
+      "text": "AD＝10、BD＝2、AC＝15、AE＝8、DE＝4。(1) △ABC 與 △AED 是否相似？(2) BC？",
+      "answer": "(1) 相似（SAS）(2) 6",
+      "check": [
+        "4*12/8"
+      ]
+    },
+    {
+      "id": "find-error",
+      "page": 61,
+      "pdf": 23,
+      "kind": "挑錯題",
+      "text": "已知 AC＝10、∠A＝80°、∠B＝70°，小妍作 DF＝5、∠D＝40°、∠E＝35°；小翊作 DF＝5、∠D＝80°、∠F＝30°。判斷說法是否正確",
+      "answer": "小妍錯誤（相似圖形的對應角相等，度數不會改變）；小翊正確",
+      "crop": "find-error"
+    }
+  ]
+}

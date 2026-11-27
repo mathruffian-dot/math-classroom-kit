@@ -1,0 +1,367 @@
+{
+ "numeric": [
+  {
+   "id": "a-retrieve-q#1",
+   "prompt": "解比例式 5：8＝10：x，x＝？",
+   "answer": "16",
+   "check": "solve(Eq(5*x,8*10),x)[0]"
+  },
+  {
+   "id": "a-retrieve-q#2",
+   "prompt": "三角形的底是 8、高是 5，面積＝？",
+   "answer": "20",
+   "check": "8*5/2"
+  },
+  {
+   "id": "a-retrieve-q#3",
+   "prompt": "L // M，兩線的距離是 6。A 在 L 上、B、C 在 M 上，BC＝7，△ABC 的面積＝？",
+   "answer": "21",
+   "check": "7*6/2"
+  },
+  {
+   "id": "a-ex1-q#1",
+   "prompt": "(1) △ADC 面積：△DBC 面積的比值＝？",
+   "answer": "3/5",
+   "check": "Rational(3,5)"
+  },
+  {
+   "id": "a-ex1-q#2",
+   "prompt": "(2) △DBC 面積：△ABC 面積的比值＝？",
+   "answer": "5/8",
+   "check": "Rational(5,5+3)"
+  },
+  {
+   "id": "a-semi-q#1",
+   "prompt": "△ADC 面積＝？",
+   "answer": "8",
+   "check": "36*Rational(2,9)"
+  },
+  {
+   "id": "a-ex1-practice-q#1",
+   "prompt": "(1) △ABM 面積：△AMD 面積的比值＝？",
+   "answer": "6/7",
+   "check": "Rational(12,2)/7"
+  },
+  {
+   "id": "a-ex1-practice-q#2",
+   "prompt": "(2) △AMD 面積：△DMC 面積的比值＝？",
+   "answer": "7/6",
+   "check": "7/Rational(12,2)"
+  },
+  {
+   "id": "a-ex2-q#1",
+   "prompt": "EC＝？",
+   "answer": "6",
+   "check": "solve(Eq(6*x,9*4),x)[0]"
+  },
+  {
+   "id": "a-ex2-practice-q#1",
+   "prompt": "(1) AE＝？",
+   "answer": "9",
+   "check": "18*Rational(6,12)"
+  },
+  {
+   "id": "a-ex2-practice-q#2",
+   "prompt": "(2) EC＝？",
+   "answer": "9",
+   "check": "18-18*Rational(6,12)"
+  },
+  {
+   "id": "b-retrieve-q#1",
+   "prompt": "AD＝3、DB＝7、AE＝9，EC＝？",
+   "answer": "21",
+   "check": "9*Rational(7,3)"
+  },
+  {
+   "id": "b-retrieve-q#2",
+   "prompt": "AD＝5、AB＝12、AC＝18，AE＝？",
+   "answer": "15/2",
+   "check": "18*Rational(5,12)"
+  },
+  {
+   "id": "b-ex3-q#1",
+   "prompt": "AD＝？",
+   "answer": "6",
+   "check": "solve(Eq(5*x,3*(x+4)),x)[0]"
+  },
+  {
+   "id": "b-semi-q#1",
+   "prompt": "AD＝？",
+   "answer": "15",
+   "check": "solve(Eq(12*x,9*(x+5)),x)[0]"
+  },
+  {
+   "id": "b-ex3-practice-q#1",
+   "prompt": "(1) DF＝？",
+   "answer": "4",
+   "check": "12*Rational(1,3)"
+  },
+  {
+   "id": "b-ex3-practice-q#2",
+   "prompt": "(2) EG＝？",
+   "answer": "8",
+   "check": "12*Rational(2,3)"
+  },
+  {
+   "id": "b-converse-practice-q#1",
+   "prompt": "∠ADE＝？ 度",
+   "answer": "30",
+   "check": "30"
+  },
+  {
+   "id": "c-retrieve-q#1",
+   "prompt": "AD：AB＝3：5、BC＝35，DE＝？",
+   "answer": "21",
+   "check": "35*Rational(3,5)"
+  },
+  {
+   "id": "c-retrieve-q#2",
+   "prompt": "AD＝4、DB＝8、AE＝11，EC＝？",
+   "answer": "22",
+   "check": "11*Rational(8,4)"
+  },
+  {
+   "id": "c-ex4-q#1",
+   "prompt": "AB＋BC＝？",
+   "answer": "16",
+   "check": "2*4+2*4"
+  },
+  {
+   "id": "c-semi-q#1",
+   "prompt": "△ADE 的周長＝？",
+   "answer": "18",
+   "check": "7+5+6"
+  },
+  {
+   "id": "c-ex4-practice-q#1",
+   "prompt": "AD－DE＝？",
+   "answer": "1",
+   "check": "6/2-4/2"
+  },
+  {
+   "id": "c-mid-practice-q#1",
+   "prompt": "(1) AE＝？",
+   "answer": "17/2",
+   "check": "Rational(17,2)"
+  },
+  {
+   "id": "c-mid-practice-q#2",
+   "prompt": "(2) DE＝？",
+   "answer": "15/2",
+   "check": "Rational(15,2)"
+  },
+  {
+   "id": "d-retrieve-q#1",
+   "prompt": "DE // BC，AD：DB＝4：1、BC＝35，DE＝？",
+   "answer": "28",
+   "check": "35*Rational(4,5)"
+  },
+  {
+   "id": "d-retrieve-q#2",
+   "prompt": "解比例式 (x＋6)：2x＝3：5，x＝？",
+   "answer": "30",
+   "check": "solve(Eq(5*(x+6),3*2*x),x)[0]"
+  },
+  {
+   "id": "d-transversal-practice-q#1",
+   "prompt": "x＝？",
+   "answer": "3",
+   "check": "solve(Eq(10*(x+1),5*(3*x-1)),x)[0]"
+  },
+  {
+   "id": "d-ex5-q#1",
+   "prompt": "EF＝？",
+   "answer": "8",
+   "check": "12*Rational(1,3)+6*Rational(2,3)"
+  },
+  {
+   "id": "d-semi-q#1",
+   "prompt": "GF＝？",
+   "answer": "16",
+   "check": "24*Rational(2,3)"
+  },
+  {
+   "id": "d-semi-q#2",
+   "prompt": "EF＝？",
+   "answer": "25",
+   "check": "27*Rational(1,3)+24*Rational(2,3)"
+  },
+  {
+   "id": "d-ex5-practice-q#1",
+   "prompt": "EF＝？",
+   "answer": "15/2",
+   "check": "6+(10-6)*Rational(3,8)"
+  },
+  {
+   "id": "d-ex6-q#1",
+   "prompt": "AC＝？",
+   "answer": "14",
+   "check": "42*Rational(1,3)"
+  }
+ ],
+ "choice": [
+  {
+   "id": "a-key-q",
+   "options": [
+    "10",
+    "40",
+    "20",
+    "要知道 AD 的長才能算"
+   ],
+   "correct": [
+    2
+   ],
+   "truth": [
+    "abs(area_of(G,\"DBC\")*2-area_of(G,\"ABC\"))<0.05",
+    "abs(area_of(G,\"DBC\")-2*area_of(G,\"ABC\"))<0.05",
+    "eqarea(G,\"ABC\",\"DBC\")",
+    "False"
+   ]
+  },
+  {
+   "id": "a-why-q",
+   "options": [
+    "$\\overline{BD}＝\\overline{CE}$",
+    "同底 $\\overline{DE}$，而且 $\\overline{DE}$ // $\\overline{BC}$，$B$、$C$ 到 $\\overline{DE}$ 的距離相等",
+    "兩個三角形全等",
+    "$D$、$E$ 是兩邊的中點"
+   ],
+   "correct": [
+    1
+   ],
+   "truth": [
+    "eqlen(G,\"B\",\"D\",\"C\",\"E\")",
+    "eqarea(G,\"BDE\",\"CDE\")",
+    "False",
+    "mid(G,\"D\",\"A\",\"B\") and mid(G,\"E\",\"A\",\"C\")"
+   ]
+  },
+  {
+   "id": "b-derive-q",
+   "options": [
+    "$F$ 是 $\\overline{BC}$ 的中點",
+    "$\\overline{DF}＝\\overline{AC}$",
+    "$\\overline{DE}$ 和 $\\overline{FC}$ 都和 $\\overline{BC}$ 在同一直線上",
+    "$DFCE$ 的兩組對邊分別平行，是平行四邊形"
+   ],
+   "correct": [
+    3
+   ],
+   "truth": [
+    "mid(G,\"F\",\"B\",\"C\")",
+    "eqlen(G,\"D\",\"F\",\"A\",\"C\")",
+    "False",
+    "par(G,\"D\",\"E\",\"F\",\"C\") and par(G,\"D\",\"F\",\"E\",\"C\")"
+   ]
+  },
+  {
+   "id": "b-converse-q",
+   "options": [
+    "$\\overline{BD}＝\\overline{CE}$",
+    "已經知道 $\\overline{DE}$ // $\\overline{BC}$",
+    "兩個面積比相等，而且前項都是 $\\triangle ADE$",
+    "兩個三角形全等"
+   ],
+   "correct": [
+    2
+   ],
+   "truth": [
+    "eqlen(G,\"B\",\"D\",\"C\",\"E\")",
+    "False",
+    "eqarea(G,\"BDE\",\"CDE\")",
+    "False"
+   ]
+  },
+  {
+   "id": "b-trap-q",
+   "options": [
+    "$\\overline{AD}$：$\\overline{DB}$＝$\\overline{AE}$：$\\overline{EC}$",
+    "$\\overline{DE}$：$\\overline{BC}$＝$\\overline{AD}$：$\\overline{AB}$",
+    "$\\overline{AD}$：$\\overline{AB}$＝$\\overline{AE}$：$\\overline{AC}$",
+    "$\\overline{DB}$：$\\overline{AB}$＝$\\overline{EC}$：$\\overline{AC}$"
+   ],
+   "correct": [
+    1
+   ],
+   "truth": [
+    "not trap_ok(\"ratio1\")",
+    "not trap_ok(\"len\")",
+    "not trap_ok(\"ratio2\")",
+    "not trap_ok(\"ratio3\")"
+   ]
+  },
+  {
+   "id": "c-midpoint-q",
+   "options": [
+    "$\\overline{DE}$＝$\\frac{1}{2}$$\\overline{BC}$",
+    "$\\triangle ADE$ 是等腰三角形",
+    "$D$、$E$ 到 $\\overline{BC}$ 的距離不同",
+    "$\\overline{AD}$：$\\overline{DB}$＝$\\overline{AE}$：$\\overline{EC}$，由截比例線段判斷平行"
+   ],
+   "correct": [
+    3
+   ],
+   "truth": [
+    "False",
+    "eqlen(G,\"A\",\"D\",\"A\",\"E\")",
+    "not par(G,\"D\",\"E\",\"B\",\"C\")",
+    "mid(G,\"D\",\"A\",\"B\") and mid(G,\"E\",\"A\",\"C\")"
+   ]
+  },
+  {
+   "id": "c-mid-converse-q",
+   "options": [
+    "1：2",
+    "2：1",
+    "1：1",
+    "要知道 BC 才能判斷"
+   ],
+   "correct": [
+    2
+   ],
+   "truth": [
+    "abs(dist(G,\"A\",\"E\")-dist(G,\"E\",\"C\")/2)<1e-6",
+    "abs(dist(G,\"A\",\"E\")-2*dist(G,\"E\",\"C\"))<1e-6",
+    "eqlen(G,\"A\",\"E\",\"E\",\"C\")",
+    "False"
+   ]
+  },
+  {
+   "id": "d-transversal-q",
+   "options": [
+    "$AG$、$DE$ 都在 $L_1$、$L_2$ 之間",
+    "$AGED$ 兩組對邊分別平行，是平行四邊形",
+    "$M_1$ // $M_2$",
+    "$\\triangle ABG$ 和 $\\triangle DEF$ 全等"
+   ],
+   "correct": [
+    1
+   ],
+   "truth": [
+    "False",
+    "par(G,\"A\",\"D\",\"G\",\"E\") and par(G,\"A\",\"G\",\"D\",\"E\")",
+    "par(G,\"A\",\"C\",\"D\",\"F\")",
+    "False"
+   ]
+  },
+  {
+   "id": "d-check-q",
+   "options": [
+    "D、E 在 AB、AC 上，DE：BC＝AD：AB 時，DE // BC",
+    "D、E 是 AB、AC 的中點，則 BC＝½DE",
+    "AD // BC，則 △ABD 面積：△ABC 面積＝AD：BC",
+    "L1 // L2 // L3，AB＝1、BC＝2、DE＝2，則 EF＝3"
+   ],
+   "correct": [
+    2
+   ],
+   "truth": [
+    "selfcheck(2)",
+    "selfcheck(3)",
+    "selfcheck(1)",
+    "selfcheck(4)"
+   ],
+   "multi": true
+  }
+ ]
+}

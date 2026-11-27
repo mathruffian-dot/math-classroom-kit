@@ -1,0 +1,302 @@
+{
+ "a-error-q": [
+  {
+   "crit": "find",
+   "score": 0,
+   "answer": "小明算錯了",
+   "ok": null
+  },
+  {
+   "crit": "find",
+   "score": 1,
+   "answer": "圈出 x:y＝3:12 這一行",
+   "ok": null
+  },
+  {
+   "crit": "find",
+   "score": 2,
+   "answer": "圈出 x:y＝3:12，3:4 的前項 3 也要乘以 3，比才不會變",
+   "ok": null
+  },
+  {
+   "crit": "fix",
+   "score": 0,
+   "answer": "x:y:z＝3:12:10",
+   "ok": null
+  },
+  {
+   "crit": "fix",
+   "score": 1,
+   "answer": "x:y＝9:12，所以 x:y:z＝9:12:5",
+   "ok": null
+  },
+  {
+   "crit": "fix",
+   "score": 2,
+   "answer": "x:y 要整個乘以 3 得 9:12，x:y:z＝9:12:10",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 0,
+   "answer": "答案是 9:12:10",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 1,
+   "answer": "9、12、10 的最大公因數是 1，所以已經是最簡整數比",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 2,
+   "answer": "9:12＝3:4，12:10＝6:5，和題目的兩個比相同",
+   "ok": null
+  }
+ ],
+ "a-exit-q": [
+  {
+   "crit": "steps",
+   "score": 0,
+   "answer": "先看共同的量對應的數一樣不一樣",
+   "ok": null
+  },
+  {
+   "crit": "steps",
+   "score": 0,
+   "answer": "x 化成公倍數 12：第一個比×3，第二個比×2",
+   "ok": null
+  },
+  {
+   "crit": "steps",
+   "score": 1,
+   "answer": "例如 x:y＝5:2、y:z＝3:7，y 化成 6，兩個比各乘 3 和 2，得 15:6:14",
+   "ok": null
+  },
+  {
+   "crit": "steps",
+   "score": 2,
+   "answer": "x:y＝1:3、y:z＝3:2 時 y 一樣直接併成 1:3:2；x:y＝5:2、y:z＝3:7 時 y 化成 6，各乘 3 和 2，得 15:6:14",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 0,
+   "answer": "要記得檢查",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 0,
+   "answer": "算完要代回去看看對不對",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 1,
+   "answer": "要從連比取出 x:y 和 y:z，跟題目的兩個比比較",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 2,
+   "answer": "從 15:6:14 取出 15:6＝5:2、6:14＝3:7，和題目的比相同",
+   "ok": null
+  }
+ ],
+ "b-error-q": [
+  {
+   "crit": "find",
+   "score": 0,
+   "answer": "小華錯了",
+   "ok": true
+  },
+  {
+   "crit": "find",
+   "score": 1,
+   "answer": "圈出 x:y:z＝3:4:6",
+   "ok": true
+  },
+  {
+   "crit": "find",
+   "score": 2,
+   "answer": "圈出 x:y:z＝3:4:6，係數不能照抄成比，3x＝4y 時 x:y 是 4:3",
+   "ok": true
+  },
+  {
+   "crit": "fix",
+   "score": 0,
+   "answer": "x:y:z＝6:4:3",
+   "ok": null
+  },
+  {
+   "crit": "fix",
+   "score": 1,
+   "answer": "x:y＝4:3，y:z＝6:4，x:y:z＝4:3:4",
+   "ok": null
+  },
+  {
+   "crit": "fix",
+   "score": 2,
+   "answer": "x:y＝4:3，y:z＝3:2，x:y:z＝4:3:2",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 0,
+   "answer": "答案是 4:3:2",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 1,
+   "answer": "4:3:2 已經是最簡整數比",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 2,
+   "answer": "設 x＝4r、y＝3r、z＝2r，3x＝12r、4y＝12r、6z＝12r，三個都相等",
+   "ok": null
+  }
+ ],
+ "b-exit-q": [
+  {
+   "crit": "rule",
+   "score": 0,
+   "answer": "係數交叉",
+   "ok": null
+  },
+  {
+   "crit": "rule",
+   "score": 1,
+   "answer": "x:y＝b:a",
+   "ok": null
+  },
+  {
+   "crit": "rule",
+   "score": 2,
+   "answer": "x:y＝b:a，因為這個比例式的外項乘積 ax 等於內項乘積 by",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 0,
+   "answer": "3x＝2y，x:y＝2:3",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 1,
+   "answer": "5x＝7y，x:y＝7:5",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 2,
+   "answer": "5x＝7y，x:y＝7:5；取 x＝7、y＝5，5×7＝35＝7×5",
+   "ok": null
+  }
+ ],
+ "c-error-q": [
+  {
+   "crit": "find",
+   "score": 0,
+   "answer": "小明算錯了",
+   "ok": null
+  },
+  {
+   "crit": "find",
+   "score": 1,
+   "answer": "圈出 160×4/8 這一行",
+   "ok": null
+  },
+  {
+   "crit": "find",
+   "score": 2,
+   "answer": "圈出 160×4/8，竹竿是 AB 加 BC，重疊的 BC 也是竹竿的一部分",
+   "ok": null
+  },
+  {
+   "crit": "fix",
+   "score": 0,
+   "answer": "竹竿長＝80",
+   "ok": null
+  },
+  {
+   "crit": "fix",
+   "score": 1,
+   "answer": "竹竿占 5 份，160×5/8＝120",
+   "ok": null
+  },
+  {
+   "crit": "fix",
+   "score": 2,
+   "answer": "竹竿占 5 份，160×5/8＝100",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 0,
+   "answer": "竹竿長 100 公分",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 1,
+   "answer": "竹竿 100 公分比全長 160 公分短，大小合理",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 2,
+   "answer": "木棍 BD＝80，重疊 BC＝20，100＋80－20＝160，等於全長",
+   "ok": null
+  }
+ ],
+ "c-exit-q": [
+  {
+   "crit": "two",
+   "score": 0,
+   "answer": "9r＋6r＋8r＝690，r＝30",
+   "ok": null
+  },
+  {
+   "crit": "two",
+   "score": 1,
+   "answer": "設三份是 ar、br、cr，加起來等於 T，求出 r 再乘 a",
+   "ok": null
+  },
+  {
+   "crit": "two",
+   "score": 2,
+   "answer": "設 ar、br、cr，(a＋b＋c)r＝T 求 r 再乘 a；或直接算 T×a/(a＋b＋c)",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 0,
+   "answer": "690 元按 9:6:8 分，小翊 270 元",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 0,
+   "answer": "100 按 1:2:2 分，第一份 20",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 1,
+   "answer": "100 按 1:2:2 分，20、40、40，加起來 100",
+   "ok": null
+  },
+  {
+   "crit": "check",
+   "score": 2,
+   "answer": "100 按 1:2:2 分，20、40、40，20:40:40＝1:2:2，20＋40＋40＝100",
+   "ok": null
+  }
+ ]
+}

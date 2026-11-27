@@ -1,0 +1,547 @@
+{
+  "lessonId": "g8-1-1a",
+  "section": "8-1-1",
+  "title": "1-1(1) 分配律",
+  "source": "八上課本 1-1 p.8–11（分配律、隨堂、衣服搭配、探索活動、例 1 與隨堂）、p.19 重點回顧、p.20 自我評量第 1 題；備課用書 01-115國中數學2上-備課-目次(115f231509).pdf p.26–27（教學活動連結分析表 1-1：學習表現 a-IV-5，學習內容 A-8-1）；備課用書 02-115國中數學2上-備課-L01(115f231510).pdf 第 10–13 頁（課本 p.8「對應學習內容 A-8-1」）",
+  "curriculum": {
+    "performance": [
+      {
+        "code": "a-IV-5",
+        "text": "認識多項式及相關名詞，並熟練多項式的四則運算及運用乘法公式。"
+      }
+    ],
+    "content": [
+      {
+        "code": "A-8-1",
+        "text": "二次式的乘法公式：(a＋b)²＝a²＋2ab＋b²；(a−b)²＝a²−2ab＋b²；(a＋b)(a−b)＝a²−b²；(a＋b)(c＋d)＝ac＋ad＋bc＋bd。"
+      }
+    ]
+  },
+  "slots": [
+    {
+      "id": "q1",
+      "topic": "a(b＋c) 求值",
+      "objective": 0,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "利用分配律計算 $37\\times101$，寫出拆數的過程。",
+          "answer": "$3737$",
+          "solution": "$37\\times100+37\\times1=3700+37=3737$。括號裡的兩項都要乘 $37$。",
+          "space": 1
+        },
+        {
+          "stem": "利用分配律計算 $48\\times102$，寫出拆數的過程。",
+          "answer": "$4896$",
+          "solution": "$48\\times100+48\\times2=4800+96=4896$。括號裡的兩項都要乘 $48$。",
+          "space": 1
+        },
+        {
+          "stem": "利用分配律計算 $15\\times103$，寫出拆數的過程。",
+          "answer": "$1545$",
+          "solution": "$15\\times100+15\\times3=1500+45=1545$。括號裡的兩項都要乘 $15$。",
+          "space": 1
+        },
+        {
+          "stem": "利用分配律計算 $64\\times102$，寫出拆數的過程。",
+          "answer": "$6528$",
+          "solution": "$64\\times100+64\\times2=6400+128=6528$。括號裡的兩項都要乘 $64$。",
+          "space": 1
+        },
+        {
+          "stem": "利用分配律計算 $29\\times301$，寫出拆數的過程。",
+          "answer": "$8729$",
+          "solution": "$29\\times300+29\\times1=8700+29=8729$。括號裡的兩項都要乘 $29$。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "a(b−c) 求值",
+      "objective": 0,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "利用分配律計算 $199\\times30$，寫出拆數的過程。",
+          "answer": "$5970$",
+          "solution": "$200\\times30-1\\times30=6000-30=5970$。減去的那一項也要乘 $30$。",
+          "space": 1
+        },
+        {
+          "stem": "利用分配律計算 $49\\times12$，寫出拆數的過程。",
+          "answer": "$588$",
+          "solution": "$50\\times12-1\\times12=600-12=588$。減去的那一項也要乘 $12$。",
+          "space": 1
+        },
+        {
+          "stem": "利用分配律計算 $298\\times5$，寫出拆數的過程。",
+          "answer": "$1490$",
+          "solution": "$300\\times5-2\\times5=1500-10=1490$。減去的那一項也要乘 $5$。",
+          "space": 1
+        },
+        {
+          "stem": "利用分配律計算 $98\\times36$，寫出拆數的過程。",
+          "answer": "$3528$",
+          "solution": "$100\\times36-2\\times36=3600-72=3528$。減去的那一項也要乘 $36$。",
+          "space": 1
+        },
+        {
+          "stem": "利用分配律計算 $999\\times567$，寫出拆數的過程。",
+          "answer": "$566433$",
+          "solution": "$1000\\times567-1\\times567=567000-567=566433$。減去的那一項也要乘 $567$。（課本 1-1 p.20 自我評量第 1 題 (1)）",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "拆數的方法",
+      "objective": 2,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "把 $198$ 寫成 $200-2$，利用分配律計算 $198\\times35$，寫出過程。",
+          "answer": "$6930$",
+          "solution": "$198\\times35=(200-2)\\times35=200\\times35-2\\times35=7000-70=6930$。",
+          "space": 1
+        },
+        {
+          "stem": "把 $97$ 寫成 $100-3$，利用分配律計算 $97\\times24$，寫出過程。",
+          "answer": "$2328$",
+          "solution": "$97\\times24=(100-3)\\times24=100\\times24-3\\times24=2400-72=2328$。",
+          "space": 1
+        },
+        {
+          "stem": "把 $396$ 寫成 $400-4$，利用分配律計算 $396\\times15$，寫出過程。",
+          "answer": "$5940$",
+          "solution": "$396\\times15=(400-4)\\times15=400\\times15-4\\times15=6000-60=5940$。",
+          "space": 1
+        },
+        {
+          "stem": "把 $499$ 寫成 $500-1$，利用分配律計算 $499\\times16$，寫出過程。",
+          "answer": "$7984$",
+          "solution": "$499\\times16=(500-1)\\times16=500\\times16-1\\times16=8000-16=7984$。",
+          "space": 1
+        },
+        {
+          "stem": "把 $95$ 寫成 $100-5$，利用分配律計算 $95\\times42$，寫出過程。",
+          "answer": "$3990$",
+          "solution": "$95\\times42=(100-5)\\times42=100\\times42-5\\times42=4200-210=3990$。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "(a＋b)(c＋d) 的展開",
+      "objective": 1,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "把 $(30+2)(40+5)$ 展開成四項的和（寫出每一項），再求值。",
+          "answer": "$30\\times40+30\\times5+2\\times40+2\\times5=1440$",
+          "solution": "$(30+2)(40+5)=30\\times40+30\\times5+2\\times40+2\\times5=1200+150+80+10=1440$。",
+          "space": 1
+        },
+        {
+          "stem": "把 $(20+3)(50+4)$ 展開成四項的和（寫出每一項），再求值。",
+          "answer": "$20\\times50+20\\times4+3\\times50+3\\times4=1242$",
+          "solution": "$(20+3)(50+4)=20\\times50+20\\times4+3\\times50+3\\times4=1000+80+150+12=1242$。",
+          "space": 1
+        },
+        {
+          "stem": "把 $(60+1)(10+7)$ 展開成四項的和（寫出每一項），再求值。",
+          "answer": "$60\\times10+60\\times7+1\\times10+1\\times7=1037$",
+          "solution": "$(60+1)(10+7)=60\\times10+60\\times7+1\\times10+1\\times7=600+420+10+7=1037$。",
+          "space": 1
+        },
+        {
+          "stem": "把 $(80+4)(20+3)$ 展開成四項的和（寫出每一項），再求值。",
+          "answer": "$80\\times20+80\\times3+4\\times20+4\\times3=1932$",
+          "solution": "$(80+4)(20+3)=80\\times20+80\\times3+4\\times20+4\\times3=1600+240+80+12=1932$。",
+          "space": 1
+        },
+        {
+          "stem": "把 $(10+6)(90+2)$ 展開成四項的和（寫出每一項），再求值。",
+          "answer": "$10\\times90+10\\times2+6\\times90+6\\times2=1472$",
+          "solution": "$(10+6)(90+2)=10\\times90+10\\times2+6\\times90+6\\times2=900+20+540+12=1472$。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "搭配問題",
+      "objective": 1,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "上衣有 $4$ 件襯衫、$2$ 件 T 恤，褲子有 $3$ 條長褲、$1$ 條短褲。上衣和褲子各挑一件來穿，一共有幾種搭配？寫出算式。",
+          "answer": "$24$",
+          "solution": "上衣 $4+2=6$ 件、褲子 $3+1=4$ 條，每一件上衣都能配每一條褲子：$(4+2)\\times(3+1)=24$ 種（$=4\\times3+4\\times1+2\\times3+2\\times1$）。",
+          "space": 1
+        },
+        {
+          "stem": "上衣有 $3$ 件襯衫、$5$ 件 T 恤，褲子有 $2$ 條長褲、$2$ 條短褲。上衣和褲子各挑一件來穿，一共有幾種搭配？寫出算式。",
+          "answer": "$32$",
+          "solution": "上衣 $3+5=8$ 件、褲子 $2+2=4$ 條，每一件上衣都能配每一條褲子：$(3+5)\\times(2+2)=32$ 種（$=3\\times2+3\\times2+5\\times2+5\\times2$）。",
+          "space": 1
+        },
+        {
+          "stem": "上衣有 $2$ 件襯衫、$4$ 件 T 恤，褲子有 $3$ 條長褲、$2$ 條短褲。上衣和褲子各挑一件來穿，一共有幾種搭配？寫出算式。",
+          "answer": "$30$",
+          "solution": "上衣 $2+4=6$ 件、褲子 $3+2=5$ 條，每一件上衣都能配每一條褲子：$(2+4)\\times(3+2)=30$ 種（$=2\\times3+2\\times2+4\\times3+4\\times2$）。",
+          "space": 1
+        },
+        {
+          "stem": "上衣有 $5$ 件襯衫、$1$ 件 T 恤，褲子有 $2$ 條長褲、$4$ 條短褲。上衣和褲子各挑一件來穿，一共有幾種搭配？寫出算式。",
+          "answer": "$36$",
+          "solution": "上衣 $5+1=6$ 件、褲子 $2+4=6$ 條，每一件上衣都能配每一條褲子：$(5+1)\\times(2+4)=36$ 種（$=5\\times2+5\\times4+1\\times2+1\\times4$）。",
+          "space": 1
+        },
+        {
+          "stem": "上衣有 $3$ 件襯衫、$3$ 件 T 恤，褲子有 $4$ 條長褲、$3$ 條短褲。上衣和褲子各挑一件來穿，一共有幾種搭配？寫出算式。",
+          "answer": "$42$",
+          "solution": "上衣 $3+3=6$ 件、褲子 $4+3=7$ 條，每一件上衣都能配每一條褲子：$(3+3)\\times(4+3)=42$ 種（$=3\\times4+3\\times3+3\\times4+3\\times3$）。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "四塊長方形的面積",
+      "objective": 1,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "如圖，大長方形被切成四塊，四段邊長是 $30$、$5$、$20$、$4$。求大長方形的面積，並寫出四塊面積相加的算式。",
+          "answer": "$840$",
+          "solution": "長 $30+5=35$、寬 $20+4=24$，面積 $35\\times24=840$；也等於四塊相加 $600+100+120+20=840$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 225\" width=\"330\" height=\"225\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"60.0\" y=\"40.0\" width=\"205.7\" height=\"137.1\" fill=\"#e6dff8\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"265.7\" y=\"40.0\" width=\"34.3\" height=\"137.1\" fill=\"#d8f0ee\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"60.0\" y=\"177.1\" width=\"205.7\" height=\"27.4\" fill=\"#dbe8fb\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"265.7\" y=\"177.1\" width=\"34.3\" height=\"27.4\" fill=\"#ffe6d3\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"265.7\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"32.0\" x2=\"60.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"265.7\" y1=\"32.0\" x2=\"265.7\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"162.9\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">30</text><line x1=\"265.7\" y1=\"26.0\" x2=\"300.0\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"265.7\" y1=\"32.0\" x2=\"265.7\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"300.0\" y1=\"32.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"282.9\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">5</text><line x1=\"46.0\" y1=\"40.0\" x2=\"46.0\" y2=\"177.1\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"40.0\" x2=\"52.0\" y2=\"40.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"177.1\" x2=\"52.0\" y2=\"177.1\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"114.6\" text-anchor=\"end\" fill=\"#1f2a56\">20</text><line x1=\"46.0\" y1=\"177.1\" x2=\"46.0\" y2=\"204.6\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"177.1\" x2=\"52.0\" y2=\"177.1\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"204.6\" x2=\"52.0\" y2=\"204.6\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"196.9\" text-anchor=\"end\" fill=\"#1f2a56\">4</text></svg>"
+        },
+        {
+          "stem": "如圖，大長方形被切成四塊，四段邊長是 $25$、$6$、$18$、$5$。求右上那一塊的面積。",
+          "answer": "$108$",
+          "solution": "右上那一塊的長是 $6$、寬是 $18$，面積 $6\\times18=108$。四塊依序是 $25\\times18$、$6\\times18$、$25\\times5$、$6\\times5$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 238\" width=\"330\" height=\"238\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"60.0\" y=\"40.0\" width=\"193.5\" height=\"139.4\" fill=\"#e6dff8\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"253.5\" y=\"40.0\" width=\"46.5\" height=\"139.4\" fill=\"#d8f0ee\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"60.0\" y=\"179.4\" width=\"193.5\" height=\"38.7\" fill=\"#dbe8fb\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"253.5\" y=\"179.4\" width=\"46.5\" height=\"38.7\" fill=\"#ffe6d3\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"253.5\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"32.0\" x2=\"60.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"253.5\" y1=\"32.0\" x2=\"253.5\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"156.8\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">25</text><line x1=\"253.5\" y1=\"26.0\" x2=\"300.0\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"253.5\" y1=\"32.0\" x2=\"253.5\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"300.0\" y1=\"32.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"276.8\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">6</text><line x1=\"46.0\" y1=\"40.0\" x2=\"46.0\" y2=\"179.4\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"40.0\" x2=\"52.0\" y2=\"40.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"179.4\" x2=\"52.0\" y2=\"179.4\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"115.7\" text-anchor=\"end\" fill=\"#1f2a56\">18</text><line x1=\"46.0\" y1=\"179.4\" x2=\"46.0\" y2=\"218.1\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"179.4\" x2=\"52.0\" y2=\"179.4\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"218.1\" x2=\"52.0\" y2=\"218.1\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"204.7\" text-anchor=\"end\" fill=\"#1f2a56\">5</text><text x=\"276.8\" y=\"116.7\" text-anchor=\"middle\" fill=\"#1f2a56\" font-size=\"22\">?</text></svg>"
+        },
+        {
+          "stem": "如圖，大長方形被切成四塊，四段邊長是 $40$、$7$、$30$、$6$。求大長方形的面積，並寫出四塊面積相加的算式。",
+          "answer": "$1692$",
+          "solution": "長 $40+7=47$、寬 $30+6=36$，面積 $47\\times36=1692$；也等於四塊相加 $1200+210+240+42=1692$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 244\" width=\"330\" height=\"244\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"60.0\" y=\"40.0\" width=\"204.3\" height=\"153.2\" fill=\"#e6dff8\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"264.3\" y=\"40.0\" width=\"35.7\" height=\"153.2\" fill=\"#d8f0ee\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"60.0\" y=\"193.2\" width=\"204.3\" height=\"30.6\" fill=\"#dbe8fb\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"264.3\" y=\"193.2\" width=\"35.7\" height=\"30.6\" fill=\"#ffe6d3\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"264.3\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"32.0\" x2=\"60.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"264.3\" y1=\"32.0\" x2=\"264.3\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"162.1\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">40</text><line x1=\"264.3\" y1=\"26.0\" x2=\"300.0\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"264.3\" y1=\"32.0\" x2=\"264.3\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"300.0\" y1=\"32.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"282.1\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">7</text><line x1=\"46.0\" y1=\"40.0\" x2=\"46.0\" y2=\"193.2\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"40.0\" x2=\"52.0\" y2=\"40.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"193.2\" x2=\"52.0\" y2=\"193.2\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"122.6\" text-anchor=\"end\" fill=\"#1f2a56\">30</text><line x1=\"46.0\" y1=\"193.2\" x2=\"46.0\" y2=\"223.8\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"193.2\" x2=\"52.0\" y2=\"193.2\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"223.8\" x2=\"52.0\" y2=\"223.8\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"214.5\" text-anchor=\"end\" fill=\"#1f2a56\">6</text></svg>"
+        },
+        {
+          "stem": "如圖，大長方形被切成四塊，四段邊長是 $40$、$6$、$30$、$9$。求大長方形的面積，並寫出四塊面積相加的算式。",
+          "answer": "$1794$",
+          "solution": "長 $40+6=46$、寬 $30+9=39$，面積 $46\\times39=1794$；也等於四塊相加 $1200+180+360+54=1794$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 263\" width=\"330\" height=\"263\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"60.0\" y=\"40.0\" width=\"208.7\" height=\"156.5\" fill=\"#e6dff8\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"268.7\" y=\"40.0\" width=\"31.3\" height=\"156.5\" fill=\"#d8f0ee\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"60.0\" y=\"196.5\" width=\"208.7\" height=\"47.0\" fill=\"#dbe8fb\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"268.7\" y=\"196.5\" width=\"31.3\" height=\"47.0\" fill=\"#ffe6d3\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"268.7\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"32.0\" x2=\"60.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"268.7\" y1=\"32.0\" x2=\"268.7\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"164.3\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">40</text><line x1=\"268.7\" y1=\"26.0\" x2=\"300.0\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"268.7\" y1=\"32.0\" x2=\"268.7\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"300.0\" y1=\"32.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"284.3\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">6</text><line x1=\"46.0\" y1=\"40.0\" x2=\"46.0\" y2=\"196.5\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"40.0\" x2=\"52.0\" y2=\"40.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"196.5\" x2=\"52.0\" y2=\"196.5\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"124.3\" text-anchor=\"end\" fill=\"#1f2a56\">30</text><line x1=\"46.0\" y1=\"196.5\" x2=\"46.0\" y2=\"243.5\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"196.5\" x2=\"52.0\" y2=\"196.5\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"243.5\" x2=\"52.0\" y2=\"243.5\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"226.0\" text-anchor=\"end\" fill=\"#1f2a56\">9</text></svg>"
+        },
+        {
+          "stem": "如圖，大長方形被切成四塊，四段邊長是 $30$、$9$、$25$、$4$。求右上那一塊的面積。",
+          "answer": "$225$",
+          "solution": "右上那一塊的長是 $9$、寬是 $25$，面積 $9\\times25=225$。四塊依序是 $30\\times25$、$9\\times25$、$30\\times4$、$9\\times4$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 238\" width=\"330\" height=\"238\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"60.0\" y=\"40.0\" width=\"184.6\" height=\"153.8\" fill=\"#e6dff8\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"244.6\" y=\"40.0\" width=\"55.4\" height=\"153.8\" fill=\"#d8f0ee\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"60.0\" y=\"193.8\" width=\"184.6\" height=\"24.6\" fill=\"#dbe8fb\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><rect x=\"244.6\" y=\"193.8\" width=\"55.4\" height=\"24.6\" fill=\"#ffe6d3\" stroke=\"#1f2a56\" stroke-width=\"1.6\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"244.6\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"60.0\" y1=\"32.0\" x2=\"60.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"244.6\" y1=\"32.0\" x2=\"244.6\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"152.3\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">30</text><line x1=\"244.6\" y1=\"26.0\" x2=\"300.0\" y2=\"26.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"244.6\" y1=\"32.0\" x2=\"244.6\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"300.0\" y1=\"32.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"272.3\" y=\"18.0\" text-anchor=\"middle\" fill=\"#1f2a56\">9</text><line x1=\"46.0\" y1=\"40.0\" x2=\"46.0\" y2=\"193.8\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"40.0\" x2=\"52.0\" y2=\"40.0\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"193.8\" x2=\"52.0\" y2=\"193.8\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"122.9\" text-anchor=\"end\" fill=\"#1f2a56\">25</text><line x1=\"46.0\" y1=\"193.8\" x2=\"46.0\" y2=\"218.5\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"193.8\" x2=\"52.0\" y2=\"193.8\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><line x1=\"40.0\" y1=\"218.5\" x2=\"52.0\" y2=\"218.5\" stroke=\"#6b7394\" stroke-width=\"1.2\"/><text x=\"38.0\" y=\"212.2\" text-anchor=\"end\" fill=\"#1f2a56\">4</text><text x=\"272.3\" y=\"123.9\" text-anchor=\"middle\" fill=\"#1f2a56\" font-size=\"22\">?</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "(a＋b)(c＋d) 求值",
+      "objective": 2,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "利用分配律計算 $31\\times205$，寫出拆數與四項。",
+          "answer": "$6355$",
+          "solution": "$(30+1)(200+5)=6000+150+200+5=6355$。四項都要有。",
+          "space": 2
+        },
+        {
+          "stem": "利用分配律計算 $42\\times103$，寫出拆數與四項。",
+          "answer": "$4326$",
+          "solution": "$(40+2)(100+3)=4000+120+200+6=4326$。四項都要有。",
+          "space": 2
+        },
+        {
+          "stem": "利用分配律計算 $12\\times305$，寫出拆數與四項。",
+          "answer": "$3660$",
+          "solution": "$(10+2)(300+5)=3000+50+600+10=3660$。四項都要有。",
+          "space": 2
+        },
+        {
+          "stem": "利用分配律計算 $52\\times104$，寫出拆數與四項。",
+          "answer": "$5408$",
+          "solution": "$(50+2)(100+4)=5000+200+200+8=5408$。四項都要有。",
+          "space": 2
+        },
+        {
+          "stem": "利用分配律計算 $106\\times102$，寫出拆數與四項。",
+          "answer": "$10812$",
+          "solution": "$(100+6)(100+2)=10000+200+600+12=10812$。四項都要有。",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "含減法的分配律",
+      "objective": 2,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "利用分配律計算 $19\\times98$，寫出拆數與四項（注意正負號）。",
+          "answer": "$1862$",
+          "solution": "$=20\\times 100+20\\times (-2)+(-1)\\times 100+(-1)\\times (-2)=2000-40-100+2=1862$。每一項都帶著自己的正負號。",
+          "space": 2
+        },
+        {
+          "stem": "利用分配律計算 $29\\times97$，寫出拆數與四項（注意正負號）。",
+          "answer": "$2813$",
+          "solution": "$=30\\times 100+30\\times (-3)+(-1)\\times 100+(-1)\\times (-3)=3000-90-100+3=2813$。每一項都帶著自己的正負號。",
+          "space": 2
+        },
+        {
+          "stem": "利用分配律計算 $49\\times103$，寫出拆數與四項（注意正負號）。",
+          "answer": "$5047$",
+          "solution": "$=50\\times 100+50\\times 3+(-1)\\times 100+(-1)\\times 3=5000+150-100-3=5047$。每一項都帶著自己的正負號。",
+          "space": 2
+        },
+        {
+          "stem": "利用分配律計算 $999\\times401$，寫出拆數與四項（注意正負號）。",
+          "answer": "$400599$",
+          "solution": "$=1000\\times 400+1000\\times 1+(-1)\\times 400+(-1)\\times 1=400000+1000-400-1=400599$。每一項都帶著自己的正負號。（備課用書 02-115國中數學2上-備課-L01(115f231510).pdf p.59 會考觀測站）",
+          "space": 2
+        },
+        {
+          "stem": "利用分配律計算 $199\\times399$，寫出拆數與四項（注意正負號）。",
+          "answer": "$79401$",
+          "solution": "$=200\\times 400+200\\times (-1)+(-1)\\times 400+(-1)\\times (-1)=80000-200-400+1=79401$。每一項都帶著自己的正負號。",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "找出缺的那一項",
+      "objective": 1,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "$(50+3)(200+4)=50\\times200+50\\times4+\\square+3\\times4$，□ 應填哪兩個數相乘？它的值是多少？",
+          "answer": "$\\square=3\\times200=600$",
+          "solution": "四項是「$50$、$3$ 各乘 $200$、$4$」：$50\\times200$、$50\\times4$、$3\\times200$、$3\\times4$，缺的是 $3\\times200=600$。",
+          "space": 1
+        },
+        {
+          "stem": "$(70+4)(300+6)=70\\times300+70\\times6+\\square+4\\times6$，□ 應填哪兩個數相乘？它的值是多少？",
+          "answer": "$\\square=4\\times300=1200$",
+          "solution": "四項是「$70$、$4$ 各乘 $300$、$6$」：$70\\times300$、$70\\times6$、$4\\times300$、$4\\times6$，缺的是 $4\\times300=1200$。",
+          "space": 1
+        },
+        {
+          "stem": "$(40+5)(100+9)=40\\times100+40\\times9+\\square+5\\times9$，□ 應填哪兩個數相乘？它的值是多少？",
+          "answer": "$\\square=5\\times100=500$",
+          "solution": "四項是「$40$、$5$ 各乘 $100$、$9$」：$40\\times100$、$40\\times9$、$5\\times100$、$5\\times9$，缺的是 $5\\times100=500$。",
+          "space": 1
+        },
+        {
+          "stem": "$(90+2)(500+3)=90\\times500+90\\times3+\\square+2\\times3$，□ 應填哪兩個數相乘？它的值是多少？",
+          "answer": "$\\square=2\\times500=1000$",
+          "solution": "四項是「$90$、$2$ 各乘 $500$、$3$」：$90\\times500$、$90\\times3$、$2\\times500$、$2\\times3$，缺的是 $2\\times500=1000$。",
+          "space": 1
+        },
+        {
+          "stem": "$(60+7)(200+8)=60\\times200+60\\times8+\\square+7\\times8$，□ 應填哪兩個數相乘？它的值是多少？",
+          "answer": "$\\square=7\\times200=1400$",
+          "solution": "四項是「$60$、$7$ 各乘 $200$、$8$」：$60\\times200$、$60\\times8$、$7\\times200$、$7\\times8$，缺的是 $7\\times200=1400$。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "帶分數的分配律",
+      "objective": 2,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-1"
+      ],
+      "variants": [
+        {
+          "stem": "利用分配律計算 $\\left(10+\\dfrac{1}{2}\\right)\\left(20+\\dfrac{1}{4}\\right)$，答案寫成帶分數。",
+          "answer": "$212\\dfrac{5}{8}$",
+          "solution": "$=200+2\\dfrac{1}{2}+10+\\dfrac{1}{8}=212\\dfrac{5}{8}$。",
+          "space": 2
+        },
+        {
+          "stem": "利用分配律計算 $\\left(20+\\dfrac{1}{3}\\right)\\left(30+\\dfrac{1}{2}\\right)$，答案寫成帶分數。",
+          "answer": "$620\\dfrac{1}{6}$",
+          "solution": "$=600+10+10+\\dfrac{1}{6}=620\\dfrac{1}{6}$。",
+          "space": 2
+        },
+        {
+          "stem": "利用分配律計算 $\\left(40+\\dfrac{1}{5}\\right)\\left(10+\\dfrac{1}{2}\\right)$，答案寫成帶分數。",
+          "answer": "$422\\dfrac{1}{10}$",
+          "solution": "$=400+20+2+\\dfrac{1}{10}=422\\dfrac{1}{10}$。",
+          "space": 2
+        },
+        {
+          "stem": "利用分配律計算 $\\left(30+\\dfrac{1}{5}\\right)\\left(20+\\dfrac{1}{3}\\right)$，答案寫成帶分數。",
+          "answer": "$614\\dfrac{1}{15}$",
+          "solution": "$=600+10+4+\\dfrac{1}{15}=614\\dfrac{1}{15}$。（課本 1-1 p.19 重點回顧的例）",
+          "space": 2
+        },
+        {
+          "stem": "利用分配律計算 $\\left(50+\\dfrac{1}{2}\\right)\\left(10+\\dfrac{1}{4}\\right)$，答案寫成帶分數。",
+          "answer": "$517\\dfrac{5}{8}$",
+          "solution": "$=500+12\\dfrac{1}{2}+5+\\dfrac{1}{8}=517\\dfrac{5}{8}$。",
+          "space": 2
+        }
+      ]
+    }
+  ],
+  "links": {
+    "activities": {
+      "a-recall": [
+        "q1"
+      ],
+      "a-area": [
+        "q1",
+        "q2"
+      ],
+      "a-p9": [
+        "q2",
+        "q1"
+      ],
+      "a-outfit": [
+        "q5"
+      ],
+      "a-explore": [
+        "q6"
+      ],
+      "a-formula": [
+        "q4"
+      ],
+      "a-ex1": [
+        "q7"
+      ],
+      "a-ex1b": [
+        "q8"
+      ],
+      "a-faded": [
+        "q7"
+      ],
+      "a-practice": [
+        "q7",
+        "q8"
+      ],
+      "a-error": [
+        "q8"
+      ],
+      "a-exit": [
+        "q4"
+      ]
+    },
+    "items": {
+      "a-recall": [
+        [
+          "q1"
+        ],
+        [],
+        []
+      ],
+      "a-area": [
+        [
+          "q1"
+        ],
+        [
+          "q2"
+        ]
+      ],
+      "a-p9": [
+        [
+          "q2"
+        ],
+        [
+          "q2"
+        ],
+        [
+          "q1"
+        ]
+      ],
+      "a-outfit": [
+        [
+          "q5"
+        ],
+        [
+          "q5"
+        ]
+      ],
+      "a-practice": [
+        [
+          "q7"
+        ],
+        [
+          "q8"
+        ],
+        [
+          "q8"
+        ]
+      ]
+    }
+  }
+}

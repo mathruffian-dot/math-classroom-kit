@@ -1,0 +1,894 @@
+[
+ {
+  "id": "a-recall-q#1",
+  "answer": "12",
+  "kind": "num",
+  "expr": "x",
+  "eqs": [
+   "(3)*28-(7)*x"
+  ],
+  "vars": [
+   "x"
+  ]
+ },
+ {
+  "id": "a-recall-q#2",
+  "answer": "5",
+  "kind": "num",
+  "expr": "x",
+  "eqs": [
+   "(14)*x-(35)*2"
+  ],
+  "vars": [
+   "x"
+  ]
+ },
+ {
+  "id": "a-recall-q#3",
+  "answer": "3",
+  "kind": "num",
+  "expr": "x",
+  "eqs": [
+   "(2/3)*x-(1/2)*4"
+  ],
+  "vars": [
+   "x"
+  ]
+ },
+ {
+  "id": "a-props-q#1",
+  "answer": "4",
+  "kind": "num",
+  "expr": "x",
+  "eqs": [
+   "(2)*10-(5)*x"
+  ],
+  "vars": [
+   "x"
+  ]
+ },
+ {
+  "id": "a-props-q#2",
+  "answer": "2",
+  "kind": "num",
+  "expr": "x",
+  "eqs": [
+   "(12)*x-(8)*3"
+  ],
+  "vars": [
+   "x"
+  ]
+ },
+ {
+  "id": "a-juice-q#1",
+  "answer": "2",
+  "kind": "num",
+  "expr": "2",
+  "eqs": [],
+  "vars": []
+ },
+ {
+  "id": "a-juice-q#2",
+  "answer": "3/5",
+  "kind": "num",
+  "expr": "3/5",
+  "eqs": [],
+  "vars": []
+ },
+ {
+  "id": "a-juice-q#3",
+  "answer": "2/5",
+  "kind": "num",
+  "expr": "2/5",
+  "eqs": [],
+  "vars": []
+ },
+ {
+  "id": "a-props-practice-q#1",
+  "answer": "3",
+  "kind": "num",
+  "expr": "x",
+  "eqs": [
+   "(15)*5-(25)*x"
+  ],
+  "vars": [
+   "x"
+  ]
+ },
+ {
+  "id": "a-props-practice-q#2",
+  "answer": "4",
+  "kind": "num",
+  "expr": "x",
+  "eqs": [
+   "(20)*5-(25)*x"
+  ],
+  "vars": [
+   "x"
+  ]
+ },
+ {
+  "id": "a-props-practice-q#3",
+  "answer": "4",
+  "kind": "num",
+  "expr": "x",
+  "eqs": [
+   "(18)*x-(24)*3"
+  ],
+  "vars": [
+   "x"
+  ]
+ },
+ {
+  "id": "a-ex1-q#1",
+  "answer": "2",
+  "kind": "ratio",
+  "eqs": [
+   "(3)*a-(2)*b",
+   "(4)*b-(3)*c"
+  ],
+  "target": [
+   "a",
+   "b",
+   "c"
+  ],
+  "pos": 0
+ },
+ {
+  "id": "a-ex1-q#2",
+  "answer": "3",
+  "kind": "ratio",
+  "eqs": [
+   "(3)*a-(2)*b",
+   "(4)*b-(3)*c"
+  ],
+  "target": [
+   "a",
+   "b",
+   "c"
+  ],
+  "pos": 1
+ },
+ {
+  "id": "a-ex1-q#3",
+  "answer": "4",
+  "kind": "ratio",
+  "eqs": [
+   "(3)*a-(2)*b",
+   "(4)*b-(3)*c"
+  ],
+  "target": [
+   "a",
+   "b",
+   "c"
+  ],
+  "pos": 2
+ },
+ {
+  "id": "a-ex1-practice-q#1",
+  "answer": "3",
+  "kind": "ratio",
+  "eqs": [
+   "(2)*x-(3)*z",
+   "(2)*y-(7)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 0
+ },
+ {
+  "id": "a-ex1-practice-q#2",
+  "answer": "7",
+  "kind": "ratio",
+  "eqs": [
+   "(2)*x-(3)*z",
+   "(2)*y-(7)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 1
+ },
+ {
+  "id": "a-ex1-practice-q#3",
+  "answer": "2",
+  "kind": "ratio",
+  "eqs": [
+   "(2)*x-(3)*z",
+   "(2)*y-(7)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 2
+ },
+ {
+  "id": "a-ex2-q#1",
+  "answer": "12",
+  "kind": "ratio",
+  "eqs": [
+   "(5)*x-(4)*y",
+   "(7)*x-(6)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 0
+ },
+ {
+  "id": "a-ex2-q#2",
+  "answer": "15",
+  "kind": "ratio",
+  "eqs": [
+   "(5)*x-(4)*y",
+   "(7)*x-(6)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 1
+ },
+ {
+  "id": "a-ex2-q#3",
+  "answer": "14",
+  "kind": "ratio",
+  "eqs": [
+   "(5)*x-(4)*y",
+   "(7)*x-(6)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 2
+ },
+ {
+  "id": "a-ex2-faded-q",
+  "answer": "10",
+  "kind": "ratio",
+  "eqs": [
+   "(3)*x-(2)*y",
+   "(5)*x-(3)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 2
+ },
+ {
+  "id": "a-ex2-practice-q#1",
+  "answer": "3",
+  "kind": "ratio",
+  "eqs": [
+   "(4)*x-(3)*y",
+   "(7)*y-(2)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 0
+ },
+ {
+  "id": "a-ex2-practice-q#2",
+  "answer": "4",
+  "kind": "ratio",
+  "eqs": [
+   "(4)*x-(3)*y",
+   "(7)*y-(2)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 1
+ },
+ {
+  "id": "a-ex2-practice-q#3",
+  "answer": "14",
+  "kind": "ratio",
+  "eqs": [
+   "(4)*x-(3)*y",
+   "(7)*y-(2)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 2
+ },
+ {
+  "id": "b-recall-q#1",
+  "answer": "7",
+  "kind": "num",
+  "expr": "3*x/y",
+  "eqs": [
+   "(3)*x-(7)*y"
+  ],
+  "vars": [
+   "x"
+  ]
+ },
+ {
+  "id": "b-recall-q#2",
+  "answer": "3",
+  "kind": "ratio",
+  "eqs": [
+   "(5)*x-(2)*y",
+   "(3)*y-(5)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 2
+ },
+ {
+  "id": "b-recall-q#3",
+  "answer": "15",
+  "kind": "ratio",
+  "eqs": [
+   "(5)*x-(4)*y",
+   "(3)*y-(2)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 2
+ },
+ {
+  "id": "b-ex3-q#1",
+  "answer": "15",
+  "kind": "ratio",
+  "eqs": [
+   "(2)*x-(3)*y",
+   "(4)*y-(5)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 0
+ },
+ {
+  "id": "b-ex3-q#2",
+  "answer": "10",
+  "kind": "ratio",
+  "eqs": [
+   "(2)*x-(3)*y",
+   "(4)*y-(5)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 1
+ },
+ {
+  "id": "b-ex3-q#3",
+  "answer": "8",
+  "kind": "ratio",
+  "eqs": [
+   "(2)*x-(3)*y",
+   "(4)*y-(5)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 2
+ },
+ {
+  "id": "b-ex3-faded-q",
+  "answer": "15",
+  "kind": "ratio",
+  "eqs": [
+   "(5)*x-(2)*y",
+   "(3)*y-(4)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 2
+ },
+ {
+  "id": "b-ex3-practice-q#1",
+  "answer": "4",
+  "kind": "ratio",
+  "eqs": [
+   "(9)*x-(2)*z",
+   "(6)*y-(5)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 0
+ },
+ {
+  "id": "b-ex3-practice-q#2",
+  "answer": "15",
+  "kind": "ratio",
+  "eqs": [
+   "(9)*x-(2)*z",
+   "(6)*y-(5)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 1
+ },
+ {
+  "id": "b-ex3-practice-q#3",
+  "answer": "18",
+  "kind": "ratio",
+  "eqs": [
+   "(9)*x-(2)*z",
+   "(6)*y-(5)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 2
+ },
+ {
+  "id": "b-def-q#1",
+  "answer": "4",
+  "kind": "num",
+  "expr": "r",
+  "eqs": [
+   "3*r-12"
+  ],
+  "vars": [
+   "r"
+  ]
+ },
+ {
+  "id": "b-def-q#2",
+  "answer": "20",
+  "kind": "num",
+  "expr": "5*r",
+  "eqs": [
+   "3*r-12"
+  ],
+  "vars": [
+   "r"
+  ]
+ },
+ {
+  "id": "b-def-q#3",
+  "answer": "3",
+  "kind": "num",
+  "expr": "r",
+  "eqs": [
+   "3*r+4*r-21"
+  ],
+  "vars": [
+   "r"
+  ]
+ },
+ {
+  "id": "b-ex4-q#1",
+  "answer": "9/2",
+  "kind": "num",
+  "expr": "x",
+  "eqs": [
+   "(3)*3-(2)*x"
+  ],
+  "vars": [
+   "x"
+  ]
+ },
+ {
+  "id": "b-ex4-q#2",
+  "answer": "15/2",
+  "kind": "num",
+  "expr": "y",
+  "eqs": [
+   "(3)*5-(2)*y"
+  ],
+  "vars": [
+   "y"
+  ]
+ },
+ {
+  "id": "b-ex4-practice-q#1",
+  "answer": "3/2",
+  "kind": "num",
+  "expr": "x",
+  "eqs": [
+   "(4)*x-(1)*6"
+  ],
+  "vars": [
+   "x"
+  ]
+ },
+ {
+  "id": "b-ex4-practice-q#2",
+  "answer": "7",
+  "kind": "num",
+  "expr": "y",
+  "eqs": [
+   "(4)*y-(2)*14"
+  ],
+  "vars": [
+   "y"
+  ]
+ },
+ {
+  "id": "b-ex4-practice-q#3",
+  "answer": "18",
+  "kind": "num",
+  "expr": "z",
+  "eqs": [
+   "(3)*z-(6)*9"
+  ],
+  "vars": [
+   "z"
+  ]
+ },
+ {
+  "id": "b-think-q#1",
+  "answer": "10",
+  "kind": "num",
+  "expr": "5*x/r",
+  "eqs": [
+   "x-2*r"
+  ],
+  "vars": [
+   "x"
+  ]
+ },
+ {
+  "id": "b-think-q#2",
+  "answer": "9",
+  "kind": "num",
+  "expr": "3*y/r",
+  "eqs": [
+   "y-3*r"
+  ],
+  "vars": [
+   "y"
+  ]
+ },
+ {
+  "id": "b-think-q#3",
+  "answer": "10",
+  "kind": "num",
+  "expr": "2*z/r",
+  "eqs": [
+   "z-5*r"
+  ],
+  "vars": [
+   "z"
+  ]
+ },
+ {
+  "id": "c-recall-q#1",
+  "answer": "9",
+  "kind": "num",
+  "expr": "(x+y+z)/r",
+  "eqs": [
+   "x-2*r",
+   "y-3*r",
+   "z-4*r"
+  ],
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "c-recall-q#2",
+  "answer": "7",
+  "kind": "ratio",
+  "eqs": [
+   "(2)*x-(3)*y",
+   "(7)*y-(4)*z"
+  ],
+  "target": [
+   "x",
+   "y",
+   "z"
+  ],
+  "pos": 2
+ },
+ {
+  "id": "c-recall-q#3",
+  "answer": "5",
+  "kind": "num",
+  "expr": "x",
+  "eqs": [
+   "(12)*x-(30)*2"
+  ],
+  "vars": [
+   "x"
+  ]
+ },
+ {
+  "id": "c-ex5-q#1",
+  "answer": "15",
+  "kind": "ratio",
+  "eqs": [
+   "(4)*x-(5)*y",
+   "(7)*y-(6)*z"
+  ],
+  "target": [
+   "2*x",
+   "3*y",
+   "4*z"
+  ],
+  "pos": 0
+ },
+ {
+  "id": "c-ex5-q#2",
+  "answer": "18",
+  "kind": "ratio",
+  "eqs": [
+   "(4)*x-(5)*y",
+   "(7)*y-(6)*z"
+  ],
+  "target": [
+   "2*x",
+   "3*y",
+   "4*z"
+  ],
+  "pos": 1
+ },
+ {
+  "id": "c-ex5-q#3",
+  "answer": "28",
+  "kind": "ratio",
+  "eqs": [
+   "(4)*x-(5)*y",
+   "(7)*y-(6)*z"
+  ],
+  "target": [
+   "2*x",
+   "3*y",
+   "4*z"
+  ],
+  "pos": 2
+ },
+ {
+  "id": "c-ex5-faded-q",
+  "answer": "13",
+  "kind": "num",
+  "expr": "(z+x)/r",
+  "eqs": [
+   "x-3*r",
+   "y-4*r",
+   "z-10*r"
+  ],
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "c-ex5-practice-q#1",
+  "answer": "2",
+  "kind": "ratio",
+  "eqs": [
+   "(3)*x-(2)*y",
+   "(3)*y-(4)*z"
+  ],
+  "target": [
+   "x",
+   "2*y",
+   "4*z"
+  ],
+  "pos": 0
+ },
+ {
+  "id": "c-ex5-practice-q#2",
+  "answer": "6",
+  "kind": "ratio",
+  "eqs": [
+   "(3)*x-(2)*y",
+   "(3)*y-(4)*z"
+  ],
+  "target": [
+   "x",
+   "2*y",
+   "4*z"
+  ],
+  "pos": 1
+ },
+ {
+  "id": "c-ex5-practice-q#3",
+  "answer": "9",
+  "kind": "ratio",
+  "eqs": [
+   "(3)*x-(2)*y",
+   "(3)*y-(4)*z"
+  ],
+  "target": [
+   "x",
+   "2*y",
+   "4*z"
+  ],
+  "pos": 2
+ },
+ {
+  "id": "c-ex5-practice2-q#1",
+  "answer": "20",
+  "kind": "ratio",
+  "eqs": [
+   "(3)*x-(2)*y",
+   "(3)*y-(4)*z"
+  ],
+  "target": [
+   "x+y",
+   "y+z",
+   "z+x"
+  ],
+  "pos": 0
+ },
+ {
+  "id": "c-ex5-practice2-q#2",
+  "answer": "21",
+  "kind": "ratio",
+  "eqs": [
+   "(3)*x-(2)*y",
+   "(3)*y-(4)*z"
+  ],
+  "target": [
+   "x+y",
+   "y+z",
+   "z+x"
+  ],
+  "pos": 1
+ },
+ {
+  "id": "c-ex5-practice2-q#3",
+  "answer": "17",
+  "kind": "ratio",
+  "eqs": [
+   "(3)*x-(2)*y",
+   "(3)*y-(4)*z"
+  ],
+  "target": [
+   "x+y",
+   "y+z",
+   "z+x"
+  ],
+  "pos": 2
+ },
+ {
+  "id": "c-ex6-q#1",
+  "answer": "270",
+  "kind": "num",
+  "expr": "9*r",
+  "eqs": [
+   "9*r+6*r+8*r-690"
+  ],
+  "vars": [
+   "r"
+  ]
+ },
+ {
+  "id": "c-ex6-q#2",
+  "answer": "180",
+  "kind": "num",
+  "expr": "6*r",
+  "eqs": [
+   "9*r+6*r+8*r-690"
+  ],
+  "vars": [
+   "r"
+  ]
+ },
+ {
+  "id": "c-ex6-q#3",
+  "answer": "240",
+  "kind": "num",
+  "expr": "8*r",
+  "eqs": [
+   "9*r+6*r+8*r-690"
+  ],
+  "vars": [
+   "r"
+  ]
+ },
+ {
+  "id": "c-ex6-practice-q#1",
+  "answer": "300",
+  "kind": "num",
+  "expr": "r",
+  "eqs": [
+   "r+4*r+r-360*5"
+  ],
+  "vars": [
+   "r"
+  ]
+ },
+ {
+  "id": "c-ex6-practice-q#2",
+  "answer": "1200",
+  "kind": "num",
+  "expr": "4*r",
+  "eqs": [
+   "r+4*r+r-360*5"
+  ],
+  "vars": [
+   "r"
+  ]
+ },
+ {
+  "id": "c-ex6-practice-q#3",
+  "answer": "300",
+  "kind": "num",
+  "expr": "r",
+  "eqs": [
+   "r+4*r+r-360*5"
+  ],
+  "vars": [
+   "r"
+  ]
+ },
+ {
+  "id": "c-ex7-q#1",
+  "answer": "140",
+  "kind": "num",
+  "expr": "220*(5+2)/(5+2+2*2)",
+  "eqs": [],
+  "vars": []
+ },
+ {
+  "id": "c-ex7-q#2",
+  "answer": "120",
+  "kind": "num",
+  "expr": "220*(2+2*2)/(5+2+2*2)",
+  "eqs": [],
+  "vars": []
+ },
+ {
+  "id": "c-ex7-practice-q#1",
+  "answer": "150",
+  "kind": "num",
+  "expr": "200*(2+1)/(2+1+1)",
+  "eqs": [],
+  "vars": []
+ },
+ {
+  "id": "c-ex7-practice-q#2",
+  "answer": "135",
+  "kind": "num",
+  "expr": "180*(5+1)/(5+1+2)",
+  "eqs": [],
+  "vars": []
+ }
+]

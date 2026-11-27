@@ -1,0 +1,2902 @@
+{
+  "hostLesson": "g8-4-2f",
+  "title": "4-2 配方法與公式解：魔王戰",
+  "section": "4-2",
+  "source": "八年級 4-2(1)～(6) 課後檢核題（依類型分配）＋新增換數字題與分析題（自編）；範圍含 2-1、2-2 根式與 4-1 因式分解法；答案已用 SymPy 核算",
+  "pools": {
+    "attack": [
+      {
+        "id": "g8-4-2a-q1-1",
+        "topic": "解 x²＝k",
+        "stem": "解方程式 $x^2=13$，較大的解是多少？",
+        "options": [
+          "$\\sqrt{13}$",
+          "$13$",
+          "$\\dfrac{13}{2}$",
+          "$-\\sqrt{13}$"
+        ],
+        "answer": 0,
+        "explanation": "$x=\\pm\\sqrt{13}$，$x=\\pm\\sqrt{13}$"
+      },
+      {
+        "id": "g8-4-2a-q1-2",
+        "topic": "解 x²＝k",
+        "stem": "解方程式 $x^2=50$，較小的解是多少？",
+        "options": [
+          "$-5\\sqrt{2}$",
+          "$-25$",
+          "$5\\sqrt{2}$",
+          "$-10$"
+        ],
+        "answer": 0,
+        "explanation": "$x=\\pm5\\sqrt{2}$，$x=\\pm5\\sqrt{2}$"
+      },
+      {
+        "id": "g8-4-2a-q1-3",
+        "topic": "解 x²＝k",
+        "stem": "解方程式 $x^2=45$，較大的解是多少？",
+        "options": [
+          "$3\\sqrt{5}$",
+          "$\\dfrac{45}{2}$",
+          "$5\\sqrt{3}$",
+          "$-3\\sqrt{5}$"
+        ],
+        "answer": 0,
+        "explanation": "$x=\\pm3\\sqrt{5}$，$x=\\pm3\\sqrt{5}$"
+      },
+      {
+        "id": "g8-4-2a-q2-1",
+        "topic": "解 ax²＝b",
+        "stem": "解方程式 $9x^2=5$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{\\sqrt{5}}{3}$",
+          "$\\dfrac{5}{9}$",
+          "$\\dfrac{\\sqrt{5}}{9}$",
+          "$\\sqrt{5}$"
+        ],
+        "answer": 0,
+        "explanation": "$3x=\\pm\\sqrt{5}$，$x=\\pm\\dfrac{\\sqrt{5}}{3}$"
+      },
+      {
+        "id": "g8-4-2a-q2-2",
+        "topic": "解 ax²＝b",
+        "stem": "解方程式 $4x^2=27$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{3\\sqrt{3}}{2}$",
+          "$\\dfrac{27}{4}$",
+          "$3\\sqrt{3}$",
+          "$-\\dfrac{3\\sqrt{3}}{2}$"
+        ],
+        "answer": 0,
+        "explanation": "$2x=\\pm3\\sqrt{3}$，$x=\\pm\\dfrac{3\\sqrt{3}}{2}$"
+      },
+      {
+        "id": "g8-4-2a-q2-3",
+        "topic": "解 ax²＝b",
+        "stem": "解方程式 $16x^2=3$，較小的解是多少？",
+        "options": [
+          "$-\\dfrac{\\sqrt{3}}{4}$",
+          "$-\\dfrac{3}{16}$",
+          "$-\\dfrac{3}{4}$",
+          "$\\dfrac{\\sqrt{3}}{4}$"
+        ],
+        "answer": 0,
+        "explanation": "$4x=\\pm\\sqrt{3}$，$x=\\pm\\dfrac{\\sqrt{3}}{4}$"
+      },
+      {
+        "id": "g8-4-2a-q3-1",
+        "topic": "解 ax²＝b（二）",
+        "stem": "解方程式 $25x^2=16$，較小的解是多少？",
+        "options": [
+          "$-\\dfrac{4}{5}$",
+          "$-\\dfrac{16}{25}$",
+          "$-\\dfrac{16}{5}$",
+          "$\\dfrac{4}{5}$"
+        ],
+        "answer": 0,
+        "explanation": "$5x=\\pm4$，$x=\\dfrac{4}{5}$ 或 $x=-\\dfrac{4}{5}$"
+      },
+      {
+        "id": "g8-4-2a-q3-2",
+        "topic": "解 ax²＝b（二）",
+        "stem": "解方程式 $36x^2=49$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{7}{6}$",
+          "$\\dfrac{49}{36}$",
+          "$\\dfrac{49}{6}$",
+          "$-\\dfrac{7}{6}$"
+        ],
+        "answer": 0,
+        "explanation": "$6x=\\pm7$，$x=\\dfrac{7}{6}$ 或 $x=-\\dfrac{7}{6}$"
+      },
+      {
+        "id": "g8-4-2a-q3-3",
+        "topic": "解 ax²＝b（二）",
+        "stem": "解方程式 $4x^2=81$，較小的解是多少？",
+        "options": [
+          "$-\\dfrac{9}{2}$",
+          "$-\\dfrac{81}{4}$",
+          "$-\\dfrac{81}{2}$",
+          "$\\dfrac{9}{2}$"
+        ],
+        "answer": 0,
+        "explanation": "$2x=\\pm9$，$x=\\dfrac{9}{2}$ 或 $x=-\\dfrac{9}{2}$"
+      },
+      {
+        "id": "g8-4-2a-q4-1",
+        "topic": "解 (x＋h)²＝k",
+        "stem": "解方程式 $(x-5)^2=17$，較大的解是多少？",
+        "options": [
+          "$5+\\sqrt{17}$",
+          "$5-\\sqrt{17}$",
+          "$-5+\\sqrt{17}$",
+          "$22$"
+        ],
+        "answer": 0,
+        "explanation": "$x-5=\\pm\\sqrt{17}$，$x=5\\pm\\sqrt{17}$"
+      },
+      {
+        "id": "g8-4-2a-q4-2",
+        "topic": "解 (x＋h)²＝k",
+        "stem": "解方程式 $(x+4)^2=11$，較小的解是多少？",
+        "options": [
+          "$-4-\\sqrt{11}$",
+          "$-4+\\sqrt{11}$",
+          "$4-\\sqrt{11}$",
+          "$-15$"
+        ],
+        "answer": 0,
+        "explanation": "$x+4=\\pm\\sqrt{11}$，$x=-4\\pm\\sqrt{11}$"
+      },
+      {
+        "id": "g8-4-2a-q4-3",
+        "topic": "解 (x＋h)²＝k",
+        "stem": "解方程式 $(x-1)^2=18$，較大的解是多少？",
+        "options": [
+          "$1+3\\sqrt{2}$",
+          "$1-3\\sqrt{2}$",
+          "$-1+3\\sqrt{2}$",
+          "$7$"
+        ],
+        "answer": 0,
+        "explanation": "$x-1=\\pm3\\sqrt{2}$，$x=1\\pm3\\sqrt{2}$"
+      },
+      {
+        "id": "g8-4-2a-q5-1",
+        "topic": "解 (x＋h)²＝k（二）",
+        "stem": "解方程式 $(x-3)^2=16$，較小的解是多少？",
+        "options": [
+          "$-1$",
+          "$7$",
+          "$1$",
+          "$-7$"
+        ],
+        "answer": 0,
+        "explanation": "$x-3=\\pm4$，$x=7$ 或 $x=-1$"
+      },
+      {
+        "id": "g8-4-2a-q5-2",
+        "topic": "解 (x＋h)²＝k（二）",
+        "stem": "解方程式 $(x+6)^2=81$，較大的解是多少？",
+        "options": [
+          "$3$",
+          "$-15$",
+          "$-3$",
+          "$15$"
+        ],
+        "answer": 0,
+        "explanation": "$x+6=\\pm9$，$x=3$ 或 $x=-15$"
+      },
+      {
+        "id": "g8-4-2a-q5-3",
+        "topic": "解 (x＋h)²＝k（二）",
+        "stem": "解方程式 $(x+2)^2=100$，較小的解是多少？",
+        "options": [
+          "$-12$",
+          "$8$",
+          "$12$",
+          "$-8$"
+        ],
+        "answer": 0,
+        "explanation": "$x+2=\\pm10$，$x=8$ 或 $x=-12$"
+      },
+      {
+        "id": "g8-4-2b-q1-1",
+        "topic": "x²＋mx 配方（m 是偶數）",
+        "stem": "$x^2+74x+\\square$ 是一個完全平方式，□ 是多少？",
+        "options": [
+          "$1369$",
+          "$74$",
+          "$37$",
+          "$5476$"
+        ],
+        "answer": 0,
+        "explanation": "一次項係數 $74$ 的一半是 $37$，□＝$\\left(37\\right)^2=1369$：$x^2+74x+1369=(x+37)^2$。"
+      },
+      {
+        "id": "g8-4-2b-q1-2",
+        "topic": "x²＋mx 配方（m 是偶數）",
+        "stem": "$x^2-158x+\\square$ 是一個完全平方式，□ 是多少？",
+        "options": [
+          "$6241$",
+          "$158$",
+          "$79$",
+          "$24964$"
+        ],
+        "answer": 0,
+        "explanation": "一次項係數 $-158$ 的一半是 $-79$，□＝$\\left(79\\right)^2=6241$：$x^2-158x+6241=(x-79)^2$。"
+      },
+      {
+        "id": "g8-4-2b-q1-3",
+        "topic": "x²＋mx 配方（m 是偶數）",
+        "stem": "$x^2+32x+\\square$ 是一個完全平方式，□ 是多少？",
+        "options": [
+          "$256$",
+          "$32$",
+          "$16$",
+          "$1024$"
+        ],
+        "answer": 0,
+        "explanation": "一次項係數 $32$ 的一半是 $16$，□＝$\\left(16\\right)^2=256$：$x^2+32x+256=(x+16)^2$。"
+      },
+      {
+        "id": "g8-4-2b-q2-1",
+        "topic": "x²＋mx 配方（m 是奇數）",
+        "stem": "$x^2+13x+\\square$ 是一個完全平方式，□ 是多少？",
+        "options": [
+          "$\\dfrac{169}{4}$",
+          "$13$",
+          "$\\dfrac{13}{2}$",
+          "$169$"
+        ],
+        "answer": 0,
+        "explanation": "一次項係數 $13$ 的一半是 $\\dfrac{13}{2}$，□＝$\\left(\\dfrac{13}{2}\\right)^2=\\dfrac{169}{4}$：$x^2+13x+\\dfrac{169}{4}=(x+\\dfrac{13}{2})^2$。"
+      },
+      {
+        "id": "g8-4-2b-q2-2",
+        "topic": "x²＋mx 配方（m 是奇數）",
+        "stem": "$x^2-15x+\\square$ 是一個完全平方式，□ 是多少？",
+        "options": [
+          "$\\dfrac{225}{4}$",
+          "$15$",
+          "$\\dfrac{15}{2}$",
+          "$225$"
+        ],
+        "answer": 0,
+        "explanation": "一次項係數 $-15$ 的一半是 $-\\dfrac{15}{2}$，□＝$\\left(\\dfrac{15}{2}\\right)^2=\\dfrac{225}{4}$：$x^2-15x+\\dfrac{225}{4}=(x-\\dfrac{15}{2})^2$。"
+      },
+      {
+        "id": "g8-4-2b-q2-3",
+        "topic": "x²＋mx 配方（m 是奇數）",
+        "stem": "$x^2+17x+\\square$ 是一個完全平方式，□ 是多少？",
+        "options": [
+          "$\\dfrac{289}{4}$",
+          "$17$",
+          "$\\dfrac{17}{2}$",
+          "$289$"
+        ],
+        "answer": 0,
+        "explanation": "一次項係數 $17$ 的一半是 $\\dfrac{17}{2}$，□＝$\\left(\\dfrac{17}{2}\\right)^2=\\dfrac{289}{4}$：$x^2+17x+\\dfrac{289}{4}=(x+\\dfrac{17}{2})^2$。"
+      },
+      {
+        "id": "g8-4-2b-q3-1",
+        "topic": "x²＋mx 配方（m 是分數）",
+        "stem": "$x^2+\\dfrac{2}{11}x+\\square$ 是一個完全平方式，□ 是多少？",
+        "options": [
+          "$\\dfrac{1}{121}$",
+          "$\\dfrac{2}{11}$",
+          "$\\dfrac{1}{11}$",
+          "$\\dfrac{4}{121}$"
+        ],
+        "answer": 0,
+        "explanation": "一次項係數 $\\dfrac{2}{11}$ 的一半是 $\\dfrac{1}{11}$，□＝$\\left(\\dfrac{1}{11}\\right)^2=\\dfrac{1}{121}$：$x^2+\\dfrac{2}{11}x+\\dfrac{1}{121}=(x+\\dfrac{1}{11})^2$。"
+      },
+      {
+        "id": "g8-4-2b-q3-2",
+        "topic": "x²＋mx 配方（m 是分數）",
+        "stem": "$x^2-\\dfrac{1}{2}x+\\square$ 是一個完全平方式，□ 是多少？",
+        "options": [
+          "$\\dfrac{1}{16}$",
+          "$\\dfrac{1}{2}$",
+          "$\\dfrac{1}{4}$",
+          "$1$"
+        ],
+        "answer": 0,
+        "explanation": "一次項係數 $-\\dfrac{1}{2}$ 的一半是 $-\\dfrac{1}{4}$，□＝$\\left(\\dfrac{1}{4}\\right)^2=\\dfrac{1}{16}$：$x^2-\\dfrac{1}{2}x+\\dfrac{1}{16}=(x-\\dfrac{1}{4})^2$。"
+      },
+      {
+        "id": "g8-4-2b-q3-3",
+        "topic": "x²＋mx 配方（m 是分數）",
+        "stem": "$x^2+\\dfrac{6}{5}x+\\square$ 是一個完全平方式，□ 是多少？",
+        "options": [
+          "$\\dfrac{9}{25}$",
+          "$\\dfrac{6}{5}$",
+          "$\\dfrac{3}{5}$",
+          "$\\dfrac{36}{25}$"
+        ],
+        "answer": 0,
+        "explanation": "一次項係數 $\\dfrac{6}{5}$ 的一半是 $\\dfrac{3}{5}$，□＝$\\left(\\dfrac{3}{5}\\right)^2=\\dfrac{9}{25}$：$x^2+\\dfrac{6}{5}x+\\dfrac{9}{25}=(x+\\dfrac{3}{5})^2$。"
+      },
+      {
+        "id": "g8-4-2b-q7-1",
+        "topic": "拼成大正方形",
+        "stem": "有 $1$ 個邊長為 $x$ 的正方形與 $116$ 個長為 $x$、寬為 $1$ 的長方形。把長方形平分成兩組，分別排在正方形相鄰的兩邊（如課本 p.163 的拼法），還需要幾個邊長為 $1$ 的小正方形，才能把角落補成一個大的正方形？",
+        "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2520 90\" width=\"2520\" height=\"90\" font-family=\"Times New Roman, serif\" font-size=\"16\"><rect x=\"20\" y=\"20\" width=\"52\" height=\"52\" fill=\"#ecdff3\" stroke=\"#1f2a56\" stroke-width=\"1.5\"/><text x=\"46.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\">x²</text><text x=\"46.0\" y=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">x</text><text x=\"86\" y=\"52.0\" text-anchor=\"middle\" font-size=\"20\">+</text><rect x=\"100\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"107.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"120\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"127.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"140\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"147.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"160\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"167.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"180\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"187.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"200\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"207.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"220\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"227.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"240\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"247.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"260\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"267.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"280\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"287.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"300\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"307.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"320\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"327.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"340\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"347.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"360\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"367.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"380\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"387.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"400\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"407.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"420\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"427.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"440\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"447.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"460\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"467.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"480\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"487.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"500\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"507.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"520\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"527.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"540\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"547.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"560\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"567.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"580\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"587.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"600\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"607.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"620\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"627.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"640\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"647.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"660\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"667.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"680\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"687.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"700\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"707.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"720\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"727.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"740\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"747.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"760\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"767.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"780\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"787.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"800\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"807.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"820\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"827.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"840\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"847.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"860\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"867.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"880\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"887.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"900\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"907.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"920\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"927.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"940\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"947.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"960\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"967.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"980\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"987.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1000\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1007.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1020\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1027.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1040\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1047.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1060\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1067.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1080\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1087.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1100\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1107.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1120\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1127.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1140\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1147.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1160\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1167.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1180\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1187.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1200\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1207.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1220\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1227.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1240\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1247.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1260\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1267.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1280\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1287.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1300\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1307.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1320\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1327.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1340\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1347.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1360\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1367.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1380\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1387.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1400\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1407.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1420\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1427.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1440\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1447.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1460\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1467.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1480\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1487.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1500\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1507.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1520\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1527.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1540\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1547.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1560\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1567.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1580\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1587.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1600\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1607.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1620\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1627.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1640\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1647.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1660\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1667.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1680\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1687.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1700\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1707.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1720\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1727.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1740\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1747.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1760\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1767.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1780\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1787.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1800\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1807.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1820\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1827.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1840\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1847.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1860\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1867.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1880\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1887.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1900\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1907.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1920\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1927.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1940\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1947.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1960\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1967.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1980\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1987.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2000\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2007.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2020\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2027.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2040\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2047.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2060\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2067.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2080\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2087.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2100\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2107.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2120\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2127.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2140\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2147.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2160\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2167.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2180\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2187.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2200\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2207.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2220\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2227.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2240\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2247.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2260\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2267.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2280\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2287.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2300\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2307.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2320\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2327.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2340\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2347.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2360\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2367.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2380\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2387.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"2400\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2407.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><text x=\"107.0\" y=\"14\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"2428\" y=\"52.0\" text-anchor=\"middle\" font-size=\"20\">+</text><rect x=\"2442\" y=\"38.0\" width=\"16\" height=\"16\" fill=\"#d6f0ec\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"2450\" y=\"51.0\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"2466\" y=\"52.0\" font-size=\"15\">幾個？</text></svg>",
+        "options": [
+          "$3364$",
+          "$116$",
+          "$58$",
+          "$13456$"
+        ],
+        "answer": 0,
+        "explanation": "長方形平分成兩組，每組 $58$ 個放在正方形的兩側，角落缺 $58\\times58=3364$ 個小正方形：$x^2+116x+3364=(x+58)^2$。"
+      },
+      {
+        "id": "g8-4-2b-q7-2",
+        "topic": "拼成大正方形",
+        "stem": "有 $1$ 個邊長為 $x$ 的正方形與 $68$ 個長為 $x$、寬為 $1$ 的長方形。把長方形平分成兩組，分別排在正方形相鄰的兩邊（如課本 p.163 的拼法），還需要幾個邊長為 $1$ 的小正方形，才能把角落補成一個大的正方形？",
+        "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1560 90\" width=\"1560\" height=\"90\" font-family=\"Times New Roman, serif\" font-size=\"16\"><rect x=\"20\" y=\"20\" width=\"52\" height=\"52\" fill=\"#ecdff3\" stroke=\"#1f2a56\" stroke-width=\"1.5\"/><text x=\"46.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\">x²</text><text x=\"46.0\" y=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">x</text><text x=\"86\" y=\"52.0\" text-anchor=\"middle\" font-size=\"20\">+</text><rect x=\"100\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"107.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"120\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"127.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"140\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"147.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"160\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"167.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"180\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"187.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"200\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"207.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"220\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"227.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"240\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"247.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"260\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"267.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"280\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"287.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"300\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"307.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"320\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"327.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"340\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"347.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"360\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"367.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"380\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"387.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"400\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"407.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"420\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"427.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"440\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"447.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"460\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"467.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"480\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"487.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"500\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"507.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"520\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"527.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"540\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"547.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"560\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"567.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"580\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"587.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"600\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"607.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"620\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"627.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"640\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"647.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"660\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"667.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"680\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"687.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"700\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"707.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"720\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"727.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"740\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"747.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"760\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"767.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"780\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"787.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"800\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"807.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"820\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"827.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"840\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"847.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"860\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"867.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"880\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"887.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"900\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"907.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"920\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"927.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"940\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"947.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"960\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"967.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"980\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"987.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1000\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1007.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1020\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1027.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1040\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1047.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1060\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1067.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1080\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1087.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1100\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1107.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1120\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1127.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1140\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1147.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1160\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1167.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1180\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1187.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1200\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1207.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1220\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1227.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1240\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1247.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1260\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1267.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1280\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1287.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1300\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1307.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1320\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1327.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1340\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1347.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1360\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1367.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1380\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1387.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1400\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1407.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1420\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1427.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"1440\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1447.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><text x=\"107.0\" y=\"14\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"1468\" y=\"52.0\" text-anchor=\"middle\" font-size=\"20\">+</text><rect x=\"1482\" y=\"38.0\" width=\"16\" height=\"16\" fill=\"#d6f0ec\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"1490\" y=\"51.0\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"1506\" y=\"52.0\" font-size=\"15\">幾個？</text></svg>",
+        "options": [
+          "$1156$",
+          "$68$",
+          "$34$",
+          "$4624$"
+        ],
+        "answer": 0,
+        "explanation": "長方形平分成兩組，每組 $34$ 個放在正方形的兩側，角落缺 $34\\times34=1156$ 個小正方形：$x^2+68x+1156=(x+34)^2$。"
+      },
+      {
+        "id": "g8-4-2b-q7-3",
+        "topic": "拼成大正方形",
+        "stem": "有 $1$ 個邊長為 $x$ 的正方形與 $20$ 個長為 $x$、寬為 $1$ 的長方形。把長方形平分成兩組，分別排在正方形相鄰的兩邊（如課本 p.163 的拼法），還需要幾個邊長為 $1$ 的小正方形，才能把角落補成一個大的正方形？",
+        "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 90\" width=\"600\" height=\"90\" font-family=\"Times New Roman, serif\" font-size=\"16\"><rect x=\"20\" y=\"20\" width=\"52\" height=\"52\" fill=\"#ecdff3\" stroke=\"#1f2a56\" stroke-width=\"1.5\"/><text x=\"46.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\">x²</text><text x=\"46.0\" y=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"13\">x</text><text x=\"86\" y=\"52.0\" text-anchor=\"middle\" font-size=\"20\">+</text><rect x=\"100\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"107.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"120\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"127.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"140\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"147.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"160\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"167.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"180\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"187.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"200\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"207.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"220\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"227.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"240\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"247.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"260\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"267.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"280\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"287.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"300\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"307.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"320\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"327.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"340\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"347.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"360\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"367.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"380\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"387.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"400\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"407.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"420\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"427.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"440\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"447.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"460\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"467.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><rect x=\"480\" y=\"20\" width=\"14\" height=\"52\" fill=\"#dbeafb\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"487.0\" y=\"51.0\" text-anchor=\"middle\" font-style=\"italic\" font-size=\"12\">x</text><text x=\"107.0\" y=\"14\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"508\" y=\"52.0\" text-anchor=\"middle\" font-size=\"20\">+</text><rect x=\"522\" y=\"38.0\" width=\"16\" height=\"16\" fill=\"#d6f0ec\" stroke=\"#1f2a56\" stroke-width=\"1.2\"/><text x=\"530\" y=\"51.0\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"546\" y=\"52.0\" font-size=\"15\">幾個？</text></svg>",
+        "options": [
+          "$100$",
+          "$20$",
+          "$10$",
+          "$400$"
+        ],
+        "answer": 0,
+        "explanation": "長方形平分成兩組，每組 $10$ 個放在正方形的兩側，角落缺 $10\\times10=100$ 個小正方形：$x^2+20x+100=(x+10)^2$。"
+      },
+      {
+        "id": "g8-4-2c-q1-1",
+        "topic": "配方後右邊的數",
+        "stem": "用配方法把 $x^2+6x-19=0$ 化成 $(x+3)^2=k$ 的形式，$k$ 是多少？",
+        "options": [
+          "$28$",
+          "$-28$",
+          "$46$",
+          "$9$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(3\\right)^2$：$(x+3)^2=28$。"
+      },
+      {
+        "id": "g8-4-2c-q1-2",
+        "topic": "配方後右邊的數",
+        "stem": "用配方法把 $x^2-4x-17=0$ 化成 $(x-2)^2=k$ 的形式，$k$ 是多少？",
+        "options": [
+          "$21$",
+          "$-21$",
+          "$29$",
+          "$4$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(2\\right)^2$：$(x-2)^2=21$。"
+      },
+      {
+        "id": "g8-4-2c-q1-3",
+        "topic": "配方後右邊的數",
+        "stem": "用配方法把 $x^2+12x+30=0$ 化成 $(x+6)^2=k$ 的形式，$k$ 是多少？",
+        "options": [
+          "$6$",
+          "$-6$",
+          "$78$",
+          "$36$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(6\\right)^2$：$(x+6)^2=6$。"
+      },
+      {
+        "id": "g8-4-2c-q2-1",
+        "topic": "配方法：較大的解",
+        "stem": "用配方法解方程式 $x^2+8x+3=0$，較大的解是多少？",
+        "options": [
+          "$-4+\\sqrt{13}$",
+          "$-4-\\sqrt{13}$",
+          "$4+\\sqrt{13}$",
+          "$9$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(4\\right)^2$：$(x+4)^2=13$，$x+4=\\pm\\sqrt{13}$，$x=-4\\pm\\sqrt{13}$"
+      },
+      {
+        "id": "g8-4-2c-q2-2",
+        "topic": "配方法：較大的解",
+        "stem": "用配方法解方程式 $x^2-2x-11=0$，較大的解是多少？",
+        "options": [
+          "$1+2\\sqrt{3}$",
+          "$1-2\\sqrt{3}$",
+          "$-1+2\\sqrt{3}$",
+          "$7$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(1\\right)^2$：$(x-1)^2=12$，$x-1=\\pm2\\sqrt{3}$，$x=1\\pm2\\sqrt{3}$"
+      },
+      {
+        "id": "g8-4-2c-q2-3",
+        "topic": "配方法：較大的解",
+        "stem": "用配方法解方程式 $x^2-12x+26=0$，較大的解是多少？",
+        "options": [
+          "$6+\\sqrt{10}$",
+          "$6-\\sqrt{10}$",
+          "$-6+\\sqrt{10}$",
+          "$16$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(6\\right)^2$：$(x-6)^2=10$，$x-6=\\pm\\sqrt{10}$，$x=6\\pm\\sqrt{10}$"
+      },
+      {
+        "id": "g8-4-2c-q3-1",
+        "topic": "配方法：較小的解",
+        "stem": "用配方法解方程式 $x^2+2x-7=0$，較小的解是多少？",
+        "options": [
+          "$-1-2\\sqrt{2}$",
+          "$-1+2\\sqrt{2}$",
+          "$1-2\\sqrt{2}$",
+          "$-5$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(1\\right)^2$：$(x+1)^2=8$，$x+1=\\pm2\\sqrt{2}$，$x=-1\\pm2\\sqrt{2}$"
+      },
+      {
+        "id": "g8-4-2c-q3-2",
+        "topic": "配方法：較小的解",
+        "stem": "用配方法解方程式 $x^2-4x-2=0$，較小的解是多少？",
+        "options": [
+          "$2-\\sqrt{6}$",
+          "$2+\\sqrt{6}$",
+          "$-2-\\sqrt{6}$",
+          "$-4$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(2\\right)^2$：$(x-2)^2=6$，$x-2=\\pm\\sqrt{6}$，$x=2\\pm\\sqrt{6}$"
+      },
+      {
+        "id": "g8-4-2c-q3-3",
+        "topic": "配方法：較小的解",
+        "stem": "用配方法解方程式 $x^2+10x+13=0$，較小的解是多少？",
+        "options": [
+          "$-5-2\\sqrt{3}$",
+          "$-5+2\\sqrt{3}$",
+          "$5-2\\sqrt{3}$",
+          "$-11$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(5\\right)^2$：$(x+5)^2=12$，$x+5=\\pm2\\sqrt{3}$，$x=-5\\pm2\\sqrt{3}$"
+      },
+      {
+        "id": "g8-4-2d-q1-1",
+        "topic": "二次項係數不為 1：配方後的 k",
+        "stem": "用配方法把 $2x^2-6x-7=0$ 化成 $(x-\\dfrac{3}{2})^2=k$ 的形式，$k$ 是多少？",
+        "options": [
+          "$\\dfrac{23}{4}$",
+          "$-\\dfrac{23}{4}$",
+          "$\\dfrac{41}{4}$",
+          "$\\dfrac{9}{4}$"
+        ],
+        "answer": 0,
+        "explanation": "同除以 $2$：$x^2-3x-\\dfrac{7}{2}=0$；移項、兩邊同加 $\\left(\\dfrac{3}{2}\\right)^2$：$(x-\\dfrac{3}{2})^2=\\dfrac{23}{4}$。"
+      },
+      {
+        "id": "g8-4-2d-q1-2",
+        "topic": "二次項係數不為 1：配方後的 k",
+        "stem": "用配方法把 $3x^2+12x+5=0$ 化成 $(x+2)^2=k$ 的形式，$k$ 是多少？",
+        "options": [
+          "$\\dfrac{7}{3}$",
+          "$-\\dfrac{7}{3}$",
+          "$\\dfrac{31}{3}$",
+          "$4$"
+        ],
+        "answer": 0,
+        "explanation": "同除以 $3$：$x^2+4x+\\dfrac{5}{3}=0$；移項、兩邊同加 $\\left(2\\right)^2$：$(x+2)^2=\\dfrac{7}{3}$。"
+      },
+      {
+        "id": "g8-4-2d-q1-3",
+        "topic": "二次項係數不為 1：配方後的 k",
+        "stem": "用配方法把 $4x^2+4x-13=0$ 化成 $(x+\\dfrac{1}{2})^2=k$ 的形式，$k$ 是多少？",
+        "options": [
+          "$\\dfrac{7}{2}$",
+          "$-\\dfrac{7}{2}$",
+          "$4$",
+          "$\\dfrac{1}{4}$"
+        ],
+        "answer": 0,
+        "explanation": "同除以 $4$：$x^2+x-\\dfrac{13}{4}=0$；移項、兩邊同加 $\\left(\\dfrac{1}{2}\\right)^2$：$(x+\\dfrac{1}{2})^2=\\dfrac{7}{2}$。"
+      },
+      {
+        "id": "g8-4-2d-q4-1",
+        "topic": "配方法解方程式（三）",
+        "stem": "用配方法解方程式 $x^2+130x+4225=0$，重根是多少？",
+        "options": [
+          "$-65$",
+          "$65$",
+          "$-64$",
+          "$-66$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(65\\right)^2$：$(x+65)^2=0$，$x=-65$（重根）"
+      },
+      {
+        "id": "g8-4-2d-q4-2",
+        "topic": "配方法解方程式（三）",
+        "stem": "用配方法解方程式 $16x^2-56x+49=0$，重根是多少？",
+        "options": [
+          "$\\dfrac{7}{4}$",
+          "$-\\dfrac{7}{4}$",
+          "$\\dfrac{11}{4}$",
+          "$\\dfrac{3}{4}$"
+        ],
+        "answer": 0,
+        "explanation": "同除以 $16$：$x^2-\\dfrac{7}{2}x+\\dfrac{49}{16}=0$；移項、兩邊同加 $\\left(\\dfrac{7}{4}\\right)^2$：$(x-\\dfrac{7}{4})^2=0$，$x=\\dfrac{7}{4}$（重根）"
+      },
+      {
+        "id": "g8-4-2d-q4-3",
+        "topic": "配方法解方程式（三）",
+        "stem": "用配方法解方程式 $2x^2+52x+338=0$，重根是多少？",
+        "options": [
+          "$-13$",
+          "$13$",
+          "$-12$",
+          "$-14$"
+        ],
+        "answer": 0,
+        "explanation": "同除以 $2$：$x^2+26x+169=0$；移項、兩邊同加 $\\left(13\\right)^2$：$(x+13)^2=0$，$x=-13$（重根）"
+      },
+      {
+        "id": "g8-4-2e-q1-1",
+        "topic": "寫成 ax²＋bx＋c＝0 對照係數",
+        "stem": "把方程式 $2x^2-5x=3$ 右邊的各項移到左邊、合併同類項（不再同乘或同除），寫成 $ax^2+bx+c=0$ 的形式，$c$ 是多少？",
+        "options": [
+          "$-3$",
+          "$3$",
+          "$-5$",
+          "$2$"
+        ],
+        "answer": 0,
+        "explanation": "移項：$2x^2-5x-3=0$，所以 $a=2$、$b=-5$、$c=-3$。要先寫成這個形式，才能對照係數代入公式。"
+      },
+      {
+        "id": "g8-4-2e-q1-2",
+        "topic": "寫成 ax²＋bx＋c＝0 對照係數",
+        "stem": "把方程式 $4x^2=7x-2$ 右邊的各項移到左邊、合併同類項（不再同乘或同除），寫成 $ax^2+bx+c=0$ 的形式，$c$ 是多少？",
+        "options": [
+          "$2$",
+          "$-2$",
+          "$-7$",
+          "$4$"
+        ],
+        "answer": 0,
+        "explanation": "移項：$4x^2-7x+2=0$，所以 $a=4$、$b=-7$、$c=2$。要先寫成這個形式，才能對照係數代入公式。"
+      },
+      {
+        "id": "g8-4-2e-q1-3",
+        "topic": "寫成 ax²＋bx＋c＝0 對照係數",
+        "stem": "把方程式 $2x^2+x=6$ 右邊的各項移到左邊、合併同類項（不再同乘或同除），寫成 $ax^2+bx+c=0$ 的形式，$c$ 是多少？",
+        "options": [
+          "$-6$",
+          "$6$",
+          "$1$",
+          "$2$"
+        ],
+        "answer": 0,
+        "explanation": "移項：$2x^2+x-6=0$，所以 $a=2$、$b=1$、$c=-6$。要先寫成這個形式，才能對照係數代入公式。"
+      },
+      {
+        "id": "g8-4-2e-q2-1",
+        "topic": "判別式的值",
+        "stem": "方程式 $x^2-7x+3=0$ 的判別式 $b^2-4ac$ 是多少？",
+        "options": [
+          "$37$",
+          "$61$",
+          "$-37$",
+          "$43$"
+        ],
+        "answer": 0,
+        "explanation": "$a=1$，$b=-7$，$c=3$，$b^2-4ac=(-7)^2-4\\times1\\times3=37$。"
+      },
+      {
+        "id": "g8-4-2e-q2-2",
+        "topic": "判別式的值",
+        "stem": "方程式 $2x^2+7x-4=0$ 的判別式 $b^2-4ac$ 是多少？",
+        "options": [
+          "$81$",
+          "$17$",
+          "$-81$",
+          "$65$"
+        ],
+        "answer": 0,
+        "explanation": "$a=2$，$b=7$，$c=-4$，$b^2-4ac=7^2-4\\times2\\times(-4)=81$。"
+      },
+      {
+        "id": "g8-4-2e-q2-3",
+        "topic": "判別式的值",
+        "stem": "方程式 $3x^2-4x+2=0$ 的判別式 $b^2-4ac$ 是多少？",
+        "options": [
+          "$-8$",
+          "$40$",
+          "$8$",
+          "$4$"
+        ],
+        "answer": 0,
+        "explanation": "$a=3$，$b=-4$，$c=2$，$b^2-4ac=(-4)^2-4\\times3\\times2=-8$。"
+      },
+      {
+        "id": "g8-4-2f-q1-1",
+        "topic": "公式解求解（一）",
+        "stem": "用公式解解方程式 $9x^2-30x+25=0$，重根是多少？",
+        "options": [
+          "$\\dfrac{5}{3}$",
+          "$-\\dfrac{5}{3}$",
+          "$\\dfrac{8}{3}$",
+          "$\\dfrac{2}{3}$"
+        ],
+        "answer": 0,
+        "explanation": "$a=9$，$b=-30$，$c=25$，$b^2-4ac=(-30)^2-4\\times9\\times25=0$，$x=-\\dfrac{b}{2a}=\\dfrac{5}{3}$（重根）"
+      },
+      {
+        "id": "g8-4-2f-q1-2",
+        "topic": "公式解求解（一）",
+        "stem": "用公式解解方程式 $81x^2+36x+4=0$，重根是多少？",
+        "options": [
+          "$-\\dfrac{2}{9}$",
+          "$\\dfrac{2}{9}$",
+          "$\\dfrac{7}{9}$",
+          "$-\\dfrac{11}{9}$"
+        ],
+        "answer": 0,
+        "explanation": "$a=81$，$b=36$，$c=4$，$b^2-4ac=36^2-4\\times81\\times4=0$，$x=-\\dfrac{b}{2a}=-\\dfrac{2}{9}$（重根）"
+      },
+      {
+        "id": "g8-4-2f-q1-3",
+        "topic": "公式解求解（一）",
+        "stem": "用公式解解方程式 $144x^2-24x+1=0$，重根是多少？",
+        "options": [
+          "$\\dfrac{1}{12}$",
+          "$-\\dfrac{1}{12}$",
+          "$\\dfrac{13}{12}$",
+          "$-\\dfrac{11}{12}$"
+        ],
+        "answer": 0,
+        "explanation": "$a=144$，$b=-24$，$c=1$，$b^2-4ac=(-24)^2-4\\times144\\times1=0$，$x=-\\dfrac{b}{2a}=\\dfrac{1}{12}$（重根）"
+      },
+      {
+        "id": "g8-4-2f-q2-1",
+        "topic": "計算判別式並判斷解的情形",
+        "stem": "方程式 $2x^2-x+1=0$ 的判別式 $b^2-4ac$ 是多少？",
+        "options": [
+          "$-7$",
+          "$9$",
+          "$7$",
+          "$-3$"
+        ],
+        "answer": 0,
+        "explanation": "$a=2$，$b=-1$，$c=1$，$b^2-4ac=(-1)^2-4\\times2\\times1=-7$。"
+      },
+      {
+        "id": "g8-4-2f-q2-2",
+        "topic": "計算判別式並判斷解的情形",
+        "stem": "方程式 $x^2+5x+9=0$ 的判別式 $b^2-4ac$ 是多少？",
+        "options": [
+          "$-11$",
+          "$61$",
+          "$11$",
+          "$7$"
+        ],
+        "answer": 0,
+        "explanation": "$a=1$，$b=5$，$c=9$，$b^2-4ac=5^2-4\\times1\\times9=-11$。"
+      },
+      {
+        "id": "g8-4-2f-q2-3",
+        "topic": "計算判別式並判斷解的情形",
+        "stem": "方程式 $3x^2-2x+2=0$ 的判別式 $b^2-4ac$ 是多少？",
+        "options": [
+          "$-20$",
+          "$28$",
+          "$20$",
+          "$-8$"
+        ],
+        "answer": 0,
+        "explanation": "$a=3$，$b=-2$，$c=2$，$b^2-4ac=(-2)^2-4\\times3\\times2=-20$。"
+      },
+      {
+        "id": "g8-4-2a-q4-4",
+        "topic": "解 (x＋h)²＝k",
+        "stem": "解方程式 $(x-6)^2=5$，較大的解是多少？",
+        "options": [
+          "$6+\\sqrt{5}$",
+          "$6-\\sqrt{5}$",
+          "$-6+\\sqrt{5}$",
+          "$11$"
+        ],
+        "answer": 0,
+        "explanation": "$x-6=\\pm\\sqrt{5}$，$x=6\\pm\\sqrt{5}$"
+      },
+      {
+        "id": "g8-4-2a-q2-4",
+        "topic": "解 ax²＝b",
+        "stem": "解方程式 $25x^2=7$，較小的解是多少？",
+        "options": [
+          "$-\\dfrac{\\sqrt{7}}{5}$",
+          "$\\dfrac{\\sqrt{7}}{5}$",
+          "$-\\sqrt{7}$",
+          "$-\\dfrac{7}{5}$"
+        ],
+        "answer": 0,
+        "explanation": "$5x=\\pm\\sqrt{7}$，$x=\\pm\\dfrac{\\sqrt{7}}{5}$"
+      },
+      {
+        "id": "g8-4-2b-q1-4",
+        "topic": "x²＋mx 配方（m 是偶數）",
+        "stem": "$x^2-28x+\\square$ 是一個完全平方式，□ 是多少？",
+        "options": [
+          "$196$",
+          "$28$",
+          "$14$",
+          "$784$"
+        ],
+        "answer": 0,
+        "explanation": "一次項係數 $-28$ 的一半是 $-14$，□＝$\\left(14\\right)^2=196$：$x^2-28x+196=(x-14)^2$。"
+      },
+      {
+        "id": "g8-4-2c-q1-4",
+        "topic": "配方後右邊的數",
+        "stem": "用配方法把 $x^2-8x+11=0$ 化成 $(x-4)^2=k$ 的形式，$k$ 是多少？",
+        "options": [
+          "$5$",
+          "$-5$",
+          "$37$",
+          "$16$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(4\\right)^2$：$(x-4)^2=5$。"
+      },
+      {
+        "id": "g8-4-2e-q2-4",
+        "topic": "判別式的值",
+        "stem": "方程式 $2x^2+5x-1=0$ 的判別式 $b^2-4ac$ 是多少？",
+        "options": [
+          "$33$",
+          "$17$",
+          "$-33$",
+          "$29$"
+        ],
+        "answer": 0,
+        "explanation": "$a=2$，$b=5$，$c=-1$，$b^2-4ac=5^2-4\\times2\\times(-1)=33$。"
+      },
+      {
+        "id": "g8-4-2f-q1-4",
+        "topic": "公式解求解（一）",
+        "stem": "用公式解解方程式 $100x^2-20x+1=0$，重根是多少？",
+        "options": [
+          "$\\dfrac{1}{10}$",
+          "$-\\dfrac{1}{10}$",
+          "$\\dfrac{11}{10}$",
+          "$-\\dfrac{9}{10}$"
+        ],
+        "answer": 0,
+        "explanation": "$a=100$，$b=-20$，$c=1$，$b^2-4ac=(-20)^2-4\\times100\\times1=0$，$x=-\\dfrac{b}{2a}=\\dfrac{1}{10}$（重根）"
+      }
+    ],
+    "shield": [
+      {
+        "id": "g8-4-2a-q7-1",
+        "topic": "(x＋h)²＝k 的解",
+        "stem": "方程式 $(x-2)^2=19$ 的解是哪一個？",
+        "options": [
+          "$x=2\\pm\\sqrt{19}$",
+          "$x=-2\\pm\\sqrt{19}$",
+          "只有 $x=2+\\sqrt{19}$",
+          "$x=21$ 或 $x=-17$"
+        ],
+        "answer": 0,
+        "explanation": "$x-2=\\pm\\sqrt{19}$，$x=2\\pm\\sqrt{19}$。開平方要寫「±」，兩個解都要寫。"
+      },
+      {
+        "id": "g8-4-2a-q7-2",
+        "topic": "(x＋h)²＝k 的解",
+        "stem": "方程式 $(x+5)^2=13$ 的解是哪一個？",
+        "options": [
+          "$x=-5\\pm\\sqrt{13}$",
+          "$x=5\\pm\\sqrt{13}$",
+          "只有 $x=-5+\\sqrt{13}$",
+          "$x=8$ 或 $x=-18$"
+        ],
+        "answer": 0,
+        "explanation": "$x+5=\\pm\\sqrt{13}$，$x=-5\\pm\\sqrt{13}$。開平方要寫「±」，兩個解都要寫。"
+      },
+      {
+        "id": "g8-4-2a-q7-3",
+        "topic": "(x＋h)²＝k 的解",
+        "stem": "方程式 $(2x-1)^2=5$ 的解是哪一個？",
+        "options": [
+          "$x=\\dfrac{1\\pm\\sqrt{5}}{2}$",
+          "$x=\\dfrac{-1\\pm\\sqrt{5}}{2}$",
+          "只有 $x=\\dfrac{1+\\sqrt{5}}{2}$",
+          "$x=3$ 或 $x=-2$"
+        ],
+        "answer": 0,
+        "explanation": "$2x-1=\\pm\\sqrt{5}$，$x=\\dfrac{1\\pm\\sqrt{5}}{2}$。開平方要寫「±」，兩個解都要寫。"
+      },
+      {
+        "id": "g8-4-2a-q8-1",
+        "topic": "兩個解的和",
+        "stem": "方程式 $(x-5)^2=3$ 的兩個解相加是多少？",
+        "options": [
+          "$10$",
+          "$-10$",
+          "$5+\\sqrt{3}$",
+          "$10+2\\sqrt{3}$"
+        ],
+        "answer": 0,
+        "explanation": "$x-5=\\pm\\sqrt{3}$，$x=5\\pm\\sqrt{3}$。兩個解的 $\\pm$ 部分相加會抵消，和是 $10$。"
+      },
+      {
+        "id": "g8-4-2a-q8-2",
+        "topic": "兩個解的和",
+        "stem": "方程式 $(x+4)^2=6$ 的兩個解相加是多少？",
+        "options": [
+          "$-8$",
+          "$8$",
+          "$-4+\\sqrt{6}$",
+          "$-8+2\\sqrt{6}$"
+        ],
+        "answer": 0,
+        "explanation": "$x+4=\\pm\\sqrt{6}$，$x=-4\\pm\\sqrt{6}$。兩個解的 $\\pm$ 部分相加會抵消，和是 $-8$。"
+      },
+      {
+        "id": "g8-4-2a-q8-3",
+        "topic": "兩個解的和",
+        "stem": "方程式 $(2x-3)^2=5$ 的兩個解相加是多少？",
+        "options": [
+          "$3$",
+          "$-3$",
+          "$\\dfrac{3+\\sqrt{5}}{2}$",
+          "$3+\\sqrt{5}$"
+        ],
+        "answer": 0,
+        "explanation": "$2x-3=\\pm\\sqrt{5}$，$x=\\dfrac{3\\pm\\sqrt{5}}{2}$。兩個解的 $\\pm$ 部分相加會抵消，和是 $3$。"
+      },
+      {
+        "id": "g8-4-2b-q4-1",
+        "topic": "配成 (x±△)² 的 △",
+        "stem": "$x^2+40x+400=(x+\\triangle)^2$，$\\triangle$ 是多少？",
+        "options": [
+          "$20$",
+          "$400$",
+          "$40$",
+          "$80$"
+        ],
+        "answer": 0,
+        "explanation": "$x^2+40x+400=x^2+2\\cdot x\\cdot20+\\left(20\\right)^2=(x+20)^2$，$\\triangle=20$。"
+      },
+      {
+        "id": "g8-4-2b-q4-2",
+        "topic": "配成 (x±△)² 的 △",
+        "stem": "$x^2-\\dfrac{4}{5}x+\\dfrac{4}{25}=(x-\\triangle)^2$，$\\triangle$ 是多少？",
+        "options": [
+          "$\\dfrac{2}{5}$",
+          "$\\dfrac{4}{25}$",
+          "$\\dfrac{4}{5}$",
+          "$\\dfrac{8}{5}$"
+        ],
+        "answer": 0,
+        "explanation": "$x^2-\\dfrac{4}{5}x+\\dfrac{4}{25}=x^2-2\\cdot x\\cdot\\dfrac{2}{5}+\\left(\\dfrac{2}{5}\\right)^2=(x-\\dfrac{2}{5})^2$，$\\triangle=\\dfrac{2}{5}$。"
+      },
+      {
+        "id": "g8-4-2b-q4-3",
+        "topic": "配成 (x±△)² 的 △",
+        "stem": "$x^2-\\dfrac{8}{3}x+\\dfrac{16}{9}=(x-\\triangle)^2$，$\\triangle$ 是多少？",
+        "options": [
+          "$\\dfrac{4}{3}$",
+          "$\\dfrac{16}{9}$",
+          "$\\dfrac{8}{3}$",
+          "$\\dfrac{16}{3}$"
+        ],
+        "answer": 0,
+        "explanation": "$x^2-\\dfrac{8}{3}x+\\dfrac{16}{9}=x^2-2\\cdot x\\cdot\\dfrac{4}{3}+\\left(\\dfrac{4}{3}\\right)^2=(x-\\dfrac{4}{3})^2$，$\\triangle=\\dfrac{4}{3}$。"
+      },
+      {
+        "id": "g8-4-2b-q9-1",
+        "topic": "認出完全平方式",
+        "stem": "下列哪一個是完全平方式？",
+        "options": [
+          "$x^2+34x+289$",
+          "$x^2+34x+578$",
+          "$x^2+17x+289$",
+          "$x^2+34x+34$"
+        ],
+        "answer": 0,
+        "explanation": "$x^2+34x+289=(x+17)^2$：常數項是一次項係數一半的平方。其他的常數項都不是一次項係數一半的平方。"
+      },
+      {
+        "id": "g8-4-2b-q9-2",
+        "topic": "認出完全平方式",
+        "stem": "下列哪一個是完全平方式？",
+        "options": [
+          "$x^2+16x+64$",
+          "$x^2+16x+256$",
+          "$x^2+8x+64$",
+          "$x^2+16x+32$"
+        ],
+        "answer": 0,
+        "explanation": "$x^2+16x+64=(x+8)^2$：常數項是一次項係數一半的平方。其他的常數項都不是一次項係數一半的平方。"
+      },
+      {
+        "id": "g8-4-2b-q9-3",
+        "topic": "認出完全平方式",
+        "stem": "下列哪一個是完全平方式？",
+        "options": [
+          "$x^2-38x+361$",
+          "$x^2-38x+722$",
+          "$x^2-19x+361$",
+          "$x^2-38x+38$"
+        ],
+        "answer": 0,
+        "explanation": "$x^2-38x+361=(x-19)^2$：常數項是一次項係數一半的平方。其他的常數項都不是一次項係數一半的平方。"
+      },
+      {
+        "id": "g8-4-2b-q10-1",
+        "topic": "完全平方式的 m",
+        "stem": "若 $x^2+mx+484$ 可以配成完全平方式，則下列何者正確？",
+        "options": [
+          "$m=\\pm44$",
+          "$m=44$",
+          "$m=\\pm22$",
+          "$m=484$"
+        ],
+        "answer": 0,
+        "explanation": "$(x+22)^2$ 與 $(x-22)^2$ 都可以：$m=44$ 或 $m=-44$，寫成 $m=\\pm44$。（備課用書 p.259 數問速答的型）"
+      },
+      {
+        "id": "g8-4-2b-q10-2",
+        "topic": "完全平方式的 m",
+        "stem": "若 $x^2+mx+4489$ 可以配成完全平方式，則下列何者正確？",
+        "options": [
+          "$m=\\pm134$",
+          "$m=134$",
+          "$m=\\pm67$",
+          "$m=4489$"
+        ],
+        "answer": 0,
+        "explanation": "$(x+67)^2$ 與 $(x-67)^2$ 都可以：$m=134$ 或 $m=-134$，寫成 $m=\\pm134$。（備課用書 p.259 數問速答的型）"
+      },
+      {
+        "id": "g8-4-2b-q10-3",
+        "topic": "完全平方式的 m",
+        "stem": "若 $x^2+mx+441$ 可以配成完全平方式，則下列何者正確？",
+        "options": [
+          "$m=\\pm42$",
+          "$m=42$",
+          "$m=\\pm21$",
+          "$m=441$"
+        ],
+        "answer": 0,
+        "explanation": "$(x+21)^2$ 與 $(x-21)^2$ 都可以：$m=42$ 或 $m=-42$，寫成 $m=\\pm42$。（備課用書 p.259 數問速答的型）"
+      },
+      {
+        "id": "g8-4-2c-q9-1",
+        "topic": "配方時兩邊同加",
+        "stem": "用配方法解 $x^2+6x-5=0$，先把常數項移到右邊、兩邊同加一個數。下列哪一個式子既保持等號成立，又使左邊成為完全平方式？",
+        "options": [
+          "$x^2+6x+9=5+9$",
+          "$x^2+6x+9=5$",
+          "$x^2+6x+36=5+36$",
+          "$x^2+6x+9=-5+9$"
+        ],
+        "answer": 0,
+        "explanation": "移項：$x^2+6x=5$；一次項係數一半的平方是 $9$，等號兩邊都要加：$x^2+6x+9=5+9$，即 $(x+3)^2=14$。"
+      },
+      {
+        "id": "g8-4-2c-q9-2",
+        "topic": "配方時兩邊同加",
+        "stem": "用配方法解 $x^2-8x-3=0$，先把常數項移到右邊、兩邊同加一個數。下列哪一個式子既保持等號成立，又使左邊成為完全平方式？",
+        "options": [
+          "$x^2-8x+16=3+16$",
+          "$x^2-8x+16=3$",
+          "$x^2-8x+64=3+64$",
+          "$x^2-8x+16=-3+16$"
+        ],
+        "answer": 0,
+        "explanation": "移項：$x^2-8x=3$；一次項係數一半的平方是 $16$，等號兩邊都要加：$x^2-8x+16=3+16$，即 $(x-4)^2=19$。"
+      },
+      {
+        "id": "g8-4-2c-q9-3",
+        "topic": "配方時兩邊同加",
+        "stem": "用配方法解 $x^2+2x-23=0$，先把常數項移到右邊、兩邊同加一個數。下列哪一個式子既保持等號成立，又使左邊成為完全平方式？",
+        "options": [
+          "$x^2+2x+1=23+1$",
+          "$x^2+2x+1=23$",
+          "$x^2+2x+4=23+4$",
+          "$x^2+2x+1=-23+1$"
+        ],
+        "answer": 0,
+        "explanation": "移項：$x^2+2x=23$；一次項係數一半的平方是 $1$，等號兩邊都要加：$x^2+2x+1=23+1$，即 $(x+1)^2=24$。"
+      },
+      {
+        "id": "g8-4-2d-q5-1",
+        "topic": "用配方判斷有沒有解",
+        "stem": "下列哪一個方程式無解？",
+        "options": [
+          "$x^2+6x+11=0$",
+          "$x^2+6x+9=0$",
+          "$x^2+6x-11=0$",
+          "$x^2+6x+5=0$"
+        ],
+        "answer": 0,
+        "explanation": "配方：$x^2+6x+11=0$ 化成 $(x+3)^2=-2$，右邊是負數，任何數的平方都不是負數，所以無解。其他三個配方後右邊都不是負數。"
+      },
+      {
+        "id": "g8-4-2d-q5-2",
+        "topic": "用配方判斷有沒有解",
+        "stem": "下列哪一個方程式無解？",
+        "options": [
+          "$x^2-2x+6=0$",
+          "$x^2-2x-6=0$",
+          "$x^2-2x+1=0$",
+          "$x^2-2x=0$"
+        ],
+        "answer": 0,
+        "explanation": "配方：$x^2-2x+6=0$ 化成 $(x-1)^2=-5$，右邊是負數，任何數的平方都不是負數，所以無解。其他三個配方後右邊都不是負數。"
+      },
+      {
+        "id": "g8-4-2d-q5-3",
+        "topic": "用配方判斷有沒有解",
+        "stem": "下列哪一個方程式無解？",
+        "options": [
+          "$2x^2+4x+5=0$",
+          "$2x^2+4x-5=0$",
+          "$2x^2+4x+2=0$",
+          "$2x^2+4x+1=0$"
+        ],
+        "answer": 0,
+        "explanation": "配方：$2x^2+4x+5=0$ 化成 $(x+1)^2=-\\dfrac{3}{2}$，右邊是負數，任何數的平方都不是負數，所以無解。其他三個配方後右邊都不是負數。"
+      },
+      {
+        "id": "g8-4-2d-q6-1",
+        "topic": "由配方判斷解的情形",
+        "stem": "方程式 $x^2-6x+10=0$ 的解是什麼情形？",
+        "options": [
+          "無解",
+          "有兩個不同的解",
+          "有重根（只有一個解）",
+          "有無限多個解"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(3\\right)^2$：$(x-3)^2=-1$，右邊是負數，所以無解。"
+      },
+      {
+        "id": "g8-4-2d-q6-2",
+        "topic": "由配方判斷解的情形",
+        "stem": "方程式 $x^2+2x-14=0$ 的解是什麼情形？",
+        "options": [
+          "有兩個不同的解",
+          "有重根（只有一個解）",
+          "無解",
+          "有無限多個解"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(1\\right)^2$：$(x+1)^2=15$，右邊是正數，所以有兩個不同的解。"
+      },
+      {
+        "id": "g8-4-2d-q6-3",
+        "topic": "由配方判斷解的情形",
+        "stem": "方程式 $x^2-178x+7921=0$ 的解是什麼情形？",
+        "options": [
+          "有重根（只有一個解）",
+          "有兩個不同的解",
+          "無解",
+          "有無限多個解"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(89\\right)^2$：$(x-89)^2=0$，右邊是 $0$，所以有重根。"
+      },
+      {
+        "id": "g8-4-2e-q5-1",
+        "topic": "公式解的約分",
+        "stem": "公式解算出 $x=\\dfrac{6+2\\sqrt{15}}{4}$，化成最簡是多少？",
+        "options": [
+          "$\\dfrac{3+\\sqrt{15}}{2}$",
+          "$\\dfrac{3+4\\sqrt{15}}{2}$",
+          "$\\dfrac{3+2\\sqrt{15}}{2}$",
+          "$\\dfrac{12+\\sqrt{15}}{2}$"
+        ],
+        "answer": 0,
+        "explanation": "分子、分母同除以 $2$：$\\dfrac{6+2\\sqrt{15}}{4}=\\dfrac{3+\\sqrt{15}}{2}$。分子的每一項都要除（例 9(2) 的約分）。"
+      },
+      {
+        "id": "g8-4-2e-q5-2",
+        "topic": "公式解的約分",
+        "stem": "公式解算出 $x=\\dfrac{-4+2\\sqrt{6}}{6}$，化成最簡是多少？",
+        "options": [
+          "$\\dfrac{-2+\\sqrt{6}}{3}$",
+          "$\\dfrac{-2+6\\sqrt{6}}{3}$",
+          "$\\dfrac{-2+2\\sqrt{6}}{3}$",
+          "$\\dfrac{-12+\\sqrt{6}}{3}$"
+        ],
+        "answer": 0,
+        "explanation": "分子、分母同除以 $2$：$\\dfrac{-4+2\\sqrt{6}}{6}=\\dfrac{-2+\\sqrt{6}}{3}$。分子的每一項都要除（例 9(2) 的約分）。"
+      },
+      {
+        "id": "g8-4-2e-q5-3",
+        "topic": "公式解的約分",
+        "stem": "公式解算出 $x=\\dfrac{10+4\\sqrt{3}}{6}$，化成最簡是多少？",
+        "options": [
+          "$\\dfrac{5+2\\sqrt{3}}{3}$",
+          "$\\dfrac{5+12\\sqrt{3}}{3}$",
+          "$\\dfrac{5+4\\sqrt{3}}{3}$",
+          "$\\dfrac{30+2\\sqrt{3}}{3}$"
+        ],
+        "answer": 0,
+        "explanation": "分子、分母同除以 $2$：$\\dfrac{10+4\\sqrt{3}}{6}=\\dfrac{5+2\\sqrt{3}}{3}$。分子的每一項都要除（例 9(2) 的約分）。"
+      },
+      {
+        "id": "g8-4-2e-q6-1",
+        "topic": "由判別式判斷解的情形",
+        "stem": "方程式 $2x^2-3x+5=0$ 的解是什麼情形？",
+        "options": [
+          "無解",
+          "有兩個不同的解",
+          "有重根（只有一個解）",
+          "有無限多個解"
+        ],
+        "answer": 0,
+        "explanation": "$a=2$，$b=-3$，$c=5$，$b^2-4ac=(-3)^2-4\\times2\\times5=-31$，判別式小於 $0$，所以無解。"
+      },
+      {
+        "id": "g8-4-2e-q6-2",
+        "topic": "由判別式判斷解的情形",
+        "stem": "方程式 $25x^2-40x+16=0$ 的解是什麼情形？",
+        "options": [
+          "有重根（只有一個解）",
+          "有兩個不同的解",
+          "無解",
+          "有無限多個解"
+        ],
+        "answer": 0,
+        "explanation": "$a=25$，$b=-40$，$c=16$，$b^2-4ac=(-40)^2-4\\times25\\times16=0$，判別式等於 $0$，所以有重根。"
+      },
+      {
+        "id": "g8-4-2e-q6-3",
+        "topic": "由判別式判斷解的情形",
+        "stem": "方程式 $3x^2+x-4=0$ 的解是什麼情形？",
+        "options": [
+          "有兩個不同的解",
+          "有重根（只有一個解）",
+          "無解",
+          "有無限多個解"
+        ],
+        "answer": 0,
+        "explanation": "$a=3$，$b=1$，$c=-4$，$b^2-4ac=1^2-4\\times3\\times(-4)=49$，判別式大於 $0$，所以有兩個不同的解。"
+      },
+      {
+        "id": "g8-4-2e-q8-1",
+        "topic": "判別式與解的情形（二）",
+        "stem": "下列哪一個方程式有兩個不同的解（相異兩根）？",
+        "options": [
+          "$x^2+3x-2=0$",
+          "$x^2+3x+3=0$",
+          "$9x^2+12x+4=0$",
+          "$3x^2+x+2=0$"
+        ],
+        "answer": 0,
+        "explanation": "只有 $x^2+3x-2=0$ 的判別式 $b^2-4ac=17>0$。其他三個：$x^2+3x+3=0$ 的判別式是 $-3$；$9x^2+12x+4=0$ 的判別式是 $0$；$3x^2+x+2=0$ 的判別式是 $-23$，都不大於 $0$。"
+      },
+      {
+        "id": "g8-4-2e-q8-2",
+        "topic": "判別式與解的情形（二）",
+        "stem": "下列哪一個方程式有兩個不同的解（相異兩根）？",
+        "options": [
+          "$2x^2-4x-3=0$",
+          "$2x^2-4x+5=0$",
+          "$2x^2-4x+7=0$",
+          "$x^2+x+4=0$"
+        ],
+        "answer": 0,
+        "explanation": "只有 $2x^2-4x-3=0$ 的判別式 $b^2-4ac=40>0$。其他三個：$2x^2-4x+5=0$ 的判別式是 $-24$；$2x^2-4x+7=0$ 的判別式是 $-40$；$x^2+x+4=0$ 的判別式是 $-15$，都不大於 $0$。"
+      },
+      {
+        "id": "g8-4-2e-q8-3",
+        "topic": "判別式與解的情形（二）",
+        "stem": "下列哪一個方程式有兩個不同的解（相異兩根）？",
+        "options": [
+          "$3x^2+5x-2=0$",
+          "$3x^2+2x+1=0$",
+          "$49x^2+42x+9=0$",
+          "$x^2-3x+5=0$"
+        ],
+        "answer": 0,
+        "explanation": "只有 $3x^2+5x-2=0$ 的判別式 $b^2-4ac=49>0$。其他三個：$3x^2+2x+1=0$ 的判別式是 $-8$；$49x^2+42x+9=0$ 的判別式是 $0$；$x^2-3x+5=0$ 的判別式是 $-11$，都不大於 $0$。"
+      },
+      {
+        "id": "g8-4-2e-q9-1",
+        "topic": "判別式與解的關係",
+        "stem": "一元二次方程式 $ax^2+bx+c=0$（$a>0$）「有解」和下列哪一個條件等價（兩者同時成立、同時不成立）？",
+        "options": [
+          "$b^2-4ac\\geq0$",
+          "$b^2-4ac>0$",
+          "$b^2-4ac<0$",
+          "$b^2-4ac\\leq0$"
+        ],
+        "answer": 0,
+        "explanation": "有解包含相異兩根（＞0）與重根（＝0），所以是 $b^2-4ac\\geq0$。（備課用書 p.255 會考觀測站）"
+      },
+      {
+        "id": "g8-4-2e-q9-2",
+        "topic": "判別式與解的關係",
+        "stem": "一元二次方程式 $ax^2+bx+c=0$（$a>0$）「無解」和下列哪一個條件等價（兩者同時成立、同時不成立）？",
+        "options": [
+          "$b^2-4ac<0$",
+          "$b^2-4ac\\leq0$",
+          "$b^2-4ac>0$",
+          "$b^2-4ac\\geq0$"
+        ],
+        "answer": 0,
+        "explanation": "判別式小於 $0$ 時無解；等於 $0$ 時還有重根，所以不能取等號。"
+      },
+      {
+        "id": "g8-4-2e-q9-3",
+        "topic": "判別式與解的關係",
+        "stem": "一元二次方程式 $ax^2+bx+c=0$（$a>0$）「有重根」和下列哪一個條件等價（兩者同時成立、同時不成立）？",
+        "options": [
+          "$b^2-4ac=0$",
+          "$b^2-4ac>0$",
+          "$b^2-4ac\\geq0$",
+          "$b^2-4ac<0$"
+        ],
+        "answer": 0,
+        "explanation": "只有判別式等於 $0$ 時，$x=-\\dfrac{b}{2a}$，兩個解相同（重根）。"
+      },
+      {
+        "id": "g8-4-2f-q10-1",
+        "topic": "判斷敘述",
+        "stem": "下列敘述何者正確？",
+        "options": [
+          "方程式 $x^2=169$ 的解是 $x=\\pm13$",
+          "若 $x^2+10x+m$ 可配成完全平方式，則 $m=\\pm25$",
+          "方程式 $2x^2+3x+4=0$ 有兩個不同的解",
+          "方程式 $(x+2)^2=-1$ 的解是 $x=-3$"
+        ],
+        "answer": 0,
+        "explanation": "$x^2=169$，$x=\\pm13$。$x^2+10x+25=(x+5)^2$，$m=25$（只有一個值）；$2x^2+3x+4=0$ 的判別式 $9-32<0$，無解；任何數的平方都不是負數，$(x+2)^2=-1$ 無解。（備課用書 p.259 數問速答的型）"
+      },
+      {
+        "id": "g8-4-2f-q10-2",
+        "topic": "判斷敘述",
+        "stem": "下列敘述何者正確？",
+        "options": [
+          "若 $x^2+mx+2704$ 可配成完全平方式，則 $m=\\pm104$",
+          "方程式 $x^2=121$ 的解是 $x=11$",
+          "若 $x^2-104x+m$ 可配成完全平方式，則 $m=\\pm2704$",
+          "方程式 $x^2+x+1=0$ 有重根"
+        ],
+        "answer": 0,
+        "explanation": "$x^2\\pm104x+2704=(x\\pm52)^2$，$m=\\pm104$。$x^2=121$ 的解是 $x=\\pm11$；$x^2-104x+2704=(x-52)^2$，$m=2704$；$x^2+x+1=0$ 的判別式 $1-4<0$，無解。（備課用書 p.259 數問速答的型）"
+      },
+      {
+        "id": "g8-4-2f-q10-3",
+        "topic": "判斷敘述",
+        "stem": "下列敘述何者正確？",
+        "options": [
+          "方程式 $5x^2+2x+3=0$ 無解",
+          "方程式 $x^2=196$ 的解是 $x=14$",
+          "若 $x^2+6x+m$ 可配成完全平方式，則 $m=\\pm9$",
+          "方程式 $x^2+60x+900=0$ 有兩個不同的解"
+        ],
+        "answer": 0,
+        "explanation": "$5x^2+2x+3=0$ 的判別式 $4-60<0$，無解。$x^2=196$ 的解是 $x=\\pm14$；$x^2+6x+9=(x+3)^2$，$m=9$；$x^2+60x+900=(x+30)^2=0$ 是重根。（備課用書 p.259 數問速答的型）"
+      },
+      {
+        "id": "g8-4-2e-q6-4",
+        "topic": "由判別式判斷解的情形",
+        "stem": "方程式 $x^2+4x+9=0$ 的解是什麼情形？",
+        "options": [
+          "無解",
+          "有兩個不同的解",
+          "有重根（只有一個解）",
+          "有無限多個解"
+        ],
+        "answer": 0,
+        "explanation": "$a=1$，$b=4$，$c=9$，$b^2-4ac=4^2-4\\times1\\times9=-20$，判別式小於 $0$，所以無解。"
+      },
+      {
+        "id": "g8-4-2e-q6-5",
+        "topic": "由判別式判斷解的情形",
+        "stem": "方程式 $9x^2-24x+16=0$ 的解是什麼情形？",
+        "options": [
+          "有重根（只有一個解）",
+          "有兩個不同的解",
+          "無解",
+          "有無限多個解"
+        ],
+        "answer": 0,
+        "explanation": "$a=9$，$b=-24$，$c=16$，$b^2-4ac=(-24)^2-4\\times9\\times16=0$，判別式等於 $0$，所以有重根。"
+      },
+      {
+        "id": "g8-4-2e-q6-6",
+        "topic": "由判別式判斷解的情形",
+        "stem": "方程式 $2x^2+x-5=0$ 的解是什麼情形？",
+        "options": [
+          "有兩個不同的解",
+          "有重根（只有一個解）",
+          "無解",
+          "有無限多個解"
+        ],
+        "answer": 0,
+        "explanation": "$a=2$，$b=1$，$c=-5$，$b^2-4ac=1^2-4\\times2\\times(-5)=41$，判別式大於 $0$，所以有兩個不同的解。"
+      },
+      {
+        "id": "g8-4-2d-q5-4",
+        "topic": "用配方判斷有沒有解",
+        "stem": "下列哪一個方程式無解？",
+        "options": [
+          "$x^2+8x+17=0$",
+          "$x^2+8x+16=0$",
+          "$x^2+8x+15=0$",
+          "$x^2+8x-1=0$"
+        ],
+        "answer": 0,
+        "explanation": "配方：$x^2+8x+17=0$ 化成 $(x+4)^2=-1$，右邊是負數，任何數的平方都不是負數，所以無解。其他三個配方後右邊都不是負數。"
+      },
+      {
+        "id": "g8-4-2d-q5-5",
+        "topic": "用配方判斷有沒有解",
+        "stem": "下列哪一個方程式無解？",
+        "options": [
+          "$3x^2-6x+4=0$",
+          "$3x^2-6x+3=0$",
+          "$3x^2-6x-4=0$",
+          "$3x^2-6x+1=0$"
+        ],
+        "answer": 0,
+        "explanation": "配方：$3x^2-6x+4=0$ 化成 $(x-1)^2=-\\dfrac{1}{3}$，右邊是負數，任何數的平方都不是負數，所以無解。其他三個配方後右邊都不是負數。"
+      },
+      {
+        "id": "g8-4-2e-q8-4",
+        "topic": "判別式與解的情形（二）",
+        "stem": "下列哪一個方程式有兩個不同的解（相異兩根）？",
+        "options": [
+          "$x^2-x-3=0$",
+          "$x^2-x+2=0$",
+          "$16x^2-8x+1=0$",
+          "$2x^2-x+3=0$"
+        ],
+        "answer": 0,
+        "explanation": "只有 $x^2-x-3=0$ 的判別式 $b^2-4ac=13>0$。其他三個：$x^2-x+2=0$ 的判別式是 $-7$；$16x^2-8x+1=0$ 的判別式是 $0$；$2x^2-x+3=0$ 的判別式是 $-23$，都不大於 $0$。"
+      },
+      {
+        "id": "g8-4-2b-q9-4",
+        "topic": "認出完全平方式",
+        "stem": "下列哪一個是完全平方式？",
+        "options": [
+          "$x^2+24x+144$",
+          "$x^2+24x+288$",
+          "$x^2+12x+144$",
+          "$x^2+24x+48$"
+        ],
+        "answer": 0,
+        "explanation": "$x^2+24x+144=(x+12)^2$：常數項是一次項係數一半的平方。其他的常數項都不是一次項係數一半的平方。"
+      },
+      {
+        "id": "g8-4-2c-q9-4",
+        "topic": "配方時兩邊同加",
+        "stem": "用配方法解 $x^2+10x-7=0$，先把常數項移到右邊、兩邊同加一個數。下列哪一個式子既保持等號成立，又使左邊成為完全平方式？",
+        "options": [
+          "$x^2+10x+25=7+25$",
+          "$x^2+10x+25=7$",
+          "$x^2+10x+100=7+100$",
+          "$x^2+10x+25=-7+25$"
+        ],
+        "answer": 0,
+        "explanation": "移項：$x^2+10x=7$；一次項係數一半的平方是 $25$，等號兩邊都要加：$x^2+10x+25=7+25$，即 $(x+5)^2=32$。"
+      },
+      {
+        "id": "g8-4-2c-q9-5",
+        "topic": "配方時兩邊同加",
+        "stem": "用配方法解 $x^2-4x-19=0$，先把常數項移到右邊、兩邊同加一個數。下列哪一個式子既保持等號成立，又使左邊成為完全平方式？",
+        "options": [
+          "$x^2-4x+4=19+4$",
+          "$x^2-4x+4=19$",
+          "$x^2-4x+16=19+16$",
+          "$x^2-4x+4=-19+4$"
+        ],
+        "answer": 0,
+        "explanation": "移項：$x^2-4x=19$；一次項係數一半的平方是 $4$，等號兩邊都要加：$x^2-4x+4=19+4$，即 $(x-2)^2=23$。"
+      },
+      {
+        "id": "g8-4-2a-q7-4",
+        "topic": "(x＋h)²＝k 的解",
+        "stem": "方程式 $(x-3)^2=23$ 的解是哪一個？",
+        "options": [
+          "$x=3\\pm\\sqrt{23}$",
+          "$x=-3\\pm\\sqrt{23}$",
+          "只有 $x=3+\\sqrt{23}$",
+          "$x=26$ 或 $x=-20$"
+        ],
+        "answer": 0,
+        "explanation": "$x-3=\\pm\\sqrt{23}$，$x=3\\pm\\sqrt{23}$。開平方要寫「±」，兩個解都要寫。"
+      },
+      {
+        "id": "g8-4-2a-q7-5",
+        "topic": "(x＋h)²＝k 的解",
+        "stem": "方程式 $(3x+2)^2=5$ 的解是哪一個？",
+        "options": [
+          "$x=\\dfrac{-2\\pm\\sqrt{5}}{3}$",
+          "$x=\\dfrac{2\\pm\\sqrt{5}}{3}$",
+          "只有 $x=\\dfrac{-2+\\sqrt{5}}{3}$",
+          "$x=1$ 或 $x=-\\dfrac{7}{3}$"
+        ],
+        "answer": 0,
+        "explanation": "$3x+2=\\pm\\sqrt{5}$，$x=\\dfrac{-2\\pm\\sqrt{5}}{3}$。開平方要寫「±」，兩個解都要寫。"
+      },
+      {
+        "id": "g8-4-2d-q6-4",
+        "topic": "由配方判斷解的情形",
+        "stem": "方程式 $x^2+10x+26=0$ 的解是什麼情形？",
+        "options": [
+          "無解",
+          "有兩個不同的解",
+          "有重根（只有一個解）",
+          "有無限多個解"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(5\\right)^2$：$(x+5)^2=-1$，右邊是負數，所以無解。"
+      }
+    ],
+    "ultimate": [
+      {
+        "id": "g8-4-2a-q6-1",
+        "topic": "解 (ax＋b)²＝c",
+        "stem": "解方程式 $(2x+3)^2=7$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{-3+\\sqrt{7}}{2}$",
+          "$\\dfrac{-3-\\sqrt{7}}{2}$",
+          "$\\dfrac{3+\\sqrt{7}}{2}$",
+          "$-3+\\sqrt{7}$"
+        ],
+        "answer": 0,
+        "explanation": "$2x+3=\\pm\\sqrt{7}$，$x=\\dfrac{-3\\pm\\sqrt{7}}{2}$"
+      },
+      {
+        "id": "g8-4-2a-q6-2",
+        "topic": "解 (ax＋b)²＝c",
+        "stem": "解方程式 $(3x-1)^2=12$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{1+2\\sqrt{3}}{3}$",
+          "$\\dfrac{1-2\\sqrt{3}}{3}$",
+          "$\\dfrac{-1+2\\sqrt{3}}{3}$",
+          "$1+2\\sqrt{3}$"
+        ],
+        "answer": 0,
+        "explanation": "$3x-1=\\pm2\\sqrt{3}$，$x=\\dfrac{1\\pm2\\sqrt{3}}{3}$"
+      },
+      {
+        "id": "g8-4-2a-q6-3",
+        "topic": "解 (ax＋b)²＝c",
+        "stem": "解方程式 $(5x+2)^2=18$，較小的解是多少？",
+        "options": [
+          "$\\dfrac{-2-3\\sqrt{2}}{5}$",
+          "$\\dfrac{-2+3\\sqrt{2}}{5}$",
+          "$\\dfrac{2-3\\sqrt{2}}{5}$",
+          "$-2-3\\sqrt{2}$"
+        ],
+        "answer": 0,
+        "explanation": "$5x+2=\\pm3\\sqrt{2}$，$x=\\dfrac{-2\\pm3\\sqrt{2}}{5}$"
+      },
+      {
+        "id": "g8-4-2a-q9-1",
+        "topic": "兩個方程式的正根",
+        "stem": "若 $a$ 為方程式 $(x-\\sqrt{10})^2=49$ 的一根，$b$ 為方程式 $(y-3)^2=10$ 的一根，且 $a$、$b$ 都是正數，則 $a-b$ 是多少？",
+        "options": [
+          "$4$",
+          "$10$",
+          "$2\\sqrt{10}$",
+          "$4+2\\sqrt{10}$"
+        ],
+        "answer": 0,
+        "explanation": "$x-\\sqrt{10}=\\pm7$，$x=\\sqrt{10}\\pm7$，正的是 $a=\\sqrt{10}+7$（$\\sqrt{10}-7<0$）；$y-3=\\pm\\sqrt{10}$，正的是 $b=3+\\sqrt{10}$。$a-b=4$。（備課用書 p.244 99 基測第 26 題的型）"
+      },
+      {
+        "id": "g8-4-2a-q9-2",
+        "topic": "兩個方程式的正根",
+        "stem": "若 $a$ 為方程式 $(x-\\sqrt{13})^2=25$ 的一根，$b$ 為方程式 $(y-3)^2=13$ 的一根，且 $a$、$b$ 都是正數，則 $a-b$ 是多少？",
+        "options": [
+          "$2$",
+          "$8$",
+          "$2\\sqrt{13}$",
+          "$2+2\\sqrt{13}$"
+        ],
+        "answer": 0,
+        "explanation": "$x-\\sqrt{13}=\\pm5$，$x=\\sqrt{13}\\pm5$，正的是 $a=\\sqrt{13}+5$（$\\sqrt{13}-5<0$）；$y-3=\\pm\\sqrt{13}$，正的是 $b=3+\\sqrt{13}$。$a-b=2$。（備課用書 p.244 99 基測第 26 題的型）"
+      },
+      {
+        "id": "g8-4-2a-q9-3",
+        "topic": "兩個方程式的正根",
+        "stem": "若 $a$ 為方程式 $(x-\\sqrt{20})^2=36$ 的一根，$b$ 為方程式 $(y-4)^2=20$ 的一根，且 $a$、$b$ 都是正數，則 $a-b$ 是多少？",
+        "options": [
+          "$2$",
+          "$10$",
+          "$4\\sqrt{5}$",
+          "$2+4\\sqrt{5}$"
+        ],
+        "answer": 0,
+        "explanation": "$x-\\sqrt{20}=\\pm6$，$x=\\sqrt{20}\\pm6$，正的是 $a=\\sqrt{20}+6$（$\\sqrt{20}-6<0$）；$y-4=\\pm\\sqrt{20}$，正的是 $b=4+\\sqrt{20}$。$a-b=2$。（備課用書 p.244 99 基測第 26 題的型）"
+      },
+      {
+        "id": "g8-4-2a-q10-1",
+        "topic": "正方形的邊長",
+        "stem": "一個正方形的邊長是 $x$ 公分，每一邊增加 $3$ 公分後，面積變成 $50$ 平方公分。$x$ 是多少？",
+        "options": [
+          "$-3+5\\sqrt{2}$",
+          "$-3-5\\sqrt{2}$",
+          "$5\\sqrt{2}$",
+          "$3+5\\sqrt{2}$"
+        ],
+        "answer": 0,
+        "explanation": "$(x+3)^2=50$，$x+3=\\pm5\\sqrt{2}$，$x=-3\\pm5\\sqrt{2}$；邊長是正數，所以 $x=-3+5\\sqrt{2}$。"
+      },
+      {
+        "id": "g8-4-2a-q10-2",
+        "topic": "正方形的邊長",
+        "stem": "一個正方形的邊長是 $x$ 公分，每一邊增加 $2$ 公分後，面積變成 $20$ 平方公分。$x$ 是多少？",
+        "options": [
+          "$-2+2\\sqrt{5}$",
+          "$-2-2\\sqrt{5}$",
+          "$2\\sqrt{5}$",
+          "$2+2\\sqrt{5}$"
+        ],
+        "answer": 0,
+        "explanation": "$(x+2)^2=20$，$x+2=\\pm2\\sqrt{5}$，$x=-2\\pm2\\sqrt{5}$；邊長是正數，所以 $x=-2+2\\sqrt{5}$。"
+      },
+      {
+        "id": "g8-4-2a-q10-3",
+        "topic": "正方形的邊長",
+        "stem": "一個正方形的邊長是 $x$ 公分，每一邊增加 $1$ 公分後，面積變成 $12$ 平方公分。$x$ 是多少？",
+        "options": [
+          "$-1+2\\sqrt{3}$",
+          "$-1-2\\sqrt{3}$",
+          "$2\\sqrt{3}$",
+          "$1+2\\sqrt{3}$"
+        ],
+        "answer": 0,
+        "explanation": "$(x+1)^2=12$，$x+1=\\pm2\\sqrt{3}$，$x=-1\\pm2\\sqrt{3}$；邊長是正數，所以 $x=-1+2\\sqrt{3}$。"
+      },
+      {
+        "id": "g8-4-2b-q5-1",
+        "topic": "反推一次項係數",
+        "stem": "若 $x^2+mx+196$ 是一個完全平方式，$m$ 的正值是多少？",
+        "options": [
+          "$28$",
+          "$14$",
+          "$196$",
+          "$392$"
+        ],
+        "answer": 0,
+        "explanation": "$196=\\left(14\\right)^2$，$x^2\\pm2\\cdot x\\cdot14+\\left(14\\right)^2=(x\\pm14)^2$，$m=\\pm28$，正值是 $28$。"
+      },
+      {
+        "id": "g8-4-2b-q5-2",
+        "topic": "反推一次項係數",
+        "stem": "若 $x^2+mx+324$ 是一個完全平方式，$m$ 的正值是多少？",
+        "options": [
+          "$36$",
+          "$18$",
+          "$324$",
+          "$648$"
+        ],
+        "answer": 0,
+        "explanation": "$324=\\left(18\\right)^2$，$x^2\\pm2\\cdot x\\cdot18+\\left(18\\right)^2=(x\\pm18)^2$，$m=\\pm36$，正值是 $36$。"
+      },
+      {
+        "id": "g8-4-2b-q5-3",
+        "topic": "反推一次項係數",
+        "stem": "若 $x^2+mx+\\dfrac{25}{16}$ 是一個完全平方式，$m$ 的正值是多少？",
+        "options": [
+          "$\\dfrac{5}{2}$",
+          "$\\dfrac{5}{4}$",
+          "$\\dfrac{25}{16}$",
+          "$\\dfrac{25}{8}$"
+        ],
+        "answer": 0,
+        "explanation": "$\\dfrac{25}{16}=\\left(\\dfrac{5}{4}\\right)^2$，$x^2\\pm2\\cdot x\\cdot\\dfrac{5}{4}+\\left(\\dfrac{5}{4}\\right)^2=(x\\pm\\dfrac{5}{4})^2$，$m=\\pm\\dfrac{5}{2}$，正值是 $\\dfrac{5}{2}$。"
+      },
+      {
+        "id": "g8-4-2b-q6-1",
+        "topic": "x² 的係數不是 1 的完全平方式",
+        "stem": "$9x^2+198x+\\square$ 是一個完全平方式，□ 是多少？",
+        "options": [
+          "$1089$",
+          "$99$",
+          "$9801$",
+          "$121$"
+        ],
+        "answer": 0,
+        "explanation": "$9x^2=(3x)^2$，$198x=2\\cdot3x\\cdot33$，□＝$\\left(33\\right)^2=1089$。"
+      },
+      {
+        "id": "g8-4-2b-q6-2",
+        "topic": "x² 的係數不是 1 的完全平方式",
+        "stem": "$25x^2-350x+\\square$ 是一個完全平方式，□ 是多少？",
+        "options": [
+          "$1225$",
+          "$175$",
+          "$30625$",
+          "$49$"
+        ],
+        "answer": 0,
+        "explanation": "$25x^2=(5x)^2$，$-350x=-2\\cdot5x\\cdot35$，□＝$\\left(35\\right)^2=1225$。"
+      },
+      {
+        "id": "g8-4-2b-q6-3",
+        "topic": "x² 的係數不是 1 的完全平方式",
+        "stem": "$16x^2+200x+\\square$ 是一個完全平方式，□ 是多少？",
+        "options": [
+          "$625$",
+          "$100$",
+          "$10000$",
+          "$\\dfrac{625}{16}$"
+        ],
+        "answer": 0,
+        "explanation": "$16x^2=(4x)^2$，$200x=2\\cdot4x\\cdot25$，□＝$\\left(25\\right)^2=625$。"
+      },
+      {
+        "id": "g8-4-2b-q8-1",
+        "topic": "再加上一個數配方",
+        "stem": "若 $x^2-58x+800$ 再加上常數 $k$ 後，可以配成完全平方式，$k$ 是多少？",
+        "options": [
+          "$41$",
+          "$841$",
+          "$1641$",
+          "$-41$"
+        ],
+        "answer": 0,
+        "explanation": "$x^2-58x+841=(x-29)^2$，所以 $800+k=841$，$k=41$。（備課用書 p.247 會考觀測站的型）"
+      },
+      {
+        "id": "g8-4-2b-q8-2",
+        "topic": "再加上一個數配方",
+        "stem": "若 $x^2-62x+900$ 再加上常數 $k$ 後，可以配成完全平方式，$k$ 是多少？",
+        "options": [
+          "$61$",
+          "$961$",
+          "$1861$",
+          "$-61$"
+        ],
+        "answer": 0,
+        "explanation": "$x^2-62x+961=(x-31)^2$，所以 $900+k=961$，$k=61$。（備課用書 p.247 會考觀測站的型）"
+      },
+      {
+        "id": "g8-4-2b-q8-3",
+        "topic": "再加上一個數配方",
+        "stem": "若 $x^2+138x+4770$ 再加上常數 $k$ 後，可以配成完全平方式，$k$ 是多少？",
+        "options": [
+          "$-9$",
+          "$4761$",
+          "$9531$",
+          "$9$"
+        ],
+        "answer": 0,
+        "explanation": "$x^2+138x+4761=(x+69)^2$，所以 $4770+k=4761$，$k=-9$。（備課用書 p.247 會考觀測站的型）"
+      },
+      {
+        "id": "g8-4-2c-q4-1",
+        "topic": "一次項係數是奇數",
+        "stem": "用配方法解方程式 $x^2-7x+11=0$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{7+\\sqrt{5}}{2}$",
+          "$\\dfrac{7-\\sqrt{5}}{2}$",
+          "$\\dfrac{-7+\\sqrt{5}}{2}$",
+          "$7+\\sqrt{5}$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(\\dfrac{7}{2}\\right)^2$：$(x-\\dfrac{7}{2})^2=\\dfrac{5}{4}$，$x-\\dfrac{7}{2}=\\pm\\dfrac{\\sqrt{5}}{2}$，$x=\\dfrac{7\\pm\\sqrt{5}}{2}$"
+      },
+      {
+        "id": "g8-4-2c-q4-2",
+        "topic": "一次項係數是奇數",
+        "stem": "用配方法解方程式 $x^2+3x-3=0$，較小的解是多少？",
+        "options": [
+          "$\\dfrac{-3-\\sqrt{21}}{2}$",
+          "$\\dfrac{-3+\\sqrt{21}}{2}$",
+          "$\\dfrac{3-\\sqrt{21}}{2}$",
+          "$-3-\\sqrt{21}$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(\\dfrac{3}{2}\\right)^2$：$(x+\\dfrac{3}{2})^2=\\dfrac{21}{4}$，$x+\\dfrac{3}{2}=\\pm\\dfrac{\\sqrt{21}}{2}$，$x=\\dfrac{-3\\pm\\sqrt{21}}{2}$"
+      },
+      {
+        "id": "g8-4-2c-q4-3",
+        "topic": "一次項係數是奇數",
+        "stem": "用配方法解方程式 $x^2-5x+5=0$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{5+\\sqrt{5}}{2}$",
+          "$\\dfrac{5-\\sqrt{5}}{2}$",
+          "$\\dfrac{-5+\\sqrt{5}}{2}$",
+          "$5+\\sqrt{5}$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(\\dfrac{5}{2}\\right)^2$：$(x-\\dfrac{5}{2})^2=\\dfrac{5}{4}$，$x-\\dfrac{5}{2}=\\pm\\dfrac{\\sqrt{5}}{2}$，$x=\\dfrac{5\\pm\\sqrt{5}}{2}$"
+      },
+      {
+        "id": "g8-4-2c-q5-1",
+        "topic": "常數項很大的方程式",
+        "stem": "用配方法解方程式 $x^2-2x-1599=0$，較大的解是多少？",
+        "options": [
+          "$41$",
+          "$-39$",
+          "$-41$",
+          "$39$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(1\\right)^2$：$(x-1)^2=1600$，$x-1=\\pm40$，$x=41$ 或 $x=-39$"
+      },
+      {
+        "id": "g8-4-2c-q5-2",
+        "topic": "常數項很大的方程式",
+        "stem": "用配方法解方程式 $x^2+6x-391=0$，較小的解是多少？",
+        "options": [
+          "$-23$",
+          "$17$",
+          "$23$",
+          "$-17$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(3\\right)^2$：$(x+3)^2=400$，$x+3=\\pm20$，$x=17$ 或 $x=-23$"
+      },
+      {
+        "id": "g8-4-2c-q5-3",
+        "topic": "常數項很大的方程式",
+        "stem": "用配方法解方程式 $x^2-4x-621=0$，較大的解是多少？",
+        "options": [
+          "$27$",
+          "$-23$",
+          "$-27$",
+          "$23$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(2\\right)^2$：$(x-2)^2=625$，$x-2=\\pm25$，$x=27$ 或 $x=-23$"
+      },
+      {
+        "id": "g8-4-2c-q6-1",
+        "topic": "由配方的結果反推 p",
+        "stem": "若方程式 $x^2-10x+p=0$ 可配方化成 $(x-5)^2=6$ 的形式，則 $p$ 的值是多少？",
+        "options": [
+          "$19$",
+          "$31$",
+          "$-19$",
+          "$6$"
+        ],
+        "answer": 0,
+        "explanation": "解一：$x^2-10x=-p$，兩邊同加 $25$：$(x-5)^2=25-p$，和 $(x-5)^2=6$ 對照，$25-p=6$，$p=19$。解二：展開 $(x-5)^2=6$ 得 $x^2-10x+19=0$，對照得 $p=19$。"
+      },
+      {
+        "id": "g8-4-2c-q6-2",
+        "topic": "由配方的結果反推 p",
+        "stem": "若方程式 $x^2+8x+p=0$ 可配方化成 $(x+4)^2=10$ 的形式，則 $p$ 的值是多少？",
+        "options": [
+          "$6$",
+          "$26$",
+          "$-6$",
+          "$10$"
+        ],
+        "answer": 0,
+        "explanation": "解一：$x^2+8x=-p$，兩邊同加 $16$：$(x+4)^2=16-p$，和 $(x+4)^2=10$ 對照，$16-p=10$，$p=6$。解二：展開 $(x+4)^2=10$ 得 $x^2+8x+6=0$，對照得 $p=6$。"
+      },
+      {
+        "id": "g8-4-2c-q6-3",
+        "topic": "由配方的結果反推 p",
+        "stem": "若方程式 $x^2-6x+p=0$ 可配方化成 $(x-3)^2=17$ 的形式，則 $p$ 的值是多少？",
+        "options": [
+          "$-8$",
+          "$26$",
+          "$8$",
+          "$17$"
+        ],
+        "answer": 0,
+        "explanation": "解一：$x^2-6x=-p$，兩邊同加 $9$：$(x-3)^2=9-p$，和 $(x-3)^2=17$ 對照，$9-p=17$，$p=-8$。解二：展開 $(x-3)^2=17$ 得 $x^2-6x-8=0$，對照得 $p=-8$。"
+      },
+      {
+        "id": "g8-4-2c-q7-1",
+        "topic": "配方成 (x－p)²＝k",
+        "stem": "若方程式 $x^2-6x+5=0$ 可配方化成 $(x-p)^2=k$ 的形式，則 $p+k$ 是多少？",
+        "options": [
+          "$7$",
+          "$1$",
+          "$-1$",
+          "$17$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(3\\right)^2$：$(x-3)^2=4$，所以 $p=3$、$k=4$，$p+k=7$。"
+      },
+      {
+        "id": "g8-4-2c-q7-2",
+        "topic": "配方成 (x－p)²＝k",
+        "stem": "若方程式 $x^2-10x+16=0$ 可配方化成 $(x-p)^2=k$ 的形式，則 $p+k$ 是多少？",
+        "options": [
+          "$14$",
+          "$4$",
+          "$-4$",
+          "$46$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(5\\right)^2$：$(x-5)^2=9$，所以 $p=5$、$k=9$，$p+k=14$。"
+      },
+      {
+        "id": "g8-4-2c-q7-3",
+        "topic": "配方成 (x－p)²＝k",
+        "stem": "若方程式 $x^2-4x-32=0$ 可配方化成 $(x-p)^2=k$ 的形式，則 $p+k$ 是多少？",
+        "options": [
+          "$38$",
+          "$34$",
+          "$-34$",
+          "$-26$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(2\\right)^2$：$(x-2)^2=36$，所以 $p=2$、$k=36$，$p+k=38$。"
+      },
+      {
+        "id": "g8-4-2c-q8-1",
+        "topic": "由配方的過程反推係數",
+        "stem": "若方程式 $x^2+px+q=0$ 可用配方法化簡得 $x-\\dfrac{1}{2}=\\pm\\sqrt{2}$，則 $p+q$ 是多少？",
+        "options": [
+          "$-\\dfrac{11}{4}$",
+          "$-\\dfrac{3}{4}$",
+          "$\\dfrac{3}{4}$",
+          "$-\\dfrac{7}{4}$"
+        ],
+        "answer": 0,
+        "explanation": "$(x-\\dfrac{1}{2})^2=2$，展開：$x^2-x-\\dfrac{7}{4}=0$，所以 $p=-1$、$q=-\\dfrac{7}{4}$，$p+q=-\\dfrac{11}{4}$。（備課用書 p.245 會考觀測站的型）"
+      },
+      {
+        "id": "g8-4-2c-q8-2",
+        "topic": "由配方的過程反推係數",
+        "stem": "若方程式 $x^2+px+q=0$ 可用配方法化簡得 $x+2=\\pm\\sqrt{6}$，則 $p+q$ 是多少？",
+        "options": [
+          "$2$",
+          "$-6$",
+          "$6$",
+          "$8$"
+        ],
+        "answer": 0,
+        "explanation": "$(x+2)^2=6$，展開：$x^2+4x-2=0$，所以 $p=4$、$q=-2$，$p+q=2$。（備課用書 p.245 會考觀測站的型）"
+      },
+      {
+        "id": "g8-4-2c-q8-3",
+        "topic": "由配方的過程反推係數",
+        "stem": "若方程式 $x^2+px+q=0$ 可用配方法化簡得 $x-1=\\pm\\sqrt{7}$，則 $p+q$ 是多少？",
+        "options": [
+          "$-8$",
+          "$-4$",
+          "$4$",
+          "$-1$"
+        ],
+        "answer": 0,
+        "explanation": "$(x-1)^2=7$，展開：$x^2-2x-6=0$，所以 $p=-2$、$q=-6$，$p+q=-8$。（備課用書 p.245 會考觀測站的型）"
+      },
+      {
+        "id": "g8-4-2c-q10-1",
+        "topic": "兩根的組合",
+        "stem": "已知方程式 $x^2-2x-3599=0$ 的兩根為 $a$、$b$，且 $a>b$，則 $2a-b$ 是多少？",
+        "options": [
+          "$181$",
+          "$63$",
+          "$-179$",
+          "$120$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(1\\right)^2$：$(x-1)^2=3600$，$x-1=\\pm60$，$x=61$ 或 $x=-59$。$a=61$、$b=-59$，$2a-b=181$。（備課用書 p.250 101 基測第 31 題的型）"
+      },
+      {
+        "id": "g8-4-2c-q10-2",
+        "topic": "兩根的組合",
+        "stem": "已知方程式 $x^2+4x-1365=0$ 的兩根為 $a$、$b$，且 $a>b$，則 $2a-b$ 是多少？",
+        "options": [
+          "$109$",
+          "$31$",
+          "$-113$",
+          "$74$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(2\\right)^2$：$(x+2)^2=1369$，$x+2=\\pm37$，$x=35$ 或 $x=-39$。$a=35$、$b=-39$，$2a-b=109$。（備課用書 p.250 101 基測第 31 題的型）"
+      },
+      {
+        "id": "g8-4-2c-q10-3",
+        "topic": "兩根的組合",
+        "stem": "已知方程式 $x^2-6x-1591=0$ 的兩根為 $a$、$b$，且 $a>b$，則 $2a-b$ 是多少？",
+        "options": [
+          "$123$",
+          "$49$",
+          "$-117$",
+          "$80$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(3\\right)^2$：$(x-3)^2=1600$，$x-3=\\pm40$，$x=43$ 或 $x=-37$。$a=43$、$b=-37$，$2a-b=123$。（備課用書 p.250 101 基測第 31 題的型）"
+      },
+      {
+        "id": "g8-4-2d-q2-1",
+        "topic": "二次項係數不為 1：較大的解",
+        "stem": "用配方法解方程式 $2x^2+6x-5=0$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{-3+\\sqrt{19}}{2}$",
+          "$\\dfrac{-3-\\sqrt{19}}{2}$",
+          "$\\dfrac{3+\\sqrt{19}}{2}$",
+          "$-3+\\sqrt{19}$"
+        ],
+        "answer": 0,
+        "explanation": "同除以 $2$：$x^2+3x-\\dfrac{5}{2}=0$；移項、兩邊同加 $\\left(\\dfrac{3}{2}\\right)^2$：$(x+\\dfrac{3}{2})^2=\\dfrac{19}{4}$，$x+\\dfrac{3}{2}=\\pm\\dfrac{\\sqrt{19}}{2}$，$x=\\dfrac{-3\\pm\\sqrt{19}}{2}$"
+      },
+      {
+        "id": "g8-4-2d-q2-2",
+        "topic": "二次項係數不為 1：較大的解",
+        "stem": "用配方法解方程式 $3x^2-6x-2=0$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{3+\\sqrt{15}}{3}$",
+          "$\\dfrac{3-\\sqrt{15}}{3}$",
+          "$\\dfrac{-3+\\sqrt{15}}{3}$",
+          "$3+\\sqrt{15}$"
+        ],
+        "answer": 0,
+        "explanation": "同除以 $3$：$x^2-2x-\\dfrac{2}{3}=0$；移項、兩邊同加 $\\left(1\\right)^2$：$(x-1)^2=\\dfrac{5}{3}$，$x-1=\\pm\\dfrac{\\sqrt{15}}{3}$，$x=\\dfrac{3\\pm\\sqrt{15}}{3}$"
+      },
+      {
+        "id": "g8-4-2d-q2-3",
+        "topic": "二次項係數不為 1：較大的解",
+        "stem": "用配方法解方程式 $2x^2-2x-1=0$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{1+\\sqrt{3}}{2}$",
+          "$\\dfrac{1-\\sqrt{3}}{2}$",
+          "$\\dfrac{-1+\\sqrt{3}}{2}$",
+          "$1+\\sqrt{3}$"
+        ],
+        "answer": 0,
+        "explanation": "同除以 $2$：$x^2-x-\\dfrac{1}{2}=0$；移項、兩邊同加 $\\left(\\dfrac{1}{2}\\right)^2$：$(x-\\dfrac{1}{2})^2=\\dfrac{3}{4}$，$x-\\dfrac{1}{2}=\\pm\\dfrac{\\sqrt{3}}{2}$，$x=\\dfrac{1\\pm\\sqrt{3}}{2}$"
+      },
+      {
+        "id": "g8-4-2d-q3-1",
+        "topic": "二次項係數不為 1：較小的解",
+        "stem": "用配方法解方程式 $2x^2+7x+3=0$，較小的解是多少？",
+        "options": [
+          "$-3$",
+          "$-\\dfrac{1}{2}$",
+          "$3$",
+          "$\\dfrac{1}{2}$"
+        ],
+        "answer": 0,
+        "explanation": "同除以 $2$：$x^2+\\dfrac{7}{2}x+\\dfrac{3}{2}=0$；移項、兩邊同加 $\\left(\\dfrac{7}{4}\\right)^2$：$(x+\\dfrac{7}{4})^2=\\dfrac{25}{16}$，$x+\\dfrac{7}{4}=\\pm\\dfrac{5}{4}$，$x=-\\dfrac{1}{2}$ 或 $x=-3$"
+      },
+      {
+        "id": "g8-4-2d-q3-2",
+        "topic": "二次項係數不為 1：較小的解",
+        "stem": "用配方法解方程式 $3x^2-x-2=0$，較小的解是多少？",
+        "options": [
+          "$-\\dfrac{2}{3}$",
+          "$1$",
+          "$\\dfrac{2}{3}$",
+          "$-1$"
+        ],
+        "answer": 0,
+        "explanation": "同除以 $3$：$x^2-\\dfrac{1}{3}x-\\dfrac{2}{3}=0$；移項、兩邊同加 $\\left(\\dfrac{1}{6}\\right)^2$：$(x-\\dfrac{1}{6})^2=\\dfrac{25}{36}$，$x-\\dfrac{1}{6}=\\pm\\dfrac{5}{6}$，$x=1$ 或 $x=-\\dfrac{2}{3}$"
+      },
+      {
+        "id": "g8-4-2d-q3-3",
+        "topic": "二次項係數不為 1：較小的解",
+        "stem": "用配方法解方程式 $4x^2+4x-3=0$，較小的解是多少？",
+        "options": [
+          "$-\\dfrac{3}{2}$",
+          "$\\dfrac{1}{2}$",
+          "$\\dfrac{3}{2}$",
+          "$-\\dfrac{1}{2}$"
+        ],
+        "answer": 0,
+        "explanation": "同除以 $4$：$x^2+x-\\dfrac{3}{4}=0$；移項、兩邊同加 $\\left(\\dfrac{1}{2}\\right)^2$：$(x+\\dfrac{1}{2})^2=1$，$x+\\dfrac{1}{2}=\\pm1$，$x=\\dfrac{1}{2}$ 或 $x=-\\dfrac{3}{2}$"
+      },
+      {
+        "id": "g8-4-2d-q7-1",
+        "topic": "由配方的結果反推 p（二次項係數不為 1）",
+        "stem": "若方程式 $2x^2+12x-p=0$ 可配方化成 $(x+3)^2=6$ 的形式，則 $p$ 的值是多少？",
+        "options": [
+          "$-6$",
+          "$6$",
+          "$-3$",
+          "$-12$"
+        ],
+        "answer": 0,
+        "explanation": "同除以 $2$ 後配方，或把 $(x+3)^2=6$ 展開再乘以 $2$：$2x^2+12x+6=0$，對照得 $p=-6$。（課本 p.179 自我評量第 3 題的型）"
+      },
+      {
+        "id": "g8-4-2d-q7-2",
+        "topic": "由配方的結果反推 p（二次項係數不為 1）",
+        "stem": "若方程式 $3x^2-6x-p=0$ 可配方化成 $(x-1)^2=20$ 的形式，則 $p$ 的值是多少？",
+        "options": [
+          "$57$",
+          "$-57$",
+          "$19$",
+          "$171$"
+        ],
+        "answer": 0,
+        "explanation": "同除以 $3$ 後配方，或把 $(x-1)^2=20$ 展開再乘以 $3$：$3x^2-6x-57=0$，對照得 $p=57$。（課本 p.179 自我評量第 3 題的型）"
+      },
+      {
+        "id": "g8-4-2d-q7-3",
+        "topic": "由配方的結果反推 p（二次項係數不為 1）",
+        "stem": "若方程式 $2x^2-4x+p=0$ 可配方化成 $(x-1)^2=14$ 的形式，則 $p$ 的值是多少？",
+        "options": [
+          "$-26$",
+          "$26$",
+          "$-13$",
+          "$-52$"
+        ],
+        "answer": 0,
+        "explanation": "同除以 $2$ 後配方，或把 $(x-1)^2=14$ 展開再乘以 $2$：$2x^2-4x-26=0$，對照得 $p=-26$。（課本 p.179 自我評量第 3 題的型）"
+      },
+      {
+        "id": "g8-4-2d-q8-1",
+        "topic": "化成 b(x＋c)²＋k 的形式",
+        "stem": "利用配方法將 $2x^2+4x+a$ 化成 $b(x+c)^2+5$ 的形式，則 $a+b+c$ 是多少？",
+        "options": [
+          "$10$",
+          "$8$",
+          "$5$",
+          "$12$"
+        ],
+        "answer": 0,
+        "explanation": "$2x^2+4x+a=2(x^2+2x)+a=2(x+1)^2-2+a$，所以 $b=2$、$c=1$，$a-2=5$，$a=7$；$a+b+c=10$。（備課用書 p.251 會考觀測站的型）"
+      },
+      {
+        "id": "g8-4-2d-q8-2",
+        "topic": "化成 b(x＋c)²＋k 的形式",
+        "stem": "利用配方法將 $3x^2-12x+a$ 化成 $b(x+c)^2+5$ 的形式，則 $a+b+c$ 是多少？",
+        "options": [
+          "$18$",
+          "$22$",
+          "$13$",
+          "$6$"
+        ],
+        "answer": 0,
+        "explanation": "$3x^2-12x+a=3(x^2-4x)+a=3(x-2)^2-12+a$，所以 $b=3$、$c=-2$，$a-12=5$，$a=17$；$a+b+c=18$。（備課用書 p.251 會考觀測站的型）"
+      },
+      {
+        "id": "g8-4-2d-q8-3",
+        "topic": "化成 b(x＋c)²＋k 的形式",
+        "stem": "利用配方法將 $2x^2-12x+a$ 化成 $b(x+c)^2+5$ 的形式，則 $a+b+c$ 是多少？",
+        "options": [
+          "$22$",
+          "$28$",
+          "$17$",
+          "$4$"
+        ],
+        "answer": 0,
+        "explanation": "$2x^2-12x+a=2(x^2-6x)+a=2(x-3)^2-18+a$，所以 $b=2$、$c=-3$，$a-18=5$，$a=23$；$a+b+c=22$。（備課用書 p.251 會考觀測站的型）"
+      },
+      {
+        "id": "g8-4-2d-q9-1",
+        "topic": "由解反推一次項係數",
+        "stem": "利用配方法解方程式 $4x^2+mx-1=0$，得 $x=\\dfrac{1\\pm\\sqrt{2}}{2}$，$m$ 的值是多少？",
+        "options": [
+          "$-4$",
+          "$4$",
+          "$-1$",
+          "$1$"
+        ],
+        "answer": 0,
+        "explanation": "由 $x=\\dfrac{1\\pm\\sqrt{2}}{2}$ 得 $(x-\\dfrac{1}{2})^2=\\dfrac{1}{2}$，乘以 $4$ 展開：$4x^2-4x-1=0$，所以 $m=-4$。（備課用書 p.252 會考觀測站的型）"
+      },
+      {
+        "id": "g8-4-2d-q9-2",
+        "topic": "由解反推一次項係數",
+        "stem": "利用配方法解方程式 $9x^2+mx-4=0$，得 $x=\\dfrac{-1\\pm\\sqrt{5}}{3}$，$m$ 的值是多少？",
+        "options": [
+          "$6$",
+          "$-6$",
+          "$\\dfrac{2}{3}$",
+          "$-\\dfrac{2}{3}$"
+        ],
+        "answer": 0,
+        "explanation": "由 $x=\\dfrac{-1\\pm\\sqrt{5}}{3}$ 得 $(x+\\dfrac{1}{3})^2=\\dfrac{5}{9}$，乘以 $9$ 展開：$9x^2+6x-4=0$，所以 $m=6$。（備課用書 p.252 會考觀測站的型）"
+      },
+      {
+        "id": "g8-4-2d-q9-3",
+        "topic": "由解反推一次項係數",
+        "stem": "利用配方法解方程式 $4x^2+mx-2=0$，得 $x=\\dfrac{3\\pm\\sqrt{11}}{2}$，$m$ 的值是多少？",
+        "options": [
+          "$-12$",
+          "$12$",
+          "$-3$",
+          "$3$"
+        ],
+        "answer": 0,
+        "explanation": "由 $x=\\dfrac{3\\pm\\sqrt{11}}{2}$ 得 $(x-\\dfrac{3}{2})^2=\\dfrac{11}{4}$，乘以 $4$ 展開：$4x^2-12x-2=0$，所以 $m=-12$。（備課用書 p.252 會考觀測站的型）"
+      },
+      {
+        "id": "g8-4-2d-q10-1",
+        "topic": "有重根時的常數項",
+        "stem": "若方程式 $x^2-142x+c=0$ 有重根，$c$ 的值是多少？",
+        "options": [
+          "$5041$",
+          "$-71$",
+          "$142$",
+          "$-5041$"
+        ],
+        "answer": 0,
+        "explanation": "配方：$(x-71)^2=5041-c$。有重根時右邊是 $0$，所以 $c=5041$。"
+      },
+      {
+        "id": "g8-4-2d-q10-2",
+        "topic": "有重根時的常數項",
+        "stem": "若方程式 $x^2+46x+c=0$ 有重根，$c$ 的值是多少？",
+        "options": [
+          "$529$",
+          "$23$",
+          "$46$",
+          "$-529$"
+        ],
+        "answer": 0,
+        "explanation": "配方：$(x+23)^2=529-c$。有重根時右邊是 $0$，所以 $c=529$。"
+      },
+      {
+        "id": "g8-4-2d-q10-3",
+        "topic": "有重根時的常數項",
+        "stem": "若方程式 $x^2-21x+c=0$ 有重根，$c$ 的值是多少？",
+        "options": [
+          "$\\dfrac{441}{4}$",
+          "$-\\dfrac{21}{2}$",
+          "$21$",
+          "$-\\dfrac{441}{4}$"
+        ],
+        "answer": 0,
+        "explanation": "配方：$(x-\\dfrac{21}{2})^2=\\dfrac{441}{4}-c$。有重根時右邊是 $0$，所以 $c=\\dfrac{441}{4}$。"
+      },
+      {
+        "id": "g8-4-2e-q3-1",
+        "topic": "公式解：較大的解",
+        "stem": "用公式解解方程式 $x^2+5x+2=0$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{-5+\\sqrt{17}}{2}$",
+          "$\\dfrac{-5-\\sqrt{17}}{2}$",
+          "$\\dfrac{5+\\sqrt{17}}{2}$",
+          "$-5+\\sqrt{17}$"
+        ],
+        "answer": 0,
+        "explanation": "$a=1$，$b=5$，$c=2$，$b^2-4ac=5^2-4\\times1\\times2=17$，$x=\\dfrac{-5\\pm\\sqrt{17}}{2\\times1}$，$x=\\dfrac{-5\\pm\\sqrt{17}}{2}$"
+      },
+      {
+        "id": "g8-4-2e-q3-2",
+        "topic": "公式解：較大的解",
+        "stem": "用公式解解方程式 $2x^2-x-4=0$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{1+\\sqrt{33}}{4}$",
+          "$\\dfrac{1-\\sqrt{33}}{4}$",
+          "$\\dfrac{-1+\\sqrt{33}}{4}$",
+          "$1+\\sqrt{33}$"
+        ],
+        "answer": 0,
+        "explanation": "$a=2$，$b=-1$，$c=-4$，$b^2-4ac=(-1)^2-4\\times2\\times(-4)=33$，$x=\\dfrac{-(-1)\\pm\\sqrt{33}}{2\\times2}$，$x=\\dfrac{1\\pm\\sqrt{33}}{4}$"
+      },
+      {
+        "id": "g8-4-2e-q3-3",
+        "topic": "公式解：較大的解",
+        "stem": "用公式解解方程式 $3x^2+2x-5=0$，較大的解是多少？",
+        "options": [
+          "$1$",
+          "$-\\dfrac{5}{3}$",
+          "$-1$",
+          "$\\dfrac{5}{3}$"
+        ],
+        "answer": 0,
+        "explanation": "$a=3$，$b=2$，$c=-5$，$b^2-4ac=2^2-4\\times3\\times(-5)=64$，$x=\\dfrac{-2\\pm\\sqrt{64}}{2\\times3}$，$x=1$ 或 $x=-\\dfrac{5}{3}$"
+      },
+      {
+        "id": "g8-4-2e-q4-1",
+        "topic": "公式解：較小的解",
+        "stem": "用公式解解方程式 $6x^2-x-2=0$，較小的解是多少？",
+        "options": [
+          "$-\\dfrac{1}{2}$",
+          "$\\dfrac{2}{3}$",
+          "$\\dfrac{1}{2}$",
+          "$-\\dfrac{2}{3}$"
+        ],
+        "answer": 0,
+        "explanation": "$a=6$，$b=-1$，$c=-2$，$b^2-4ac=(-1)^2-4\\times6\\times(-2)=49$，$x=\\dfrac{-(-1)\\pm\\sqrt{49}}{2\\times6}$，$x=\\dfrac{2}{3}$ 或 $x=-\\dfrac{1}{2}$"
+      },
+      {
+        "id": "g8-4-2e-q4-2",
+        "topic": "公式解：較小的解",
+        "stem": "用公式解解方程式 $2x^2+5x-12=0$，較小的解是多少？",
+        "options": [
+          "$-4$",
+          "$\\dfrac{3}{2}$",
+          "$4$",
+          "$-\\dfrac{3}{2}$"
+        ],
+        "answer": 0,
+        "explanation": "$a=2$，$b=5$，$c=-12$，$b^2-4ac=5^2-4\\times2\\times(-12)=121$，$x=\\dfrac{-5\\pm\\sqrt{121}}{2\\times2}$，$x=\\dfrac{3}{2}$ 或 $x=-4$"
+      },
+      {
+        "id": "g8-4-2e-q4-3",
+        "topic": "公式解：較小的解",
+        "stem": "用公式解解方程式 $5x^2-13x+6=0$，較小的解是多少？",
+        "options": [
+          "$\\dfrac{3}{5}$",
+          "$2$",
+          "$-\\dfrac{3}{5}$",
+          "$-2$"
+        ],
+        "answer": 0,
+        "explanation": "$a=5$，$b=-13$，$c=6$，$b^2-4ac=(-13)^2-4\\times5\\times6=49$，$x=\\dfrac{-(-13)\\pm\\sqrt{49}}{2\\times5}$，$x=2$ 或 $x=\\dfrac{3}{5}$"
+      },
+      {
+        "id": "g8-4-2e-q7-1",
+        "topic": "兩解中較大的一個",
+        "stem": "用公式解解方程式 $2x^2-9x-1=0$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{9+\\sqrt{89}}{4}$",
+          "$\\dfrac{9-\\sqrt{89}}{4}$",
+          "$\\dfrac{-9+\\sqrt{89}}{4}$",
+          "$9+\\sqrt{89}$"
+        ],
+        "answer": 0,
+        "explanation": "$a=2$，$b=-9$，$c=-1$，$b^2-4ac=(-9)^2-4\\times2\\times(-1)=89$，$x=\\dfrac{-(-9)\\pm\\sqrt{89}}{2\\times2}$，$x=\\dfrac{9\\pm\\sqrt{89}}{4}$"
+      },
+      {
+        "id": "g8-4-2e-q7-2",
+        "topic": "兩解中較大的一個",
+        "stem": "用公式解解方程式 $5x^2+3x-1=0$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{-3+\\sqrt{29}}{10}$",
+          "$\\dfrac{-3-\\sqrt{29}}{10}$",
+          "$\\dfrac{3+\\sqrt{29}}{10}$",
+          "$-3+\\sqrt{29}$"
+        ],
+        "answer": 0,
+        "explanation": "$a=5$，$b=3$，$c=-1$，$b^2-4ac=3^2-4\\times5\\times(-1)=29$，$x=\\dfrac{-3\\pm\\sqrt{29}}{2\\times5}$，$x=\\dfrac{-3\\pm\\sqrt{29}}{10}$"
+      },
+      {
+        "id": "g8-4-2e-q7-3",
+        "topic": "兩解中較大的一個",
+        "stem": "用公式解解方程式 $3x^2+7x+1=0$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{-7+\\sqrt{37}}{6}$",
+          "$\\dfrac{-7-\\sqrt{37}}{6}$",
+          "$\\dfrac{7+\\sqrt{37}}{6}$",
+          "$-7+\\sqrt{37}$"
+        ],
+        "answer": 0,
+        "explanation": "$a=3$，$b=7$，$c=1$，$b^2-4ac=7^2-4\\times3\\times1=37$，$x=\\dfrac{-7\\pm\\sqrt{37}}{2\\times3}$，$x=\\dfrac{-7\\pm\\sqrt{37}}{6}$"
+      },
+      {
+        "id": "g8-4-2e-q10-1",
+        "topic": "由解的情形求 k 的範圍",
+        "stem": "若方程式 $x^2+8x+k=0$ 有兩個不同的解，$k$ 最大的整數值是多少？",
+        "options": [
+          "$15$",
+          "$16$",
+          "$14$",
+          "$-15$"
+        ],
+        "answer": 0,
+        "explanation": "$b^2-4ac=64-4k>0$，$k<16$，所以是 $15$。"
+      },
+      {
+        "id": "g8-4-2e-q10-2",
+        "topic": "由解的情形求 k 的範圍",
+        "stem": "若方程式 $x^2-6x+k=0$ 無解，$k$ 最小的整數值是多少？",
+        "options": [
+          "$10$",
+          "$9$",
+          "$11$",
+          "$-10$"
+        ],
+        "answer": 0,
+        "explanation": "$b^2-4ac=36-4k<0$，$k>9$，所以是 $10$。"
+      },
+      {
+        "id": "g8-4-2e-q10-3",
+        "topic": "由解的情形求 k 的範圍",
+        "stem": "若方程式 $x^2+2x+k=0$ 有解，$k$ 最大的整數值是多少？",
+        "options": [
+          "$1$",
+          "$2$",
+          "$0$",
+          "$-1$"
+        ],
+        "answer": 0,
+        "explanation": "$b^2-4ac=4-4k\\geq0$，$k\\leq1$，所以是 $1$。"
+      },
+      {
+        "id": "g8-4-2f-q3-1",
+        "topic": "x² 的係數是負數",
+        "stem": "用公式解解方程式 $-x^2+5x+2=0$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{5+\\sqrt{33}}{2}$",
+          "$\\dfrac{5-\\sqrt{33}}{2}$",
+          "$\\dfrac{-5+\\sqrt{33}}{2}$",
+          "$5+\\sqrt{33}$"
+        ],
+        "answer": 0,
+        "explanation": "$a=-1$，$b=5$，$c=2$，$b^2-4ac=5^2-4\\times(-1)\\times2=33$，$x=\\dfrac{-5\\pm\\sqrt{33}}{2\\times(-1)}$，$x=\\dfrac{5\\pm\\sqrt{33}}{2}$"
+      },
+      {
+        "id": "g8-4-2f-q3-2",
+        "topic": "x² 的係數是負數",
+        "stem": "用公式解解方程式 $-2x^2+6x+3=0$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{3+\\sqrt{15}}{2}$",
+          "$\\dfrac{3-\\sqrt{15}}{2}$",
+          "$\\dfrac{-3+\\sqrt{15}}{2}$",
+          "$3+\\sqrt{15}$"
+        ],
+        "answer": 0,
+        "explanation": "$a=-2$，$b=6$，$c=3$，$b^2-4ac=6^2-4\\times(-2)\\times3=60$，$x=\\dfrac{-6\\pm\\sqrt{60}}{2\\times(-2)}$，$x=\\dfrac{3\\pm\\sqrt{15}}{2}$"
+      },
+      {
+        "id": "g8-4-2f-q3-3",
+        "topic": "x² 的係數是負數",
+        "stem": "用公式解解方程式 $-x^2-3x+5=0$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{-3+\\sqrt{29}}{2}$",
+          "$\\dfrac{-3-\\sqrt{29}}{2}$",
+          "$\\dfrac{3+\\sqrt{29}}{2}$",
+          "$-3+\\sqrt{29}$"
+        ],
+        "answer": 0,
+        "explanation": "$a=-1$，$b=-3$，$c=5$，$b^2-4ac=(-3)^2-4\\times(-1)\\times5=29$，$x=\\dfrac{-(-3)\\pm\\sqrt{29}}{2\\times(-1)}$，$x=\\dfrac{-3\\pm\\sqrt{29}}{2}$"
+      },
+      {
+        "id": "g8-4-2f-q4-1",
+        "topic": "係數是分數",
+        "stem": "用公式解解方程式 $\\dfrac{1}{2}x^2-x-1=0$，較大的解是多少？",
+        "options": [
+          "$1+\\sqrt{3}$",
+          "$1-\\sqrt{3}$",
+          "$-1+\\sqrt{3}$",
+          "$4$"
+        ],
+        "answer": 0,
+        "explanation": "等號兩邊同乘以 $2$：$x^2-2x-2=0$，$a=1$，$b=-2$，$c=-2$，$b^2-4ac=(-2)^2-4\\times1\\times(-2)=12$，$x=\\dfrac{-(-2)\\pm\\sqrt{12}}{2\\times1}$，$x=1\\pm\\sqrt{3}$。"
+      },
+      {
+        "id": "g8-4-2f-q4-2",
+        "topic": "係數是分數",
+        "stem": "用公式解解方程式 $\\dfrac{1}{3}x^2+\\dfrac{1}{2}x-1=0$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{-3+\\sqrt{57}}{4}$",
+          "$\\dfrac{-3-\\sqrt{57}}{4}$",
+          "$\\dfrac{3+\\sqrt{57}}{4}$",
+          "$-3+\\sqrt{57}$"
+        ],
+        "answer": 0,
+        "explanation": "等號兩邊同乘以 $6$：$2x^2+3x-6=0$，$a=2$，$b=3$，$c=-6$，$b^2-4ac=3^2-4\\times2\\times(-6)=57$，$x=\\dfrac{-3\\pm\\sqrt{57}}{2\\times2}$，$x=\\dfrac{-3\\pm\\sqrt{57}}{4}$。"
+      },
+      {
+        "id": "g8-4-2f-q4-3",
+        "topic": "係數是分數",
+        "stem": "用公式解解方程式 $\\dfrac{3}{4}x^2-x-\\dfrac{1}{2}=0$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{2+\\sqrt{10}}{3}$",
+          "$\\dfrac{2-\\sqrt{10}}{3}$",
+          "$\\dfrac{-2+\\sqrt{10}}{3}$",
+          "$2+\\sqrt{10}$"
+        ],
+        "answer": 0,
+        "explanation": "等號兩邊同乘以 $4$：$3x^2-4x-2=0$，$a=3$，$b=-4$，$c=-2$，$b^2-4ac=(-4)^2-4\\times3\\times(-2)=40$，$x=\\dfrac{-(-4)\\pm\\sqrt{40}}{2\\times3}$，$x=\\dfrac{2\\pm\\sqrt{10}}{3}$。"
+      },
+      {
+        "id": "g8-4-2f-q5-1",
+        "topic": "先移項再用公式解",
+        "stem": "用公式解解方程式 $49x^2+4=28x$，它的解是多少？",
+        "options": [
+          "$\\dfrac{2}{7}$",
+          "$-\\dfrac{2}{7}$",
+          "$\\dfrac{4}{7}$",
+          "$\\dfrac{1}{7}$"
+        ],
+        "answer": 0,
+        "explanation": "移項整理：$49x^2-28x+4=0$，$a=49$，$b=-28$，$c=4$，$b^2-4ac=(-28)^2-4\\times49\\times4=0$，$x=-\\dfrac{b}{2a}=\\dfrac{2}{7}$（重根）。（備課用書 p.257 會考觀測站的型）"
+      },
+      {
+        "id": "g8-4-2f-q5-2",
+        "topic": "先移項再用公式解",
+        "stem": "用公式解解方程式 $x^2+5184=144x$，它的解是多少？",
+        "options": [
+          "$72$",
+          "$-72$",
+          "$144$",
+          "$36$"
+        ],
+        "answer": 0,
+        "explanation": "移項整理：$x^2-144x+5184=0$，$a=1$，$b=-144$，$c=5184$，$b^2-4ac=(-144)^2-4\\times1\\times5184=0$，$x=-\\dfrac{b}{2a}=72$（重根）。（備課用書 p.257 會考觀測站的型）"
+      },
+      {
+        "id": "g8-4-2f-q5-3",
+        "topic": "先移項再用公式解",
+        "stem": "用公式解解方程式 $81x^2+1=18x$，它的解是多少？",
+        "options": [
+          "$\\dfrac{1}{9}$",
+          "$-\\dfrac{1}{9}$",
+          "$\\dfrac{2}{9}$",
+          "$\\dfrac{1}{18}$"
+        ],
+        "answer": 0,
+        "explanation": "移項整理：$81x^2-18x+1=0$，$a=81$，$b=-18$，$c=1$，$b^2-4ac=(-18)^2-4\\times81\\times1=0$，$x=-\\dfrac{b}{2a}=\\dfrac{1}{9}$（重根）。（備課用書 p.257 會考觀測站的型）"
+      },
+      {
+        "id": "g8-4-2f-q6-1",
+        "topic": "x² 的係數是負數（二）",
+        "stem": "用公式解解方程式 $-x^2+2x+24=0$，較大的解是多少？",
+        "options": [
+          "$6$",
+          "$-4$",
+          "$-6$",
+          "$4$"
+        ],
+        "answer": 0,
+        "explanation": "$a=-1$，$b=2$，$c=24$，$b^2-4ac=2^2-4\\times(-1)\\times24=100$，$x=\\dfrac{-2\\pm\\sqrt{100}}{2\\times(-1)}$，$x=6$ 或 $x=-4$"
+      },
+      {
+        "id": "g8-4-2f-q6-2",
+        "topic": "x² 的係數是負數（二）",
+        "stem": "用公式解解方程式 $-2x^2+x+10=0$，較小的解是多少？",
+        "options": [
+          "$-2$",
+          "$\\dfrac{5}{2}$",
+          "$2$",
+          "$-\\dfrac{5}{2}$"
+        ],
+        "answer": 0,
+        "explanation": "$a=-2$，$b=1$，$c=10$，$b^2-4ac=1^2-4\\times(-2)\\times10=81$，$x=\\dfrac{-1\\pm\\sqrt{81}}{2\\times(-2)}$，$x=\\dfrac{5}{2}$ 或 $x=-2$"
+      },
+      {
+        "id": "g8-4-2f-q6-3",
+        "topic": "x² 的係數是負數（二）",
+        "stem": "用公式解解方程式 $-3x^2+7x+6=0$，較小的解是多少？",
+        "options": [
+          "$-\\dfrac{2}{3}$",
+          "$3$",
+          "$\\dfrac{2}{3}$",
+          "$-3$"
+        ],
+        "answer": 0,
+        "explanation": "$a=-3$，$b=7$，$c=6$，$b^2-4ac=7^2-4\\times(-3)\\times6=121$，$x=\\dfrac{-7\\pm\\sqrt{121}}{2\\times(-3)}$，$x=3$ 或 $x=-\\dfrac{2}{3}$"
+      },
+      {
+        "id": "g8-4-2f-q7-1",
+        "topic": "展開整理後求解",
+        "stem": "用公式解解方程式 $x(5x+172)=(x+43)(x-43)$，它的解是多少？",
+        "options": [
+          "$-\\dfrac{43}{2}$",
+          "$\\dfrac{43}{2}$",
+          "$-43$",
+          "$-\\dfrac{43}{4}$"
+        ],
+        "answer": 0,
+        "explanation": "展開、移項整理：$4x^2+172x+1849=0$，$a=4$，$b=172$，$c=1849$，$b^2-4ac=172^2-4\\times4\\times1849=0$，$x=-\\dfrac{b}{2a}=-\\dfrac{43}{2}$（重根）。（備課用書 p.257 會考觀測站的型）"
+      },
+      {
+        "id": "g8-4-2f-q7-2",
+        "topic": "展開整理後求解",
+        "stem": "用公式解解方程式 $x(2x+82)=(x+41)(x-41)$，它的解是多少？",
+        "options": [
+          "$-41$",
+          "$41$",
+          "$-82$",
+          "$-\\dfrac{41}{2}$"
+        ],
+        "answer": 0,
+        "explanation": "展開、移項整理：$x^2+82x+1681=0$，$a=1$，$b=82$，$c=1681$，$b^2-4ac=82^2-4\\times1\\times1681=0$，$x=-\\dfrac{b}{2a}=-41$（重根）。（備課用書 p.257 會考觀測站的型）"
+      },
+      {
+        "id": "g8-4-2f-q7-3",
+        "topic": "展開整理後求解",
+        "stem": "用公式解解方程式 $x(5x+244)=(x+61)(x-61)$，它的解是多少？",
+        "options": [
+          "$-\\dfrac{61}{2}$",
+          "$\\dfrac{61}{2}$",
+          "$-61$",
+          "$-\\dfrac{61}{4}$"
+        ],
+        "answer": 0,
+        "explanation": "展開、移項整理：$4x^2+244x+3721=0$，$a=4$，$b=244$，$c=3721$，$b^2-4ac=244^2-4\\times4\\times3721=0$，$x=-\\dfrac{b}{2a}=-\\dfrac{61}{2}$（重根）。（備課用書 p.257 會考觀測站的型）"
+      },
+      {
+        "id": "g8-4-2f-q8-1",
+        "topic": "整理後的判別式",
+        "stem": "把方程式 $(x+1)^2=-7$ 展開，右邊的各項移到左邊、合併同類項（不再同乘或同除），寫成 $ax^2+bx+c=0$ 後，判別式 $b^2-4ac$ 是多少？",
+        "options": [
+          "$-28$",
+          "$36$",
+          "$28$",
+          "$-20$"
+        ],
+        "answer": 0,
+        "explanation": "展開、移項：$x^2+2x+8=0$，$a=1$，$b=2$，$c=8$，$b^2-4ac=2^2-4\\times1\\times8=-28$，小於 $0$，所以無解。"
+      },
+      {
+        "id": "g8-4-2f-q8-2",
+        "topic": "整理後的判別式",
+        "stem": "把方程式 $(x-1)^2=-x-6$ 展開，右邊的各項移到左邊、合併同類項（不再同乘或同除），寫成 $ax^2+bx+c=0$ 後，判別式 $b^2-4ac$ 是多少？",
+        "options": [
+          "$-27$",
+          "$29$",
+          "$27$",
+          "$-19$"
+        ],
+        "answer": 0,
+        "explanation": "展開、移項：$x^2-x+7=0$，$a=1$，$b=-1$，$c=7$，$b^2-4ac=(-1)^2-4\\times1\\times7=-27$，小於 $0$，所以無解。"
+      },
+      {
+        "id": "g8-4-2f-q8-3",
+        "topic": "整理後的判別式",
+        "stem": "把方程式 $(2x+1)^2=x-1$ 展開，右邊的各項移到左邊、合併同類項（不再同乘或同除），寫成 $ax^2+bx+c=0$ 後，判別式 $b^2-4ac$ 是多少？",
+        "options": [
+          "$-23$",
+          "$41$",
+          "$23$",
+          "$-15$"
+        ],
+        "answer": 0,
+        "explanation": "展開、移項：$4x^2+3x+2=0$，$a=4$，$b=3$，$c=2$，$b^2-4ac=3^2-4\\times4\\times2=-23$，小於 $0$，所以無解。"
+      },
+      {
+        "id": "g8-4-2f-q9-1",
+        "topic": "有重根時的一次項係數",
+        "stem": "若方程式 $2x^2+bx+8=0$ 有重根，$b$ 的正值是多少？",
+        "options": [
+          "$8$",
+          "$64$",
+          "$32$",
+          "$4$"
+        ],
+        "answer": 0,
+        "explanation": "有重根時判別式 $b^2-4ac=b^2-4\\times2\\times8=b^2-64=0$，$b=\\pm8$，正值是 $8$。"
+      },
+      {
+        "id": "g8-4-2f-q9-2",
+        "topic": "有重根時的一次項係數",
+        "stem": "若方程式 $9x^2+bx+729=0$ 有重根，$b$ 的正值是多少？",
+        "options": [
+          "$162$",
+          "$26244$",
+          "$13122$",
+          "$81$"
+        ],
+        "answer": 0,
+        "explanation": "有重根時判別式 $b^2-4ac=b^2-4\\times9\\times729=b^2-26244=0$，$b=\\pm162$，正值是 $162$。"
+      },
+      {
+        "id": "g8-4-2f-q9-3",
+        "topic": "有重根時的一次項係數",
+        "stem": "若方程式 $x^2+bx+676=0$ 有重根，$b$ 的正值是多少？",
+        "options": [
+          "$52$",
+          "$2704$",
+          "$1352$",
+          "$26$"
+        ],
+        "answer": 0,
+        "explanation": "有重根時判別式 $b^2-4ac=b^2-4\\times1\\times676=b^2-2704=0$，$b=\\pm52$，正值是 $52$。"
+      },
+      {
+        "id": "g8-4-2d-q2-4",
+        "topic": "二次項係數不為 1：較大的解",
+        "stem": "用配方法解方程式 $2x^2+8x+3=0$，較大的解是多少？",
+        "options": [
+          "$\\dfrac{-4+\\sqrt{10}}{2}$",
+          "$\\dfrac{-4-\\sqrt{10}}{2}$",
+          "$\\dfrac{4+\\sqrt{10}}{2}$",
+          "$-4+\\sqrt{10}$"
+        ],
+        "answer": 0,
+        "explanation": "同除以 $2$：$x^2+4x+\\dfrac{3}{2}=0$；移項、兩邊同加 $\\left(2\\right)^2$：$(x+2)^2=\\dfrac{5}{2}$，$x+2=\\pm\\dfrac{\\sqrt{10}}{2}$，$x=\\dfrac{-4\\pm\\sqrt{10}}{2}$"
+      },
+      {
+        "id": "g8-4-2f-q3-4",
+        "topic": "x² 的係數是負數",
+        "stem": "用公式解解方程式 $-x^2+6x+4=0$，較大的解是多少？",
+        "options": [
+          "$3+\\sqrt{13}$",
+          "$3-\\sqrt{13}$",
+          "$-3+\\sqrt{13}$",
+          "$16$"
+        ],
+        "answer": 0,
+        "explanation": "$a=-1$，$b=6$，$c=4$，$b^2-4ac=6^2-4\\times(-1)\\times4=52$，$x=\\dfrac{-6\\pm\\sqrt{52}}{2\\times(-1)}$，$x=3\\pm\\sqrt{13}$"
+      },
+      {
+        "id": "g8-4-2f-q4-4",
+        "topic": "係數是分數",
+        "stem": "用公式解解方程式 $\\dfrac{1}{4}x^2+x-1=0$，較大的解是多少？",
+        "options": [
+          "$-2+2\\sqrt{2}$",
+          "$-2-2\\sqrt{2}$",
+          "$2+2\\sqrt{2}$",
+          "$2$"
+        ],
+        "answer": 0,
+        "explanation": "等號兩邊同乘以 $4$：$x^2+4x-4=0$，$a=1$，$b=4$，$c=-4$，$b^2-4ac=4^2-4\\times1\\times(-4)=32$，$x=\\dfrac{-4\\pm\\sqrt{32}}{2\\times1}$，$x=-2\\pm2\\sqrt{2}$。"
+      },
+      {
+        "id": "g8-4-2c-q10-4",
+        "topic": "兩根的組合",
+        "stem": "已知方程式 $x^2-8x-1584=0$ 的兩根為 $a$、$b$，且 $a>b$，則 $2a-b$ 是多少？",
+        "options": [
+          "$124$",
+          "$52$",
+          "$-116$",
+          "$80$"
+        ],
+        "answer": 0,
+        "explanation": "移項、兩邊同加 $\\left(4\\right)^2$：$(x-4)^2=1600$，$x-4=\\pm40$，$x=44$ 或 $x=-36$。$a=44$、$b=-36$，$2a-b=124$。（備課用書 p.250 101 基測第 31 題的型）"
+      },
+      {
+        "id": "g8-4-2e-q10-4",
+        "topic": "由解的情形求 k 的範圍",
+        "stem": "若方程式 $x^2+10x+k=0$ 有兩個不同的解，$k$ 最大的整數值是多少？",
+        "options": [
+          "$24$",
+          "$25$",
+          "$23$",
+          "$-24$"
+        ],
+        "answer": 0,
+        "explanation": "$b^2-4ac=100-4k>0$，$k<25$，所以是 $24$。"
+      },
+      {
+        "id": "g8-4-2f-q9-4",
+        "topic": "有重根時的一次項係數",
+        "stem": "若方程式 $4x^2+bx+9=0$ 有重根，$b$ 的正值是多少？",
+        "options": [
+          "$12$",
+          "$144$",
+          "$72$",
+          "$6$"
+        ],
+        "answer": 0,
+        "explanation": "有重根時判別式 $b^2-4ac=b^2-4\\times4\\times9=b^2-144=0$，$b=\\pm12$，正值是 $12$。"
+      }
+    ],
+    "analysis": [
+      {
+        "id": "g8-4-2a-q6-4",
+        "topic": "找錯：平方根解法",
+        "stem": "小明用平方根的概念解 $(2x+3)^2=5$：\n① $2x+3=\\sqrt{5}$\n② $2x=-3+\\sqrt{5}$\n③ 只有 $x=\\dfrac{-3+\\sqrt{5}}{2}$\n哪一步開始錯？應該怎麼改？",
+        "options": [
+          "從第①步開始錯，應改成 $2x+3=\\pm\\sqrt{5}$",
+          "從第②步開始錯，應改成 $2x=-3\\pm\\sqrt{5}$",
+          "從第③步開始錯，應改成 $x=\\dfrac{-3\\pm\\sqrt{5}}{2}$",
+          "每一步都對"
+        ],
+        "answer": 0,
+        "explanation": "① 錯：平方等於正數的數有兩個，要寫 ±；② 錯：沿用第①步的錯誤（移項本身沒錯）；③ 錯：漏了一個解。所以從第①步開始錯，應改成 $2x+3=\\pm\\sqrt{5}$。正確的解：$x=\\dfrac{-3\\pm\\sqrt{5}}{2}$。",
+        "hint": "平方等於正數的數有幾個？移項有沒有變號？同除時每一項都除了嗎？"
+      },
+      {
+        "id": "g8-4-2a-q6-5",
+        "topic": "找錯：平方根解法",
+        "stem": "小明用平方根的概念解 $(3x-2)^2=7$：\n① $3x-2=\\pm\\sqrt{7}$\n② $3x=-2\\pm\\sqrt{7}$\n③ $x=\\dfrac{-2\\pm\\sqrt{7}}{3}$\n哪一步開始錯？應該怎麼改？",
+        "options": [
+          "從第②步開始錯，應改成 $3x=2\\pm\\sqrt{7}$",
+          "從第①步開始錯，應改成 $3x-2=\\sqrt{7}$",
+          "從第③步開始錯，應改成 $x=\\dfrac{2\\pm\\sqrt{7}}{3}$",
+          "每一步都對"
+        ],
+        "answer": 0,
+        "explanation": "① 對：開平方正確；② 錯：把 $-2$ 移到右邊要變號；③ 錯：沿用第②步的錯誤。所以從第②步開始錯，應改成 $3x=2\\pm\\sqrt{7}$。正確的解：$x=\\dfrac{2\\pm\\sqrt{7}}{3}$。",
+        "hint": "平方等於正數的數有幾個？移項有沒有變號？同除時每一項都除了嗎？"
+      },
+      {
+        "id": "g8-4-2a-q6-6",
+        "topic": "找錯：平方根解法",
+        "stem": "小明用平方根的概念解 $(2x-1)^2=6$：\n① $2x-1=\\pm\\sqrt{6}$\n② $2x=1\\pm\\sqrt{6}$\n③ $x=1\\pm\\dfrac{\\sqrt{6}}{2}$\n哪一步開始錯？應該怎麼改？",
+        "options": [
+          "從第③步開始錯，應改成 $x=\\dfrac{1\\pm\\sqrt{6}}{2}$",
+          "從第①步開始錯，應改成 $2x-1=\\sqrt{6}$",
+          "從第②步開始錯，應改成 $2x=-1\\pm\\sqrt{6}$",
+          "每一步都對"
+        ],
+        "answer": 0,
+        "explanation": "① 對：開平方正確；② 對：移項正確；③ 錯：同除以 $2$ 時，$1$ 也要除。所以從第③步開始錯，應改成 $x=\\dfrac{1\\pm\\sqrt{6}}{2}$。正確的解：$x=\\dfrac{1\\pm\\sqrt{6}}{2}$。",
+        "hint": "平方等於正數的數有幾個？移項有沒有變號？同除時每一項都除了嗎？"
+      },
+      {
+        "id": "g8-4-2c-q2-4",
+        "topic": "找錯：配方法（二次項係數為 1）",
+        "stem": "小華用配方法解 $x^2-6x+4=0$：\n① $x^2-6x=-4$\n② $(x-3)^2=-4$\n③ 無解\n哪一步開始錯？應該怎麼改？",
+        "options": [
+          "從第②步開始錯，應改成 $(x-3)^2=5$",
+          "從第①步開始錯，應改成 $x^2-6x=4$",
+          "從第③步開始錯，應改成 $x=3\\pm\\sqrt{5}$",
+          "每一步都對"
+        ],
+        "answer": 0,
+        "explanation": "① 對：移項正確；② 錯：右邊也要加上 $9$；③ 錯：沿用前面的錯誤。所以從第②步開始錯，應改成 $(x-3)^2=5$。正確的解：$x=3\\pm\\sqrt{5}$。",
+        "hint": "移項有沒有變號？兩邊有沒有加同一個數？最後的解代回去檢查。"
+      },
+      {
+        "id": "g8-4-2c-q2-5",
+        "topic": "找錯：配方法（二次項係數為 1）",
+        "stem": "小華用配方法解 $x^2-10x+7=0$：\n① $x^2-10x=-7$\n② $(x-5)^2=18$\n③ $x=5\\pm3\\sqrt{2}$\n哪一步開始錯？應該怎麼改？",
+        "options": [
+          "每一步都對",
+          "從第①步開始錯，應改成 $x^2-10x=7$",
+          "從第②步開始錯，應改成 $(x-5)^2=-7$",
+          "從第③步開始錯，應改成 $x=-5\\pm3\\sqrt{2}$"
+        ],
+        "answer": 0,
+        "explanation": "① 對：移項正確；② 對：兩邊同加、配方正確；③ 對：開平方、移項正確。所以每一步都對。正確的解：$x=5\\pm3\\sqrt{2}$。",
+        "hint": "移項有沒有變號？兩邊有沒有加同一個數？最後的解代回去檢查。"
+      },
+      {
+        "id": "g8-4-2c-q2-6",
+        "topic": "找錯：配方法（二次項係數為 1）",
+        "stem": "小華用配方法解 $x^2+4x-6=0$：\n① $x^2+4x=6$\n② $(x+2)^2=10$\n③ $x=2\\pm\\sqrt{10}$\n哪一步開始錯？應該怎麼改？",
+        "options": [
+          "從第③步開始錯，應改成 $x=-2\\pm\\sqrt{10}$",
+          "從第①步開始錯，應改成 $x^2+4x=-6$",
+          "從第②步開始錯，應改成 $(x+2)^2=6$",
+          "每一步都對"
+        ],
+        "answer": 0,
+        "explanation": "① 對：移項正確；② 對：兩邊同加、配方正確；③ 錯：開平方後移項要變號。所以從第③步開始錯，應改成 $x=-2\\pm\\sqrt{10}$。正確的解：$x=-2\\pm\\sqrt{10}$。",
+        "hint": "移項有沒有變號？兩邊有沒有加同一個數？最後的解代回去檢查。"
+      },
+      {
+        "id": "g8-4-2d-q2-5",
+        "topic": "找錯：配方法（二次項係數不為 1）",
+        "stem": "小美用配方法解 $2x^2+4x-3=0$：\n① 同除以 $2$：$x^2+2x-3=0$\n② $(x+1)^2=4$\n③ $x=1$ 或 $x=-3$\n哪一步開始錯？應該怎麼改？",
+        "options": [
+          "從第①步開始錯，應改成 $x^2+2x-\\dfrac{3}{2}=0$",
+          "從第②步開始錯，應改成 $(x+1)^2=\\dfrac{5}{2}$",
+          "從第③步開始錯，應改成 $x=\\dfrac{-2\\pm\\sqrt{10}}{2}$",
+          "每一步都對"
+        ],
+        "answer": 0,
+        "explanation": "① 錯：常數項也要除以 $2$；② 錯：沿用第①步的錯誤（配方本身沒錯）；③ 錯：沿用前面的錯誤。所以從第①步開始錯，應改成 $x^2+2x-\\dfrac{3}{2}=0$。正確的解：$x=\\dfrac{-2\\pm\\sqrt{10}}{2}$。",
+        "hint": "同除時常數項也要除；兩邊同加的是一次項係數一半的平方；開平方要寫 ±。"
+      },
+      {
+        "id": "g8-4-2d-q2-6",
+        "topic": "找錯：配方法（二次項係數不為 1）",
+        "stem": "小美用配方法解 $3x^2+6x-2=0$：\n① 同除以 $3$：$x^2+2x-\\dfrac{2}{3}=0$\n② $(x+1)^2=\\dfrac{14}{3}$\n③ $x=\\dfrac{-3\\pm\\sqrt{42}}{3}$\n哪一步開始錯？應該怎麼改？",
+        "options": [
+          "從第②步開始錯，應改成 $(x+1)^2=\\dfrac{5}{3}$",
+          "從第①步開始錯，應改成 $x^2+2x-2=0$",
+          "從第③步開始錯，應改成 $x=\\dfrac{-3\\pm\\sqrt{15}}{3}$",
+          "每一步都對"
+        ],
+        "answer": 0,
+        "explanation": "① 對：每一項都除了；② 錯：兩邊同加的是一次項係數一半的平方 $\\left(1\\right)^2$；③ 錯：沿用前面的錯誤。所以從第②步開始錯，應改成 $(x+1)^2=\\dfrac{5}{3}$。正確的解：$x=\\dfrac{-3\\pm\\sqrt{15}}{3}$。",
+        "hint": "同除時常數項也要除；兩邊同加的是一次項係數一半的平方；開平方要寫 ±。"
+      },
+      {
+        "id": "g8-4-2d-q2-7",
+        "topic": "找錯：配方法（二次項係數不為 1）",
+        "stem": "小美用配方法解 $2x^2-8x+3=0$：\n① 同除以 $2$：$x^2-4x+\\dfrac{3}{2}=0$\n② $(x-2)^2=\\dfrac{5}{2}$\n③ $x=\\dfrac{4\\pm\\sqrt{10}}{2}$\n哪一步開始錯？應該怎麼改？",
+        "options": [
+          "每一步都對",
+          "從第①步開始錯，應改成 $x^2-4x+3=0$",
+          "從第②步開始錯，應改成 $(x-2)^2=\\dfrac{29}{2}$",
+          "從第③步開始錯，應改成 只有 $x=\\dfrac{4+\\sqrt{10}}{2}$"
+        ],
+        "answer": 0,
+        "explanation": "① 對：每一項都除了；② 對：配方正確；③ 對：開平方、移項正確。所以每一步都對。正確的解：$x=\\dfrac{4\\pm\\sqrt{10}}{2}$。",
+        "hint": "同除時常數項也要除；兩邊同加的是一次項係數一半的平方；開平方要寫 ±。"
+      },
+      {
+        "id": "g8-4-2e-q3-4",
+        "topic": "找錯：公式解",
+        "stem": "小傑用公式解解 $2x^2-x=5$：\n① $a=2$，$b=-1$，$c=5$\n② $b^2-4ac=(-1)^2-4\\times2\\times5=-39$\n③ 無解\n哪一步開始錯？應該怎麼改？",
+        "options": [
+          "從第①步開始錯，應改成 $c=-5$",
+          "從第②步開始錯，應改成 $b^2-4ac=41$",
+          "從第③步開始錯，應改成 $x=\\dfrac{1\\pm\\sqrt{41}}{4}$",
+          "每一步都對"
+        ],
+        "answer": 0,
+        "explanation": "① 錯：要先移項寫成 $ax^2+bx+c=0$ 再對照；② 錯：沿用第①步的錯誤（計算本身沒錯）；③ 錯：沿用前面的錯誤。所以從第①步開始錯，應改成 $c=-5$。正確的解：$x=\\dfrac{1\\pm\\sqrt{41}}{4}$。",
+        "hint": "要先移項寫成 ax²＋bx＋c＝0；判別式的正負號；分母是 2a。"
+      },
+      {
+        "id": "g8-4-2e-q3-5",
+        "topic": "找錯：公式解",
+        "stem": "小傑用公式解解 $3x^2+x-5=0$：\n① $a=3$，$b=1$，$c=-5$\n② $b^2-4ac=1^2-4\\times3\\times(-5)=61$\n③ $x=\\dfrac{-1\\pm\\sqrt{61}}{3}$\n哪一步開始錯？應該怎麼改？",
+        "options": [
+          "從第③步開始錯，應改成 $x=\\dfrac{-1\\pm\\sqrt{61}}{6}$",
+          "從第①步開始錯，應改成 $c=5$",
+          "從第②步開始錯，應改成 $b^2-4ac=-59$",
+          "每一步都對"
+        ],
+        "answer": 0,
+        "explanation": "① 對：移項、對照正確；② 對：判別式正確；③ 錯：分母是 $2a$，不是 $a$。所以從第③步開始錯，應改成 $x=\\dfrac{-1\\pm\\sqrt{61}}{6}$。正確的解：$x=\\dfrac{-1\\pm\\sqrt{61}}{6}$。",
+        "hint": "要先移項寫成 ax²＋bx＋c＝0；判別式的正負號；分母是 2a。"
+      },
+      {
+        "id": "g8-4-2e-q3-6",
+        "topic": "找錯：公式解",
+        "stem": "小傑用公式解解 $x^2-5x+2=0$：\n① $a=1$，$b=-5$，$c=2$\n② $b^2-4ac=(-5)^2-4\\times1\\times2=33$\n③ $x=\\dfrac{5\\pm\\sqrt{33}}{2}$\n哪一步開始錯？應該怎麼改？",
+        "options": [
+          "從第②步開始錯，應改成 $b^2-4ac=17$",
+          "從第①步開始錯，應改成 $c=-2$",
+          "從第③步開始錯，應改成 $x=\\dfrac{5\\pm\\sqrt{17}}{2}$",
+          "每一步都對"
+        ],
+        "answer": 0,
+        "explanation": "① 對：移項、對照正確；② 錯：$-4ac$ 的正負號算錯了；③ 錯：沿用前面的錯誤。所以從第②步開始錯，應改成 $b^2-4ac=17$。正確的解：$x=\\dfrac{5\\pm\\sqrt{17}}{2}$。",
+        "hint": "要先移項寫成 ax²＋bx＋c＝0；判別式的正負號；分母是 2a。"
+      },
+      {
+        "id": "g8-4-2d-q6-5",
+        "topic": "判斷＋理由：配方後右邊是負數",
+        "stem": "小安把 $x^2+8x+19=0$ 配方成 $(x+4)^2=-3$，接著寫：「$x+4=\\pm\\sqrt{3}$，所以 $x=-4\\pm\\sqrt{3}$。」他做得對嗎？",
+        "options": [
+          "不對，方程式無解",
+          "對",
+          "不對，只有一個解（重根）"
+        ],
+        "answer": 0,
+        "explanation": "右邊 $-3$ 是負數，任何數的平方都不是負數，所以 $x^2+8x+19=0$ 無解（判別式 $-12<0$）。代入他寫的解，左邊會得到 $3$，不是 $-3$。",
+        "hint": "平方會不會是負數？把他寫的解代回去試試看。",
+        "reason": {
+          "options": [
+            "任何數的平方都不是負數，沒有數能讓等號成立",
+            "$-3$ 的平方根是 $\\pm\\sqrt{3}$，所以可以繼續開平方",
+            "判別式大於 0，所以有兩個不同的解"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "g8-4-2d-q6-6",
+        "topic": "判斷＋理由：配方後右邊是負數",
+        "stem": "小強把 $x^2-6x+14=0$ 配方成 $(x-3)^2=-5$，接著寫：「$x-3=\\pm\\sqrt{5}$，所以 $x=3\\pm\\sqrt{5}$。」他做得對嗎？",
+        "options": [
+          "不對，方程式無解",
+          "對",
+          "不對，只有一個解（重根）"
+        ],
+        "answer": 0,
+        "explanation": "右邊 $-5$ 是負數，任何數的平方都不是負數，所以 $x^2-6x+14=0$ 無解（判別式 $-20<0$）。代入他寫的解，左邊會得到 $5$，不是 $-5$。",
+        "hint": "平方會不會是負數？把他寫的解代回去試試看。",
+        "reason": {
+          "options": [
+            "任何數的平方都不是負數，沒有數能讓等號成立",
+            "$-5$ 的平方根是 $\\pm\\sqrt{5}$，所以可以繼續開平方",
+            "判別式大於 0，所以有兩個不同的解"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "g8-4-2d-q6-7",
+        "topic": "判斷＋理由：配方後右邊是負數",
+        "stem": "小婷把 $x^2+x+\\dfrac{9}{4}=0$ 配方成 $(x+\\dfrac{1}{2})^2=-2$，接著寫：「$x+\\dfrac{1}{2}=\\pm\\sqrt{2}$，所以 $x=\\dfrac{-1\\pm2\\sqrt{2}}{2}$。」他做得對嗎？",
+        "options": [
+          "不對，方程式無解",
+          "對",
+          "不對，只有一個解（重根）"
+        ],
+        "answer": 0,
+        "explanation": "右邊 $-2$ 是負數，任何數的平方都不是負數，所以 $x^2+x+\\dfrac{9}{4}=0$ 無解（判別式 $-8<0$）。代入他寫的解，左邊會得到 $2$，不是 $-2$。",
+        "hint": "平方會不會是負數？把他寫的解代回去試試看。",
+        "reason": {
+          "options": [
+            "任何數的平方都不是負數，沒有數能讓等號成立",
+            "$-2$ 的平方根是 $\\pm\\sqrt{2}$，所以可以繼續開平方",
+            "判別式大於 0，所以有兩個不同的解"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  }
+}

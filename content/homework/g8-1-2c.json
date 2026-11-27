@@ -1,0 +1,517 @@
+{
+  "lessonId": "g8-1-2c",
+  "section": "8-1-2",
+  "title": "1-2(3) 多項式的加法",
+  "source": "八上課本 1-2 p.25–27（瓷磚、例 1、例 2 與隨堂）、p.32–33 自我評量第 3(1)、5(1) 題；備課用書 01-115國中數學2上-備課-目次(115f231509).pdf 第 26–27 頁（教學活動連結分析表 1-2：授課 4 節；學習表現 a-IV-5，學習內容 A-8-2、A-8-3）；備課用書 02-115國中數學2上-備課-L01(115f231510).pdf 第 28–30 頁（課本 p.25「對應學習內容 A-8-3」）",
+  "curriculum": {
+    "performance": [
+      {
+        "code": "a-IV-5",
+        "text": "認識多項式及相關名詞，並熟練多項式的四則運算及運用乘法公式。"
+      }
+    ],
+    "content": [
+      {
+        "code": "A-8-3",
+        "text": "多項式的四則運算：直式、橫式的多項式加法與減法；直式的多項式乘法（乘積最高至三次）；被除式為二次之多項式的除法運算。"
+      }
+    ]
+  },
+  "slots": [
+    {
+      "id": "q1",
+      "topic": "合併同類項",
+      "objective": 2,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "化簡 $5x^2+2x-3x^2+6x$，並寫出結果的一次項的係數。",
+          "answer": "$2x^2+8x$；一次項的係數 $8$",
+          "solution": "$5x^2+2x-3x^2+6x=(5x^2-3x^2)+(2x+6x)=2x^2+8x$，一次項的係數是 $8$。",
+          "space": 1
+        },
+        {
+          "stem": "化簡 $-x^3+4x+3x^3-9$，並寫出結果的三次項的係數。",
+          "answer": "$2x^3+4x-9$；三次項的係數 $2$",
+          "solution": "$-x^3+4x+3x^3-9=(-x^3+3x^3)+4x-9=2x^3+4x-9$，三次項的係數是 $2$。",
+          "space": 1
+        },
+        {
+          "stem": "化簡 $7-2x^2+x^2-9$，並寫出結果的常數項。",
+          "answer": "$-x^2-2$；常數項 $-2$",
+          "solution": "$7-2x^2+x^2-9=(-2x^2+x^2)+(7-9)=-x^2-2$，常數項是 $-2$。",
+          "space": 1
+        },
+        {
+          "stem": "化簡 $6x-x^2-8x+5x^2$，並寫出結果的二次項的係數。",
+          "answer": "$4x^2-2x$；二次項的係數 $4$",
+          "solution": "$6x-x^2-8x+5x^2=(-x^2+5x^2)+(6x-8x)=4x^2-2x$，二次項的係數是 $4$。",
+          "space": 1
+        },
+        {
+          "stem": "化簡 $x^3+2x^2-5x^3+x$，並寫出結果的三次項的係數。",
+          "answer": "$-4x^3+2x^2+x$；三次項的係數 $-4$",
+          "solution": "$x^3+2x^2-5x^3+x=(x^3-5x^3)+2x^2+x=-4x^3+2x^2+x$，三次項的係數是 $-4$。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "多項式加法的結果",
+      "objective": 0,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "計算 $(6x^2+5x-8)+(-7x^2+x-2)$。",
+          "answer": "$-x^2+6x-10$",
+          "solution": "$(6x^2+5x-8)+(-7x^2+x-2)=6x^2+5x-8-7x^2+x-2=(6x^2-7x^2)+(5x+x)+(-8-2)=-x^2+6x-10$",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(-6x^2+4x+2)+(-2x^2+8x-5)$。",
+          "answer": "$-8x^2+12x-3$",
+          "solution": "$(-6x^2+4x+2)+(-2x^2+8x-5)=-6x^2+4x+2-2x^2+8x-5=(-6x^2-2x^2)+(4x+8x)+(2-5)=-8x^2+12x-3$",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(8x^2+9x+3)+(3x^2+2x+2)$。",
+          "answer": "$11x^2+11x+5$",
+          "solution": "$(8x^2+9x+3)+(3x^2+2x+2)=8x^2+9x+3+3x^2+2x+2=(8x^2+3x^2)+(9x+2x)+(3+2)=11x^2+11x+5$",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(-3x^2+6x-7)+(9x^2-2x-6)$。",
+          "answer": "$6x^2+4x-13$",
+          "solution": "$(-3x^2+6x-7)+(9x^2-2x-6)=-3x^2+6x-7+9x^2-2x-6=(-3x^2+9x^2)+(6x-2x)+(-7-6)=6x^2+4x-13$",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(2x^2+3x-1)+(4-x^2-8x)$。",
+          "answer": "$x^2-5x+3$",
+          "solution": "$(2x^2+3x-1)+(4-x^2-8x)=2x^2+3x-1+4-x^2-8x=(2x^2-x^2)+(3x-8x)+(-1+4)=x^2-5x+3$",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "加法結果的係數",
+      "objective": 0,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "計算 $(5x+1-4x^2)+(-5x^2+1-3x)$，並寫出結果的二次項的係數。",
+          "answer": "$-9x^2+2x+2$；二次項的係數 $-9$",
+          "solution": "$(5x+1-4x^2)+(-5x^2+1-3x)=5x+1-4x^2-5x^2+1-3x=(-4x^2-5x^2)+(5x-3x)+(1+1)=-9x^2+2x+2$，二次項的係數是 $-9$。",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(5+3x^2+9x)+(-9+4x^2+7x)$，並寫出結果的一次項的係數。",
+          "answer": "$7x^2+16x-4$；一次項的係數 $16$",
+          "solution": "$(5+3x^2+9x)+(-9+4x^2+7x)=5+3x^2+9x-9+4x^2+7x=(3x^2+4x^2)+(9x+7x)+(5-9)=7x^2+16x-4$，一次項的係數是 $16$。",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(-6x^2+6x+4)+(3x^2-6+9x)$，並寫出結果的常數項。",
+          "answer": "$-3x^2+15x-2$；常數項 $-2$",
+          "solution": "$(-6x^2+6x+4)+(3x^2-6+9x)=-6x^2+6x+4+3x^2-6+9x=(-6x^2+3x^2)+(6x+9x)+(4-6)=-3x^2+15x-2$，常數項是 $-2$。",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(-x^2-4x+1)+(-4+9x+7x^2)$，並寫出結果的一次項的係數。",
+          "answer": "$6x^2+5x-3$；一次項的係數 $5$",
+          "solution": "$(-x^2-4x+1)+(-4+9x+7x^2)=-x^2-4x+1-4+9x+7x^2=(-x^2+7x^2)+(-4x+9x)+(1-4)=6x^2+5x-3$，一次項的係數是 $5$。",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(7+8x-3x^2)+(-9x^2-5+5x)$，並寫出結果的常數項。",
+          "answer": "$-12x^2+13x+2$；常數項 $2$",
+          "solution": "$(7+8x-3x^2)+(-9x^2-5+5x)=7+8x-3x^2-9x^2-5+5x=(-3x^2-9x^2)+(8x+5x)+(7-5)=-12x^2+13x+2$，常數項是 $2$。",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "缺項的加法",
+      "objective": 1,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "計算 $(4+4x^3+8x)+(-9x^2+3x-8)$。",
+          "answer": "$4x^3-9x^2+11x-4$",
+          "solution": "$(4+4x^3+8x)+(-9x^2+3x-8)=4+4x^3+8x-9x^2+3x-8=4x^3-9x^2+(8x+3x)+(4-8)=4x^3-9x^2+11x-4$",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(3-5x^2)+(-2x-7+5x^3)$。",
+          "answer": "$5x^3-5x^2-2x-4$",
+          "solution": "$(3-5x^2)+(-2x-7+5x^3)=3-5x^2-2x-7+5x^3=5x^3-5x^2-2x+(3-7)=5x^3-5x^2-2x-4$",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(9x^2-8-x^3)+(-9x+5x^3)$。",
+          "answer": "$4x^3+9x^2-9x-8$",
+          "solution": "$(9x^2-8-x^3)+(-9x+5x^3)=9x^2-8-x^3-9x+5x^3=(-x^3+5x^3)+9x^2-9x-8=4x^3+9x^2-9x-8$",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(-x^2-5x^3-4x)+(-4+7x^2)$。",
+          "answer": "$-5x^3+6x^2-4x-4$",
+          "solution": "$(-x^2-5x^3-4x)+(-4+7x^2)=-x^2-5x^3-4x-4+7x^2=-5x^3+(-x^2+7x^2)-4x-4=-5x^3+6x^2-4x-4$",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(6x^3+5)+(-x^2+x-1)$。",
+          "answer": "$6x^3-x^2+x+4$",
+          "solution": "$(6x^3+5)+(-x^2+x-1)=6x^3+5-x^2+x-1=6x^3-x^2+x+(5-1)=6x^3-x^2+x+4$",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "直式的對齊與補 0",
+      "objective": 1,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "用直式計算 $(-8x^3-9x+2)+(7x^2+8x-9)$（先寫出依降冪排列、缺項補 0 的兩列）。",
+          "answer": "$-8x^3+7x^2-x-7$",
+          "solution": "上列 $-8x^3+0x^2-9x+2$，下列 $0x^3+7x^2+8x-9$，每一欄係數相加：$-8x^3+7x^2-x-7$。",
+          "space": 2
+        },
+        {
+          "stem": "用直式計算 $(8x^3+5x^2+2)+(-7x^3-x-6)$（先寫出依降冪排列、缺項補 0 的兩列）。",
+          "answer": "$x^3+5x^2-x-4$",
+          "solution": "上列 $8x^3+5x^2+0x+2$，下列 $-7x^3+0x^2-x-6$，每一欄係數相加：$x^3+5x^2-x-4$。",
+          "space": 2
+        },
+        {
+          "stem": "用直式計算 $(2x^2+3)+(6x^3-4x^2-6x)$（先寫出依降冪排列、缺項補 0 的兩列）。",
+          "answer": "$6x^3-2x^2-6x+3$",
+          "solution": "上列 $0x^3+2x^2+0x+3$，下列 $6x^3-4x^2-6x+0$，每一欄係數相加：$6x^3-2x^2-6x+3$。",
+          "space": 2
+        },
+        {
+          "stem": "用直式計算 $(x^3-7x)+(6x^2+7x-3)$（先寫出依降冪排列、缺項補 0 的兩列）。",
+          "answer": "$x^3+6x^2-3$",
+          "solution": "上列 $x^3+0x^2-7x+0$，下列 $0x^3+6x^2+7x-3$，每一欄係數相加：$x^3+6x^2-3$。",
+          "space": 2
+        },
+        {
+          "stem": "用直式計算 $(-9x^2-9x+8)+(-9x^3+5x-4)$（先寫出依降冪排列、缺項補 0 的兩列）。",
+          "answer": "$-9x^3-9x^2-4x+4$",
+          "solution": "上列 $0x^3-9x^2-9x+8$，下列 $-9x^3+0x^2+5x-4$，每一欄係數相加：$-9x^3-9x^2-4x+4$。",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "三次式加法的係數",
+      "objective": 1,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "計算 $(8x^2+8x^3+4)+(-2x^3-4+6x)$，並寫出結果的三次項的係數。",
+          "answer": "$6x^3+8x^2+6x$；三次項的係數 $6$",
+          "solution": "$(8x^2+8x^3+4)+(-2x^3-4+6x)=8x^2+8x^3+4-2x^3-4+6x=(8x^3-2x^3)+8x^2+6x+(4-4)=6x^3+8x^2+6x$，三次項的係數是 $6$。",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(-2x^2+8x^3+8)+(-1+5x+3x^3)$，並寫出結果的二次項的係數。",
+          "answer": "$11x^3-2x^2+5x+7$；二次項的係數 $-2$",
+          "solution": "$(-2x^2+8x^3+8)+(-1+5x+3x^3)=-2x^2+8x^3+8-1+5x+3x^3=(8x^3+3x^3)-2x^2+5x+(8-1)=11x^3-2x^2+5x+7$，二次項的係數是 $-2$。",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(-4-2x^2-4x^3)+(-5+5x^3+4x)$，並寫出結果的一次項的係數。",
+          "answer": "$x^3-2x^2+4x-9$；一次項的係數 $4$",
+          "solution": "$(-4-2x^2-4x^3)+(-5+5x^3+4x)=-4-2x^2-4x^3-5+5x^3+4x=(-4x^3+5x^3)-2x^2+4x+(-4-5)=x^3-2x^2+4x-9$，一次項的係數是 $4$。",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(-2-2x^2+4x^3)+(1+5x+x^3)$，並寫出結果的三次項的係數。",
+          "answer": "$5x^3-2x^2+5x-1$；三次項的係數 $5$",
+          "solution": "$(-2-2x^2+4x^3)+(1+5x+x^3)=-2-2x^2+4x^3+1+5x+x^3=(4x^3+x^3)-2x^2+5x+(-2+1)=5x^3-2x^2+5x-1$，三次項的係數是 $5$。",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(-4x^3-8x^2-7)+(-9x-8x^3+6)$，並寫出結果的常數項。",
+          "answer": "$-12x^3-8x^2-9x-1$；常數項 $-1$",
+          "solution": "$(-4x^3-8x^2-7)+(-9x-8x^3+6)=-4x^3-8x^2-7-9x-8x^3+6=(-4x^3-8x^3)-8x^2-9x+(-7+6)=-12x^3-8x^2-9x-1$，常數項是 $-1$。",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "哪一個加法算對了",
+      "objective": 2,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "判斷下面的計算是否正確；若不正確，寫出正確的結果：$(4x^2-4x-4)+(-6x^2-7x-5)=-2x^2-20x$。",
+          "answer": "不正確，應為 $-2x^2-11x-9$",
+          "solution": "$(4x^2-4x-4)+(-6x^2-7x-5)=4x^2-4x-4-6x^2-7x-5=(4x^2-6x^2)+(-4x-7x)+(-4-5)=-2x^2-11x-9$，題目寫 $-2x^2-20x$，不正確。",
+          "space": 2
+        },
+        {
+          "stem": "判斷下面的計算是否正確；若不正確，寫出正確的結果：$(8x^2+5x-3)+(-9x^2+9x+6)=-x^2+14x+3$。",
+          "answer": "正確",
+          "solution": "$(8x^2+5x-3)+(-9x^2+9x+6)=8x^2+5x-3-9x^2+9x+6=(8x^2-9x^2)+(5x+9x)+(-3+6)=-x^2+14x+3$，和題目的結果相同，正確。",
+          "space": 2
+        },
+        {
+          "stem": "判斷下面的計算是否正確；若不正確，寫出正確的結果：$(-7x^2+2x+9)+(8x^2+6x-4)=x^2+13x$。",
+          "answer": "不正確，應為 $x^2+8x+5$",
+          "solution": "$(-7x^2+2x+9)+(8x^2+6x-4)=-7x^2+2x+9+8x^2+6x-4=(-7x^2+8x^2)+(2x+6x)+(9-4)=x^2+8x+5$，題目寫 $x^2+13x$，不正確。",
+          "space": 2
+        },
+        {
+          "stem": "判斷下面的計算是否正確；若不正確，寫出正確的結果：$(3x^2+5x+9)+(8x^2+4x+5)=11x^2+9x+14$。",
+          "answer": "正確",
+          "solution": "$(3x^2+5x+9)+(8x^2+4x+5)=3x^2+5x+9+8x^2+4x+5=(3x^2+8x^2)+(5x+4x)+(9+5)=11x^2+9x+14$，和題目的結果相同，正確。",
+          "space": 2
+        },
+        {
+          "stem": "判斷下面的計算是否正確；若不正確，寫出正確的結果：$(2x^2+6x-8)+(-6x^2-3x-3)=-4x^2-8x$。",
+          "answer": "不正確，應為 $-4x^2+3x-11$",
+          "solution": "$(2x^2+6x-8)+(-6x^2-3x-3)=2x^2+6x-8-6x^2-3x-3=(2x^2-6x^2)+(6x-3x)+(-8-3)=-4x^2+3x-11$，題目寫 $-4x^2-8x$，不正確。",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "兩式相加的係數",
+      "objective": 0,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "已知 $A=5x^2-7x+9$，$B=-6x^2-5x-8$，求 $A+B$。",
+          "answer": "$-x^2-12x+1$",
+          "solution": "$A+B=(5x^2-7x+9)+(-6x^2-5x-8)$，$(5x^2-7x+9)+(-6x^2-5x-8)=5x^2-7x+9-6x^2-5x-8=(5x^2-6x^2)+(-7x-5x)+(9-8)=-x^2-12x+1$。",
+          "space": 2
+        },
+        {
+          "stem": "已知 $A=-9x^2+5x+1$，$B=-4x^2-3x+8$，求 $A+B$。",
+          "answer": "$-13x^2+2x+9$",
+          "solution": "$A+B=(-9x^2+5x+1)+(-4x^2-3x+8)$，$(-9x^2+5x+1)+(-4x^2-3x+8)=-9x^2+5x+1-4x^2-3x+8=(-9x^2-4x^2)+(5x-3x)+(1+8)=-13x^2+2x+9$。",
+          "space": 2
+        },
+        {
+          "stem": "已知 $A=-x^2+4x+4$，$B=-3x^2-8x+1$，求 $A+B$。",
+          "answer": "$-4x^2-4x+5$",
+          "solution": "$A+B=(-x^2+4x+4)+(-3x^2-8x+1)$，$(-x^2+4x+4)+(-3x^2-8x+1)=-x^2+4x+4-3x^2-8x+1=(-x^2-3x^2)+(4x-8x)+(4+1)=-4x^2-4x+5$。",
+          "space": 2
+        },
+        {
+          "stem": "已知 $A=3x^3-7x^2+2$，$B=-8x^2-6x+8$，求 $A+B$。",
+          "answer": "$3x^3-15x^2-6x+10$",
+          "solution": "$A+B=(3x^3-7x^2+2)+(-8x^2-6x+8)$，$(3x^3-7x^2+2)+(-8x^2-6x+8)=3x^3-7x^2+2-8x^2-6x+8=3x^3+(-7x^2-8x^2)-6x+(2+8)=3x^3-15x^2-6x+10$。",
+          "space": 2
+        },
+        {
+          "stem": "已知 $A=7x^3+6x^2+6$，$B=2x^2-6x+3$，求 $A+B$。",
+          "answer": "$7x^3+8x^2-6x+9$",
+          "solution": "$A+B=(7x^3+6x^2+6)+(2x^2-6x+3)$，$(7x^3+6x^2+6)+(2x^2-6x+3)=7x^3+6x^2+6+2x^2-6x+3=7x^3+(6x^2+2x^2)-6x+(6+3)=7x^3+8x^2-6x+9$。",
+          "space": 2
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "瓷磚的面積相加",
+      "objective": 0,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "甲區用了 $6$ 塊 $x^2$ 磚、$1$ 塊 $x$ 磚、$2$ 塊 $1$ 磚，乙區用了 $1$ 塊 $x^2$ 磚、$7$ 塊 $x$ 磚、$3$ 塊 $1$ 磚（如圖）。分別寫出兩區的面積，再求兩區的總面積。",
+          "answer": "甲 $6x^2+x+2$，乙 $x^2+7x+3$，總面積 $7x^2+8x+5$",
+          "solution": "總面積＝$(6x^2+x+2)+(x^2+7x+3)=7x^2+8x+5$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 655 78\" width=\"655\" height=\"78\"><text x=\"8\" y=\"16\" font-size=\"14\" fill=\"#1d4fa3\" font-family=\"sans-serif\">甲區</text><rect x=\"8\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"30.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"58\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"80.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"108\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"130.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"158\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"180.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"208\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"230.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"258\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"280.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"308\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"315.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"329\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"336.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"350\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"357.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><text x=\"393\" y=\"16\" font-size=\"14\" fill=\"#1d4fa3\" font-family=\"sans-serif\">乙區</text><rect x=\"393\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"415.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"443\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"450.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"464\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"471.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"485\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"492.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"506\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"513.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"527\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"534.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"548\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"555.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"569\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"576.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"590\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"597.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"611\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"618.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"632\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"639.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text></svg>"
+        },
+        {
+          "stem": "甲區用了 $2$ 塊 $x^2$ 磚、$3$ 塊 $x$ 磚、$6$ 塊 $1$ 磚，乙區用了 $2$ 塊 $x^2$ 磚、$5$ 塊 $x$ 磚、$1$ 塊 $1$ 磚（如圖）。分別寫出兩區的面積，再求兩區的總面積。",
+          "answer": "甲 $2x^2+3x+6$，乙 $2x^2+5x+1$，總面積 $4x^2+8x+7$",
+          "solution": "總面積＝$(2x^2+3x+6)+(2x^2+5x+1)=4x^2+8x+7$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 547 78\" width=\"547\" height=\"78\"><text x=\"8\" y=\"16\" font-size=\"14\" fill=\"#1d4fa3\" font-family=\"sans-serif\">甲區</text><rect x=\"8\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"30.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"58\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"80.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"108\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"115.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"129\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"136.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"150\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"157.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"171\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"178.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"192\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"199.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"213\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"220.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"234\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"241.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"255\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"262.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"276\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"283.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><text x=\"319\" y=\"16\" font-size=\"14\" fill=\"#1d4fa3\" font-family=\"sans-serif\">乙區</text><rect x=\"319\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"341.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"369\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"391.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"419\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"426.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"440\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"447.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"461\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"468.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"482\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"489.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"503\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"510.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"524\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"531.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text></svg>"
+        },
+        {
+          "stem": "甲區用了 $2$ 塊 $x^2$ 磚、$9$ 塊 $x$ 磚、$1$ 塊 $1$ 磚，乙區用了 $5$ 塊 $x^2$ 磚、$2$ 塊 $x$ 磚、$4$ 塊 $1$ 磚（如圖）。分別寫出兩區的面積，再求兩區的總面積。",
+          "answer": "甲 $2x^2+9x+1$，乙 $5x^2+2x+4$，總面積 $7x^2+11x+5$",
+          "solution": "總面積＝$(2x^2+9x+1)+(5x^2+2x+4)=7x^2+11x+5$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 718 78\" width=\"718\" height=\"78\"><text x=\"8\" y=\"16\" font-size=\"14\" fill=\"#1d4fa3\" font-family=\"sans-serif\">甲區</text><rect x=\"8\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"30.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"58\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"80.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"108\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"115.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"129\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"136.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"150\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"157.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"171\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"178.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"192\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"199.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"213\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"220.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"234\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"241.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"255\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"262.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"276\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"283.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"297\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"304.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><text x=\"340\" y=\"16\" font-size=\"14\" fill=\"#1d4fa3\" font-family=\"sans-serif\">乙區</text><rect x=\"340\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"362.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"390\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"412.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"440\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"462.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"490\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"512.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"540\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"562.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"590\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"597.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"611\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"618.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"632\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"639.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"653\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"660.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"674\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"681.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"695\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"702.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text></svg>"
+        },
+        {
+          "stem": "甲區用了 $7$ 塊 $x^2$ 磚、$2$ 塊 $x$ 磚、$5$ 塊 $1$ 磚，乙區用了 $1$ 塊 $x^2$ 磚、$9$ 塊 $x$ 磚、$2$ 塊 $1$ 磚（如圖）。分別寫出兩區的面積，再求兩區的總面積。",
+          "answer": "甲 $7x^2+2x+5$，乙 $x^2+9x+2$，總面積 $8x^2+11x+7$",
+          "solution": "總面積＝$(7x^2+2x+5)+(x^2+9x+2)=8x^2+11x+7$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 810 78\" width=\"810\" height=\"78\"><text x=\"8\" y=\"16\" font-size=\"14\" fill=\"#1d4fa3\" font-family=\"sans-serif\">甲區</text><rect x=\"8\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"30.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"58\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"80.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"108\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"130.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"158\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"180.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"208\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"230.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"258\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"280.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"308\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"330.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"358\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"365.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"379\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"386.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"400\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"407.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"421\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"428.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"442\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"449.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"463\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"470.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"484\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"491.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><text x=\"527\" y=\"16\" font-size=\"14\" fill=\"#1d4fa3\" font-family=\"sans-serif\">乙區</text><rect x=\"527\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"549.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"577\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"584.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"598\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"605.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"619\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"626.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"640\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"647.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"661\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"668.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"682\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"689.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"703\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"710.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"724\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"731.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"745\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"752.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"766\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"773.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"787\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"794.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text></svg>"
+        },
+        {
+          "stem": "甲區用了 $8$ 塊 $x^2$ 磚、$2$ 塊 $x$ 磚、$4$ 塊 $1$ 磚，乙區用了 $1$ 塊 $x^2$ 磚、$3$ 塊 $x$ 磚、$9$ 塊 $1$ 磚（如圖）。分別寫出兩區的面積，再求兩區的總面積。",
+          "answer": "甲 $8x^2+2x+4$，乙 $x^2+3x+9$，總面積 $9x^2+5x+13$",
+          "solution": "總面積＝$(8x^2+2x+4)+(x^2+3x+9)=9x^2+5x+13$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 860 78\" width=\"860\" height=\"78\"><text x=\"8\" y=\"16\" font-size=\"14\" fill=\"#1d4fa3\" font-family=\"sans-serif\">甲區</text><rect x=\"8\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"30.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"58\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"80.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"108\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"130.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"158\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"180.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"208\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"230.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"258\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"280.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"308\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"330.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"358\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"380.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"408\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"415.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"429\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"436.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"450\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"457.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"471\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"478.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"492\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"499.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"513\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"520.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><text x=\"556\" y=\"16\" font-size=\"14\" fill=\"#1d4fa3\" font-family=\"sans-serif\">乙區</text><rect x=\"556\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"578.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"606\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"613.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"627\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"634.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"648\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"655.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"669\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"676.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"690\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"697.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"711\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"718.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"732\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"739.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"753\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"760.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"774\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"781.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"795\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"802.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"816\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"823.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"837\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"844.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "和的次數",
+      "objective": 1,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "計算 $(-8x^3+7-3x^2)+(8x^3-x^2+6)$，並寫出結果是幾次多項式。",
+          "answer": "$-4x^2+13$；$2$ 次",
+          "solution": "$(-8x^3+7-3x^2)+(8x^3-x^2+6)=-8x^3+7-3x^2+8x^3-x^2+6=(-8x^3+8x^3)+(-3x^2-x^2)+(7+6)=-4x^2+13$，最高次項的次數是 $2$。",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(-7x^2-6-7x)+(7x^2+8x+9)$，並寫出結果是幾次多項式。",
+          "answer": "$x+3$；$1$ 次",
+          "solution": "$(-7x^2-6-7x)+(7x^2+8x+9)=-7x^2-6-7x+7x^2+8x+9=(-7x^2+7x^2)+(-7x+8x)+(-6+9)=x+3$，最高次項的次數是 $1$。",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(-x^3+7x^2+x)+(x^3-4x+6x^2)$，並寫出結果是幾次多項式。",
+          "answer": "$13x^2-3x$；$2$ 次",
+          "solution": "$(-x^3+7x^2+x)+(x^3-4x+6x^2)=-x^3+7x^2+x+x^3-4x+6x^2=(-x^3+x^3)+(7x^2+6x^2)+(x-4x)=13x^2-3x$，最高次項的次數是 $2$。",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(4+x+8x^3)+(-9x^2-4x)$，並寫出結果是幾次多項式。",
+          "answer": "$8x^3-9x^2-3x+4$；$3$ 次",
+          "solution": "$(4+x+8x^3)+(-9x^2-4x)=4+x+8x^3-9x^2-4x=8x^3-9x^2+(x-4x)+4=8x^3-9x^2-3x+4$，最高次項的次數是 $3$。",
+          "space": 2
+        },
+        {
+          "stem": "計算 $(-8x^2+8+9x)+(8x^2-5x+2)$，並寫出結果是幾次多項式。",
+          "answer": "$4x+10$；$1$ 次",
+          "solution": "$(-8x^2+8+9x)+(8x^2-5x+2)=-8x^2+8+9x+8x^2-5x+2=(-8x^2+8x^2)+(9x-5x)+(8+2)=4x+10$，最高次項的次數是 $1$。",
+          "space": 2
+        }
+      ]
+    }
+  ],
+  "links": {
+    "activities": {
+      "c-recall": [
+        "q1"
+      ],
+      "c-predict": [
+        "q7"
+      ],
+      "c-link": [
+        "q3"
+      ],
+      "c-ex1": [
+        "q3"
+      ],
+      "c-ex1-faded": [
+        "q3"
+      ],
+      "c-ex1-practice": [
+        "q3"
+      ],
+      "c-ex2": [
+        "q4"
+      ],
+      "c-ex2-faded": [
+        "q5"
+      ],
+      "c-ex2-practice": [
+        "q4"
+      ],
+      "c-self": [
+        "q5",
+        "q3"
+      ],
+      "c-error": [
+        "q7"
+      ],
+      "c-exit": [
+        "q5"
+      ]
+    },
+    "items": {
+      "c-recall": [
+        [
+          "q1"
+        ],
+        [
+          "q1"
+        ],
+        []
+      ],
+      "c-self": [
+        [
+          "q5"
+        ],
+        [
+          "q3"
+        ]
+      ]
+    }
+  }
+}

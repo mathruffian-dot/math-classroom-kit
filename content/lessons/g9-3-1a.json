@@ -1,0 +1,3965 @@
+{
+  "schemaVersion": 1,
+  "id": "g9-3-1a",
+  "title": "3-1 證明與推理（1）幾何證明的意義與寫法",
+  "description": "認識幾何證明：分清楚題目給了什麼、要推出什麼，學會分析證明的路徑，再一行一行寫出有理由的證明。例 1 與隨堂附課本截圖，證明逐行呈現、圖上同步亮出用到的邊和角。",
+  "subject": "數學・九年級 3-1",
+  "duration": 45,
+  "objectives": [
+    "能分辨一個證明題的條件與要證明的事",
+    "能分析證明的路徑，並寫出有條理的證明",
+    "能利用三角形全等性質證明兩線段相等，並寫出每一步的理由"
+  ],
+  "slides": [
+    {
+      "id": "a-retrieve",
+      "phase": "提取練習",
+      "eyebrow": "01 / 先想起八下的平行線",
+      "title": "平行線的截角性質",
+      "body": "證明時常用到八下學過的性質。先想起平行線的三種截角，再做兩題。",
+      "source": "對應課本 3-1 p.131 Are You Ready（IRS 的角度為自編）",
+      "figures": [
+        {
+          "src": "g9-3-1/ready-parallel.png",
+          "alt": "課本 p.131 Are You Ready 平行線的截角性質"
+        },
+        {
+          "src": "g9-3-1/ready-perp.png",
+          "alt": "課本 p.131 Are You Ready 中垂線與角平分線的判別性質"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "segment",
+            "points": [
+              [
+                0.4,
+                7.5
+              ],
+              [
+                9.4,
+                7.5
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 2.2,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                0.4,
+                3.5
+              ],
+              [
+                9.4,
+                3.5
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 2.2,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                7.2,
+                10.2
+              ],
+              [
+                2.4,
+                0.8
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 2.2,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.7,
+            "y": 7.85,
+            "text": "$L_1$",
+            "size": 15,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.7,
+            "y": 3.85,
+            "text": "$L_2$",
+            "size": 15,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                0.4,
+                7.5
+              ],
+              [
+                5.82,
+                7.5
+              ],
+              [
+                2.4,
+                0.8
+              ]
+            ],
+            "text": "1",
+            "color": "#e5484d",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                0.4,
+                3.5
+              ],
+              [
+                3.78,
+                3.5
+              ],
+              [
+                2.4,
+                0.8
+              ]
+            ],
+            "text": "4",
+            "color": "#2f80ed",
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                9.4,
+                3.5
+              ],
+              [
+                3.78,
+                3.5
+              ],
+              [
+                7.2,
+                10.2
+              ]
+            ],
+            "text": "3",
+            "color": "#ff8a3d",
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                7.2,
+                10.2
+              ],
+              [
+                3.78,
+                3.5
+              ],
+              [
+                0.4,
+                3.5
+              ]
+            ],
+            "text": "2",
+            "color": "#12a39a",
+            "focus": [
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.8,
+            "y": 9.4,
+            "text": "$L_1\\;//\\;L_2$",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.8,
+            "y": 7.5,
+            "text": "同位角相等：∠1＝∠4",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.8,
+            "y": 5.6000000000000005,
+            "text": "內錯角相等：∠1＝∠3",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.8,
+            "y": 3.700000000000001,
+            "text": "同側內角互補：∠1＋∠2＝180°",
+            "size": 17,
+            "color": "#5a3fd6",
+            "step": 3,
+            "focus": [
+              3
+            ]
+          }
+        ],
+        "steps": [
+          "兩平行線被一直線所截",
+          "同位角：位置一樣（都在左下）",
+          "內錯角：在兩線之間、截線的兩側",
+          "同側內角：在兩線之間、截線的同一側，加起來 180°"
+        ]
+      },
+      "activity": {
+        "id": "a-retrieve-q",
+        "type": "numeric",
+        "prompt": "左圖中 L₁ // L₂，∠1＝68°",
+        "items": [
+          {
+            "prompt": "∠4（同位角）＝？ 度",
+            "answer": "68"
+          },
+          {
+            "prompt": "∠2（同側內角）＝？ 度",
+            "answer": "112"
+          }
+        ],
+        "explanation": "(1) 同位角相等，∠4＝∠1＝68°。(2) 同側內角互補，∠2＝180°－68°＝112°。這些性質都可以當作證明的理由。"
+      },
+      "notes": "課本 p.131 Are You Ready 的教用答案：(1) ∠1＝∠4 (2) ∠1＝∠3 (3) ∠1＋∠2＝180°；中垂線、角平分線兩題：F 在 AE 的中垂線上；F 在 ∠E 的角平分線上。中垂線與角平分線的判別性質只放截圖，口頭複習即可。"
+    },
+    {
+      "id": "a-predict",
+      "phase": "預測",
+      "eyebrow": "02 / 先猜",
+      "title": "量了 5 個，就能說「一定」嗎？",
+      "body": "小翊畫了 5 個等腰三角形，量出頂角平分線都把底邊平分，於是說「所有等腰三角形都會這樣」。先猜。",
+      "source": "對應課本 3-1 p.132 引例（情境與選項為自編）",
+      "figures": [
+        {
+          "src": "g9-3-1/intro-q.png",
+          "alt": "課本 p.132 引例的題目"
+        }
+      ],
+      "activity": {
+        "id": "a-predict-q",
+        "type": "single",
+        "prompt": "小翊這樣說，可以嗎？",
+        "options": [
+          "可以，5 個都成立就夠了",
+          "不行，量再多個都只是例子，要用推理說明",
+          "不行，要量 100 個以上才夠",
+          "不行，這件事不一定成立"
+        ],
+        "explanation": "先看全班的選擇分布，答案留到接下來的操作或講解再揭曉。"
+      },
+      "notes": "先公布統計、不公布答案，保留疑問到下一頁的拖拉操作。\n解說（不放在學生端，下一頁操作或講解後由老師說明）：量得再多也只是「舉例」，等腰三角形有無限多個，量不完；量也會有誤差。要用已知條件和已確認的性質一步一步推理，才是「證明」。這件事是對的，今天就來證明它。"
+    },
+    {
+      "id": "a-explore",
+      "phase": "具體操作",
+      "eyebrow": "03 / 拖拖看",
+      "title": "角平分線什麼時候會平分底邊？",
+      "body": "拖橘點 A，紫色線一直平分 ∠A。看 BD、CD 什麼時候一樣長。",
+      "source": "對應課本 3-1 p.132 引例（可拖曳的三角形為自編）",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "points": [
+          {
+            "id": "A",
+            "x": 3,
+            "y": 8,
+            "snap": 0.5,
+            "minX": 1.5,
+            "maxX": 8.5,
+            "minY": 5,
+            "maxY": 10,
+            "color": "#ff7a45"
+          }
+        ],
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                "Ax",
+                "Ay"
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                9,
+                2
+              ]
+            ],
+            "fill": "rgba(255,201,60,.24)",
+            "color": "#1f2a56",
+            "width": 2
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                "Ax",
+                "Ay"
+              ],
+              [
+                "(1+8*hypot(Ax-1,Ay-2)/(hypot(Ax-1,Ay-2)+hypot(Ax-9,Ay-2)))",
+                2
+              ]
+            ],
+            "color": "#7b61ff",
+            "width": 3
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                1,
+                2
+              ],
+              [
+                "Ax",
+                "Ay"
+              ],
+              [
+                "(1+8*hypot(Ax-1,Ay-2)/(hypot(Ax-1,Ay-2)+hypot(Ax-9,Ay-2)))",
+                2
+              ]
+            ],
+            "color": "#e5484d"
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                "(1+8*hypot(Ax-1,Ay-2)/(hypot(Ax-1,Ay-2)+hypot(Ax-9,Ay-2)))",
+                2
+              ],
+              [
+                "Ax",
+                "Ay"
+              ],
+              [
+                9,
+                2
+              ]
+            ],
+            "color": "#e5484d"
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1,
+                2
+              ],
+              [
+                "(1+8*hypot(Ax-1,Ay-2)/(hypot(Ax-1,Ay-2)+hypot(Ax-9,Ay-2)))",
+                2
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 5
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                "(1+8*hypot(Ax-1,Ay-2)/(hypot(Ax-1,Ay-2)+hypot(Ax-9,Ay-2)))",
+                2
+              ],
+              [
+                9,
+                2
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 5
+          },
+          {
+            "type": "point",
+            "x": "(1+8*hypot(Ax-1,Ay-2)/(hypot(Ax-1,Ay-2)+hypot(Ax-9,Ay-2)))",
+            "y": 2,
+            "color": "#7b61ff"
+          },
+          {
+            "type": "text",
+            "x": "Ax",
+            "y": "Ay+0.5",
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 0.6,
+            "y": 1.6,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 9.4,
+            "y": 1.6,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": "(1+8*hypot(Ax-1,Ay-2)/(hypot(Ax-1,Ay-2)+hypot(Ax-9,Ay-2)))",
+            "y": 1.4,
+            "text": "D",
+            "size": 16,
+            "color": "#7b61ff"
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9.4,
+            "text": "$\\overline{AD}$ 平分 $\\angle A$",
+            "size": 18,
+            "color": "#7b61ff"
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7.8,
+            "text": "$\\overline{AB}$ ＝ {round(hypot(Ax-1,Ay-2)*10)/10}，$\\overline{AC}$ ＝ {round(hypot(Ax-9,Ay-2)*10)/10}",
+            "size": 16,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 6.4,
+            "text": "$\\overline{BD}$ ＝ {round((1+8*hypot(Ax-1,Ay-2)/(hypot(Ax-1,Ay-2)+hypot(Ax-9,Ay-2)))*100-100)/100}",
+            "size": 17,
+            "color": "#2f80ed"
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 5.2,
+            "text": "$\\overline{CD}$ ＝ {round(900-(1+8*hypot(Ax-1,Ay-2)/(hypot(Ax-1,Ay-2)+hypot(Ax-9,Ay-2)))*100)/100}",
+            "size": 17,
+            "color": "#b4541a"
+          }
+        ],
+        "readouts": [
+          {
+            "label": "AB",
+            "expr": "hypot(Ax-1,Ay-2)",
+            "digits": 2
+          },
+          {
+            "label": "AC",
+            "expr": "hypot(Ax-9,Ay-2)",
+            "digits": 2
+          },
+          {
+            "label": "BD",
+            "expr": "(1+8*hypot(Ax-1,Ay-2)/(hypot(Ax-1,Ay-2)+hypot(Ax-9,Ay-2)))-1",
+            "digits": 2
+          },
+          {
+            "label": "CD",
+            "expr": "9-(1+8*hypot(Ax-1,Ay-2)/(hypot(Ax-1,Ay-2)+hypot(Ax-9,Ay-2)))",
+            "digits": 2
+          }
+        ],
+        "caption": "拖橘點 A：紫色線一直平分 ∠A，看四個長度怎麼變"
+      },
+      "activity": {
+        "id": "a-explore-q",
+        "type": "manipulate",
+        "prompt": "把 A 拖到 BD＝CD 的位置，再按「送出我的操作」。",
+        "check": "Ax==5",
+        "record": [
+          "Ax",
+          "Ay"
+        ],
+        "explanation": "A 要在 BC 的正上方中間（AB＝AC，等腰）時，BD 才等於 CD。拖到不同高度都成立——但拖再多次也還是例子，下一頁開始證明。"
+      },
+      "notes": "具體操作（CRA）。追問：A 拖到等腰的位置，換不同高度，BD＝CD 都成立嗎？這樣算證明了嗎？（還不算：只試了幾個位置）"
+    },
+    {
+      "id": "a-given",
+      "phase": "圖式連結",
+      "eyebrow": "04 / 已知與求證",
+      "title": "題目給了什麼？要推出什麼？",
+      "body": "證明的第一步：把題目分成「已知條件」和「求證結論」。按「下一步」，看它們在圖上的位置。",
+      "source": "對應課本 3-1 p.132（IRS 選項為自編）",
+      "figures": [
+        {
+          "src": "g9-3-1/intro-q.png",
+          "alt": "課本 p.132 引例的題目"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                4.6,
+                9.6
+              ],
+              [
+                1,
+                1.6
+              ],
+              [
+                8.2,
+                1.6
+              ]
+            ],
+            "fill": "rgba(255,201,60,.24)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.6,
+                9.6
+              ],
+              [
+                4.6,
+                1.6
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.6,
+            "y": 10.05,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.6,
+            "y": 1.3,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.6,
+            "y": 1.3,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.6,
+            "y": 1.05,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.6,
+                9.6
+              ],
+              [
+                1,
+                1.6
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5,
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.6,
+                9.6
+              ],
+              [
+                8.2,
+                1.6
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5,
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                2.53,
+                5.72
+              ],
+              [
+                3.07,
+                5.48
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                6.13,
+                5.48
+              ],
+              [
+                6.67,
+                5.72
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                1,
+                1.6
+              ],
+              [
+                4.6,
+                9.6
+              ],
+              [
+                4.6,
+                1.6
+              ]
+            ],
+            "color": "#e5484d",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                4.6,
+                1.6
+              ],
+              [
+                4.6,
+                9.6
+              ],
+              [
+                8.2,
+                1.6
+              ]
+            ],
+            "color": "#e5484d",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1,
+                1.6
+              ],
+              [
+                4.6,
+                1.6
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 4.5,
+            "dash": true,
+            "step": 3,
+            "focus": [
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.6,
+                1.6
+              ],
+              [
+                8.2,
+                1.6
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 4.5,
+            "dash": true,
+            "step": 3,
+            "focus": [
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9.4,
+            "text": "等腰 △ABC，AD 平分 ∠BAC",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7.5,
+            "text": "已知：$\\overline{AB}$＝$\\overline{AC}$",
+            "size": 17,
+            "color": "#1d4fa3",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 5.6000000000000005,
+            "text": "已知：$\\angle BAD$＝$\\angle CAD$",
+            "size": 17,
+            "color": "#1d4fa3",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 3.700000000000001,
+            "text": "求證：$\\overline{AD}$ 平分 $\\overline{BC}$",
+            "size": 17,
+            "color": "#5a3fd6",
+            "step": 3,
+            "focus": [
+              3
+            ]
+          }
+        ],
+        "steps": [
+          "題目：等腰 △ABC 中，∠BAC 的平分線交 BC 於 D",
+          "已知條件 1：兩腰等長（題目給的）",
+          "已知條件 2：AD 是 ∠BAC 的平分線（題目給的）",
+          "求證結論：要推出 BD＝CD（還不知道，要證明）"
+        ]
+      },
+      "activity": {
+        "id": "a-given-q",
+        "type": "multiple",
+        "prompt": "這一題的「已知條件」有哪些？（可複選）",
+        "options": [
+          "$\\overline{AB}$＝$\\overline{AC}$",
+          "$\\angle BAD$＝$\\angle CAD$",
+          "$\\overline{BD}$＝$\\overline{CD}$",
+          "$\\triangle ABD\\cong\\triangle ACD$"
+        ],
+        "correct": [
+          0,
+          1
+        ],
+        "explanation": "題目給的才是已知條件：AB＝AC（等腰）、∠BAD＝∠CAD（角平分線）。BD＝CD 是要證明的結論，△ABD≅△ACD 是推理的中間步驟，都不是已知。"
+      },
+      "notes": "課本 p.132：已知條件 AB＝AC、∠BAD＝∠CAD；求證結論 AD 平分 BC。提醒：看起來相等、量起來相等，都不能當已知。"
+    },
+    {
+      "id": "a-analyze",
+      "phase": "圖式連結",
+      "eyebrow": "05 / 從結論往回找",
+      "title": "逆推分析：要證什麼，就先找需要什麼",
+      "body": "像走迷宮從出口往回走：由「求證」一步一步往回問「要知道這個，需要什麼？」直到用上已知條件。",
+      "source": "對應課本 3-1 p.132–134 分析過程（IRS 選項為自編）",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                4.6,
+                9.6
+              ],
+              [
+                1,
+                1.6
+              ],
+              [
+                8.2,
+                1.6
+              ]
+            ],
+            "fill": "rgba(255,201,60,.24)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.6,
+                9.6
+              ],
+              [
+                4.6,
+                1.6
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.6,
+            "y": 10.05,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.6,
+            "y": 1.3,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.6,
+            "y": 1.3,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.6,
+            "y": 1.05,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.6,
+                9.6
+              ],
+              [
+                4.6,
+                1.6
+              ]
+            ],
+            "color": "#7b61ff",
+            "width": 3,
+            "step": 0,
+            "focus": [
+              0,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1,
+                1.6
+              ],
+              [
+                4.6,
+                1.6
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5,
+            "step": 1,
+            "focus": [
+              1,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.6,
+                1.6
+              ],
+              [
+                8.2,
+                1.6
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 4.5,
+            "step": 1,
+            "focus": [
+              1,
+              4
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                4.6,
+                9.6
+              ],
+              [
+                1,
+                1.6
+              ],
+              [
+                4.6,
+                1.6
+              ]
+            ],
+            "fill": "rgba(47,128,237,.22)",
+            "color": "rgba(0,0,0,0)",
+            "width": 0.5,
+            "step": 2,
+            "focus": [
+              2,
+              4
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                4.6,
+                9.6
+              ],
+              [
+                4.6,
+                1.6
+              ],
+              [
+                8.2,
+                1.6
+              ]
+            ],
+            "fill": "rgba(255,138,61,.26)",
+            "color": "rgba(0,0,0,0)",
+            "width": 0.5,
+            "step": 2,
+            "focus": [
+              2,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                2.53,
+                5.72
+              ],
+              [
+                3.07,
+                5.48
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 1.8,
+            "step": 3,
+            "focus": [
+              3,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                6.13,
+                5.48
+              ],
+              [
+                6.67,
+                5.72
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 1.8,
+            "step": 3,
+            "focus": [
+              3,
+              4
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                1,
+                1.6
+              ],
+              [
+                4.6,
+                9.6
+              ],
+              [
+                4.6,
+                1.6
+              ]
+            ],
+            "color": "#e5484d",
+            "step": 3,
+            "focus": [
+              3,
+              4
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                4.6,
+                1.6
+              ],
+              [
+                4.6,
+                9.6
+              ],
+              [
+                8.2,
+                1.6
+              ]
+            ],
+            "color": "#e5484d",
+            "step": 3,
+            "focus": [
+              3,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.6,
+                9.6
+              ],
+              [
+                4.6,
+                1.6
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 3.5,
+            "step": 3,
+            "focus": [
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 10.2,
+            "text": "要證 $\\overline{AD}$ 平分 $\\overline{BC}$",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 8.85,
+            "text": "⇐ 只要 $\\overline{BD}$＝$\\overline{CD}$",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7.499999999999999,
+            "text": "⇐ 只要 $\\triangle ABD\\cong\\triangle ACD$",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 6.149999999999999,
+            "text": "⇐ $\\overline{AB}$＝$\\overline{AC}$（已知）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 3,
+            "focus": [
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 4.799999999999999,
+            "text": "$\\angle BAD$＝$\\angle CAD$（已知）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 3,
+            "focus": [
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 3.4499999999999993,
+            "text": "$\\overline{AD}$＝$\\overline{AD}$（共用邊）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 3,
+            "focus": [
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 2.099999999999998,
+            "text": "SAS：找到路了！",
+            "size": 16,
+            "color": "#5a3fd6",
+            "step": 4,
+            "focus": [
+              4
+            ]
+          }
+        ],
+        "steps": [
+          "出口：求證結論",
+          "平分底邊，就是 BD＝CD",
+          "想要兩段相等，找包含它們的兩個全等三角形",
+          "回到入口：已知條件（加上共用邊）",
+          "已確認性質：SAS 全等性質把它們連起來"
+        ]
+      },
+      "activity": {
+        "id": "a-analyze-q",
+        "type": "single",
+        "prompt": "若要用 SAS 證明 $\\triangle ABD\\cong\\triangle ACD$，除了題目給的兩個條件，還缺哪一組相等的邊？",
+        "options": [
+          "$\\overline{BD}$＝$\\overline{CD}$",
+          "$\\overline{AB}$＝$\\overline{BC}$",
+          "$\\overline{AD}$＝$\\overline{AD}$（共用邊）",
+          "$\\overline{AC}$＝$\\overline{BC}$"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "SAS 的角 ∠BAD、∠CAD 夾在 AB、AD 與 AC、AD 之間，所以還缺 AD＝AD（共用邊）。BD＝CD 正是要證的結論，不能拿來用；AB＝BC、AC＝BC 題目沒有給。（也可以先由等腰三角形底角相等得 ∠B＝∠C，再用 ASA；這一題指定用 SAS。）"
+      },
+      "notes": "課本 p.134：逆推是無法直接證明時的思考方式之一。可以和「迷宮遊戲由出口往回走」連結。追問：為什麼不能用 BD＝CD？（那是要證明的事）"
+    },
+    {
+      "id": "a-write",
+      "phase": "工作範例",
+      "eyebrow": "06 / 證明的寫法",
+      "title": "寫的時候倒過來：已知 → 推論 → 結論",
+      "body": "分析是往回找，書寫是往前推。按「下一步」，看每一行和它的理由。",
+      "source": "對應課本 3-1 p.133 證明過程與完整寫法（IRS 選項為自編）",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                4.6,
+                9.6
+              ],
+              [
+                1,
+                1.6
+              ],
+              [
+                8.2,
+                1.6
+              ]
+            ],
+            "fill": "rgba(255,201,60,.24)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.6,
+                9.6
+              ],
+              [
+                4.6,
+                1.6
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.6,
+            "y": 10.05,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.6,
+            "y": 1.3,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.6,
+            "y": 1.3,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.6,
+            "y": 1.05,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                4.6,
+                9.6
+              ],
+              [
+                1,
+                1.6
+              ],
+              [
+                4.6,
+                1.6
+              ]
+            ],
+            "fill": "rgba(47,128,237,.22)",
+            "color": "rgba(0,0,0,0)",
+            "width": 0.5,
+            "step": 0,
+            "focus": [
+              0,
+              6
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                4.6,
+                9.6
+              ],
+              [
+                4.6,
+                1.6
+              ],
+              [
+                8.2,
+                1.6
+              ]
+            ],
+            "fill": "rgba(255,138,61,.26)",
+            "color": "rgba(0,0,0,0)",
+            "width": 0.5,
+            "step": 0,
+            "focus": [
+              0,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.6,
+                9.6
+              ],
+              [
+                1,
+                1.6
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 4.5,
+            "step": 1,
+            "focus": [
+              1,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.6,
+                9.6
+              ],
+              [
+                8.2,
+                1.6
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 4.5,
+            "step": 1,
+            "focus": [
+              1,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                2.53,
+                5.72
+              ],
+              [
+                3.07,
+                5.48
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "step": 1,
+            "focus": [
+              1,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                6.13,
+                5.48
+              ],
+              [
+                6.67,
+                5.72
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "step": 1,
+            "focus": [
+              1,
+              6
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                1,
+                1.6
+              ],
+              [
+                4.6,
+                9.6
+              ],
+              [
+                4.6,
+                1.6
+              ]
+            ],
+            "color": "#e5484d",
+            "step": 2,
+            "focus": [
+              2,
+              6
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                4.6,
+                1.6
+              ],
+              [
+                4.6,
+                9.6
+              ],
+              [
+                8.2,
+                1.6
+              ]
+            ],
+            "color": "#e5484d",
+            "step": 2,
+            "focus": [
+              2,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.6,
+                9.6
+              ],
+              [
+                4.6,
+                1.6
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 4.5,
+            "step": 3,
+            "focus": [
+              3,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1,
+                1.6
+              ],
+              [
+                4.6,
+                1.6
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5,
+            "step": 5,
+            "focus": [
+              5,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.6,
+                1.6
+              ],
+              [
+                8.2,
+                1.6
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 4.5,
+            "step": 5,
+            "focus": [
+              5,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 10.2,
+            "text": "在 △ABD 和 △ACD 中，",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9.04,
+            "text": "∵ $\\overline{AB}$＝$\\overline{AC}$（已知）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7.879999999999999,
+            "text": "$\\angle BAD$＝$\\angle CAD$（已知）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 6.72,
+            "text": "$\\overline{AD}$＝$\\overline{AD}$（共用邊）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 3,
+            "focus": [
+              3,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 5.56,
+            "text": "∴ $\\triangle ABD\\cong\\triangle ACD$（SAS）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 4,
+            "focus": [
+              4,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 4.3999999999999995,
+            "text": "得 $\\overline{BD}$＝$\\overline{CD}$（對應邊相等）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 5,
+            "focus": [
+              5,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 3.24,
+            "text": "故 $\\overline{AD}$ 平分 $\\overline{BC}$",
+            "size": 16,
+            "color": "#5a3fd6",
+            "step": 6,
+            "focus": [
+              6
+            ]
+          }
+        ],
+        "steps": [
+          "先說明在哪兩個三角形中",
+          "已知條件 1，括號寫理由",
+          "已知條件 2",
+          "已確認的事：共用邊一定相等",
+          "三組條件湊成 SAS 全等性質",
+          "全等三角形的對應邊相等",
+          "得到求證結論"
+        ]
+      },
+      "activity": {
+        "id": "a-write-q",
+        "type": "single",
+        "prompt": "換一題：等腰 △ABC 中 $\\overline{AB}$＝$\\overline{AC}$，M 是 $\\overline{BC}$ 的中點，要證 $\\angle BAM$＝$\\angle CAM$。寫證明時，① $\\angle BAM$＝$\\angle CAM$ ② $\\triangle ABM\\cong\\triangle ACM$（SSS） ③ $\\overline{BM}$＝$\\overline{CM}$（中點）、$\\overline{AM}$＝$\\overline{AM}$（共用邊），三行的順序是？",
+        "options": [
+          "② → ③ → ①",
+          "③ → ② → ①",
+          "① → ② → ③",
+          "③ → ① → ②"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "書寫證明要由已知往結論推：先寫三組條件（AB＝AC、BM＝CM、AM＝AM），才得到 △ABM≅△ACM（SSS），再由對應角相等得到要證的 ∠BAM＝∠CAM。結論寫在最後。"
+      },
+      "notes": "公布後可以直接翻課本 p.133 的證明過程與完整寫法（截圖 flow.png、proof-format.png 印了答案，不放進課程）。課本 p.133：「∵」讀作因為、「∴」讀作所以；大括號裡的三個條件要對應同一組三角形。鷹架安排：工作範例先讓學生看圖說出「已知」和「求證」，再按「下一步」一行一行看證明；每一行都問「這一行的理由是什麼？」。"
+    },
+    {
+      "id": "a-game",
+      "phase": "交錯練習",
+      "eyebrow": "07 / 數學好好玩：鬼腳圖",
+      "title": "每條路徑上的條件，推出哪一個結論？",
+      "body": "課本 p.134 的鬼腳圖：每個圖形往下走，沿途撿到條件，終點寫出結論。先看蝴蝶結那一條。",
+      "source": "對應課本 3-1 p.134 數學好好玩（IRS 為其中第 ② 格）",
+      "figures": [
+        {
+          "src": "g9-3-1/ghost-leg.png",
+          "alt": "課本 p.134 幾何性質鬼腳圖"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                1,
+                9
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                5,
+                5
+              ]
+            ],
+            "fill": "rgba(47,128,237,.22)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                9,
+                9
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                5,
+                5
+              ]
+            ],
+            "fill": "rgba(255,138,61,.26)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.6,
+            "y": 9.2,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 1.6,
+            "y": 1.7,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.4,
+            "y": 9.2,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 1.7,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 5,
+            "y": 5.6,
+            "text": "E",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                1,
+                9
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                5,
+                5
+              ]
+            ],
+            "color": "#e5484d",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                5,
+                5
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                9,
+                9
+              ]
+            ],
+            "color": "#e5484d",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1,
+                9
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 4.5,
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                9,
+                9
+              ],
+              [
+                8,
+                2
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 4.5,
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1.2,
+                5.46
+              ],
+              [
+                1.8,
+                5.54
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                8.2,
+                5.54
+              ],
+              [
+                8.8,
+                5.46
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                1,
+                9
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "color": "#2f80ed",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                9,
+                9
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                8,
+                2
+              ]
+            ],
+            "color": "#2f80ed",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9,
+            "text": "$\\angle B$＝$\\angle D$（已知）",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7.1,
+            "text": "$\\overline{AB}$＝$\\overline{CD}$（已知）",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 5.2,
+            "text": "$\\angle AEB$＝$\\angle CED$（對頂角）",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 3.3000000000000007,
+            "text": "∴ $\\triangle ABE\\cong\\triangle CDE$（？）",
+            "size": 17,
+            "color": "#5a3fd6",
+            "step": 3,
+            "focus": [
+              3
+            ]
+          }
+        ],
+        "steps": [
+          "蝴蝶結走到 ∠B＝∠ADC 那一橫：∠ADC 就是 ∠D",
+          "再走到 AB＝CD 那一橫",
+          "圖上本來就有的：對頂角相等",
+          "兩角和一邊，是哪一個全等性質？"
+        ]
+      },
+      "activity": {
+        "id": "a-game-q",
+        "type": "single",
+        "prompt": "第 ② 格：直接用路徑上的 AB＝CD、∠B＝∠D 和對頂角 ∠AEB＝∠CED 這三個條件，$\\triangle ABE\\cong\\triangle CDE$ 符合哪一個全等性質？",
+        "options": [
+          "ASA",
+          "SAS",
+          "SSS",
+          "AAS"
+        ],
+        "correct": [
+          3
+        ],
+        "explanation": "兩組角 ∠B＝∠D、∠AEB＝∠CED，加上一組邊 AB＝CD；AB 不在 ∠B 和 ∠AEB 之間（夾在 ∠A、∠B 之間），所以是 AAS，不是 ASA。"
+      },
+      "notes": "課本 p.134 鬼腳圖教用答案：① 弧 AC＝弧 BD（平行弦截等弧）② AAS ③ 平行四邊形（一雙對邊平行且相等）④ AA。可以請學生先在課本上走完四條路徑，再全班對答案。"
+    },
+    {
+      "id": "a-ex1",
+      "phase": "工作範例",
+      "eyebrow": "08 / 例 1",
+      "title": "等腰三角形兩腰上的高相等",
+      "body": "想法：找包含 BD、CE 的兩個全等三角形，而且 BD 和 CE 是對應邊。先自己想，再按「下一步」。",
+      "source": "對應課本 3-1 p.135（題目同課本）",
+      "figures": [
+        {
+          "src": "g9-3-1/ex1.png",
+          "alt": "課本 p.135 例 1"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                4.6,
+                9.8
+              ],
+              [
+                1,
+                1.4
+              ],
+              [
+                8.2,
+                1.4
+              ]
+            ],
+            "fill": "rgba(255,201,60,.24)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1,
+                1.4
+              ],
+              [
+                7.08,
+                4.01
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 2.2,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                8.2,
+                1.4
+              ],
+              [
+                2.12,
+                4.01
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 2.2,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                6.93,
+                4.36
+              ],
+              [
+                6.58,
+                4.21
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.4,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                6.73,
+                3.86
+              ],
+              [
+                6.58,
+                4.21
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.4,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                2.27,
+                4.36
+              ],
+              [
+                2.62,
+                4.21
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.4,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                2.47,
+                3.86
+              ],
+              [
+                2.62,
+                4.21
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.4,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.6,
+            "y": 10.25,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.6,
+            "y": 1.1,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.6,
+            "y": 1.1,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 7.53,
+            "y": 4.11,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 1.67,
+            "y": 4.11,
+            "text": "E",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                4.6,
+                9.8
+              ],
+              [
+                1,
+                1.4
+              ],
+              [
+                7.08,
+                4.01
+              ]
+            ],
+            "fill": "rgba(47,128,237,.22)",
+            "color": "rgba(0,0,0,0)",
+            "width": 0.5,
+            "step": 1,
+            "focus": [
+              1,
+              6
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                4.6,
+                9.8
+              ],
+              [
+                8.2,
+                1.4
+              ],
+              [
+                2.12,
+                4.01
+              ]
+            ],
+            "fill": "rgba(255,138,61,.26)",
+            "color": "rgba(0,0,0,0)",
+            "width": 0.5,
+            "step": 1,
+            "focus": [
+              1,
+              6
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                1,
+                1.4
+              ],
+              [
+                4.6,
+                9.8
+              ],
+              [
+                8.2,
+                1.4
+              ]
+            ],
+            "color": "#e5484d",
+            "step": 2,
+            "focus": [
+              2,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                6.93,
+                4.36
+              ],
+              [
+                6.58,
+                4.21
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 2.6,
+            "step": 3,
+            "focus": [
+              3,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                6.73,
+                3.86
+              ],
+              [
+                6.58,
+                4.21
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 2.6,
+            "step": 3,
+            "focus": [
+              3,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                2.27,
+                4.36
+              ],
+              [
+                2.62,
+                4.21
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 2.6,
+            "step": 3,
+            "focus": [
+              3,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                2.47,
+                3.86
+              ],
+              [
+                2.62,
+                4.21
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 2.6,
+            "step": 3,
+            "focus": [
+              3,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.6,
+                9.8
+              ],
+              [
+                1,
+                1.4
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 4.5,
+            "step": 4,
+            "focus": [
+              4,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.6,
+                9.8
+              ],
+              [
+                8.2,
+                1.4
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 4.5,
+            "step": 4,
+            "focus": [
+              4,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                2.52,
+                5.72
+              ],
+              [
+                3.08,
+                5.48
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "step": 4,
+            "focus": [
+              4,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                6.12,
+                5.48
+              ],
+              [
+                6.68,
+                5.72
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "step": 4,
+            "focus": [
+              4,
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1,
+                1.4
+              ],
+              [
+                7.08,
+                4.01
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 4.5,
+            "step": 6,
+            "focus": [
+              6
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                8.2,
+                1.4
+              ],
+              [
+                2.12,
+                4.01
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5,
+            "step": 6,
+            "focus": [
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 10.2,
+            "text": "已知 $\\overline{AB}$＝$\\overline{AC}$，$\\overline{BD}$、$\\overline{CE}$ 是高",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9.04,
+            "text": "在 △ABD 和 △ACE 中，",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7.879999999999999,
+            "text": "∵ $\\angle A$＝$\\angle A$（共用角）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 6.72,
+            "text": "$\\angle ADB$＝$\\angle AEC$＝90°（高）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 3,
+            "focus": [
+              3,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 5.56,
+            "text": "$\\overline{AB}$＝$\\overline{AC}$（已知）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 4,
+            "focus": [
+              4,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 4.3999999999999995,
+            "text": "∴ $\\triangle ABD\\cong\\triangle ACE$（？）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 5,
+            "focus": [
+              5,
+              6
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 3.24,
+            "text": "故 $\\overline{BD}$＝$\\overline{CE}$（對應邊相等）",
+            "size": 16,
+            "color": "#5a3fd6",
+            "step": 6,
+            "focus": [
+              6
+            ]
+          }
+        ],
+        "steps": [
+          "已知與求證：BD＝CE",
+          "包含 BD 的 △ABD、包含 CE 的 △ACE",
+          "兩個三角形共用 ∠A",
+          "高和底邊垂直",
+          "題目給的兩腰相等",
+          "兩角和一邊，是哪一個全等性質？",
+          "全等三角形的對應邊相等"
+        ]
+      },
+      "activity": {
+        "id": "a-ex1-q",
+        "type": "single",
+        "prompt": "例 1：直接用 $\\angle A$＝$\\angle A$、$\\angle ADB$＝$\\angle AEC$＝90°、$\\overline{AB}$＝$\\overline{AC}$ 這三個條件，$\\triangle ABD\\cong\\triangle ACE$ 符合哪一個全等性質？",
+        "options": [
+          "AAS",
+          "ASA",
+          "SAS",
+          "RHS"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "∠A＝∠A、∠ADB＝∠AEC＝90°、AB＝AC。AB 夾在 ∠A 和 ∠ABD 之間，不在 ∠A 和 ∠ADB 之間，所以是 AAS。RHS 要兩個直角三角形的斜邊和一股相等，這裡斜邊 AB＝AC，卻沒有已知的一股相等。"
+      },
+      "notes": "課本 p.135 例 1（教用版：AAS 全等性質）。Hint 的另一種方法：△ABC 面積＝½×AC×BD＝½×AB×CE，又 AB＝AC，所以 BD＝CE。鷹架安排：工作範例先讓學生看圖說出「已知」和「求證」，再按「下一步」一行一行看證明；每一行都問「這一行的理由是什麼？」。"
+    },
+    {
+      "id": "a-ex1-practice",
+      "phase": "隨堂練習",
+      "eyebrow": "09 / 例 1 隨堂",
+      "title": "兩腰的中點連到對面的頂點",
+      "body": "左圖是同結構的另一題（三等分點）。課本的題目（中點）先在課本上填完，再選答案。",
+      "source": "對應課本 3-1 p.135（IRS 是課本原題；左圖的示範題目與數字為自編）",
+      "figures": [
+        {
+          "src": "g9-3-1/ex1-practice.png",
+          "alt": "課本 p.135 例 1 隨堂練習"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                4.6,
+                9.8
+              ],
+              [
+                1,
+                1.4
+              ],
+              [
+                8.2,
+                1.4
+              ]
+            ],
+            "fill": "rgba(229,72,77,.16)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1,
+                1.4
+              ],
+              [
+                5.8,
+                7
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                8.2,
+                1.4
+              ],
+              [
+                3.4,
+                7
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.6,
+            "y": 10.25,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.6,
+            "y": 1.1,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.6,
+            "y": 1.1,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 2.95,
+            "y": 7.1,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.25,
+            "y": 7.1,
+            "text": "E",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.6,
+                9.8
+              ],
+              [
+                3.4,
+                7
+              ]
+            ],
+            "color": "#7b61ff",
+            "width": 4.5,
+            "step": 0,
+            "focus": [
+              0,
+              5
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.6,
+                9.8
+              ],
+              [
+                5.8,
+                7
+              ]
+            ],
+            "color": "#7b61ff",
+            "width": 4.5,
+            "step": 0,
+            "focus": [
+              0,
+              5
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                4.6,
+                9.8
+              ],
+              [
+                1,
+                1.4
+              ],
+              [
+                5.8,
+                7
+              ]
+            ],
+            "fill": "rgba(47,128,237,.22)",
+            "color": "rgba(0,0,0,0)",
+            "width": 0.5,
+            "step": 2,
+            "focus": [
+              2,
+              5
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                4.6,
+                9.8
+              ],
+              [
+                8.2,
+                1.4
+              ],
+              [
+                3.4,
+                7
+              ]
+            ],
+            "fill": "rgba(255,138,61,.26)",
+            "color": "rgba(0,0,0,0)",
+            "width": 0.5,
+            "step": 2,
+            "focus": [
+              2,
+              5
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.6,
+                9.8
+              ],
+              [
+                1,
+                1.4
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 4.5,
+            "step": 3,
+            "focus": [
+              3,
+              5
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.6,
+                9.8
+              ],
+              [
+                8.2,
+                1.4
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 4.5,
+            "step": 3,
+            "focus": [
+              3,
+              5
+            ]
+          },
+          {
+            "type": "angle",
+            "points": [
+              [
+                1,
+                1.4
+              ],
+              [
+                4.6,
+                9.8
+              ],
+              [
+                8.2,
+                1.4
+              ]
+            ],
+            "color": "#e5484d",
+            "step": 3,
+            "focus": [
+              3,
+              5
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1,
+                1.4
+              ],
+              [
+                5.8,
+                7
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5,
+            "step": 5,
+            "focus": [
+              5
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                8.2,
+                1.4
+              ],
+              [
+                3.4,
+                7
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 4.5,
+            "step": 5,
+            "focus": [
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 10.2,
+            "text": "$\\overline{AD}$＝$\\frac{1}{3}$$\\overline{AB}$，$\\overline{AE}$＝$\\frac{1}{3}$$\\overline{AC}$",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9.04,
+            "text": "又 $\\overline{AB}$＝$\\overline{AC}$，得 $\\overline{AD}$＝$\\overline{AE}$",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7.879999999999999,
+            "text": "在 △ABE 和 △ACD 中，",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 6.72,
+            "text": "∵ $\\overline{AB}$＝$\\overline{AC}$（已知）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 3,
+            "focus": [
+              3,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 5.56,
+            "text": "$\\angle A$＝$\\angle A$（共用角）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 3,
+            "focus": [
+              3,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 4.3999999999999995,
+            "text": "$\\overline{AE}$＝$\\overline{AD}$（已證）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 3,
+            "focus": [
+              3,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 3.24,
+            "text": "∴ $\\triangle ABE\\cong\\triangle ACD$（SAS）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 4,
+            "focus": [
+              4,
+              5
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 2.08,
+            "text": "故 $\\overline{BE}$＝$\\overline{CD}$",
+            "size": 16,
+            "color": "#5a3fd6",
+            "step": 5,
+            "focus": [
+              5
+            ]
+          }
+        ],
+        "steps": [
+          "示範：D、E 是兩腰靠近 A 的三等分點",
+          "兩腰相等，三分之一也相等",
+          "包含 BE、CD 的兩個三角形",
+          "兩邊夾一角",
+          "SAS 全等性質",
+          "對應邊相等"
+        ]
+      },
+      "activity": {
+        "id": "a-ex1-practice-q",
+        "type": "single",
+        "prompt": "課本隨堂（D、E 是中點）：第 (2) 步大括號裡的三組條件，依序是？",
+        "options": [
+          "$\\overline{AB}$＝$\\overline{AC}$、$\\angle B$＝$\\angle C$、$\\overline{BE}$＝$\\overline{CD}$",
+          "$\\overline{AB}$＝$\\overline{AC}$、$\\angle A$＝$\\angle A$、$\\overline{AE}$＝$\\overline{AD}$",
+          "$\\overline{AD}$＝$\\overline{AE}$、$\\angle ADC$＝$\\angle AEB$、$\\overline{BC}$＝$\\overline{BC}$",
+          "$\\overline{BE}$＝$\\overline{CD}$、$\\angle A$＝$\\angle A$、$\\overline{AE}$＝$\\overline{AD}$"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "第 (1) 步：AE＝½AC，又 AB＝AC，得 AD＝AE。第 (2) 步：AB＝AC（已知）、∠A＝∠A（共用角）、AE＝AD，SAS 得 △ABE≅△ACD。BE＝CD 是要證的結論，不能放進條件；∠ADC＝∠AEB 還沒證明。"
+      },
+      "notes": "課本 p.135 隨堂教用答案：(1) AE＝½AC，AD＝AE (2) AB＝AC（已知）、∠A＝∠A（共用角）、AE＝AD。鷹架安排：隨堂先請學生在課本上獨立寫完，再開放 IRS；左圖是同結構的另一題，寫完再看。"
+    },
+    {
+      "id": "a-error",
+      "phase": "錯誤分析",
+      "eyebrow": "10 / 找錯誤",
+      "title": "小明的證明哪裡有問題？",
+      "body": "題目：AB 與 CD 互相平分於 E，證明 AC＝BD。右邊是小明寫的整份證明，其中有問題。",
+      "source": "對應課本 3-1 p.132–135 證明的寫法（題目與同學的寫法為自編）",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "segment",
+            "points": [
+              [
+                1.4,
+                3.8
+              ],
+              [
+                8.2,
+                7.4
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                2,
+                8
+              ],
+              [
+                7.6,
+                3.2
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1.4,
+                3.8
+              ],
+              [
+                2,
+                8
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                8.2,
+                7.4
+              ],
+              [
+                7.6,
+                3.2
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.24,
+                4.43
+              ],
+              [
+                2.96,
+                4.97
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                6.64,
+                6.23
+              ],
+              [
+                6.36,
+                6.77
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.13,
+                6.64
+              ],
+              [
+                3.52,
+                7.09
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.28,
+                6.51
+              ],
+              [
+                3.67,
+                6.96
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                5.93,
+                4.24
+              ],
+              [
+                6.32,
+                4.69
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                6.08,
+                4.11
+              ],
+              [
+                6.47,
+                4.56
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                1.4,
+                3.8
+              ],
+              [
+                4.8,
+                5.6
+              ],
+              [
+                2,
+                8
+              ]
+            ],
+            "fill": "rgba(47,128,237,.22)",
+            "color": "rgba(0,0,0,0)",
+            "width": 0.5,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                8.2,
+                7.4
+              ],
+              [
+                4.8,
+                5.6
+              ],
+              [
+                7.6,
+                3.2
+              ]
+            ],
+            "fill": "rgba(255,138,61,.26)",
+            "color": "rgba(0,0,0,0)",
+            "width": 0.5,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 1,
+            "y": 3.6,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.6,
+            "y": 7.6,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 1.65,
+            "y": 8.3,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8,
+            "y": 3,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.8,
+            "y": 6.2,
+            "text": "E",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 10.2,
+            "text": "在 △AEC 和 △BED 中，",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9.04,
+            "text": "∵ $\\overline{AE}$＝$\\overline{BE}$（已知）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7.879999999999999,
+            "text": "$\\angle AEC$＝$\\angle BED$（對頂角）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 6.72,
+            "text": "$\\overline{AC}$＝$\\overline{BD}$（已知）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 5.56,
+            "text": "∴ $\\triangle AEC\\cong\\triangle BED$（SAS）",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 4.3999999999999995,
+            "text": "故 $\\overline{AC}$＝$\\overline{BD}$",
+            "size": 16,
+            "color": "#5a3fd6",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          }
+        ],
+        "steps": [
+          "小明的證明（整份都在這裡）：哪一行有問題？"
+        ]
+      },
+      "activity": {
+        "id": "a-error-q",
+        "type": "canvas",
+        "prompt": "題目：AB 與 CD 互相平分於 E，證明 AC＝BD。小明寫：「在 △AEC 和 △BED 中，∵ AE＝BE（已知）、∠AEC＝∠BED（對頂角）、AC＝BD（已知），∴ △AEC≅△BED（SAS），故 AC＝BD。」① 指出第一個有問題的行，說明原因 ② 改成可以成立的寫法，寫出理由 ③ 說明改完後用的全等性質為什麼符合。",
+        "canvas": "grid",
+        "allowPhoto": true,
+        "aiAllowed": true,
+        "rubric": {
+          "criteria": [
+            {
+              "id": "find",
+              "label": "找出問題",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有指出是哪一步，或只說有錯"
+                },
+                {
+                  "score": 1,
+                  "description": "指出第一個有問題的步驟，但沒有說明原因"
+                },
+                {
+                  "score": 2,
+                  "description": "指出第一個有問題的步驟，並說明原因"
+                }
+              ]
+            },
+            {
+              "id": "fix",
+              "label": "改正",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有改正"
+                },
+                {
+                  "score": 1,
+                  "description": "改正的方向對，但缺理由或不完整"
+                },
+                {
+                  "score": 2,
+                  "description": "寫出可以成立的步驟，每一步都有理由"
+                }
+              ]
+            },
+            {
+              "id": "why",
+              "label": "說明用到的性質",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有說明，或只抄題目已寫的性質名稱、角名"
+                },
+                {
+                  "score": 1,
+                  "description": "說出其中一個角夾在哪兩條邊之間"
+                },
+                {
+                  "score": 2,
+                  "description": "說出兩個角各夾在哪兩條邊之間，說明條件為什麼符合"
+                }
+              ]
+            }
+          ],
+          "reference": "第四行 AC＝BD 是要證明的結論，題目沒有給，不能當條件（用結論證明結論）；而且 AC 也不在 ∠AEC 的兩邊，湊不成 SAS。改成：CE＝DE（已知，互相平分）。∠AEC 夾在 AE、CE 之間，∠BED 夾在 BE、DE 之間，所以 △AEC≅△BED（SAS），故 AC＝BD（對應邊相等）。",
+          "graderNotes": "【找出問題】0 分：「小明的證明錯了」（題目已說有問題，只重述）／「最後用 SAS 不對」（不是第一個錯的步驟）。1 分：「第四行 AC＝BD 有問題」。2 分：「第四行 AC＝BD 是要證的結論，題目沒有給，不能寫已知」／「第四行 AC＝BD 不能當條件，而且 AC 不在 ∠AEC 的兩邊，湊不成 SAS」。【改正】0 分：「把第四行刪掉」。1 分：「改成 CE＝DE」（沒有理由）。2 分：「第四行改成 CE＝DE（已知，互相平分）」。【說明用到的性質】0 分：「SAS」（只抄小明寫過的性質名稱）／「SAS，兩邊和它們的夾角相等」（沒有說出本圖的邊）／「SAS，∠AEC 和 ∠BED 是夾角」（只抄題目已寫的角名）。1 分：「SAS，∠AEC 夾在 AE、CE 之間」（只說了一個角）。2 分：「SAS，∠AEC 夾在 AE、CE 之間，∠BED 夾在 BE、DE 之間」。"
+        }
+      },
+      "notes": "常見錯誤：用要證的結論當條件（循環論證）。題目刻意不用隨堂那一題，避免隨堂的課本寫法直接給出訂正。收件後按「AI 批改」，覆核後發回。挑一兩份典型的錯誤投影出來，請全班說出「哪一行、為什麼、怎麼改」。"
+    },
+    {
+      "id": "a-exit",
+      "phase": "出場券",
+      "eyebrow": "11 / 出場券",
+      "title": "證明的每一行，憑什麼？",
+      "body": "用自己的話回答。",
+      "source": "對應課本 3-1 p.132–135、p.145 重點整理 1（自編出場券）",
+      "activity": {
+        "id": "a-exit-q",
+        "type": "short",
+        "prompt": "題目給：PQ＝PS，PR 平分 ∠QPS。小翊寫「在 △PQR 和 △PSR 中，PQ＝PS（　）、∠QPR＝∠SPR（　）、PR＝PR（　），∴ △PQR≅△PSR（SAS）」。① 依序寫出三個括號裡的理由 ② 有人在 PR＝PR 後面寫「量出來一樣長」，為什麼不行？",
+        "aiAllowed": true,
+        "rubric": {
+          "criteria": [
+            {
+              "id": "basis",
+              "label": "括號裡的理由",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有寫，或只寫對一個"
+                },
+                {
+                  "score": 1,
+                  "description": "寫對兩個"
+                },
+                {
+                  "score": 2,
+                  "description": "三個都寫對"
+                }
+              ]
+            },
+            {
+              "id": "why",
+              "label": "為什麼不能量",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有說明"
+                },
+                {
+                  "score": 1,
+                  "description": "說明不完整"
+                },
+                {
+                  "score": 2,
+                  "description": "說明清楚，理由合理"
+                }
+              ]
+            }
+          ],
+          "reference": "① 已知、已知（PR 平分 ∠QPS）、共用邊。② 量出來的只是這一個圖，量測也有誤差；證明要保證所有符合條件的圖形都成立。PR 是兩個三角形共有的邊，理由寫「共用邊」，每一行的理由要是已知條件或已確認的性質。",
+          "graderNotes": "【括號裡的理由】0 分：「看圖、量的、一樣」。1 分：「已知、已知、已知」（前兩個對）。2 分：「已知、已知（角平分線）、共用邊」。【為什麼不能量】0 分：「因為不行」。1 分：「量的不準」。2 分：「量的有誤差，也只是這一個圖；要用已知條件或已確認的性質」。"
+        }
+      }
+    },
+    {
+      "id": "a-reflect",
+      "phase": "後設認知",
+      "eyebrow": "最後 / 給自己打分數",
+      "title": "今天的內容，我掌握了多少？",
+      "body": "誠實評估，下一節課會從大家最沒把握的地方開始複習。",
+      "source": "自編自評：對應課本 3-1 p.132–135 重點",
+      "visual": "cards",
+      "notes": "3 分以下的學生，下節課開頭用提取練習再做一次；證明題可以請 4、5 分的同學上台口述每一行的理由。",
+      "activity": {
+        "id": "a-reflect-q",
+        "type": "scale",
+        "prompt": "我能分辨已知與求證，並用「∵…∴…」寫出有理由的證明",
+        "min": 1,
+        "max": 5,
+        "minLabel": "還需要再看一次",
+        "maxLabel": "可以教別人"
+      }
+    }
+  ]
+}

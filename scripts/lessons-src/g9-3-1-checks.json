@@ -1,0 +1,158 @@
+[
+ {
+  "id": "a-retrieve-q#1",
+  "prompt": "∠4（同位角）＝？ 度",
+  "answer": "68",
+  "check": "68"
+ },
+ {
+  "id": "a-retrieve-q#2",
+  "prompt": "∠2（同側內角）＝？ 度",
+  "answer": "112",
+  "check": "180-68"
+ },
+ {
+  "id": "b-retrieve-q#1",
+  "prompt": "正三角形一個內角的一半是幾度？",
+  "answer": "30",
+  "check": "180/3/2"
+ },
+ {
+  "id": "b-retrieve-q#2",
+  "prompt": "正方形的一個內角是幾度？",
+  "answer": "90",
+  "check": "360/4"
+ },
+ {
+  "id": "b-retrieve-q#3",
+  "prompt": "△ABC∼△DEF，∠A＝50°、∠B＝60°，∠F＝？ 度",
+  "answer": "70",
+  "check": "180-50-60"
+ },
+ {
+  "id": "b-ex2-practice-q#1",
+  "prompt": "∠DAB＝∠BAC＝∠CAE＝？ 度",
+  "answer": "60",
+  "check": "180/3"
+ },
+ {
+  "id": "b-ex2-practice-q#2",
+  "prompt": "∠BAE＝∠DAC＝？ 度",
+  "answer": "120",
+  "check": "60+60"
+ },
+ {
+  "id": "b-ex3-q#1",
+  "prompt": "∠2＝？ 度",
+  "answer": "55",
+  "check": "90-35"
+ },
+ {
+  "id": "b-ex3-q#2",
+  "prompt": "∠3＝？ 度",
+  "answer": "35",
+  "check": "90-(90-35)"
+ },
+ {
+  "id": "c-retrieve-q#1",
+  "prompt": "30°、60°、90° 的直角三角形，最短邊長 4，斜邊長＝？",
+  "answer": "8",
+  "check": "4*2"
+ },
+ {
+  "id": "c-retrieve-q#2",
+  "prompt": "兩平行線的距離是 5，底邊 8 的三角形頂點在一條線上、底在另一條線上，面積＝？",
+  "answer": "20",
+  "check": "8*5/2"
+ },
+ {
+  "id": "c-fold-q#1",
+  "prompt": "QE＝？（根式寫最簡）",
+  "answer": "2√3",
+  "check": "sqrt(4**2-2**2)"
+ },
+ {
+  "id": "c-ex5-q#1",
+  "prompt": "∠EBQ＝？ 度",
+  "answer": "60",
+  "check": "180*acos(Rational(1,2))/pi"
+ },
+ {
+  "id": "c-ex5-q#2",
+  "prompt": "∠BEQ＝？ 度",
+  "answer": "30",
+  "check": "180*asin(Rational(1,2))/pi"
+ },
+ {
+  "id": "c-ex5-practice-q#1",
+  "prompt": "∠EBR＝？ 度",
+  "answer": "30",
+  "check": "60/2"
+ },
+ {
+  "id": "c-ex5-practice-q#2",
+  "prompt": "∠ERB＝？ 度",
+  "answer": "60",
+  "check": "180-90-30"
+ },
+ {
+  "id": "d-retrieve-q#1",
+  "prompt": "$(2\\times5+1)^2$＝？",
+  "answer": "121",
+  "check": "(2*5+1)**2"
+ },
+ {
+  "id": "d-retrieve-q#2",
+  "prompt": "$2k+1$，當 $k=-4$ 時的值＝？",
+  "answer": "-7",
+  "check": "2*(-4)+1"
+ },
+ {
+  "id": "d-retrieve-q#3",
+  "prompt": "$(2k+1)^2$ 展開後，$k^2$ 項的係數＝？",
+  "answer": "4",
+  "check": "4"
+ },
+ {
+  "id": "d-ex6-q#1",
+  "prompt": "$k=3$ 時 $a=7$，$a^2=49=2\\times\\square+1$，□＝？",
+  "answer": "24",
+  "check": "2*3**2+2*3"
+ },
+ {
+  "id": "d-ex6-q#2",
+  "prompt": "$k=-2$ 時 $a=-3$，$a^2=9=2\\times\\square+1$，□＝？",
+  "answer": "4",
+  "check": "2*(-2)**2+2*(-2)"
+ },
+ {
+  "id": "e-retrieve-q#1",
+  "prompt": "$53^2-47^2$＝？",
+  "answer": "600",
+  "check": "53**2-47**2"
+ },
+ {
+  "id": "e-retrieve-q#2",
+  "prompt": "$(k+2)^2-k^2$，當 $k=5$ 時＝？",
+  "answer": "24",
+  "check": "(5+2)**2-5**2"
+ },
+ {
+  "id": "e-retrieve-q#3",
+  "prompt": "$x^2-9=(x+3)(x-\\square)$，□＝？",
+  "answer": "3",
+  "check": "3"
+ },
+ {
+  "id": "e-ex7-q#1",
+  "prompt": "$a=8$、$b=15$、$c=17$：$a^2$ 是 $(b+c)$ 的幾倍？",
+  "answer": "2",
+  "check": "8**2/(15+17)"
+ },
+ {
+  "id": "e-ex7-q#2",
+  "prompt": "$a=5$、$b=12$、$c=13$：$c-b$＝？",
+  "answer": "1",
+  "check": "13-12"
+ }
+]

@@ -1,0 +1,27 @@
+{
+  "slides": [
+    {
+      "id": "warmup",
+      "phase": "暖身",
+      "eyebrow": "暖身 / 估一估",
+      "title": "估一估：重心到頂點",
+      "body": "G 是 △ABC 的重心，中線 AD 的長是 √200（約 14.1）。不用計算機，估 AG 的長。",
+      "visual": "steps",
+      "bullets": [
+        "√200 介於哪兩個整數之間？",
+        "AG 是 AD 的幾分之幾？",
+        "把估出來的 AD 乘上這個分數"
+      ],
+      "activity": {
+        "id": "warmup-est",
+        "type": "numeric",
+        "prompt": "AG 大約是多少？（誤差 0.5 以內都算對）",
+        "answer": "20√2/3",
+        "tolerance": 0.5,
+        "explanation": "$\\sqrt{200}\\approx14.1$，重心把中線分成 $2:1$，$\\overline{AG}=\\frac{2}{3}\\overline{AD}\\approx9.4$。"
+      },
+      "notes": "容許誤差 ±0.5：9.4、9.5、9、9.8 都算對。先看全班答案的分布，再請估得最近、最遠的同學說怎麼想。",
+      "source": "暖身（自編）：估一估（複習重心分中線 2：1）"
+    }
+  ]
+}

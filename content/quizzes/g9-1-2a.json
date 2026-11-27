@@ -1,0 +1,427 @@
+{
+  "lessonId": "g9-1-2a",
+  "title": "1-2 比例線段（1）面積與底邊、平行線截比例線段 課後檢核",
+  "source": "依課本 1-2 p.20–24（Key point、例 1、例 2 與隨堂、問題探索）自編換數字題；答案已用 SymPy 核算、單選真假由座標判斷",
+  "slots": [
+    {
+      "id": "q1",
+      "topic": "同高三角形的面積比",
+      "variants": [
+        {
+          "stem": "如圖，$D$ 在 $\\overline{BC}$ 上，$\\overline{BD}=4$、$\\overline{DC}=7$，$\\triangle ABD$ 面積：$\\triangle ADC$ 面積＝？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"187.4,44.0 64.6,216.0 375.4,216.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"187.4\" y1=\"44.0\" x2=\"177.6\" y2=\"216.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"187.4\" y1=\"44.0\" x2=\"187.4\" y2=\"216.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-dasharray=\"6 5\"/><polyline points=\"196.4,216.0 196.4,207.0 187.4,207.0\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"121.1\" y=\"235.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">4</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"276.5\" y=\"235.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">7</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"185.8\" y=\"35.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"50.3\" y=\"226.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"389.9\" y=\"225.6\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"181.3\" y=\"207.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text></svg>",
+          "options": [
+            "4：7",
+            "4：11",
+            "7：4",
+            "7：11"
+          ],
+          "answer": 0,
+          "explanation": "兩個三角形的高都是 $\\overline{AH}$，面積比＝底的比＝$\\overline{BD}：\\overline{DC}＝4：7$。"
+        },
+        {
+          "stem": "如圖，$D$ 在 $\\overline{BC}$ 上，$\\overline{BD}=5$、$\\overline{DC}=2$，$\\triangle ABD$ 面積：$\\triangle ADC$ 面積＝？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"187.4,44.0 64.6,216.0 375.4,216.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"187.4\" y1=\"44.0\" x2=\"286.6\" y2=\"216.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"187.4\" y1=\"44.0\" x2=\"187.4\" y2=\"216.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-dasharray=\"6 5\"/><polyline points=\"196.4,216.0 196.4,207.0 187.4,207.0\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"175.6\" y=\"235.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">5</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"331.0\" y=\"235.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">2</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"182.8\" y=\"35.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"50.1\" y=\"225.8\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"389.8\" y=\"226.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"290.2\" y=\"207.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text></svg>",
+          "options": [
+            "5：2",
+            "5：7",
+            "2：5",
+            "2：7"
+          ],
+          "answer": 0,
+          "explanation": "兩個三角形的高都是 $\\overline{AH}$，面積比＝底的比＝$\\overline{BD}：\\overline{DC}＝5：2$。"
+        },
+        {
+          "stem": "如圖，$D$ 在 $\\overline{BC}$ 上，$\\overline{BD}=3$、$\\overline{DC}=8$，$\\triangle ABD$ 面積：$\\triangle ADC$ 面積＝？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"187.4,44.0 64.6,216.0 375.4,216.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"187.4\" y1=\"44.0\" x2=\"149.4\" y2=\"216.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"187.4\" y1=\"44.0\" x2=\"187.4\" y2=\"216.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-dasharray=\"6 5\"/><polyline points=\"196.4,216.0 196.4,207.0 187.4,207.0\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.3\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"107.0\" y=\"235.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">3</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"262.4\" y=\"235.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">8</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"186.6\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"50.4\" y=\"226.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"390.0\" y=\"225.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"153.0\" y=\"207.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text></svg>",
+          "options": [
+            "3：8",
+            "3：11",
+            "8：3",
+            "8：11"
+          ],
+          "answer": 0,
+          "explanation": "兩個三角形的高都是 $\\overline{AH}$，面積比＝底的比＝$\\overline{BD}：\\overline{DC}＝3：8$。"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "由面積比求面積",
+      "variants": [
+        {
+          "stem": "如圖，$D$ 在 $\\overline{AB}$ 上，$\\overline{AD}=2$、$\\overline{DB}=3$，$\\triangle ABC$ 面積是 $30$，$\\triangle ADC$ 面積是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"44.0,60.9 59.9,199.1 396.0,199.1\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"50.4\" y1=\"116.2\" x2=\"396.0\" y2=\"199.1\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"38.2\" y=\"94.6\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">2</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"46.2\" y=\"163.7\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">3</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"32.8\" y=\"56.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"47.7\" y=\"213.8\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"410.7\" y=\"208.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"36.1\" y=\"117.6\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text></svg>",
+          "options": [
+            "$12$",
+            "$20$",
+            "$18$",
+            "$15$"
+          ],
+          "answer": 0,
+          "explanation": "$\\triangle ADC$ 和 $\\triangle ABC$ 同高（$C$ 到 $\\overline{AB}$ 的距離），面積比＝$\\overline{AD}：\\overline{AB}＝2：5$，面積＝$30\\times\\frac{2}{5}=12$。"
+        },
+        {
+          "stem": "如圖，$D$ 在 $\\overline{AB}$ 上，$\\overline{AD}=4$、$\\overline{DB}=3$，$\\triangle ABC$ 面積是 $42$，$\\triangle DBC$ 面積是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"81.1,44.0 72.2,216.0 367.8,216.0\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"76.0\" y1=\"142.3\" x2=\"367.8\" y2=\"216.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"69.5\" y=\"97.7\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">4</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"65.1\" y=\"183.7\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">3</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"73.2\" y=\"37.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"60.4\" y=\"231.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"382.3\" y=\"226.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"61.2\" y=\"145.8\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text></svg>",
+          "options": [
+            "$18$",
+            "$\\dfrac{63}{2}$",
+            "$24$",
+            "$21$"
+          ],
+          "answer": 0,
+          "explanation": "$\\triangle DBC$ 和 $\\triangle ABC$ 同高（$C$ 到 $\\overline{AB}$ 的距離），面積比＝$\\overline{DB}：\\overline{AB}＝3：7$，面積＝$42\\times\\frac{3}{7}=18$。"
+        },
+        {
+          "stem": "如圖，$D$ 在 $\\overline{AB}$ 上，$\\overline{AD}=4$、$\\overline{DB}=5$，$\\triangle ABC$ 面積是 $45$，$\\triangle ADC$ 面積是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"174.8,44.0 111.5,216.0 328.5,216.0\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"146.7\" y1=\"120.4\" x2=\"328.5\" y2=\"216.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"152.3\" y=\"84.1\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">4</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"120.6\" y=\"170.1\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">5</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"172.6\" y=\"35.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"100.0\" y=\"231.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"342.0\" y=\"228.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"134.1\" y=\"118.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text></svg>",
+          "options": [
+            "$20$",
+            "$36$",
+            "$25$",
+            "$\\dfrac{45}{2}$"
+          ],
+          "answer": 0,
+          "explanation": "$\\triangle ADC$ 和 $\\triangle ABC$ 同高（$C$ 到 $\\overline{AB}$ 的距離），面積比＝$\\overline{AD}：\\overline{AB}＝4：9$，面積＝$45\\times\\frac{4}{9}=20$。"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "平行線間的兩個三角形",
+      "variants": [
+        {
+          "stem": "如圖，$\\overline{AD}\\,/\\!/\\,\\overline{BC}$，$\\overline{AD}=4$、$\\overline{BC}=9$。若 $\\triangle ABC$ 面積是 $20$，$\\triangle DBC$ 面積是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"122.5,44.0 45.9,216.0 394.1,216.0 277.3,44.0\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"122.5,44.0 45.9,216.0 394.1,216.0\" fill=\"#fde3cf\" stroke=\"none\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"277.3,44.0 45.9,216.0 394.1,216.0\" fill=\"#cfd8ee88\" stroke=\"none\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"122.5\" y1=\"44.0\" x2=\"394.1\" y2=\"216.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"277.3\" y1=\"44.0\" x2=\"45.9\" y2=\"216.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"199.9\" y=\"35.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">4</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"220.0\" y=\"235.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">9</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"111.8\" y=\"39.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"32.6\" y=\"229.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"407.7\" y=\"228.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"286.5\" y=\"38.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text></svg>",
+          "options": [
+            "$20$",
+            "$\\dfrac{80}{9}$",
+            "$45$",
+            "$10$"
+          ],
+          "answer": 0,
+          "explanation": "$\\triangle ABC$、$\\triangle DBC$ 同底 $\\overline{BC}$，$\\overline{AD}\\,/\\!/\\,\\overline{BC}$ 使兩個高相等，面積相等＝$20$。"
+        },
+        {
+          "stem": "如圖，$\\overline{AD}\\,/\\!/\\,\\overline{BC}$，$\\overline{AD}=5$、$\\overline{BC}=8$。若 $\\triangle ABC$ 面積是 $27$，$\\triangle DBC$ 面積是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"162.9,44.0 118.1,216.0 321.9,216.0 290.3,44.0\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"162.9,44.0 118.1,216.0 321.9,216.0\" fill=\"#fde3cf\" stroke=\"none\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"290.3,44.0 118.1,216.0 321.9,216.0\" fill=\"#cfd8ee88\" stroke=\"none\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"162.9\" y1=\"44.0\" x2=\"321.9\" y2=\"216.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"290.3\" y1=\"44.0\" x2=\"118.1\" y2=\"216.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"226.6\" y=\"35.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">5</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"220.0\" y=\"235.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">8</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"154.3\" y=\"37.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"106.5\" y=\"231.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"333.2\" y=\"231.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"299.5\" y=\"38.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text></svg>",
+          "options": [
+            "$27$",
+            "$\\dfrac{135}{8}$",
+            "$\\dfrac{216}{5}$",
+            "$\\dfrac{27}{2}$"
+          ],
+          "answer": 0,
+          "explanation": "$\\triangle ABC$、$\\triangle DBC$ 同底 $\\overline{BC}$，$\\overline{AD}\\,/\\!/\\,\\overline{BC}$ 使兩個高相等，面積相等＝$27$。"
+        },
+        {
+          "stem": "如圖，$\\overline{AD}\\,/\\!/\\,\\overline{BC}$，$\\overline{AD}=3$、$\\overline{BC}=10$。若 $\\triangle ABC$ 面積是 $16$，$\\triangle DBC$ 面積是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"121.4,73.7 44.0,186.3 396.0,186.3 227.0,73.7\" fill=\"none\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"121.4,73.7 44.0,186.3 396.0,186.3\" fill=\"#fde3cf\" stroke=\"none\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"227.0,73.7 44.0,186.3 396.0,186.3\" fill=\"#cfd8ee88\" stroke=\"none\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"121.4\" y1=\"73.7\" x2=\"396.0\" y2=\"186.3\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"227.0\" y1=\"73.7\" x2=\"44.0\" y2=\"186.3\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"174.2\" y=\"64.7\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">3</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"220.0\" y=\"205.3\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">10</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"109.4\" y=\"70.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"29.9\" y=\"197.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"410.4\" y=\"196.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"234.1\" y=\"66.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text></svg>",
+          "options": [
+            "$16$",
+            "$\\dfrac{24}{5}$",
+            "$\\dfrac{160}{3}$",
+            "$8$"
+          ],
+          "answer": 0,
+          "explanation": "$\\triangle ABC$、$\\triangle DBC$ 同底 $\\overline{BC}$，$\\overline{AD}\\,/\\!/\\,\\overline{BC}$ 使兩個高相等，面積相等＝$16$。"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "梯形中被分成的三個三角形",
+      "variants": [
+        {
+          "stem": "如圖，梯形 $ABCD$ 中 $\\overline{AD}\\,/\\!/\\,\\overline{BC}$，$\\overline{AD}=5$、$\\overline{BC}=14$，$M$ 是 $\\overline{BC}$ 的中點。$\\triangle ABM$ 面積：$\\triangle AMD$ 面積：$\\triangle DMC$ 面積＝？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"173.5,44.0 89.7,174.3 350.3,174.3 266.5,44.0\" fill=\"#f6d5dc\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"173.5\" y1=\"44.0\" x2=\"220.0\" y2=\"174.3\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"266.5\" y1=\"44.0\" x2=\"220.0\" y2=\"174.3\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"154.8\" y1=\"168.3\" x2=\"154.8\" y2=\"180.3\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"285.2\" y1=\"168.3\" x2=\"285.2\" y2=\"180.3\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"220.0\" y=\"35.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">5</text><g stroke=\"#6b6b6b\" stroke-width=\"1.1\"><line x1=\"89.7\" y1=\"204.3\" x2=\"350.3\" y2=\"204.3\"/><line x1=\"89.7\" y1=\"199.3\" x2=\"89.7\" y2=\"209.3\"/><line x1=\"350.3\" y1=\"199.3\" x2=\"350.3\" y2=\"209.3\"/></g><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"220.0\" y=\"217.3\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">14</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"165.8\" y=\"37.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"75.8\" y=\"185.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"364.2\" y=\"185.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"274.2\" y=\"37.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"220.0\" y=\"195.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">M</text></svg>",
+          "options": [
+            "7：5：7",
+            "5：14：5",
+            "7：5：14",
+            "1：1：1"
+          ],
+          "answer": 0,
+          "explanation": "三個三角形的高都等於梯形的高，面積比＝底的比＝$\\overline{BM}：\\overline{AD}：\\overline{MC}=7：5：7$，即 $7：5：7$。"
+        },
+        {
+          "stem": "如圖，梯形 $ABCD$ 中 $\\overline{AD}\\,/\\!/\\,\\overline{BC}$，$\\overline{AD}=9$、$\\overline{BC}=10$，$M$ 是 $\\overline{BC}$ 的中點。$\\triangle ABM$ 面積：$\\triangle AMD$ 面積：$\\triangle DMC$ 面積＝？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"102.7,44.0 89.7,174.3 350.3,174.3 337.3,44.0\" fill=\"#f6d5dc\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"102.7\" y1=\"44.0\" x2=\"220.0\" y2=\"174.3\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"337.3\" y1=\"44.0\" x2=\"220.0\" y2=\"174.3\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"154.8\" y1=\"168.3\" x2=\"154.8\" y2=\"180.3\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"285.2\" y1=\"168.3\" x2=\"285.2\" y2=\"180.3\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"220.0\" y=\"35.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">9</text><g stroke=\"#6b6b6b\" stroke-width=\"1.1\"><line x1=\"89.7\" y1=\"204.3\" x2=\"350.3\" y2=\"204.3\"/><line x1=\"89.7\" y1=\"199.3\" x2=\"89.7\" y2=\"209.3\"/><line x1=\"350.3\" y1=\"199.3\" x2=\"350.3\" y2=\"209.3\"/></g><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"220.0\" y=\"217.3\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">10</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"90.2\" y=\"41.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"75.8\" y=\"185.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"364.2\" y=\"185.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"349.8\" y=\"41.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"220.0\" y=\"195.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">M</text></svg>",
+          "options": [
+            "5：9：5",
+            "9：10：9",
+            "5：9：10",
+            "1：1：1"
+          ],
+          "answer": 0,
+          "explanation": "三個三角形的高都等於梯形的高，面積比＝底的比＝$\\overline{BM}：\\overline{AD}：\\overline{MC}=5：9：5$，即 $5：9：5$。"
+        },
+        {
+          "stem": "如圖，梯形 $ABCD$ 中 $\\overline{AD}\\,/\\!/\\,\\overline{BC}$，$\\overline{AD}=4$、$\\overline{BC}=6$，$M$ 是 $\\overline{BC}$ 的中點。$\\triangle ABM$ 面積：$\\triangle AMD$ 面積：$\\triangle DMC$ 面積＝？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"133.1,44.0 89.7,174.3 350.3,174.3 306.9,44.0\" fill=\"#f6d5dc\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"133.1\" y1=\"44.0\" x2=\"220.0\" y2=\"174.3\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"306.9\" y1=\"44.0\" x2=\"220.0\" y2=\"174.3\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"154.8\" y1=\"168.3\" x2=\"154.8\" y2=\"180.3\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><line x1=\"285.2\" y1=\"168.3\" x2=\"285.2\" y2=\"180.3\" stroke=\"#1b1b1b\" stroke-width=\"1.4\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"220.0\" y=\"35.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">4</text><g stroke=\"#6b6b6b\" stroke-width=\"1.1\"><line x1=\"89.7\" y1=\"204.3\" x2=\"350.3\" y2=\"204.3\"/><line x1=\"89.7\" y1=\"199.3\" x2=\"89.7\" y2=\"209.3\"/><line x1=\"350.3\" y1=\"199.3\" x2=\"350.3\" y2=\"209.3\"/></g><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"220.0\" y=\"217.3\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">6</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"122.0\" y=\"40.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"75.8\" y=\"185.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"364.2\" y=\"185.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"318.0\" y=\"40.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"220.0\" y=\"195.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">M</text></svg>",
+          "options": [
+            "3：4：3",
+            "2：3：2",
+            "3：4：6",
+            "1：1：1"
+          ],
+          "answer": 0,
+          "explanation": "三個三角形的高都等於梯形的高，面積比＝底的比＝$\\overline{BM}：\\overline{AD}：\\overline{MC}=3：4：3$，即 $3：4：3$。"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "底邊分成三段的面積",
+      "variants": [
+        {
+          "stem": "如圖，$D$、$E$ 在 $\\overline{BC}$ 上，$\\overline{BD}：\\overline{DE}：\\overline{EC}=1：2：3$。若 $\\triangle ABC$ 面積是 $24$，$\\triangle ADE$ 面積是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"204.5,44.0 155.5,216.0 284.5,216.0\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"204.5,44.0 177.0,216.0 220.0,216.0\" fill=\"#f8c9a8\" stroke=\"none\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"204.5\" y1=\"44.0\" x2=\"177.0\" y2=\"216.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"204.5\" y1=\"44.0\" x2=\"220.0\" y2=\"216.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"204.1\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"142.9\" y=\"230.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"298.2\" y=\"228.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"167.6\" y=\"233.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"229.4\" y=\"233.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$8$",
+            "$12$",
+            "$16$",
+            "$4$"
+          ],
+          "answer": 0,
+          "explanation": "三個三角形同高（$A$ 到 $\\overline{BC}$ 的距離），$\\triangle ADE$ 占 $\\frac{2}{6}$：$24\\times\\frac{2}{6}=8$。"
+        },
+        {
+          "stem": "如圖，$D$、$E$ 在 $\\overline{BC}$ 上，$\\overline{BD}：\\overline{DE}：\\overline{EC}=2：3：5$。若 $\\triangle ABC$ 面積是 $40$，$\\triangle ADE$ 面積是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"194.2,44.0 112.5,216.0 327.5,216.0\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"194.2,44.0 155.5,216.0 220.0,216.0\" fill=\"#f8c9a8\" stroke=\"none\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"194.2\" y1=\"44.0\" x2=\"155.5\" y2=\"216.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"194.2\" y1=\"44.0\" x2=\"220.0\" y2=\"216.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"193.4\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"98.5\" y=\"227.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"342.0\" y=\"226.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"146.1\" y=\"233.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"229.4\" y=\"233.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$12$",
+            "$\\dfrac{120}{7}$",
+            "$\\dfrac{40}{3}$",
+            "$24$"
+          ],
+          "answer": 0,
+          "explanation": "三個三角形同高（$A$ 到 $\\overline{BC}$ 的距離），$\\triangle ADE$ 占 $\\frac{3}{10}$：$40\\times\\frac{3}{10}=12$。"
+        },
+        {
+          "stem": "如圖，$D$、$E$ 在 $\\overline{BC}$ 上，$\\overline{BD}：\\overline{DE}：\\overline{EC}=1：4：4$。若 $\\triangle ABC$ 面積是 $36$，$\\triangle ADE$ 面積是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"196.8,44.0 123.2,216.0 316.8,216.0\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"196.8,44.0 144.8,216.0 230.8,216.0\" fill=\"#f8c9a8\" stroke=\"none\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"196.8\" y1=\"44.0\" x2=\"144.8\" y2=\"216.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"196.8\" y1=\"44.0\" x2=\"230.8\" y2=\"216.0\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"196.2\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"109.5\" y=\"228.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"331.1\" y=\"226.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"135.4\" y=\"233.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"240.1\" y=\"233.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$16$",
+            "$\\dfrac{144}{5}$",
+            "$12$",
+            "$4$"
+          ],
+          "answer": 0,
+          "explanation": "三個三角形同高（$A$ 到 $\\overline{BC}$ 的距離），$\\triangle ADE$ 占 $\\frac{4}{9}$：$36\\times\\frac{4}{9}=16$。"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "平行線截比例線段：求 EC",
+      "variants": [
+        {
+          "stem": "如圖，$\\overline{DE}\\,/\\!/\\,\\overline{BC}$，$\\overline{AD}=4$、$\\overline{DB}=6$、$\\overline{AE}=6$，$\\overline{EC}$ 的長是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"135.5,44.0 107.8,216.0 332.2,216.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"124.4\" y1=\"112.8\" x2=\"214.2\" y2=\"112.8\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"121.1\" y=\"82.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">4</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"107.2\" y=\"168.0\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">6</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"184.1\" y=\"72.9\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">6</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"282.4\" y=\"158.9\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">?</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"135.5\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"97.2\" y=\"232.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"345.6\" y=\"228.8\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"128.0\" y=\"133.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.6\" y=\"133.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$9$",
+            "$15$",
+            "$4$",
+            "$8$"
+          ],
+          "answer": 0,
+          "explanation": "$\\overline{AD}：\\overline{DB}=\\overline{AE}：\\overline{EC}$，$4：6=6：\\overline{EC}$，$\\overline{EC}=9$。"
+        },
+        {
+          "stem": "如圖，$\\overline{DE}\\,/\\!/\\,\\overline{BC}$，$\\overline{AD}=5$、$\\overline{DB}=10$、$\\overline{AE}=3$，$\\overline{EC}$ 的長是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"328.2,44.0 97.6,216.0 342.4,216.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"251.3\" y1=\"101.3\" x2=\"332.9\" y2=\"101.3\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"281.4\" y=\"66.4\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">5</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"166.1\" y=\"152.4\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">10</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"339.5\" y=\"76.9\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"start\" fill=\"#1b1b1b\" font-weight=\"600\">3</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"346.6\" y=\"162.9\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"start\" fill=\"#1b1b1b\" font-weight=\"600\">?</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"328.2\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"84.0\" y=\"228.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"352.4\" y=\"233.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"255.0\" y=\"121.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"329.3\" y=\"121.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$6$",
+            "$9$",
+            "$\\dfrac{3}{2}$",
+            "$\\dfrac{50}{3}$"
+          ],
+          "answer": 0,
+          "explanation": "$\\overline{AD}：\\overline{DB}=\\overline{AE}：\\overline{EC}$，$5：10=3：\\overline{EC}$，$\\overline{EC}=6$。"
+        },
+        {
+          "stem": "如圖，$\\overline{DE}\\,/\\!/\\,\\overline{BC}$，$\\overline{AD}=8$、$\\overline{DB}=4$、$\\overline{AE}=10$，$\\overline{EC}$ 的長是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"174.4,44.0 119.6,216.0 320.4,216.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"137.8\" y1=\"158.7\" x2=\"271.7\" y2=\"158.7\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"147.5\" y=\"103.6\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">8</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"120.1\" y=\"189.6\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">4</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"229.9\" y=\"100.5\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"start\" fill=\"#1b1b1b\" font-weight=\"600\">10</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"302.9\" y=\"186.5\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"start\" fill=\"#1b1b1b\" font-weight=\"600\">?</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"174.4\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"107.1\" y=\"230.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"333.9\" y=\"228.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"141.5\" y=\"179.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"268.1\" y=\"179.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$5$",
+            "$15$",
+            "$20$",
+            "$\\dfrac{16}{5}$"
+          ],
+          "answer": 0,
+          "explanation": "$\\overline{AD}：\\overline{DB}=\\overline{AE}：\\overline{EC}$，$8：4=10：\\overline{EC}$，$\\overline{EC}=5$。"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "平行線截比例線段：由全長求一段",
+      "variants": [
+        {
+          "stem": "如圖，$\\overline{DE}\\,/\\!/\\,\\overline{BC}$，$\\overline{AB}=10$、$\\overline{AC}=15$、$\\overline{AD}=6$，$\\overline{AE}$ 的長是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"138.5,70.1 139.0,215.9 301.5,215.9\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"138.8\" y1=\"157.6\" x2=\"236.3\" y2=\"157.6\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"129.6\" y=\"118.9\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">6</text><g stroke=\"#6b6b6b\" stroke-width=\"1.1\"><line x1=\"104.5\" y1=\"70.2\" x2=\"105.0\" y2=\"216.0\"/><line x1=\"109.5\" y1=\"70.2\" x2=\"99.5\" y2=\"70.2\"/><line x1=\"110.0\" y1=\"216.0\" x2=\"100.0\" y2=\"216.1\"/></g><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"96.7\" y=\"148.1\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">10</text><g stroke=\"#6b6b6b\" stroke-width=\"1.1\"><line x1=\"158.5\" y1=\"47.7\" x2=\"321.5\" y2=\"193.6\"/><line x1=\"155.1\" y1=\"51.5\" x2=\"161.8\" y2=\"44.0\"/><line x1=\"318.2\" y1=\"197.3\" x2=\"324.9\" y2=\"189.8\"/></g><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"245.3\" y=\"119.7\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">15</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"138.5\" y=\"61.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"128.4\" y=\"232.6\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"315.1\" y=\"228.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"142.4\" y=\"178.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"232.7\" y=\"178.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$9$",
+            "$\\dfrac{45}{2}$",
+            "$4$",
+            "$6$"
+          ],
+          "answer": 0,
+          "explanation": "$\\overline{AD}：\\overline{AB}=\\overline{AE}：\\overline{AC}$，$6：10=\\overline{AE}：15$，$\\overline{AE}=9$。"
+        },
+        {
+          "stem": "如圖，$\\overline{DE}\\,/\\!/\\,\\overline{BC}$，$\\overline{AB}=14$、$\\overline{AC}=21$、$\\overline{AD}=6$，$\\overline{EC}$ 的長是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"138.5,70.1 139.0,215.9 301.5,215.9\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"138.7\" y1=\"132.6\" x2=\"208.4\" y2=\"132.6\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"129.6\" y=\"106.4\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">6</text><g stroke=\"#6b6b6b\" stroke-width=\"1.1\"><line x1=\"104.5\" y1=\"70.2\" x2=\"105.0\" y2=\"216.0\"/><line x1=\"109.5\" y1=\"70.2\" x2=\"99.5\" y2=\"70.2\"/><line x1=\"110.0\" y1=\"216.0\" x2=\"100.0\" y2=\"216.1\"/></g><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"96.7\" y=\"148.1\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">14</text><g stroke=\"#6b6b6b\" stroke-width=\"1.1\"><line x1=\"158.5\" y1=\"47.7\" x2=\"321.5\" y2=\"193.6\"/><line x1=\"155.1\" y1=\"51.5\" x2=\"161.8\" y2=\"44.0\"/><line x1=\"318.2\" y1=\"197.3\" x2=\"324.9\" y2=\"189.8\"/></g><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"245.3\" y=\"119.7\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">21</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"138.5\" y=\"61.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"130.0\" y=\"234.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"314.7\" y=\"229.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"142.3\" y=\"153.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"204.7\" y=\"153.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$12$",
+            "$\\dfrac{63}{4}$",
+            "$4$",
+            "$9$"
+          ],
+          "answer": 0,
+          "explanation": "$\\overline{AD}：\\overline{AB}=\\overline{AE}：\\overline{AC}$，$6：14=\\overline{AE}：21$，$\\overline{AE}=9$；$\\overline{EC}=21-9=12$。"
+        },
+        {
+          "stem": "如圖，$\\overline{DE}\\,/\\!/\\,\\overline{BC}$，$\\overline{AB}=9$、$\\overline{AC}=12$、$\\overline{AD}=6$，$\\overline{AE}$ 的長是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"160.9,65.5 144.6,216.0 295.4,216.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"150.0\" y1=\"165.8\" x2=\"250.6\" y2=\"165.8\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"146.5\" y=\"119.7\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">6</text><g stroke=\"#6b6b6b\" stroke-width=\"1.1\"><line x1=\"127.1\" y1=\"61.8\" x2=\"110.8\" y2=\"212.3\"/><line x1=\"132.1\" y1=\"62.4\" x2=\"122.2\" y2=\"61.3\"/><line x1=\"115.7\" y1=\"212.9\" x2=\"105.8\" y2=\"211.8\"/></g><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"111.0\" y=\"141.2\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"end\" fill=\"#1b1b1b\" font-weight=\"600\">9</text><g stroke=\"#6b6b6b\" stroke-width=\"1.1\"><line x1=\"183.3\" y1=\"45.5\" x2=\"317.8\" y2=\"196.0\"/><line x1=\"179.6\" y1=\"48.9\" x2=\"187.0\" y2=\"42.2\"/><line x1=\"314.1\" y1=\"199.3\" x2=\"321.5\" y2=\"192.7\"/></g><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"256.5\" y=\"120.4\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">12</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"160.9\" y=\"56.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"133.4\" y=\"232.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"308.7\" y=\"229.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"153.7\" y=\"186.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"247.0\" y=\"186.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$8$",
+            "$24$",
+            "$\\dfrac{9}{2}$",
+            "$4$"
+          ],
+          "answer": 0,
+          "explanation": "$\\overline{AD}：\\overline{AB}=\\overline{AE}：\\overline{AC}$，$6：9=\\overline{AE}：12$，$\\overline{AE}=8$。"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "比例式的寫法",
+      "variants": [
+        {
+          "stem": "如圖，$D$、$E$ 分別在 $\\overline{AB}$、$\\overline{AC}$ 上，$\\overline{DE}\\,/\\!/\\,\\overline{BC}$。下列哪一個比例式一定正確？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"290.3,44.0 102.2,216.0 337.8,216.0\" fill=\"#cfd8ee\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"220.7\" y1=\"107.6\" x2=\"307.9\" y2=\"107.6\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"296.0\" y=\"36.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"88.9\" y=\"228.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"348.9\" y=\"232.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"103.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"321.1\" y=\"106.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$\\overline{AD}：\\overline{DB}=\\overline{AE}：\\overline{EC}$",
+            "$\\overline{AD}：\\overline{DB}=\\overline{AE}：\\overline{AC}$",
+            "$\\overline{AD}：\\overline{AB}=\\overline{EC}：\\overline{AC}$",
+            "$\\overline{DB}：\\overline{AB}=\\overline{AE}：\\overline{AC}$"
+          ],
+          "answer": 0,
+          "explanation": "平行線截比例線段性質：$\\overline{AD}：\\overline{DB}=\\overline{AE}：\\overline{EC}$、$\\overline{AD}：\\overline{AB}=\\overline{AE}：\\overline{AC}$、$\\overline{DB}：\\overline{AB}=\\overline{EC}：\\overline{AC}$；同一邊的線段要對應同一邊的線段。"
+        },
+        {
+          "stem": "如圖，$D$、$E$ 分別在 $\\overline{AB}$、$\\overline{AC}$ 上，$\\overline{DE}\\,/\\!/\\,\\overline{BC}$。下列哪一個比例式一定成立？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"290.3,44.0 102.2,216.0 337.8,216.0\" fill=\"#cfd8ee\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"220.7\" y1=\"107.6\" x2=\"307.9\" y2=\"107.6\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"296.0\" y=\"36.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"88.9\" y=\"228.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"348.9\" y=\"232.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"103.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"321.1\" y=\"106.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$\\overline{AD}：\\overline{AB}=\\overline{AE}：\\overline{AC}$",
+            "$\\overline{AD}：\\overline{DB}=\\overline{EC}：\\overline{AE}$",
+            "$\\overline{AD}：\\overline{AB}=\\overline{AE}：\\overline{EC}$",
+            "$\\overline{DB}：\\overline{AD}=\\overline{AE}：\\overline{AC}$"
+          ],
+          "answer": 0,
+          "explanation": "平行線截比例線段性質：$\\overline{AD}：\\overline{DB}=\\overline{AE}：\\overline{EC}$、$\\overline{AD}：\\overline{AB}=\\overline{AE}：\\overline{AC}$、$\\overline{DB}：\\overline{AB}=\\overline{EC}：\\overline{AC}$；同一邊的線段要對應同一邊的線段。"
+        },
+        {
+          "stem": "如圖，$D$、$E$ 分別在 $\\overline{AB}$、$\\overline{AC}$ 上，$\\overline{DE}\\,/\\!/\\,\\overline{BC}$。下列哪一個關係式一定成立？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"290.3,44.0 102.2,216.0 337.8,216.0\" fill=\"#cfd8ee\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"220.7\" y1=\"107.6\" x2=\"307.9\" y2=\"107.6\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"296.0\" y=\"36.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"88.9\" y=\"228.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"348.9\" y=\"232.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"103.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"321.1\" y=\"106.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$\\overline{DB}：\\overline{AB}=\\overline{EC}：\\overline{AC}$",
+            "$\\overline{DB}：\\overline{AB}=\\overline{AE}：\\overline{AC}$",
+            "$\\overline{DB}：\\overline{AD}=\\overline{AE}：\\overline{EC}$",
+            "$\\overline{AD}：\\overline{DB}=\\overline{EC}：\\overline{AC}$"
+          ],
+          "answer": 0,
+          "explanation": "平行線截比例線段性質：$\\overline{AD}：\\overline{DB}=\\overline{AE}：\\overline{EC}$、$\\overline{AD}：\\overline{AB}=\\overline{AE}：\\overline{AC}$、$\\overline{DB}：\\overline{AB}=\\overline{EC}：\\overline{AC}$；同一邊的線段要對應同一邊的線段。"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "平行線截比例線段：列方程式",
+      "variants": [
+        {
+          "stem": "如圖，$\\overline{DE}\\,/\\!/\\,\\overline{BC}$，$\\overline{AD}=x$、$\\overline{DB}=x+4$、$\\overline{AE}=3$、$\\overline{EC}=5$，$x$ 是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"369.1,44.0 70.9,216.0 363.0,216.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"257.3\" y1=\"108.5\" x2=\"366.8\" y2=\"108.5\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"306.2\" y=\"69.1\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">x</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"157.1\" y=\"155.1\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">x+4</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"376.9\" y=\"81.6\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"start\" fill=\"#1b1b1b\" font-weight=\"600\">3</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"373.9\" y=\"167.6\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"start\" fill=\"#1b1b1b\" font-weight=\"600\">5</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"369.1\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"56.8\" y=\"227.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"373.6\" y=\"232.6\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"260.9\" y=\"129.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"352.4\" y=\"110.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$6$",
+            "$\\dfrac{12}{5}$",
+            "$10$",
+            "$\\dfrac{3}{2}$"
+          ],
+          "answer": 0,
+          "explanation": "$x：(x+4)=3：5$，$5x=3x+12$，$x=6$。"
+        },
+        {
+          "stem": "如圖，$\\overline{DE}\\,/\\!/\\,\\overline{BC}$，$\\overline{AD}=x$、$\\overline{DB}=x+6$、$\\overline{AE}=4$、$\\overline{EC}=7$，$x$ 是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"369.1,44.0 70.9,216.0 363.0,216.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"260.7\" y1=\"106.5\" x2=\"366.9\" y2=\"106.5\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"307.9\" y=\"68.1\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">x</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"158.8\" y=\"154.1\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">x+6</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"377.0\" y=\"80.6\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"start\" fill=\"#1b1b1b\" font-weight=\"600\">4</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"373.9\" y=\"166.6\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"start\" fill=\"#1b1b1b\" font-weight=\"600\">7</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"369.1\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"56.8\" y=\"227.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"373.5\" y=\"232.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"264.3\" y=\"127.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"352.5\" y=\"108.2\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$8$",
+            "$\\dfrac{24}{7}$",
+            "$14$",
+            "$\\dfrac{24}{11}$"
+          ],
+          "answer": 0,
+          "explanation": "$x：(x+6)=4：7$，$7x=4x+24$，$x=8$。"
+        },
+        {
+          "stem": "如圖，$\\overline{DE}\\,/\\!/\\,\\overline{BC}$，$\\overline{AD}=x$、$\\overline{DB}=x+6$、$\\overline{AE}=2$、$\\overline{EC}=5$，$x$ 是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"369.1,44.0 70.9,216.0 363.0,216.0\" fill=\"#fde3cf\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"283.9\" y1=\"93.1\" x2=\"367.3\" y2=\"93.1\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"319.5\" y=\"61.4\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">x</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"170.4\" y=\"147.4\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1b1b1b\" font-weight=\"600\">x+6</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"377.2\" y=\"73.9\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"start\" fill=\"#1b1b1b\" font-weight=\"600\">2</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"374.2\" y=\"159.9\" font-family=\"'Noto Sans TC','Microsoft JhengHei',sans-serif\" font-size=\"15\" text-anchor=\"start\" fill=\"#1b1b1b\" font-weight=\"600\">5</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"369.1\" y=\"35.0\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"56.9\" y=\"227.3\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"372.8\" y=\"233.4\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"287.5\" y=\"113.7\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"353.0\" y=\"94.8\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$4$",
+            "$\\dfrac{12}{5}$",
+            "$10$",
+            "$\\dfrac{12}{7}$"
+          ],
+          "answer": 0,
+          "explanation": "$x：(x+6)=2：5$，$5x=2x+12$，$x=4$。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "用面積說明比例線段",
+      "variants": [
+        {
+          "stem": "如圖，$D$、$E$ 分別在 $\\overline{AB}$、$\\overline{AC}$ 上，$\\overline{DE}\\,/\\!/\\,\\overline{BC}$，連接 $\\overline{BE}$、$\\overline{CD}$。下列哪兩個三角形的面積一定相等？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"290.3,44.0 102.2,216.0 337.8,216.0\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"220.7\" y1=\"107.6\" x2=\"307.9\" y2=\"107.6\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"102.2\" y1=\"216.0\" x2=\"307.9\" y2=\"107.6\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"337.8\" y1=\"216.0\" x2=\"220.7\" y2=\"107.6\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"296.0\" y=\"36.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"88.9\" y=\"228.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"348.9\" y=\"232.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"103.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"321.1\" y=\"106.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$\\triangle BDE$ 和 $\\triangle CDE$",
+            "$\\triangle ADE$ 和 $\\triangle BDE$",
+            "$\\triangle ADE$ 和 $\\triangle CDE$",
+            "$\\triangle ABE$ 和 $\\triangle ABC$"
+          ],
+          "answer": 0,
+          "explanation": "$\\triangle BDE$ 和 $\\triangle CDE$：同底 $\\overline{DE}$，$\\overline{DE}\\,/\\!/\\,\\overline{BC}$ 使 $B$、$C$ 到 $\\overline{DE}$ 的距離相等。"
+        },
+        {
+          "stem": "如圖，$D$、$E$ 分別在 $\\overline{AB}$、$\\overline{AC}$ 上，$\\overline{DE}\\,/\\!/\\,\\overline{BC}$，連接 $\\overline{BE}$、$\\overline{CD}$。下列哪兩個三角形的面積一定一樣大？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"290.3,44.0 102.2,216.0 337.8,216.0\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"220.7\" y1=\"107.6\" x2=\"307.9\" y2=\"107.6\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"102.2\" y1=\"216.0\" x2=\"307.9\" y2=\"107.6\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"337.8\" y1=\"216.0\" x2=\"220.7\" y2=\"107.6\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"296.0\" y=\"36.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"88.9\" y=\"228.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"348.9\" y=\"232.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"103.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"321.1\" y=\"106.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$\\triangle DBC$ 和 $\\triangle EBC$",
+            "$\\triangle ADE$ 和 $\\triangle DBC$",
+            "$\\triangle BDE$ 和 $\\triangle ADE$",
+            "$\\triangle ABE$ 和 $\\triangle EBC$"
+          ],
+          "answer": 0,
+          "explanation": "$\\triangle DBC$ 和 $\\triangle EBC$：同底 $\\overline{BC}$，$\\overline{DE}\\,/\\!/\\,\\overline{BC}$ 使 $D$、$E$ 到 $\\overline{BC}$ 的距離相等。"
+        },
+        {
+          "stem": "如圖，$D$、$E$ 分別在 $\\overline{AB}$、$\\overline{AC}$ 上，$\\overline{DE}\\,/\\!/\\,\\overline{BC}$，連接 $\\overline{BE}$、$\\overline{CD}$。下列哪一組三角形的面積一定相等？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 260\" width=\"440\" height=\"260\"><rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/><polygon points=\"290.3,44.0 102.2,216.0 337.8,216.0\" fill=\"#fbf3c4\" stroke=\"#1b1b1b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"220.7\" y1=\"107.6\" x2=\"307.9\" y2=\"107.6\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"102.2\" y1=\"216.0\" x2=\"307.9\" y2=\"107.6\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><line x1=\"337.8\" y1=\"216.0\" x2=\"220.7\" y2=\"107.6\" stroke=\"#1b1b1b\" stroke-width=\"1.6\"/><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"296.0\" y=\"36.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">A</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"88.9\" y=\"228.9\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">B</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"348.9\" y=\"232.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">C</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"210.0\" y=\"103.1\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">D</text><text stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" x=\"321.1\" y=\"106.5\" font-family=\"'Times New Roman',Times,serif\" font-style=\"italic\" font-size=\"18\" text-anchor=\"middle\" fill=\"#1b1b1b\">E</text></svg>",
+          "options": [
+            "$\\triangle ABE$ 和 $\\triangle ACD$",
+            "$\\triangle ABE$ 和 $\\triangle ADE$",
+            "$\\triangle ACD$ 和 $\\triangle DBC$",
+            "$\\triangle BDE$ 和 $\\triangle EBC$"
+          ],
+          "answer": 0,
+          "explanation": "$\\triangle ABE$ 和 $\\triangle ACD$：$\\triangle ABE=\\triangle ADE+\\triangle BDE$、$\\triangle ACD=\\triangle ADE+\\triangle CDE$，而 $\\triangle BDE=\\triangle CDE$（同底等高）。"
+        }
+      ]
+    }
+  ]
+}

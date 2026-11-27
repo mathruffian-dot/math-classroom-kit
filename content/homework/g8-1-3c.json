@@ -1,0 +1,575 @@
+{
+  "lessonId": "g8-1-3c",
+  "section": "8-1-3",
+  "title": "1-3(3) 周長與面積、乘除互逆",
+  "source": "八上課本 1-3 p.38–39（例 5、例 6 與隨堂、直式除法的名稱）；備課用書 01-115國中數學2上-備課-目次(115f231509).pdf p.25–26（教學活動連結分析表 1-3：學習表現 a-IV-5，學習內容 A-8-1、A-8-3）；備課用書 02-115國中數學2上-備課-L01(115f231510).pdf 第 41–42 頁（會考觀測站）",
+  "curriculum": {
+    "performance": [
+      {
+        "code": "a-IV-5",
+        "text": "認識多項式及相關名詞，並熟練多項式的四則運算及運用乘法公式。"
+      }
+    ],
+    "content": [
+      {
+        "code": "A-8-3",
+        "text": "多項式的四則運算：直式、橫式的多項式加法與減法；直式的多項式乘法（乘積最高至三次）；被除式為二次之多項式的除法運算。"
+      }
+    ]
+  },
+  "slots": [
+    {
+      "id": "q1",
+      "topic": "缺一角長方形的周長",
+      "objective": 0,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "右圖是一個長方形挖掉右上角的一個長方形（各角都是直角），求藍色區域的周長。",
+          "answer": "$8x+14$",
+          "solution": "缺口的兩段推出去，周長和大長方形一樣：$2(3x+2)+2(x+5)=8x+14$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 332 237\" width=\"332\" height=\"237\"><polygon points=\"50.0,191.5 250.0,191.5 250.0,100.5 213.6,100.5 213.6,46.0 50.0,46.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"211.5\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">3<tspan font-style=\"italic\">x</tspan>+2</text><text x=\"42.0\" y=\"123.7\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+5</text><text x=\"219.6\" y=\"78.3\" font-size=\"15\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan></text><text x=\"231.8\" y=\"118.5\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>−1</text><path d=\"M57.0,191.5 L57.0,184.5 L50.0,184.5\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,191.5 L243.0,184.5 L250.0,184.5\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,100.5 L243.0,107.5 L250.0,107.5\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        },
+        {
+          "stem": "右圖是一個長方形挖掉右上角的一個長方形（各角都是直角），求藍色區域的周長。",
+          "answer": "$12x+4$",
+          "solution": "缺口的兩段推出去，周長和大長方形一樣：$2(4x-1)+2(2x+3)=12x+4$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 332 256\" width=\"332\" height=\"256\"><polygon points=\"50.0,209.6 250.0,209.6 250.0,118.7 195.5,118.7 195.5,46.0 50.0,46.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"229.6\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">4<tspan font-style=\"italic\">x</tspan>−1</text><text x=\"42.0\" y=\"132.8\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>+3</text><text x=\"201.5\" y=\"87.4\" font-size=\"15\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+1</text><text x=\"222.7\" y=\"136.7\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>−3</text><path d=\"M57.0,209.6 L57.0,202.6 L50.0,202.6\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,209.6 L243.0,202.6 L250.0,202.6\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,118.7 L243.0,125.7 L250.0,125.7\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        },
+        {
+          "stem": "右圖是一個長方形挖掉右上角的一個長方形（各角都是直角），求藍色區域的周長。",
+          "answer": "$10x+12$",
+          "solution": "缺口的兩段推出去，周長和大長方形一樣：$2(2x+5)+2(3x+1)=10x+12$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 332 274\" width=\"332\" height=\"274\"><polygon points=\"50.0,227.8 250.0,227.8 250.0,136.9 195.5,136.9 195.5,46.0 50.0,46.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"247.8\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>+5</text><text x=\"42.0\" y=\"141.9\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">3<tspan font-style=\"italic\">x</tspan>+1</text><text x=\"201.5\" y=\"96.5\" font-size=\"15\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+2</text><text x=\"222.7\" y=\"154.9\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan></text><path d=\"M57.0,227.8 L57.0,220.8 L50.0,220.8\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,227.8 L243.0,220.8 L250.0,220.8\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,136.9 L243.0,143.9 L250.0,143.9\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        },
+        {
+          "stem": "右圖是一個長方形挖掉右上角的一個長方形（各角都是直角），求藍色區域的周長。",
+          "answer": "$14x-2$",
+          "solution": "缺口的兩段推出去，周長和大長方形一樣：$2(5x-2)+2(2x+1)=14x-2$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 332 200\" width=\"332\" height=\"200\"><polygon points=\"50.0,153.7 250.0,153.7 250.0,92.2 219.2,92.2 219.2,46.0 50.0,46.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"173.7\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">5<tspan font-style=\"italic\">x</tspan>−2</text><text x=\"42.0\" y=\"104.8\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>+1</text><text x=\"225.2\" y=\"74.1\" font-size=\"15\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan></text><text x=\"234.6\" y=\"110.2\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>−1</text><path d=\"M57.0,153.7 L57.0,146.7 L50.0,146.7\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,153.7 L243.0,146.7 L250.0,146.7\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,92.2 L243.0,99.2 L250.0,99.2\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        },
+        {
+          "stem": "右圖是一個長方形挖掉右上角的一個長方形（各角都是直角），求藍色區域的周長。",
+          "answer": "$12x+4$",
+          "solution": "缺口的兩段推出去，周長和大長方形一樣：$2(3x+3)+2(3x-1)=12x+4$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 332 225\" width=\"332\" height=\"225\"><polygon points=\"50.0,179.3 250.0,179.3 250.0,112.7 200.0,112.7 200.0,46.0 50.0,46.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"199.3\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">3<tspan font-style=\"italic\">x</tspan>+3</text><text x=\"42.0\" y=\"117.7\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">3<tspan font-style=\"italic\">x</tspan>−1</text><text x=\"206.0\" y=\"84.3\" font-size=\"15\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+1</text><text x=\"225.0\" y=\"130.7\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan></text><path d=\"M57.0,179.3 L57.0,172.3 L50.0,172.3\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,179.3 L243.0,172.3 L250.0,172.3\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,112.7 L243.0,119.7 L250.0,119.7\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "缺一角長方形的面積",
+      "objective": 0,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "右圖是一個長方形挖掉右上角的一個長方形（各角都是直角），求藍色區域的面積。",
+          "answer": "$x^2+12x+15$",
+          "solution": "大減小：$(2x+3)(x+5)-(x+1)(x)=(2x^2+13x+15)-(x^2+x)=x^2+12x+15$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 332 270\" width=\"332\" height=\"270\"><polygon points=\"50.0,223.8 250.0,223.8 250.0,134.9 183.3,134.9 183.3,46.0 50.0,46.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"243.8\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>+3</text><text x=\"42.0\" y=\"139.9\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+5</text><text x=\"189.3\" y=\"95.4\" font-size=\"15\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+1</text><text x=\"216.7\" y=\"152.9\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan></text><path d=\"M57.0,223.8 L57.0,216.8 L50.0,216.8\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,223.8 L243.0,216.8 L250.0,216.8\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,134.9 L243.0,141.9 L250.0,141.9\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        },
+        {
+          "stem": "右圖是一個長方形挖掉右上角的一個長方形（各角都是直角），求藍色區域的面積。",
+          "answer": "$5x^2+9x+4$",
+          "solution": "大減小：$(3x+4)(2x+1)-(x)(x+2)=(6x^2+11x+4)-(x^2+2x)=5x^2+9x+4$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 332 200\" width=\"332\" height=\"200\"><polygon points=\"50.0,153.7 250.0,153.7 250.0,92.2 173.1,92.2 173.1,46.0 50.0,46.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"173.7\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">3<tspan font-style=\"italic\">x</tspan>+4</text><text x=\"42.0\" y=\"104.8\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>+1</text><text x=\"179.1\" y=\"74.1\" font-size=\"15\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan></text><text x=\"211.5\" y=\"110.2\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+2</text><path d=\"M57.0,153.7 L57.0,146.7 L50.0,146.7\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,153.7 L243.0,146.7 L250.0,146.7\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,92.2 L243.0,99.2 L250.0,99.2\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        },
+        {
+          "stem": "右圖是一個長方形挖掉右上角的一個長方形（各角都是直角），求藍色區域的面積。",
+          "answer": "$2x^2+21x+2$",
+          "solution": "大減小：$(4x)(x+6)-(x+2)(2x-1)=(4x^2+24x)-(2x^2+3x-2)=2x^2+21x+2$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 332 242\" width=\"332\" height=\"242\"><polygon points=\"50.0,196.0 250.0,196.0 250.0,129.3 166.7,129.3 166.7,46.0 50.0,46.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"216.0\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">4<tspan font-style=\"italic\">x</tspan></text><text x=\"42.0\" y=\"126.0\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+6</text><text x=\"172.7\" y=\"92.7\" font-size=\"15\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+2</text><text x=\"208.3\" y=\"147.3\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>−1</text><path d=\"M57.0,196.0 L57.0,189.0 L50.0,189.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,196.0 L243.0,189.0 L250.0,189.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,129.3 L243.0,136.3 L250.0,136.3\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        },
+        {
+          "stem": "右圖是一個長方形挖掉右上角的一個長方形（各角都是直角），求藍色區域的面積。",
+          "answer": "$x^2+11x+22$",
+          "solution": "大減小：$(2x+6)(x+4)-(x+1)(x+2)=(2x^2+14x+24)-(x^2+3x+2)=x^2+11x+22$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 332 209\" width=\"332\" height=\"209\"><polygon points=\"50.0,162.7 250.0,162.7 250.0,112.7 166.7,112.7 166.7,46.0 50.0,46.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"182.7\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>+6</text><text x=\"42.0\" y=\"109.3\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+4</text><text x=\"172.7\" y=\"84.3\" font-size=\"15\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+1</text><text x=\"208.3\" y=\"130.7\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+2</text><path d=\"M57.0,162.7 L57.0,155.7 L50.0,155.7\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,162.7 L243.0,155.7 L250.0,155.7\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,112.7 L243.0,119.7 L250.0,119.7\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        },
+        {
+          "stem": "右圖是一個長方形挖掉右上角的一個長方形（各角都是直角），求藍色區域的面積。",
+          "answer": "$6x^2+5x-1$",
+          "solution": "大減小：$(4x-1)(2x+1)-(x)(2x-3)=(8x^2+2x-1)-(2x^2-3x)=6x^2+5x-1$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 332 219\" width=\"332\" height=\"219\"><polygon points=\"50.0,173.3 250.0,173.3 250.0,100.5 195.5,100.5 195.5,46.0 50.0,46.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"193.3\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">4<tspan font-style=\"italic\">x</tspan>−1</text><text x=\"42.0\" y=\"114.6\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>+1</text><text x=\"201.5\" y=\"78.3\" font-size=\"15\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan></text><text x=\"222.7\" y=\"118.5\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>−3</text><path d=\"M57.0,173.3 L57.0,166.3 L50.0,166.3\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,173.3 L243.0,166.3 L250.0,166.3\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,100.5 L243.0,107.5 L250.0,107.5\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "相框的面積",
+      "objective": 0,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "右圖是一個相框：外面的長方形和裡面的白色長方形中心相同、邊都平行。求藍色相框的面積。",
+          "answer": "$6x+10$",
+          "solution": "外面減裡面：$(2x+3)(x+4)-(2x+1)(x+2)=(2x^2+11x+12)-(2x^2+5x+2)=6x+10$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 248\" width=\"300\" height=\"248\"><rect x=\"50.0\" y=\"46\" width=\"200.0\" height=\"155.6\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"221.6\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>+3</text><text x=\"42.0\" y=\"128.8\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+4</text><path d=\"M57.0,201.6 L57.0,194.6 L50.0,194.6\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,201.6 L243.0,194.6 L250.0,194.6\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,46.0 L243.0,53.0 L250.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><rect x=\"72.2\" y=\"68.2\" width=\"155.6\" height=\"111.1\" fill=\"#ffffff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"150.0\" y=\"171.3\" font-size=\"14\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>+1</text><text x=\"80.2\" y=\"128.8\" font-size=\"14\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+2</text></svg>"
+        },
+        {
+          "stem": "右圖是一個相框：外面的長方形和裡面的白色長方形中心相同、邊都平行。求藍色相框的面積。",
+          "answer": "$8x+24$",
+          "solution": "外面減裡面：$(x+6)(x+4)-(x+2)(x)=(x^2+10x+24)-(x^2+2x)=8x+24$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 248\" width=\"300\" height=\"248\"><rect x=\"50.0\" y=\"46\" width=\"200.0\" height=\"155.6\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"221.6\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+6</text><text x=\"42.0\" y=\"128.8\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+4</text><path d=\"M57.0,201.6 L57.0,194.6 L50.0,194.6\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,201.6 L243.0,194.6 L250.0,194.6\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,46.0 L243.0,53.0 L250.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><rect x=\"94.4\" y=\"90.4\" width=\"111.1\" height=\"66.7\" fill=\"#ffffff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"150.0\" y=\"149.1\" font-size=\"14\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+2</text><text x=\"102.4\" y=\"128.8\" font-size=\"14\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan></text></svg>"
+        },
+        {
+          "stem": "右圖是一個相框：外面的長方形和裡面的白色長方形中心相同、邊都平行。求藍色相框的面積。",
+          "answer": "$24x+4$",
+          "solution": "外面減裡面：$(4x+2)(2x+3)-(4x-2)(2x-1)=(8x^2+16x+6)-(8x^2-8x+2)=24x+4$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 221\" width=\"300\" height=\"221\"><rect x=\"50.0\" y=\"46\" width=\"200.0\" height=\"128.6\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"194.6\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">4<tspan font-style=\"italic\">x</tspan>+2</text><text x=\"42.0\" y=\"115.3\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>+3</text><path d=\"M57.0,174.6 L57.0,167.6 L50.0,167.6\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,174.6 L243.0,167.6 L250.0,167.6\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,46.0 L243.0,53.0 L250.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><rect x=\"78.6\" y=\"74.6\" width=\"142.9\" height=\"71.4\" fill=\"#ffffff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"150.0\" y=\"138.0\" font-size=\"14\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">4<tspan font-style=\"italic\">x</tspan>−2</text><text x=\"86.6\" y=\"115.3\" font-size=\"14\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>−1</text></svg>"
+        },
+        {
+          "stem": "右圖是一個相框：外面的長方形和裡面的白色長方形中心相同、邊都平行。求藍色相框的面積。",
+          "answer": "$8x+36$",
+          "solution": "外面減裡面：$(x+8)(x+5)-(x+4)(x+1)=(x^2+13x+40)-(x^2+5x+4)=8x+36$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 237\" width=\"300\" height=\"237\"><rect x=\"49.999999999999986\" y=\"46\" width=\"200.0\" height=\"145.5\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"211.5\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+8</text><text x=\"42.0\" y=\"123.7\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+5</text><path d=\"M57.0,191.5 L57.0,184.5 L50.0,184.5\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,191.5 L243.0,184.5 L250.0,184.5\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,46.0 L243.0,53.0 L250.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><rect x=\"86.4\" y=\"82.4\" width=\"127.3\" height=\"72.7\" fill=\"#ffffff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"150.0\" y=\"147.1\" font-size=\"14\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+4</text><text x=\"94.4\" y=\"123.7\" font-size=\"14\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+1</text></svg>"
+        },
+        {
+          "stem": "右圖是一個相框：外面的長方形和裡面的白色長方形中心相同、邊都平行。求藍色相框的面積。",
+          "answer": "$20x+16$",
+          "solution": "外面減裡面：$(3x+4)(2x+4)-(3x)(2x)=(6x^2+20x+16)-(6x^2)=20x+16$。",
+          "space": 2,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 246\" width=\"300\" height=\"246\"><rect x=\"50.0\" y=\"46\" width=\"200.0\" height=\"153.8\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"219.8\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">3<tspan font-style=\"italic\">x</tspan>+4</text><text x=\"42.0\" y=\"127.9\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>+4</text><path d=\"M57.0,199.8 L57.0,192.8 L50.0,192.8\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,199.8 L243.0,192.8 L250.0,192.8\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,46.0 L243.0,53.0 L250.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><rect x=\"80.8\" y=\"76.8\" width=\"138.5\" height=\"92.3\" fill=\"#ffffff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"150.0\" y=\"161.1\" font-size=\"14\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">3<tspan font-style=\"italic\">x</tspan></text><text x=\"88.8\" y=\"127.9\" font-size=\"14\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan></text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "乘除互逆求括號",
+      "objective": 1,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "在空格中填入適當的單項式：$3x^2\\times(\\quad)=-21x^4$。",
+          "answer": "$-7x^2$",
+          "solution": "$(\\quad)=-21x^4\\div3x^2=-7x^2$；乘回去檢查：$3x^2\\times (-7x^2)=-21x^4$。",
+          "space": 1
+        },
+        {
+          "stem": "在空格中填入適當的單項式：$-4x\\times(\\quad)=52x^3$。",
+          "answer": "$-13x^2$",
+          "solution": "$(\\quad)=52x^3\\div(-4x)=-13x^2$；乘回去檢查：$-4x\\times (-13x^2)=52x^3$。",
+          "space": 1
+        },
+        {
+          "stem": "在空格中填入適當的單項式：$9x^3\\times(\\quad)=117x^5$。",
+          "answer": "$13x^2$",
+          "solution": "$(\\quad)=117x^5\\div9x^3=13x^2$；乘回去檢查：$9x^3\\times 13x^2=117x^5$。",
+          "space": 1
+        },
+        {
+          "stem": "在空格中填入適當的單項式：$7x\\times(\\quad)=28x^2$。",
+          "answer": "$4x$",
+          "solution": "$(\\quad)=28x^2\\div7x=4x$；乘回去檢查：$7x\\times 4x=28x^2$。（備課用書 02-115國中數學2上-備課-L01(115f231510).pdf 會考觀測站）",
+          "space": 1
+        },
+        {
+          "stem": "在空格中填入適當的單項式：$-3x^2\\times(\\quad)=24x^3$。",
+          "answer": "$-8x$",
+          "solution": "$(\\quad)=24x^3\\div(-3x^2)=-8x$；乘回去檢查：$-3x^2\\times (-8x)=24x^3$。（備課用書 02-115國中數學2上-備課-L01(115f231510).pdf 會考觀測站）",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "括號的係數是分數",
+      "objective": 1,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "在空格中填入適當的單項式：$6x\\times(\\quad)=4x^2$。",
+          "answer": "$\\frac{2}{3}x$",
+          "solution": "$(\\quad)=4x^2\\div6x=\\frac{2}{3}x$；乘回去檢查：$6x\\times \\frac{2}{3}x=4x^2$。",
+          "space": 1
+        },
+        {
+          "stem": "在空格中填入適當的單項式：$8x^2\\times(\\quad)=6x^3$。",
+          "answer": "$\\frac{3}{4}x$",
+          "solution": "$(\\quad)=6x^3\\div8x^2=\\frac{3}{4}x$；乘回去檢查：$8x^2\\times \\frac{3}{4}x=6x^3$。",
+          "space": 1
+        },
+        {
+          "stem": "在空格中填入適當的單項式：$-10x\\times(\\quad)=6x^2$。",
+          "answer": "$-\\frac{3}{5}x$",
+          "solution": "$(\\quad)=6x^2\\div(-10x)=-\\frac{3}{5}x$；乘回去檢查：$-10x\\times (-\\frac{3}{5}x)=6x^2$。",
+          "space": 1
+        },
+        {
+          "stem": "在空格中填入適當的單項式：$x\\times(\\quad)=\\dfrac{5}{4}x^2$。",
+          "answer": "$\\frac{5}{4}x$",
+          "solution": "$(\\quad)=\\dfrac{5}{4}x^2\\divx=\\frac{5}{4}x$；乘回去檢查：$x\\times \\frac{5}{4}x=\\dfrac{5}{4}x^2$。（備課用書 02-115國中數學2上-備課-L01(115f231510).pdf 會考觀測站）",
+          "space": 1
+        },
+        {
+          "stem": "在空格中填入適當的單項式：$12x\\times(\\quad)=10x^2$。",
+          "answer": "$\\frac{5}{6}x$",
+          "solution": "$(\\quad)=10x^2\\div12x=\\frac{5}{6}x$；乘回去檢查：$12x\\times \\frac{5}{6}x=10x^2$。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "單項式除以單項式",
+      "objective": 1,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "計算 $(-26x^3)\\div(2x)$。",
+          "answer": "$-13x^2$",
+          "solution": "係數相除、文字約分：$(-26x^3)\\div(2x)=-13x^2$。",
+          "space": 1
+        },
+        {
+          "stem": "計算 $(34x^4)\\div(-2x^2)$。",
+          "answer": "$-17x^2$",
+          "solution": "係數相除、文字約分：$(34x^4)\\div(-2x^2)=-17x^2$。",
+          "space": 1
+        },
+        {
+          "stem": "計算 $(-36x^2)\\div(-9x)$。",
+          "answer": "$4x$",
+          "solution": "係數相除、文字約分：$(-36x^2)\\div(-9x)=4x$。",
+          "space": 1
+        },
+        {
+          "stem": "計算 $(57x^3)\\div(-3x)$。",
+          "answer": "$-19x^2$",
+          "solution": "係數相除、文字約分：$(57x^3)\\div(-3x)=-19x^2$。",
+          "space": 1
+        },
+        {
+          "stem": "計算 $(-14x^2)\\div(-4x)$。",
+          "answer": "$\\frac{7}{2}x$",
+          "solution": "係數相除、文字約分：$(-14x^2)\\div(-4x)=\\frac{7}{2}x$。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "直式除法的名稱",
+      "objective": 2,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "用直式計算 $(42x^2)\\div(7x)$，寫出被除式、除式、商式、餘式，並判斷是不是整除。",
+          "answer": "被除式 $42x^2$，除式 $7x$，商式 $6x$，餘式 $0$，是整除",
+          "solution": "$7x\\cdot 6x=42x^2$，相減得 $0$。餘式為 0，是整除。",
+          "space": 1
+        },
+        {
+          "stem": "用直式計算 $(56x^2)\\div(8x)$，寫出被除式、除式、商式、餘式，並判斷是不是整除。",
+          "answer": "被除式 $56x^2$，除式 $8x$，商式 $7x$，餘式 $0$，是整除",
+          "solution": "$8x\\cdot 7x=56x^2$，相減得 $0$。餘式為 0，是整除。",
+          "space": 1
+        },
+        {
+          "stem": "用直式計算 $(30x^2)\\div(6x)$，寫出被除式、除式、商式、餘式，並判斷是不是整除。",
+          "answer": "被除式 $30x^2$，除式 $6x$，商式 $5x$，餘式 $0$，是整除",
+          "solution": "$6x\\cdot 5x=30x^2$，相減得 $0$。餘式為 0，是整除。",
+          "space": 1
+        },
+        {
+          "stem": "用直式計算 $(27x^2)\\div(3x)$，寫出被除式、除式、商式、餘式，並判斷是不是整除。",
+          "answer": "被除式 $27x^2$，除式 $3x$，商式 $9x$，餘式 $0$，是整除",
+          "solution": "$3x\\cdot 9x=27x^2$，相減得 $0$。餘式為 0，是整除。",
+          "space": 1
+        },
+        {
+          "stem": "用直式計算 $(64x^2)\\div(4x)$，寫出被除式、除式、商式、餘式，並判斷是不是整除。",
+          "answer": "被除式 $64x^2$，除式 $4x$，商式 $16x$，餘式 $0$，是整除",
+          "solution": "$4x\\cdot 16x=64x^2$，相減得 $0$。餘式為 0，是整除。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "已知面積求另一邊",
+      "objective": 1,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "右圖長方形的面積是 $16x^2$，一邊是 $2x$，求另一邊（標 ?）。",
+          "answer": "$8x$",
+          "solution": "另一邊＝$16x^2\\div(2x)=8x$；檢查：$2x\\times 8x=16x^2$。",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 142\" width=\"300\" height=\"142\"><rect x=\"50.0\" y=\"46\" width=\"200.0\" height=\"50.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"116.0\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">?</text><text x=\"42.0\" y=\"76.0\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan></text><path d=\"M57.0,96.0 L57.0,89.0 L50.0,89.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,96.0 L243.0,89.0 L250.0,89.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,46.0 L243.0,53.0 L250.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><text x=\"150.0\" y=\"76.0\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">面積 16<tspan font-style=\"italic\">x</tspan>²</text></svg>"
+        },
+        {
+          "stem": "右圖長方形的面積是 $44x^3$，一邊是 $4x$，求另一邊（標 ?）。",
+          "answer": "$11x^2$",
+          "solution": "另一邊＝$44x^3\\div(4x)=11x^2$；檢查：$4x\\times 11x^2=44x^3$。",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 128\" width=\"300\" height=\"128\"><rect x=\"49.999999999999986\" y=\"46\" width=\"200.0\" height=\"36.4\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"102.4\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">?</text><text x=\"42.0\" y=\"69.2\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">4<tspan font-style=\"italic\">x</tspan></text><path d=\"M57.0,82.4 L57.0,75.4 L50.0,75.4\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,82.4 L243.0,75.4 L250.0,75.4\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,46.0 L243.0,53.0 L250.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><text x=\"150.0\" y=\"69.2\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">面積 44<tspan font-style=\"italic\">x</tspan>³</text></svg>"
+        },
+        {
+          "stem": "右圖長方形的面積是 $21x^2$，一邊是 $7x$，求另一邊（標 ?）。",
+          "answer": "$3x$",
+          "solution": "另一邊＝$21x^2\\div(7x)=3x$；檢查：$7x\\times 3x=21x^2$。",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 292\" width=\"300\" height=\"292\"><rect x=\"107.14285714285714\" y=\"46\" width=\"85.7\" height=\"200.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"266.0\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">?</text><text x=\"99.1\" y=\"151.0\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">7<tspan font-style=\"italic\">x</tspan></text><path d=\"M114.1,246.0 L114.1,239.0 L107.1,239.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M185.9,246.0 L185.9,239.0 L192.9,239.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M185.9,46.0 L185.9,53.0 L192.9,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M114.1,46.0 L114.1,53.0 L107.1,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><text x=\"150.0\" y=\"151.0\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">面積 21<tspan font-style=\"italic\">x</tspan>²</text></svg>"
+        },
+        {
+          "stem": "右圖長方形的面積是 $30x^3$，一邊是 $6x^2$，求另一邊（標 ?）。",
+          "answer": "$5x$",
+          "solution": "另一邊＝$30x^3\\div(6x^2)=5x$；檢查：$6x^2\\times 5x=30x^3$。",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 292\" width=\"300\" height=\"292\"><rect x=\"108.33333333333333\" y=\"46\" width=\"83.3\" height=\"200.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"266.0\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">?</text><text x=\"100.3\" y=\"151.0\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">6<tspan font-style=\"italic\">x</tspan>²</text><path d=\"M115.3,246.0 L115.3,239.0 L108.3,239.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M184.7,246.0 L184.7,239.0 L191.7,239.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M184.7,46.0 L184.7,53.0 L191.7,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M115.3,46.0 L115.3,53.0 L108.3,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><text x=\"150.0\" y=\"151.0\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">面積 30<tspan font-style=\"italic\">x</tspan>³</text></svg>"
+        },
+        {
+          "stem": "右圖長方形的面積是 $40x^2$，一邊是 $8x$，求另一邊（標 ?）。",
+          "answer": "$5x$",
+          "solution": "另一邊＝$40x^2\\div(8x)=5x$；檢查：$8x\\times 5x=40x^2$。",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 292\" width=\"300\" height=\"292\"><rect x=\"87.5\" y=\"46\" width=\"125.0\" height=\"200.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"266.0\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">?</text><text x=\"79.5\" y=\"151.0\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">8<tspan font-style=\"italic\">x</tspan></text><path d=\"M94.5,246.0 L94.5,239.0 L87.5,239.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M205.5,246.0 L205.5,239.0 L212.5,239.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M205.5,46.0 L205.5,53.0 L212.5,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M94.5,46.0 L94.5,53.0 L87.5,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><text x=\"150.0\" y=\"151.0\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">面積 40<tspan font-style=\"italic\">x</tspan>²</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "長方形的周長",
+      "objective": 0,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "右圖長方形的長是 $3x-1$、寬是 $x+4$，求周長。",
+          "answer": "$8x+6$",
+          "solution": "周長＝$2(3x-1)+2(x+4)=8x+6$。",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 267\" width=\"300\" height=\"267\"><rect x=\"50.0\" y=\"46\" width=\"200.0\" height=\"175.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"241.0\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">3<tspan font-style=\"italic\">x</tspan>−1</text><text x=\"42.0\" y=\"138.5\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+4</text><path d=\"M57.0,221.0 L57.0,214.0 L50.0,214.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,221.0 L243.0,214.0 L250.0,214.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,46.0 L243.0,53.0 L250.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        },
+        {
+          "stem": "右圖長方形的長是 $2x+5$、寬是 $3x-2$，求周長。",
+          "answer": "$10x+6$",
+          "solution": "周長＝$2(2x+5)+2(3x-2)=10x+6$。",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 219\" width=\"300\" height=\"219\"><rect x=\"49.999999999999986\" y=\"46\" width=\"200.0\" height=\"127.3\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"193.3\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>+5</text><text x=\"42.0\" y=\"114.6\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">3<tspan font-style=\"italic\">x</tspan>−2</text><path d=\"M57.0,173.3 L57.0,166.3 L50.0,166.3\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,173.3 L243.0,166.3 L250.0,166.3\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,46.0 L243.0,53.0 L250.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        },
+        {
+          "stem": "右圖長方形的長是 $5x+1$、寬是 $x+3$，求周長。",
+          "answer": "$12x+8$",
+          "solution": "周長＝$2(5x+1)+2(x+3)=12x+8$。",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 167\" width=\"300\" height=\"167\"><rect x=\"50.0\" y=\"46\" width=\"200.0\" height=\"75.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"141.0\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">5<tspan font-style=\"italic\">x</tspan>+1</text><text x=\"42.0\" y=\"88.5\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+3</text><path d=\"M57.0,121.0 L57.0,114.0 L50.0,114.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,121.0 L243.0,114.0 L250.0,114.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,46.0 L243.0,53.0 L250.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        },
+        {
+          "stem": "右圖長方形的長是 $4x-3$、寬是 $2x+5$，求周長。",
+          "answer": "$12x+4$",
+          "solution": "周長＝$2(4x-3)+2(2x+5)=12x+4$。",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 292\" width=\"300\" height=\"292\"><rect x=\"68.18181818181817\" y=\"46\" width=\"163.6\" height=\"200.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"266.0\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">4<tspan font-style=\"italic\">x</tspan>−3</text><text x=\"60.2\" y=\"151.0\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>+5</text><path d=\"M75.2,246.0 L75.2,239.0 L68.2,239.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M224.8,246.0 L224.8,239.0 L231.8,239.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M224.8,46.0 L224.8,53.0 L231.8,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M75.2,46.0 L75.2,53.0 L68.2,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        },
+        {
+          "stem": "右圖長方形的長是 $x+7$、寬是 $3x$，求周長。",
+          "answer": "$8x+14$",
+          "solution": "周長＝$2(x+7)+2(3x)=8x+14$。",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 272\" width=\"300\" height=\"272\"><rect x=\"50.0\" y=\"46\" width=\"200.0\" height=\"180.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"246.0\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+7</text><text x=\"42.0\" y=\"141.0\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">3<tspan font-style=\"italic\">x</tspan></text><path d=\"M57.0,226.0 L57.0,219.0 L50.0,219.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,226.0 L243.0,219.0 L250.0,219.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,46.0 L243.0,53.0 L250.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "面積的列式",
+      "objective": 0,
+      "performance": [
+        "a-IV-5"
+      ],
+      "content": [
+        "A-8-3"
+      ],
+      "variants": [
+        {
+          "stem": "右圖是一個長方形挖掉右上角的一個長方形（各角都是直角），用兩種方法列式（大長方形減去缺口、切成兩個長方形相加）求藍色區域的面積。",
+          "answer": "$x^2+13x+20$",
+          "solution": "大減小：$(2x+4)(x+5)-(x+1)(x)=(2x^2+14x+20)-(x^2+x)=x^2+13x+20$。切成兩塊：左邊 $(x+4)(x+5)$、右下 $(x)(4)$，相加也是 $x^2+13x+20$。",
+          "space": 3,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 332 252\" width=\"332\" height=\"252\"><polygon points=\"50.0,206.0 250.0,206.0 250.0,126.0 190.0,126.0 190.0,46.0 50.0,46.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"226.0\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>+4</text><text x=\"42.0\" y=\"131.0\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+5</text><text x=\"196.0\" y=\"91.0\" font-size=\"15\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+1</text><text x=\"220.0\" y=\"144.0\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan></text><path d=\"M57.0,206.0 L57.0,199.0 L50.0,199.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,206.0 L243.0,199.0 L250.0,199.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,126.0 L243.0,133.0 L250.0,133.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        },
+        {
+          "stem": "右圖是一個長方形挖掉右上角的一個長方形（各角都是直角），用兩種方法列式（大長方形減去缺口、切成兩個長方形相加）求藍色區域的面積。",
+          "answer": "$5x^2+8x+4$",
+          "solution": "大減小：$(3x+2)(2x+2)-(x)(x+2)=(6x^2+10x+4)-(x^2+2x)=5x^2+8x+4$。切成兩塊：左邊 $(2x)(2x+2)$、右下 $(x+2)(x+2)$，相加也是 $5x^2+8x+4$。",
+          "space": 3,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 332 237\" width=\"332\" height=\"237\"><polygon points=\"50.0,191.5 250.0,191.5 250.0,100.5 159.1,100.5 159.1,46.0 50.0,46.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"211.5\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">3<tspan font-style=\"italic\">x</tspan>+2</text><text x=\"42.0\" y=\"123.7\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>+2</text><text x=\"165.1\" y=\"78.3\" font-size=\"15\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan></text><text x=\"204.5\" y=\"118.5\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+2</text><path d=\"M57.0,191.5 L57.0,184.5 L50.0,184.5\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,191.5 L243.0,184.5 L250.0,184.5\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,100.5 L243.0,107.5 L250.0,107.5\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        },
+        {
+          "stem": "右圖是一個長方形挖掉右上角的一個長方形（各角都是直角），用兩種方法列式（大長方形減去缺口、切成兩個長方形相加）求藍色區域的面積。",
+          "answer": "$6x^2+10x+3$",
+          "solution": "大減小：$(4x+1)(2x+3)-(x+2)(2x)=(8x^2+14x+3)-(2x^2+4x)=6x^2+10x+3$。切成兩塊：左邊 $(2x+1)(2x+3)$、右下 $(2x)(x+1)$，相加也是 $6x^2+10x+3$。",
+          "space": 3,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 332 230\" width=\"332\" height=\"230\"><polygon points=\"50.0,184.5 250.0,184.5 250.0,122.9 157.7,122.9 157.7,46.0 50.0,46.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"204.5\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">4<tspan font-style=\"italic\">x</tspan>+1</text><text x=\"42.0\" y=\"120.2\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>+3</text><text x=\"163.7\" y=\"89.5\" font-size=\"15\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+2</text><text x=\"203.8\" y=\"140.9\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan></text><path d=\"M57.0,184.5 L57.0,177.5 L50.0,177.5\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,184.5 L243.0,177.5 L250.0,177.5\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,122.9 L243.0,129.9 L250.0,129.9\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        },
+        {
+          "stem": "右圖是一個長方形挖掉右上角的一個長方形（各角都是直角），用兩種方法列式（大長方形減去缺口、切成兩個長方形相加）求藍色區域的面積。",
+          "answer": "$5x^2+7x+3$",
+          "solution": "大減小：$(3x+3)(2x+1)-(x)(x+2)=(6x^2+9x+3)-(x^2+2x)=5x^2+7x+3$。切成兩塊：左邊 $(2x+1)(2x+1)$、右下 $(x+2)(x+1)$，相加也是 $5x^2+7x+3$。",
+          "space": 3,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 332 209\" width=\"332\" height=\"209\"><polygon points=\"50.0,162.7 250.0,162.7 250.0,96.0 166.7,96.0 166.7,46.0 50.0,46.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"182.7\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">3<tspan font-style=\"italic\">x</tspan>+3</text><text x=\"42.0\" y=\"109.3\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>+1</text><text x=\"172.7\" y=\"76.0\" font-size=\"15\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan></text><text x=\"208.3\" y=\"114.0\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+2</text><path d=\"M57.0,162.7 L57.0,155.7 L50.0,155.7\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,162.7 L243.0,155.7 L250.0,155.7\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,96.0 L243.0,103.0 L250.0,103.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        },
+        {
+          "stem": "右圖是一個長方形挖掉右上角的一個長方形（各角都是直角），用兩種方法列式（大長方形減去缺口、切成兩個長方形相加）求藍色區域的面積。",
+          "answer": "$3x^2+17x+2$",
+          "solution": "大減小：$(5x)(x+4)-(x+2)(2x-1)=(5x^2+20x)-(2x^2+3x-2)=3x^2+17x+2$。切成兩塊：左邊 $(3x+1)(x+4)$、右下 $(2x-1)(2)$，相加也是 $3x^2+17x+2$。",
+          "space": 3,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 332 185\" width=\"332\" height=\"185\"><polygon points=\"50.0,139.3 250.0,139.3 250.0,112.7 183.3,112.7 183.3,46.0 50.0,46.0\" fill=\"#d8ecfb\" stroke=\"#2f80ed\" stroke-width=\"2\"/><text x=\"150.0\" y=\"159.3\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">5<tspan font-style=\"italic\">x</tspan></text><text x=\"42.0\" y=\"97.7\" font-size=\"15\" text-anchor=\"end\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+4</text><text x=\"189.3\" y=\"84.3\" font-size=\"15\" text-anchor=\"start\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\"><tspan font-style=\"italic\">x</tspan>+2</text><text x=\"216.7\" y=\"130.7\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, serif\" fill=\"#1f2a56\">2<tspan font-style=\"italic\">x</tspan>−1</text><path d=\"M57.0,139.3 L57.0,132.3 L50.0,132.3\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,139.3 L243.0,132.3 L250.0,132.3\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M243.0,112.7 L243.0,119.7 L250.0,119.7\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/><path d=\"M57.0,46.0 L57.0,53.0 L50.0,53.0\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1\"/></svg>"
+        }
+      ]
+    }
+  ],
+  "links": {
+    "activities": {
+      "c-recall": [
+        "q9"
+      ],
+      "c-ex5": [
+        "q1",
+        "q2"
+      ],
+      "c-ex5-practice": [
+        "q1",
+        "q2"
+      ],
+      "c-predict": [
+        "q6"
+      ],
+      "c-area": [
+        "q8"
+      ],
+      "c-ex6": [
+        "q4",
+        "q5"
+      ],
+      "c-ex6-faded": [
+        "q5"
+      ],
+      "c-ex6-practice": [
+        "q4",
+        "q5"
+      ],
+      "c-terms": [
+        "q7"
+      ],
+      "c-error": [
+        "q5"
+      ],
+      "c-exit": [
+        "q4"
+      ]
+    },
+    "items": {
+      "c-recall": [
+        [
+          "q9"
+        ],
+        [],
+        []
+      ],
+      "c-ex5": [
+        [
+          "q1"
+        ],
+        [
+          "q2"
+        ]
+      ],
+      "c-ex5-practice": [
+        [
+          "q1"
+        ],
+        [
+          "q2"
+        ]
+      ],
+      "c-ex6": [
+        [
+          "q4"
+        ],
+        [
+          "q5"
+        ]
+      ],
+      "c-ex6-practice": [
+        [
+          "q4"
+        ],
+        [
+          "q5"
+        ],
+        [
+          "q4"
+        ]
+      ],
+      "c-terms": [
+        [
+          "q7"
+        ],
+        [
+          "q7"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "lessonId": "g8-1-2c",
+  "title": "1-2 多項式的加減（3）多項式的加法 課後檢核",
+  "source": "依課本 1-2 p.25–27（瓷磚合併、加法的橫式與直式、例 1、例 2、缺項補 0、隨堂）與 p.32–33 自我評量自編換數字題",
+  "slots": [
+    {
+      "id": "q1",
+      "topic": "合併同類項",
+      "variants": [
+        {
+          "stem": "$4x^2-3x+x^2+7x$ 合併同類項後，一次項的係數是多少？",
+          "options": [
+            "$4$",
+            "$10$",
+            "$-4$",
+            "$5$"
+          ],
+          "answer": 0,
+          "explanation": "$4x^2-3x+x^2+7x=(4x^2+x^2)+(-3x+7x)=5x^2+4x$，一次項的係數是 $4$。"
+        },
+        {
+          "stem": "$-2x^3+5x+6x^3-x$ 合併同類項後，三次項的係數是多少？",
+          "options": [
+            "$4$",
+            "$8$",
+            "$-8$",
+            "$6$"
+          ],
+          "answer": 0,
+          "explanation": "$-2x^3+5x+6x^3-x=(-2x^3+6x^3)+(5x-x)=4x^3+4x$，三次項的係數是 $4$。"
+        },
+        {
+          "stem": "$x^2+8-3x^2-2$ 合併同類項後，二次項的係數是多少？",
+          "options": [
+            "$-2$",
+            "$-3$",
+            "$4$",
+            "$2$"
+          ],
+          "answer": 0,
+          "explanation": "$x^2+8-3x^2-2=(x^2-3x^2)+(8-2)=-2x^2+6$，二次項的係數是 $-2$。"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "多項式加法的結果",
+      "variants": [
+        {
+          "stem": "$(2x^2+5x-1)+(x^2-3x+4)$ 的結果是？",
+          "options": [
+            "$3x^2+2x+3$",
+            "$3x^2+8x+3$",
+            "$3x^4+2x^2+3$",
+            "$3x^2+2x+5$"
+          ],
+          "answer": 0,
+          "explanation": "$(2x^2+5x-1)+(x^2-3x+4)=2x^2+5x-1+x^2-3x+4=(2x^2+x^2)+(5x-3x)+(-1+4)=3x^2+2x+3$。"
+        },
+        {
+          "stem": "$(4x^2-x+6)+(-3x^2+2x-1)$ 的結果是？",
+          "options": [
+            "$x^2+x+5$",
+            "$7x^2+x+5$",
+            "$x^2-3x+5$",
+            "$x^2+x+7$"
+          ],
+          "answer": 0,
+          "explanation": "$(4x^2-x+6)+(-3x^2+2x-1)=4x^2-x+6-3x^2+2x-1=(4x^2-3x^2)+(-x+2x)+(6-1)=x^2+x+5$。"
+        },
+        {
+          "stem": "$(-x^2+3x+2)+(5x^2-4x+7)$ 的結果是？",
+          "options": [
+            "$4x^2-x+9$",
+            "$4x^2+7x+9$",
+            "$6x^2-x+9$",
+            "$4x^2-x+5$"
+          ],
+          "answer": 0,
+          "explanation": "$(-x^2+3x+2)+(5x^2-4x+7)=-x^2+3x+2+5x^2-4x+7=(-x^2+5x^2)+(3x-4x)+(2+7)=4x^2-x+9$。"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "加法結果的係數",
+      "variants": [
+        {
+          "stem": "$(3x^2-4x+6)+(-5x^2+x-2)$ 的結果（降冪排列）中，二次項的係數是多少？",
+          "options": [
+            "$-2$",
+            "$8$",
+            "$2$",
+            "$-8$"
+          ],
+          "answer": 0,
+          "explanation": "$(3x^2-4x+6)+(-5x^2+x-2)=3x^2-4x+6-5x^2+x-2=(3x^2-5x^2)+(-4x+x)+(6-2)=-2x^2-3x+4$，二次項的係數是 $-2$。"
+        },
+        {
+          "stem": "$(6x^2+2x-7)+(x^2-9x+3)$ 的結果（降冪排列）中，一次項的係數是多少？",
+          "options": [
+            "$-7$",
+            "$11$",
+            "$7$",
+            "$-11$"
+          ],
+          "answer": 0,
+          "explanation": "$(6x^2+2x-7)+(x^2-9x+3)=6x^2+2x-7+x^2-9x+3=(6x^2+x^2)+(2x-9x)+(-7+3)=7x^2-7x-4$，一次項的係數是 $-7$。"
+        },
+        {
+          "stem": "$(-2x^2+5x-4)+(7x^2-x-6)$ 的結果（降冪排列）中，常數項是多少？",
+          "options": [
+            "$-10$",
+            "$2$",
+            "$10$",
+            "$-2$"
+          ],
+          "answer": 0,
+          "explanation": "$(-2x^2+5x-4)+(7x^2-x-6)=-2x^2+5x-4+7x^2-x-6=(-2x^2+7x^2)+(5x-x)+(-4-6)=5x^2+4x-10$，常數項是 $-10$。"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "缺項的加法",
+      "variants": [
+        {
+          "stem": "$(4x^3-2x+5)+(x^2+3x-8)$ 的結果是？",
+          "options": [
+            "$4x^3+x^2+x-3$",
+            "$5x^3+x-3$",
+            "$4x^3+x^2-5x-3$",
+            "$5x^2+x-3$"
+          ],
+          "answer": 0,
+          "explanation": "$(4x^3-2x+5)+(x^2+3x-8)=4x^3-2x+5+x^2+3x-8=4x^3+x^2+(-2x+3x)+(5-8)=4x^3+x^2+x-3$。缺項時，直式要補 0 才能把同類項對齊。"
+        },
+        {
+          "stem": "$(2x^2+7)+(-x^3+4x-1)$ 的結果是？",
+          "options": [
+            "$-x^3+2x^2+4x+6$",
+            "$x^3+4x+6$",
+            "$-x^3+6x^2+6$",
+            "$x^2+4x+6$"
+          ],
+          "answer": 0,
+          "explanation": "$(2x^2+7)+(-x^3+4x-1)=2x^2+7-x^3+4x-1=-x^3+2x^2+4x+(7-1)=-x^3+2x^2+4x+6$。缺項時，直式要補 0 才能把同類項對齊。"
+        },
+        {
+          "stem": "$(-3x^3+x^2-6)+(5x^3-2x)$ 的結果是？",
+          "options": [
+            "$2x^3+x^2-2x-6$",
+            "$2x^3-x^2-6$",
+            "$2x^3+x^2-8$",
+            "$2x^3+x^2+2x-6$"
+          ],
+          "answer": 0,
+          "explanation": "$(-3x^3+x^2-6)+(5x^3-2x)=-3x^3+x^2-6+5x^3-2x=(-3x^3+5x^3)+x^2-2x-6=2x^3+x^2-2x-6$。缺項時，直式要補 0 才能把同類項對齊。"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "直式的對齊與補 0",
+      "variants": [
+        {
+          "stem": "用直式計算 $(x^3+5x-2)+(2x^2-x+4)$，每一列都從三次項到常數項逐欄寫出、缺項一律寫成係數 $0$ 的項。上面那一列要寫成哪一個？",
+          "options": [
+            "$x^3+0x^2+5x-2$",
+            "$x^3+5x-2$",
+            "$x^3+5x^2-2$",
+            "$5x+x^3-2$"
+          ],
+          "answer": 0,
+          "explanation": "依降冪排列，缺項補 0：$x^3+0x^2+5x-2$。每一欄都是同類項，才能把係數相加。"
+        },
+        {
+          "stem": "用直式計算 $(3x^3-x^2+6)+(-4x^3+2x-1)$，每一列都從三次項到常數項逐欄寫出、缺項一律寫成係數 $0$ 的項。上面那一列要寫成哪一個？",
+          "options": [
+            "$3x^3-x^2+0x+6$",
+            "$3x^3-x^2+6$",
+            "$3x^3-x^2+6x$",
+            "$6-x^2+3x^3$"
+          ],
+          "answer": 0,
+          "explanation": "依降冪排列，缺項補 0：$3x^3-x^2+0x+6$。每一欄都是同類項，才能把係數相加。"
+        },
+        {
+          "stem": "用直式計算 $(2x^3-x+7)+(3x^3+5x^2+4)$，每一列都從三次項到常數項逐欄寫出、缺項一律寫成係數 $0$ 的項。下面那一列要寫成哪一個？",
+          "options": [
+            "$3x^3+5x^2+0x+4$",
+            "$3x^3+5x^2+4$",
+            "$3x^3+5x+4$",
+            "$4+5x^2+3x^3$"
+          ],
+          "answer": 0,
+          "explanation": "依降冪排列，缺項補 0：$3x^3+5x^2+0x+4$。每一欄都是同類項，才能把係數相加。"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "三次式加法的係數",
+      "variants": [
+        {
+          "stem": "$(2x^3-x^2+4)+(-5x^3+3x-1)$ 的結果（降冪排列）中，三次項的係數是多少？",
+          "options": [
+            "$-3$",
+            "$-7$",
+            "$7$",
+            "$3$"
+          ],
+          "answer": 0,
+          "explanation": "$(2x^3-x^2+4)+(-5x^3+3x-1)=2x^3-x^2+4-5x^3+3x-1=(2x^3-5x^3)-x^2+3x+(4-1)=-3x^3-x^2+3x+3$，三次項的係數是 $-3$。"
+        },
+        {
+          "stem": "$(x^3+6x^2-2x)+(4x^3-x^2+8)$ 的結果（降冪排列）中，二次項的係數是多少？",
+          "options": [
+            "$5$",
+            "$7$",
+            "$-5$",
+            "$-6$"
+          ],
+          "answer": 0,
+          "explanation": "$(x^3+6x^2-2x)+(4x^3-x^2+8)=x^3+6x^2-2x+4x^3-x^2+8=(x^3+4x^3)+(6x^2-x^2)-2x+8=5x^3+5x^2-2x+8$，二次項的係數是 $5$。"
+        },
+        {
+          "stem": "$(-4x^3+3x+9)+(x^3+2x^2-7x)$ 的結果（降冪排列）中，一次項的係數是多少？",
+          "options": [
+            "$-4$",
+            "$10$",
+            "$-10$",
+            "$4$"
+          ],
+          "answer": 0,
+          "explanation": "$(-4x^3+3x+9)+(x^3+2x^2-7x)=-4x^3+3x+9+x^3+2x^2-7x=(-4x^3+x^3)+2x^2+(3x-7x)+9=-3x^3+2x^2-4x+9$，一次項的係數是 $-4$。"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "哪一個加法算對了",
+      "variants": [
+        {
+          "stem": "下列哪一個計算正確？",
+          "options": [
+            "$(3x^2+x-5)+(x^2-4x+2)=4x^2-3x-3$",
+            "$(3x^2+x-5)+(x^2-4x+2)=4x^4-3x^2-3$",
+            "$(2x^2-6x+1)+(x+4)=2x^2-x+5$",
+            "$(x^2+2x)+(5x-3)=8x^2-3$"
+          ],
+          "answer": 0,
+          "explanation": "只有這一個正確：$(3x^2+x-5)+(x^2-4x+2)=3x^2+x-5+x^2-4x+2=(3x^2+x^2)+(x-4x)+(-5+2)=4x^2-3x-3$。其他的有把不是同類項的合併、次方相加或正負號算錯。"
+        },
+        {
+          "stem": "下列哪一個計算正確？",
+          "options": [
+            "$(5x^2-2x+3)+(-x^2+7x)=4x^2+5x+3$",
+            "$(5x^2-2x+3)+(-x^2+7x)=4x^2+5x+10$",
+            "$(x^2+4)+(2x-1)=3x^2+3$",
+            "$(-2x^2+x+1)+(2x^2-x+6)=4x^2+7$"
+          ],
+          "answer": 0,
+          "explanation": "只有這一個正確：$(5x^2-2x+3)+(-x^2+7x)=5x^2-2x+3-x^2+7x=(5x^2-x^2)+(-2x+7x)+3=4x^2+5x+3$。其他的有把不是同類項的合併、次方相加或正負號算錯。"
+        },
+        {
+          "stem": "下列哪一個計算正確？",
+          "options": [
+            "$(2x^3+x-4)+(x^2-3x+1)=2x^3+x^2-2x-3$",
+            "$(2x^3+x-4)+(x^2-3x+1)=3x^3-2x-3$",
+            "$(4x^2-x)+(2x+3)=6x^2-x+3$",
+            "$(x^2+3x)+(x^2-3x)=2x^4$"
+          ],
+          "answer": 0,
+          "explanation": "只有這一個正確：$(2x^3+x-4)+(x^2-3x+1)=2x^3+x-4+x^2-3x+1=2x^3+x^2+(x-3x)+(-4+1)=2x^3+x^2-2x-3$。其他的有把不是同類項的合併、次方相加或正負號算錯。"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "兩式相加的係數",
+      "variants": [
+        {
+          "stem": "若 $A=2x^2-x+5$，$B=-x^2+4x-9$，則 $A+B$ 的一次項的係數是多少？",
+          "options": [
+            "$3$",
+            "$5$",
+            "$-3$",
+            "$-5$"
+          ],
+          "answer": 0,
+          "explanation": "$A+B=(2x^2-x+5)+(-x^2+4x-9)$，$(2x^2-x+5)+(-x^2+4x-9)=2x^2-x+5-x^2+4x-9=(2x^2-x^2)+(-x+4x)+(5-9)=x^2+3x-4$，一次項的係數是 $3$。"
+        },
+        {
+          "stem": "若 $A=-3x^2+5x+1$，$B=7x^2-2x-9$，則 $A+B$ 的常數項是多少？",
+          "options": [
+            "$-8$",
+            "$10$",
+            "$-10$",
+            "$8$"
+          ],
+          "answer": 0,
+          "explanation": "$A+B=(-3x^2+5x+1)+(7x^2-2x-9)$，$(-3x^2+5x+1)+(7x^2-2x-9)=-3x^2+5x+1+7x^2-2x-9=(-3x^2+7x^2)+(5x-2x)+(1-9)=4x^2+3x-8$，常數項是 $-8$。"
+        },
+        {
+          "stem": "若 $A=x^3-2x^2+4$，$B=3x^2+x-5$，則 $A+B$ 的二次項的係數是多少？",
+          "options": [
+            "$1$",
+            "$-5$",
+            "$5$",
+            "$3$"
+          ],
+          "answer": 0,
+          "explanation": "$A+B=(x^3-2x^2+4)+(3x^2+x-5)$，$(x^3-2x^2+4)+(3x^2+x-5)=x^3-2x^2+4+3x^2+x-5=x^3+(-2x^2+3x^2)+x+(4-5)=x^3+x^2+x-1$，二次項的係數是 $1$。"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "瓷磚的面積相加",
+      "variants": [
+        {
+          "stem": "甲區用了 $2$ 塊 $x^2$ 磚、$1$ 塊 $x$ 磚、$4$ 塊 $1$ 磚，乙區用了 $1$ 塊 $x^2$ 磚、$5$ 塊 $x$ 磚、$2$ 塊 $1$ 磚（如圖）。兩區的總面積寫成多項式，一次項的係數是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 434 78\" width=\"434\" height=\"78\"><text x=\"8\" y=\"16\" font-size=\"14\" fill=\"#1d4fa3\" font-family=\"sans-serif\">甲區</text><rect x=\"8\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"30.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"58\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"80.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"108\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"115.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"129\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"136.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"150\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"157.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"171\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"178.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"192\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"199.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><text x=\"235\" y=\"16\" font-size=\"14\" fill=\"#1d4fa3\" font-family=\"sans-serif\">乙區</text><rect x=\"235\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"257.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"285\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"292.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"306\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"313.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"327\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"334.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"348\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"355.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"369\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"376.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"390\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"397.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"411\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"418.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text></svg>",
+          "options": [
+            "$6$",
+            "$5$",
+            "$4$",
+            "$3$"
+          ],
+          "answer": 0,
+          "explanation": "總面積 $=(2x^2+x+4)+(x^2+5x+2)=3x^2+6x+6$：同一種瓷磚的塊數相加。"
+        },
+        {
+          "stem": "甲區用了 $3$ 塊 $x^2$ 磚、$2$ 塊 $x$ 磚、$1$ 塊 $1$ 磚，乙區用了 $2$ 塊 $x^2$ 磚、$4$ 塊 $x$ 磚、$5$ 塊 $1$ 磚（如圖）。兩區的總面積寫成多項式，常數項是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 534 78\" width=\"534\" height=\"78\"><text x=\"8\" y=\"16\" font-size=\"14\" fill=\"#1d4fa3\" font-family=\"sans-serif\">甲區</text><rect x=\"8\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"30.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"58\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"80.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"108\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"130.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"158\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"165.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"179\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"186.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"200\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"207.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><text x=\"243\" y=\"16\" font-size=\"14\" fill=\"#1d4fa3\" font-family=\"sans-serif\">乙區</text><rect x=\"243\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"265.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"293\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"315.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"343\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"350.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"364\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"371.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"385\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"392.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"406\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"413.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"427\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"434.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"448\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"455.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"469\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"476.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"490\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"497.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"511\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"518.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text></svg>",
+          "options": [
+            "$6$",
+            "$5$",
+            "$4$",
+            "$1$"
+          ],
+          "answer": 0,
+          "explanation": "總面積 $=(3x^2+2x+1)+(2x^2+4x+5)=5x^2+6x+6$：同一種瓷磚的塊數相加。"
+        },
+        {
+          "stem": "甲區用了 $1$ 塊 $x^2$ 磚、$6$ 塊 $x$ 磚、$3$ 塊 $1$ 磚，乙區用了 $4$ 塊 $x^2$ 磚、$2$ 塊 $x$ 磚、$2$ 塊 $1$ 磚（如圖）。兩區的總面積寫成多項式，二次項的係數是多少？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 555 78\" width=\"555\" height=\"78\"><text x=\"8\" y=\"16\" font-size=\"14\" fill=\"#1d4fa3\" font-family=\"sans-serif\">甲區</text><rect x=\"8\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"30.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"58\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"65.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"79\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"86.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"100\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"107.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"121\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"128.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"142\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"149.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"163\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"170.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"184\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"191.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"205\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"212.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"226\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"233.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><text x=\"269\" y=\"16\" font-size=\"14\" fill=\"#1d4fa3\" font-family=\"sans-serif\">乙區</text><rect x=\"269\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"291.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"319\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"341.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"369\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"391.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"419\" y=\"26\" width=\"44\" height=\"44\" fill=\"#ece6ff\" stroke=\"#7b61ff\" stroke-width=\"1.5\"/><text x=\"441.0\" y=\"53.0\" font-size=\"14\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x²</text><rect x=\"469\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"476.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"490\" y=\"26\" width=\"15\" height=\"44\" fill=\"#e3efff\" stroke=\"#2f80ed\" stroke-width=\"1.5\"/><text x=\"497.5\" y=\"53.0\" font-size=\"12\" text-anchor=\"middle\" font-style=\"italic\" font-family=\"Times New Roman,serif\">x</text><rect x=\"511\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"518.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text><rect x=\"532\" y=\"55\" width=\"15\" height=\"15\" fill=\"#dff5f2\" stroke=\"#12a39a\" stroke-width=\"1.5\"/><text x=\"539.5\" y=\"67\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">1</text></svg>",
+          "options": [
+            "$5$",
+            "$4$",
+            "$1$",
+            "$8$"
+          ],
+          "answer": 0,
+          "explanation": "總面積 $=(x^2+6x+3)+(4x^2+2x+2)=5x^2+8x+5$：同一種瓷磚的塊數相加。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "和的次數",
+      "variants": [
+        {
+          "stem": "$(x^3+2x^2-1)+(-x^3+x+5)$ 的結果是幾次多項式？",
+          "options": [
+            "$2$",
+            "$3$",
+            "$6$",
+            "$1$"
+          ],
+          "answer": 0,
+          "explanation": "$(x^3+2x^2-1)+(-x^3+x+5)=x^3+2x^2-1-x^3+x+5=(x^3-x^3)+2x^2+x+(-1+5)=2x^2+x+4$，最高次項是 $2x^2$，所以是 $2$ 次多項式。"
+        },
+        {
+          "stem": "$(2x^2+3x)+(-2x^2+x-4)$ 的結果是幾次多項式？",
+          "options": [
+            "$1$",
+            "$2$",
+            "$4$",
+            "$0$"
+          ],
+          "answer": 0,
+          "explanation": "$(2x^2+3x)+(-2x^2+x-4)=2x^2+3x-2x^2+x-4=(2x^2-2x^2)+(3x+x)-4=4x-4$，最高次項是 $4x$，所以是 $1$ 次多項式。"
+        },
+        {
+          "stem": "$(x^3-4x)+(x^2+4x)$ 的結果是幾次多項式？",
+          "options": [
+            "$3$",
+            "$2$",
+            "$5$",
+            "$1$"
+          ],
+          "answer": 0,
+          "explanation": "$(x^3-4x)+(x^2+4x)=x^3-4x+x^2+4x=x^3+x^2+(-4x+4x)=x^3+x^2$，最高次項是 $x^3$，所以是 $3$ 次多項式。"
+        }
+      ]
+    }
+  ]
+}

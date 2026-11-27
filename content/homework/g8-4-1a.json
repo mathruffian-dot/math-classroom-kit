@@ -1,0 +1,544 @@
+{
+  "lessonId": "g8-4-1a",
+  "section": "8-4-1",
+  "title": "4-1(1) 一元二次方程式的意義與解",
+  "source": "八上課本 4-1 p.148–149（定義、隨堂、代入檢驗、例 1 與隨堂）、p.158 重點回顧、p.159 自我評量第 1 題；備課用書 01-115國中數學2上-備課-目次(115f231509).pdf p.34–35（教學活動連結分析表 4-1：學習表現 a-IV-6，學習內容 A-8-6、A-8-7）；備課用書 05-115國中數學2上-備課-L04(115f231513).pdf 第 11–12 頁（課本 p.148「對應學習內容 A-8-6」）",
+  "curriculum": {
+    "performance": [
+      {
+        "code": "a-IV-6",
+        "text": "理解一元二次方程式及其解的意義，能以因式分解和配方法求解和驗算，並能運用到日常生活的情境解決問題。"
+      }
+    ],
+    "content": [
+      {
+        "code": "A-8-6",
+        "text": "一元二次方程式的意義：一元二次方程式及其解，具體情境中列出一元二次方程式。"
+      }
+    ]
+  },
+  "slots": [
+    {
+      "id": "q1",
+      "topic": "判別一元二次方程式",
+      "objective": 0,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-6"
+      ],
+      "variants": [
+        {
+          "stem": "判斷 $-4x+7=x^2$ 是不是一元二次方程式，並說明理由。",
+          "answer": "是",
+          "solution": "整理成 $-x^2-4x+7=0$，只含一種未知數 $x$、最高次數是 $2$，是一元二次方程式。",
+          "space": 1
+        },
+        {
+          "stem": "判斷 $5x^2-x^3=2$ 是不是一元二次方程式，並說明理由。",
+          "answer": "不是",
+          "solution": "整理成 $-x^3+5x^2-2=0$，最高次數是 $3$，不是一元二次方程式。",
+          "space": 1
+        },
+        {
+          "stem": "判斷 $3x^2-2x+1=3x^2+4x-5$ 是不是一元二次方程式，並說明理由。",
+          "answer": "不是",
+          "solution": "整理成 $-6x+6=0$，最高次數是 $1$，不是一元二次方程式。",
+          "space": 1
+        },
+        {
+          "stem": "判斷 $x(x+1)=x(x+2)$ 是不是一元二次方程式，並說明理由。",
+          "answer": "不是",
+          "solution": "整理成 $-x=0$，最高次數是 $1$，不是一元二次方程式。（備課用書 p.230 教學眉批）",
+          "space": 1
+        },
+        {
+          "stem": "判斷 $(x+2)^2=3x$ 是不是一元二次方程式，並說明理由。",
+          "answer": "是",
+          "solution": "整理成 $x^2+x+4=0$，只含一種未知數 $x$、最高次數是 $2$，是一元二次方程式。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "整理成 ax²＋bx＋c＝0",
+      "objective": 0,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-6"
+      ],
+      "variants": [
+        {
+          "stem": "把 $4x(x-1)=3$ 展開、移項，整理成 $ax^2+bx+c=0$（$a>0$）的形式。",
+          "answer": "$4x^2-4x-3=0$",
+          "solution": "展開：$4x^2-4x=3$；移項整理：$4x^2-4x-3=0$。",
+          "space": 1
+        },
+        {
+          "stem": "把 $x(x+9)=52$ 展開、移項，整理成 $ax^2+bx+c=0$（$a>0$）的形式。",
+          "answer": "$x^2+9x-52=0$",
+          "solution": "展開：$x^2+9x=52$；移項整理：$x^2+9x-52=0$。",
+          "space": 1
+        },
+        {
+          "stem": "把 $(x+4)(x-3)=3x$ 展開、移項，整理成 $ax^2+bx+c=0$（$a>0$）的形式。",
+          "answer": "$x^2-2x-12=0$",
+          "solution": "展開：$x^2+x-12=3x$；移項整理：$x^2-2x-12=0$。",
+          "space": 1
+        },
+        {
+          "stem": "把 $2x(x+1)=x+6$ 展開、移項，整理成 $ax^2+bx+c=0$（$a>0$）的形式。",
+          "answer": "$2x^2+x-6=0$",
+          "solution": "展開：$2x^2+2x=x+6$；移項整理：$2x^2+x-6=0$。",
+          "space": 1
+        },
+        {
+          "stem": "把 $(2x-1)^2=x^2+3$ 展開、移項，整理成 $ax^2+bx+c=0$（$a>0$）的形式。",
+          "answer": "$3x^2-4x-2=0$",
+          "solution": "展開：$4x^2-4x+1=x^2+3$；移項整理：$3x^2-4x-2=0$。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "長方形面積列方程式",
+      "objective": 1,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-6"
+      ],
+      "variants": [
+        {
+          "stem": "長方形的長為 $(x+8)$，寬為 $(x-1)$，面積為 $36$。依長方形面積公式列出一元二次方程式，並整理成 $ax^2+bx+c=0$ 的形式。",
+          "answer": "$(x+8)(x-1)=36$，即 $x^2+7x-44=0$",
+          "solution": "長×寬＝面積：$(x+8)(x-1)=36$，展開 $x^2+7x-8=36$，移項 $x^2+7x-44=0$。",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 140\" width=\"360\" height=\"140\" font-family=\"Times New Roman, serif\" font-size=\"18\"><rect x=\"60\" y=\"20\" width=\"260\" height=\"70\" fill=\"#e8f1fd\" stroke=\"#1f2a56\" stroke-width=\"2\"/><text x=\"190.0\" y=\"122\" text-anchor=\"middle\" font-style=\"italic\">x+8</text><text x=\"50\" y=\"61\" text-anchor=\"end\" font-style=\"italic\">x-1</text><text x=\"190.0\" y=\"61\" text-anchor=\"middle\">36</text></svg>"
+        },
+        {
+          "stem": "長方形的長比寬多 $5$ 公分，面積是 $66$ 平方公分。設寬為 $x$ 公分，列出一元二次方程式，並整理成 $ax^2+bx+c=0$ 的形式。",
+          "answer": "$x(x+5)=66$，即 $x^2+5x-66=0$",
+          "solution": "長是 $x+5$，面積＝長×寬：$x(x+5)=66$，展開移項：$x^2+5x-66=0$。（寬是 $6$ 公分：$6\\times11=66$。）",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 212\" width=\"360\" height=\"212\" font-family=\"Times New Roman, serif\" font-size=\"18\"><rect x=\"60\" y=\"20\" width=\"260\" height=\"142\" fill=\"#e8f1fd\" stroke=\"#1f2a56\" stroke-width=\"2\"/><text x=\"190.0\" y=\"194\" text-anchor=\"middle\" font-style=\"italic\">x+5</text><text x=\"50\" y=\"97\" text-anchor=\"end\" font-style=\"italic\">x</text><text x=\"190.0\" y=\"97\" text-anchor=\"middle\">66 平方公分</text></svg>"
+        },
+        {
+          "stem": "長方形的長比寬多 $2$ 公分，面積是 $35$ 平方公分。設寬為 $x$ 公分，列出一元二次方程式，並整理成 $ax^2+bx+c=0$ 的形式。",
+          "answer": "$x(x+2)=35$，即 $x^2+2x-35=0$",
+          "solution": "長是 $x+2$，面積＝長×寬：$x(x+2)=35$，展開移項：$x^2+2x-35=0$。（寬是 $5$ 公分：$5\\times7=35$。）",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" width=\"360\" height=\"240\" font-family=\"Times New Roman, serif\" font-size=\"18\"><rect x=\"60\" y=\"20\" width=\"260\" height=\"170\" fill=\"#e8f1fd\" stroke=\"#1f2a56\" stroke-width=\"2\"/><text x=\"190.0\" y=\"222\" text-anchor=\"middle\" font-style=\"italic\">x+2</text><text x=\"50\" y=\"111\" text-anchor=\"end\" font-style=\"italic\">x</text><text x=\"190.0\" y=\"111\" text-anchor=\"middle\">35 平方公分</text></svg>"
+        },
+        {
+          "stem": "長方形的長比寬多 $7$ 公分，面積是 $60$ 平方公分。設寬為 $x$ 公分，列出一元二次方程式，並整理成 $ax^2+bx+c=0$ 的形式。",
+          "answer": "$x(x+7)=60$，即 $x^2+7x-60=0$",
+          "solution": "長是 $x+7$，面積＝長×寬：$x(x+7)=60$，展開移項：$x^2+7x-60=0$。（寬是 $5$ 公分：$5\\times12=60$。）",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 178\" width=\"360\" height=\"178\" font-family=\"Times New Roman, serif\" font-size=\"18\"><rect x=\"60\" y=\"20\" width=\"260\" height=\"108\" fill=\"#e8f1fd\" stroke=\"#1f2a56\" stroke-width=\"2\"/><text x=\"190.0\" y=\"160\" text-anchor=\"middle\" font-style=\"italic\">x+7</text><text x=\"50\" y=\"80\" text-anchor=\"end\" font-style=\"italic\">x</text><text x=\"190.0\" y=\"80\" text-anchor=\"middle\">60 平方公分</text></svg>"
+        },
+        {
+          "stem": "長方形的長比寬多 $4$ 公分，面積是 $77$ 平方公分。設寬為 $x$ 公分，列出一元二次方程式，並整理成 $ax^2+bx+c=0$ 的形式。",
+          "answer": "$x(x+4)=77$，即 $x^2+4x-77=0$",
+          "solution": "長是 $x+4$，面積＝長×寬：$x(x+4)=77$，展開移項：$x^2+4x-77=0$。（寬是 $7$ 公分：$7\\times11=77$。）",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" width=\"360\" height=\"235\" font-family=\"Times New Roman, serif\" font-size=\"18\"><rect x=\"60\" y=\"20\" width=\"260\" height=\"165\" fill=\"#e8f1fd\" stroke=\"#1f2a56\" stroke-width=\"2\"/><text x=\"190.0\" y=\"217\" text-anchor=\"middle\" font-style=\"italic\">x+4</text><text x=\"50\" y=\"108\" text-anchor=\"end\" font-style=\"italic\">x</text><text x=\"190.0\" y=\"108\" text-anchor=\"middle\">77 平方公分</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "代入求值",
+      "objective": 2,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-6"
+      ],
+      "variants": [
+        {
+          "stem": "當 $x=-2$ 時，求 $x^2-5x+3$ 的值。",
+          "answer": "$17$",
+          "solution": "把 $x$ 換成 $(-2)$：$(-2)^2-5\\times (-2)+3=17$。",
+          "space": 1
+        },
+        {
+          "stem": "當 $x=3$ 時，求 $2x^2-x-4$ 的值。",
+          "answer": "$11$",
+          "solution": "把 $x$ 換成 $3$：$2\\times 3^2-3-4=11$。",
+          "space": 1
+        },
+        {
+          "stem": "當 $x=2$ 時，求 $-x^2+4x-3$ 的值。",
+          "answer": "$1$",
+          "solution": "把 $x$ 換成 $2$：$-2^2+4\\times 2-3=1$。",
+          "space": 1
+        },
+        {
+          "stem": "當 $x=-4$ 時，求 $x^2+6x+1$ 的值。",
+          "answer": "$-7$",
+          "solution": "把 $x$ 換成 $(-4)$：$(-4)^2+6\\times (-4)+1=-7$。",
+          "space": 1
+        },
+        {
+          "stem": "當 $x=-1$ 時，求 $3x^2+2x-5$ 的值。",
+          "answer": "$-4$",
+          "solution": "把 $x$ 換成 $(-1)$：$3\\times (-1)^2+2\\times (-1)-5=-4$。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "代入檢驗：哪一個數是解",
+      "objective": 2,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-6"
+      ],
+      "variants": [
+        {
+          "stem": "判別 $x=2$ 是不是方程式 $x^2-4x+5=0$ 的解，並寫出代入的過程。",
+          "answer": "不是",
+          "solution": "把 $x=2$ 代入左式：$2^2-4\\times 2+5=1$，不等於右邊的 $0$，等號不成立，所以不是解。",
+          "space": 1
+        },
+        {
+          "stem": "判別 $x=-3$ 是不是方程式 $x^2+10x+21=0$ 的解，並寫出代入的過程。",
+          "answer": "是",
+          "solution": "把 $x=-3$ 代入左式：$(-3)^2+10\\times (-3)+21=0$，等於右邊的 $0$，等號成立，所以是解。",
+          "space": 1
+        },
+        {
+          "stem": "判別 $x=3$ 是不是方程式 $x^2-8x+15=0$ 的解，並寫出代入的過程。",
+          "answer": "是",
+          "solution": "把 $x=3$ 代入左式：$3^2-8\\times 3+15=0$，等於右邊的 $0$，等號成立，所以是解。",
+          "space": 1
+        },
+        {
+          "stem": "判別 $x=-1$ 是不是方程式 $2x^2+7x+5=0$ 的解，並寫出代入的過程。",
+          "answer": "是",
+          "solution": "把 $x=-1$ 代入左式：$2\\times (-1)^2+7\\times (-1)+5=0$，等於右邊的 $0$，等號成立，所以是解。",
+          "space": 1
+        },
+        {
+          "stem": "判別 $x=4$ 是不是方程式 $x^2-7x+12=0$ 的解，並寫出代入的過程。",
+          "answer": "是",
+          "solution": "把 $x=4$ 代入左式：$4^2-7\\times 4+12=0$，等於右邊的 $0$，等號成立，所以是解。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "代入檢驗：哪一個方程式以它為解",
+      "objective": 2,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-6"
+      ],
+      "variants": [
+        {
+          "stem": "分別判別 $x=2$ 是不是 (1) $x^2-5x+6=0$、(2) $x^2+5x+6=0$ 的解。",
+          "answer": "(1) 是；(2) 不是",
+          "solution": "(1) $2^2-5\\times 2+6=0$；(2) $2^2+5\\times 2+6=20$。值是 $0$ 才是解。",
+          "space": 1
+        },
+        {
+          "stem": "分別判別 $x=-3$ 是不是 (1) $2x^2+7x+3=0$、(2) $2x^2-7x+3=0$ 的解。",
+          "answer": "(1) 是；(2) 不是",
+          "solution": "(1) $2\\times (-3)^2+7\\times (-3)+3=0$；(2) $2\\times (-3)^2-7\\times (-3)+3=42$。值是 $0$ 才是解。",
+          "space": 1
+        },
+        {
+          "stem": "分別判別 $x=1$ 是不是 (1) $4x^2-3x-1=0$、(2) $4x^2+3x-1=0$ 的解。",
+          "answer": "(1) 是；(2) 不是",
+          "solution": "(1) $4\\times 1^2-3\\times 1-1=0$；(2) $4\\times 1^2+3\\times 1-1=6$。值是 $0$ 才是解。",
+          "space": 1
+        },
+        {
+          "stem": "分別判別 $x=-4$ 是不是 (1) $2x^2+7x-4=0$、(2) $3x^2+11x-4=0$ 的解。",
+          "answer": "(1) 是；(2) 是",
+          "solution": "(1) $2\\times (-4)^2+7\\times (-4)-4=0$；(2) $3\\times (-4)^2+11\\times (-4)-4=0$。值是 $0$ 才是解。",
+          "space": 1
+        },
+        {
+          "stem": "分別判別 $x=5$ 是不是 (1) $3x^2-14x-5=0$、(2) $3x^2+14x-5=0$ 的解。",
+          "answer": "(1) 是；(2) 不是",
+          "solution": "(1) $3\\times 5^2-14\\times 5-5=0$；(2) $3\\times 5^2+14\\times 5-5=140$。值是 $0$ 才是解。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "已知一解求常數項",
+      "objective": 2,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-6"
+      ],
+      "variants": [
+        {
+          "stem": "若 $x=2$ 為 $x^2+7x+m=0$ 的一個解，求 $m$ 的值。",
+          "answer": "$m=-18$",
+          "solution": "將 $x=2$ 代入：$2^2+7\\times 2+m=0$，$m + 18=0$，$m=-18$。",
+          "space": 1
+        },
+        {
+          "stem": "若 $x=4$ 為 $x^2-5x+m=0$ 的一個解，求 $m$ 的值。",
+          "answer": "$m=4$",
+          "solution": "將 $x=4$ 代入：$4^2-5\\times 4+m=0$，$m - 4=0$，$m=4$。",
+          "space": 1
+        },
+        {
+          "stem": "若 $x=-10$ 為 $x^2+2x+m=0$ 的一個解，求 $m$ 的值。",
+          "answer": "$m=-80$",
+          "solution": "將 $x=-10$ 代入：$(-10)^2+2\\times (-10)+m=0$，$m + 80=0$，$m=-80$。",
+          "space": 1
+        },
+        {
+          "stem": "若 $x=3$ 為 $2x^2-3x+m=0$ 的一個解，求 $m$ 的值。",
+          "answer": "$m=-9$",
+          "solution": "將 $x=3$ 代入：$2\\times 3^2-3\\times 3+m=0$，$m + 9=0$，$m=-9$。",
+          "space": 1
+        },
+        {
+          "stem": "若 $x=-6$ 為 $x^2-6x+m=0$ 的一個解，求 $m$ 的值。",
+          "answer": "$m=-72$",
+          "solution": "將 $x=-6$ 代入：$(-6)^2-6\\times (-6)+m=0$，$m + 72=0$，$m=-72$。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "已知一解求一次項係數",
+      "objective": 2,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-6"
+      ],
+      "variants": [
+        {
+          "stem": "若 $x=-1$ 為 $2x^2+nx+9=0$ 的一個解，求 $n$ 的值。",
+          "answer": "$n=11$",
+          "solution": "將 $x=-1$ 代入：$2\\times (-1)^2+n\\times (-1)+9=0$，$11 - n=0$，$n=11$。",
+          "space": 1
+        },
+        {
+          "stem": "若 $x=2$ 為 $x^2+nx-8=0$ 的一個解，求 $n$ 的值。",
+          "answer": "$n=2$",
+          "solution": "將 $x=2$ 代入：$2^2+n\\times 2-8=0$，$2 n - 4=0$，$n=2$。",
+          "space": 1
+        },
+        {
+          "stem": "若 $x=1$ 為 $3x^2+nx-7=0$ 的一個解，求 $n$ 的值。",
+          "answer": "$n=4$",
+          "solution": "將 $x=1$ 代入：$3\\times 1^2+n\\times 1-7=0$，$n - 4=0$，$n=4$。",
+          "space": 1
+        },
+        {
+          "stem": "若 $x=-4$ 為 $x^2+nx+8=0$ 的一個解，求 $n$ 的值。",
+          "answer": "$n=6$",
+          "solution": "將 $x=-4$ 代入：$(-4)^2+n\\times (-4)+8=0$，$24 - 4 n=0$，$n=6$。",
+          "space": 1
+        },
+        {
+          "stem": "若 $x=-2$ 為 $4x^2+nx-2=0$ 的一個解，求 $n$ 的值。",
+          "answer": "$n=7$",
+          "solution": "將 $x=-2$ 代入：$4\\times (-2)^2+n\\times (-2)-2=0$，$14 - 2 n=0$，$n=7$。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "判斷敘述：是不是解",
+      "objective": 2,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-6"
+      ],
+      "variants": [
+        {
+          "stem": "判別 $x=1$ 是不是方程式 $3x^2-5x-4=0$ 的解，並寫出代入的過程。",
+          "answer": "不是",
+          "solution": "把 $x=1$ 代入左式：$3\\times 1^2-5\\times 1-4=-6$，不等於右邊的 $0$，等號不成立，所以不是解。（課本 p.159 自我評量第 1 題 (1)）",
+          "space": 1
+        },
+        {
+          "stem": "判別 $x=-2$ 是不是方程式 $x^2-8x-20=0$ 的解，並寫出代入的過程。",
+          "answer": "是",
+          "solution": "把 $x=-2$ 代入左式：$(-2)^2-8\\times (-2)-20=0$，等於右邊的 $0$，等號成立，所以是解。",
+          "space": 1
+        },
+        {
+          "stem": "判別 $x=3$ 是不是方程式 $(x-3)(x+2)=1$ 的解，並寫出代入的過程。",
+          "answer": "不是",
+          "solution": "把 $x=3$ 代入左式：$(3-3)(3+2)=0$，不等於右邊的 $1$，等號不成立，所以不是解。（課本 p.159 自我評量第 1 題 (3)）",
+          "space": 1
+        },
+        {
+          "stem": "判別 $x=-\\dfrac{2}{3}$ 是不是方程式 $(x+1)(3x+2)=0$ 的解，並寫出代入的過程。",
+          "answer": "是",
+          "solution": "把 $x=-\\dfrac{2}{3}$ 代入左式：$((-\\dfrac{2}{3})+1)(3\\times (-\\dfrac{2}{3})+2)=0$，等於右邊的 $0$，等號成立，所以是解。（課本 p.159 自我評量第 1 題 (4)）",
+          "space": 1
+        },
+        {
+          "stem": "判別 $x=-5$ 是不是方程式 $(x+2)(x-1)=12$ 的解，並寫出代入的過程。",
+          "answer": "不是",
+          "solution": "把 $x=-5$ 代入左式：$((-5)+2)((-5)-1)=18$，不等於右邊的 $12$，等號不成立，所以不是解。",
+          "space": 1
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "情境列方程式",
+      "objective": 1,
+      "performance": [
+        "a-IV-6"
+      ],
+      "content": [
+        "A-8-6"
+      ],
+      "variants": [
+        {
+          "stem": "兩個正整數相差 $6$，乘積是 $91$。設較小的數為 $x$，列出一元二次方程式，並整理成 $ax^2+bx+c=0$ 的形式。",
+          "answer": "$x^2+6x-91=0$",
+          "solution": "較大的數是 $x+6$，$x(x+6)=91$，整理成 $x^2+6x-91=0$。",
+          "space": 1
+        },
+        {
+          "stem": "兩個連續正整數的乘積是 $110$。設較小的數為 $x$，列出一元二次方程式，並整理成 $ax^2+bx+c=0$ 的形式。",
+          "answer": "$x^2+x-110=0$",
+          "solution": "較大的數是 $x+1$，$x(x+1)=110$，整理成 $x^2+x-110=0$。",
+          "space": 1
+        },
+        {
+          "stem": "一個數的平方比它的 $5$ 倍多 $14$。設這個數為 $x$，列出一元二次方程式，並整理成 $ax^2+bx+c=0$ 的形式。",
+          "answer": "$x^2-5x-14=0$",
+          "solution": "$x^2=5x+14$，整理成 $x^2-5x-14=0$。",
+          "space": 1
+        },
+        {
+          "stem": "正方形的邊長增加 $3$ 公分後，面積是 $64$ 平方公分。設原來的邊長為 $x$ 公分，列出一元二次方程式，並整理成 $ax^2+bx+c=0$ 的形式。",
+          "answer": "$x^2+6x-55=0$",
+          "solution": "$(x+3)^2=64$，展開 $x^2+6x+9=64$，整理成 $x^2+6x-55=0$。",
+          "space": 1,
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 270\" width=\"310\" height=\"270\" font-family=\"Times New Roman, serif\" font-size=\"18\"><rect x=\"70\" y=\"20\" width=\"200\" height=\"200\" fill=\"#e8f1fd\" stroke=\"#1f2a56\" stroke-width=\"2\"/><rect x=\"70\" y=\"95\" width=\"125\" height=\"125\" fill=\"none\" stroke=\"#1f2a56\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\"/><text x=\"132.5\" y=\"242\" text-anchor=\"middle\" font-style=\"italic\">x</text><text x=\"232.5\" y=\"242\" text-anchor=\"middle\">3</text><text x=\"60\" y=\"126.0\" text-anchor=\"end\" font-style=\"italic\">x+3</text><text x=\"190.0\" y=\"60\" text-anchor=\"middle\">64 平方公分</text></svg>"
+        },
+        {
+          "stem": "兩個連續正偶數的乘積是 $120$。設較小的數為 $x$，列出一元二次方程式，並整理成 $ax^2+bx+c=0$ 的形式。",
+          "answer": "$x^2+2x-120=0$",
+          "solution": "較大的數是 $x+2$，$x(x+2)=120$，整理成 $x^2+2x-120=0$。",
+          "space": 1
+        }
+      ]
+    }
+  ],
+  "links": {
+    "activities": {
+      "a-recall": [
+        "q4"
+      ],
+      "a-predict": [
+        "q3"
+      ],
+      "a-rect": [
+        "q3"
+      ],
+      "a-define": [
+        "q2",
+        "q1"
+      ],
+      "a-classify": [
+        "q1"
+      ],
+      "a-model": [
+        "q3"
+      ],
+      "a-table": [
+        "q5"
+      ],
+      "a-sol-practice": [
+        "q5"
+      ],
+      "a-ex1": [
+        "q7"
+      ],
+      "a-ex1-faded": [
+        "q7"
+      ],
+      "a-ex1-practice": [
+        "q8"
+      ],
+      "a-error": [
+        "q9"
+      ],
+      "a-exit": [
+        "q5",
+        "q7"
+      ]
+    },
+    "items": {
+      "a-recall": [
+        [],
+        [
+          "q4"
+        ],
+        []
+      ],
+      "a-define": [
+        [
+          "q2"
+        ],
+        [
+          "q1"
+        ]
+      ],
+      "a-model": [
+        [
+          "q3"
+        ],
+        [
+          "q3"
+        ]
+      ],
+      "a-sol-practice": [
+        [
+          "q5"
+        ],
+        [
+          "q5"
+        ]
+      ],
+      "a-ex1-practice": [
+        [
+          "q8"
+        ],
+        [
+          "q8"
+        ]
+      ]
+    }
+  }
+}

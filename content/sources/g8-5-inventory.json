@@ -1,0 +1,70 @@
+{
+  "source": {
+    "pdf": "八年級/115上_國中_數學_教材資源_課本_學用PDF_二年級/12-115國中數學2上-課本-第5章-學用(115f231568).pdf",
+    "pages": {
+      "pdfPages": "1-22",
+      "printedPages": "192-213",
+      "printedPage": "pdfPage + 191"
+    },
+    "answers": "八年級/115上_國中_數學_教材資源_備課用書_備課PDF_二年級/06-115國中數學2上-備課-L05(115f231514).pdf（備課 PDF 第 5–26 頁＝課本 p.192–213，備課 PDF 第 n＋4 頁＝課本 PDF 第 n 頁；紅字解答、教學眉批、會考觀測站）。每一題的官方答案都由 scripts/lessons-src/g8-5-check.py 用 SymPy（Rational）重算核對：相對次數＝組次數÷總次數×100%，累積次數＝逐組累加，累積相對次數＝累積次數÷總次數×100%（或相對次數逐組累加），讀圖題由折點座標相減。",
+    "curriculum": "學習表現 d-IV-1；學習內容 D-8-1（統計資料處理：累積次數、相對次數、累積相對次數折線圖）：備課用書 01-115國中數學2上-備課-目次(115f231509).pdf 第 36–37 頁（教學活動連結分析表第 5 章，授課 5 節）、L05 第 4 頁（本章學習內容解析，先備 7 下第 5 章 D-7-1）。",
+    "periods": "備課用書建議第 5 章授課 5 節；本單元切 4 堂（相對次數、累積次數、累積次數折線圖判讀、累積相對次數與判讀），第 5 節留給單元總測驗、魔王戰與自我評量（課後檢核與回家作業已收錄自我評量第 1～4 題的類題）。",
+    "assessmentForms": "課堂作答形式與課本原題的差異：完成相對次數／累積次數／累積相對次數分配表的隨堂改為數值填空（每格填一組的值，百分比只填數字不寫 %），畫折線圖的部分由學生畫在課本上、老師巡視；例 2、隨堂（p.203）、例 3（p.206，改為單選兩頁）、隨堂（p.206）、自我評量第 3、4 題改為數值填空或單選。其餘提問、操作、錯誤分析、出場券、自評與暖身皆為自編，各頁 source 欄有標示。",
+    "answerCheck": "自行計算（SymPy Rational）與備課用書紅字全部一致，沒有不一致的題目。",
+    "pageImages": "PDF 以 72 dpi 渲染後量取（1 像素＝1 pt）",
+    "crops": "public/lesson-assets/g8-5/，pymupdf 2.5x 渲染；box 見 scripts/textbook-crops/g8-5-boxes.json（PDF pt 座標），只截題目框與題目附圖，不截解答（學用版沒有紅字答案）",
+    "lessons": {
+      "g8-5a": "相對次數分配表與折線圖：p.196–198（甲乙兩班不及格率、相對次數的意義、甲班相對次數分配表、折線圖畫法、隨堂妙麗體重）＋p.208 自我評量第 1、2 題（課後檢核、作業類題）",
+      "g8-5b": "累積次數分配表與折線圖：p.199–201（累積次數的意義、例 1 遊客停留時間、甲班累積次數分配表與折線圖、隨堂妙麗體重）",
+      "g8-5c": "累積次數分配折線圖的判讀：p.202–203（例 2、隨堂安文國中）＋p.209 自我評量第 3 題＋p.211 一題多解（同立國中）",
+      "g8-5d": "累積相對次數分配表與折線圖：p.204–206（甲班累積相對次數分配表與折線圖、隨堂妙麗、例 3 宜誠國中、隨堂大豐國中 BMI）＋p.207 重點回顧＋p.209 自我評量第 4 題"
+    }
+  },
+  "items": [
+    {"kind": "concept", "label": "甲、乙兩班英文成績次數分配表；不及格率 3/25、3/30", "pdfPage": 5, "printedPage": 196, "crop": {"file": "tables-ab.png"}, "problems": [
+      {"type": "rel", "data": [3, 7, 8, 5, 2], "group": 0, "answer": "12", "official": "課本 p.196：3/25×100%＝12%"},
+      {"type": "rel", "data": [3, 4, 12, 6, 5], "group": 0, "answer": "10", "official": "課本 p.196：3/30×100%＝10%"}]},
+    {"kind": "example", "label": "甲班英文成績相對次數分配表與折線圖（四捨五入到小數點後第二位的乙班表）", "pdfPage": 6, "printedPage": 197, "crop": null, "problems": [
+      {"type": "relTable", "data": [3, 7, 8, 5, 2], "answer": "12、28、32、20、8", "official": "課本 p.197 表"},
+      {"type": "relTable", "data": [3, 4, 12, 6, 5], "answer": "10、13.33、40、20、16.67", "official": "課本 p.197 表"},
+      {"type": "midpoints", "data": [50, 60, 70, 80, 90, 100], "answer": "55、65、75、85、95", "official": "課本 p.197 步驟 2、3"}]},
+    {"kind": "practice", "label": "隨堂：妙麗班上同學體重相對次數分配表與折線圖", "pdfPage": 7, "printedPage": 198, "crop": {"file": "miaoli-rel.png"}, "problems": [
+      {"type": "relTable", "data": [1, 4, 7, 6, 2], "answer": "5、20、35、30、10", "official": "備課用書 p.290 紅字：5、20、35、30、10"}]},
+    {"kind": "thinking", "label": "Thinking：王老師說乙班優於甲班，你同意嗎？", "pdfPage": 7, "printedPage": 198, "crop": null, "problems": [
+      {"type": "open", "answer": "同意，因為 70～100 分的相對次數乙班都大於或等於甲班", "official": "備課用書 p.290 紅字參考答案（課堂用自編的兩班資料做同型比較）"}]},
+    {"kind": "example", "label": "例 1：遊客停留時間的累積次數分配表", "pdfPage": 8, "printedPage": 199, "crop": {"file": "ex1.png"}, "problems": [
+      {"type": "cumTable", "data": [200, 800, 600, 400], "answer": "200、1000、1600、2000", "official": "課本 p.199 解"}]},
+    {"kind": "example", "label": "甲班英文成績累積次數分配表與折線圖", "pdfPage": 9, "printedPage": 200, "crop": null, "problems": [
+      {"type": "cumTable", "data": [3, 7, 8, 5, 2], "answer": "3、10、18、23、25；60 分以上（含）25−3＝22 人", "official": "課本 p.200"}]},
+    {"kind": "practice", "label": "隨堂：妙麗班上同學體重累積次數分配表與折線圖", "pdfPage": 10, "printedPage": 201, "crop": {"file": "miaoli-cum.png"}, "problems": [
+      {"type": "cumTable", "data": [1, 4, 7, 6, 2], "answer": "1、5、12、18、20", "official": "備課用書 p.293 紅字：1、5、12、18、20"}]},
+    {"kind": "example", "label": "例 2：好 FUN 遊戲公司 A、B 兩款遊戲玩家年齡累積次數分配折線圖", "pdfPage": 11, "printedPage": 202, "crop": {"file": "ex2.png"}, "problems": [
+      {"type": "read", "graph": {"x": [10, 20, 30, 40, 50], "A": [0, 300, 750, 950, 1000], "B": [0, 100, 400, 800, 1000]}, "answer": "(1) A 750 人、B 400 人 (2) 30～40 歲 (3) 450−300＝150 人", "official": "課本 p.202 解"}]},
+    {"kind": "practice", "label": "隨堂：安文國中八年級學生假日閱讀時間累積次數分配折線圖", "pdfPage": 12, "printedPage": 203, "crop": {"file": "anwen.png"}, "problems": [
+      {"type": "read", "graph": {"x": [0, 1, 2, 3, 4, 5], "cum": [0, 10, 40, 70, 100, 150]}, "answer": "(1) 10 人 (2) 150−70＝80 人", "official": "備課用書 p.295 紅字"}]},
+    {"kind": "example", "label": "甲班英文成績累積相對次數分配表與折線圖", "pdfPage": 13, "printedPage": 204, "crop": null, "problems": [
+      {"type": "cumrelTable", "data": [3, 7, 8, 5, 2], "answer": "12、40、72、92、100", "official": "課本 p.204"}]},
+    {"kind": "practice", "label": "隨堂：妙麗班上同學體重累積相對次數分配表與折線圖", "pdfPage": 14, "printedPage": 205, "crop": {"file": "miaoli-cumrel.png"}, "problems": [
+      {"type": "cumrelTable", "data": [1, 4, 7, 6, 2], "answer": "5、25、60、90、100", "official": "備課用書 p.297 紅字：5、25、60、90、100"}]},
+    {"kind": "example", "label": "例 3：宜誠國中學生每週使用手機累積相對次數分配折線圖", "pdfPage": 15, "printedPage": 206, "crop": {"file": "ex3.png"}, "problems": [
+      {"type": "compare", "answer": "(1) 八年級 (2) 七年級（未達 3 小時的百分比七年級最低）", "official": "課本 p.206 解"}]},
+    {"kind": "practice", "label": "隨堂：大豐國中男、女生 BMI 累積相對次數分配折線圖", "pdfPage": 15, "printedPage": 206, "crop": {"file": "bmi.png"}, "problems": [
+      {"type": "read", "graph": {"x": [18, 20, 22, 24, 26, 28, 30, 32], "男": [0, 4, 18, 38, 54, 76, 94, 100], "女": [0, 12, 28, 52, 70, 88, 96, 100]}, "answer": "(1) 男 18%、女 28% (2) 男 100%−76%＝24%、女 100%−88%＝12%", "official": "備課用書 p.298 紅字"}]},
+    {"kind": "review", "label": "重點回顧：數學成績的四種分配表（40 人）", "pdfPage": 16, "printedPage": 207, "crop": null, "problems": [
+      {"type": "allTables", "data": [6, 12, 10, 8, 4], "answer": "累積 6、18、28、36、40；相對 15、30、25、20、10；累積相對 15、45、70、90、100", "official": "課本 p.207"}]},
+    {"kind": "self", "label": "自我評量 1：宏達班上 25 位同學身高的次數分配折線圖", "pdfPage": 17, "printedPage": 208, "crop": null, "problems": [
+      {"type": "relTable", "data": [3, 7, 10, 4, 1], "answer": "(1) 16% (2) 12、28、40、16、4", "official": "備課用書 p.300 紅字"}]},
+    {"kind": "self", "label": "自我評量 2：家和醫院 11 月病人住院天數的相對次數分配折線圖", "pdfPage": 17, "printedPage": 208, "crop": null, "problems": [
+      {"type": "read", "graph": {"mid": [2.5, 7.5, 12.5, 17.5, 22.5, 27.5], "rel": [35, 25, 10, 20, 5, 5]}, "answer": "(1) 35%＋25%＝60% (2) 1000×5%＝50 人", "official": "備課用書 p.300 紅字"}]},
+    {"kind": "self", "label": "自我評量 3：惠雯班上同學身高的累積次數折線圖 → 次數分配表", "pdfPage": 18, "printedPage": 209, "crop": {"file": "self3.png"}, "problems": [
+      {"type": "fromCum", "graph": {"x": [140, 150, 160, 170, 180, 190], "cum": [0, 2, 5, 13, 18, 20]}, "answer": "2、3、8、5、2，合計 20", "official": "備課用書 p.301 紅字"}]},
+    {"kind": "self", "label": "自我評量 4：捷運悠遊卡搭乘次數的累積相對次數分配折線圖與回饋方案", "pdfPage": 18, "printedPage": 209, "crop": {"file": "self4.png"}, "problems": [
+      {"type": "read", "graph": {"x": [0, 10, 20, 30, 40, 50, 60], "1月": [0, 24, 36, 48, 62, 88, 100], "2月": [0, 10, 48, 52, 58, 84, 100]}, "answer": "(1) 100%−36%＝64% (2) 100%−10%＝90% (3) (B) 10～20 次", "official": "備課用書 p.301 紅字"}]},
+    {"kind": "multi", "label": "一題多解：同立國中八年級數學競賽成績累積次數分配折線圖，哪一組人數最多", "pdfPage": 20, "printedPage": 211, "crop": {"file": "tongli.png"}, "problems": [
+      {"type": "fromCum", "graph": {"x": [20, 30, 40, 50, 60, 70, 80, 90, 100], "cum": [0, 2, 6, 12, 24, 54, 90, 176, 200]}, "answer": "各組 2、4、6、12、30、36、86、24；80～90 分最多", "official": "課本 p.211"}]},
+    {"kind": "prep", "label": "備課用書會考觀測站（搭配隨堂 p.198）：超市結帳排隊時間相對次數分配表", "pdfPage": null, "printedPage": 198, "crop": null, "problems": [
+      {"type": "relTable", "data": [60, 40, 50, 20, 30], "answer": "30、20、25、10、15", "official": "備課用書 p.290 紅字（課堂沒用這組資料，只放在課後檢核類題的出處）"}]},
+    {"kind": "prep", "label": "備課用書會考觀測站（搭配自評第 2 題）：羽球俱樂部 200 人，30～40 與 50～60 的相對次數和", "pdfPage": null, "printedPage": 208, "crop": null, "problems": [
+      {"type": "missing", "data": [13, 50, null, 28, null, 7], "answer": "(C) 51", "official": "備課用書 p.300 紅字"}]}
+  ]
+}

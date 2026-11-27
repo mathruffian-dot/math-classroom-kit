@@ -1,0 +1,403 @@
+{
+  "lessonId": "g9-1-1c",
+  "title": "1-1 連比例（3）連比例式的運算與應用 課後檢核",
+  "source": "依九上課本 1-1 p.14–19（例 5、例 6、例 7、隨堂與自我評量）自編換數字題",
+  "slots": [
+    {
+      "id": "q1",
+      "topic": "求 px:qy:rz",
+      "variants": [
+        {
+          "stem": "已知 $x:y=3:2$，$y:z=4:5$，$2x:3y:z$ 化成最簡整數比是哪一個？",
+          "options": [
+            "$12:12:5$",
+            "$6:4:5$",
+            "$8:7:6$",
+            "$3:6:5$"
+          ],
+          "answer": 0,
+          "explanation": "$y$ 對應 $2$ 和 $4$，化成公倍數 $4$：$x:y=(3\\times2):(2\\times2)=6:4$，$y:z=4:5$，所以 $x:y:z=6:4:5$。 設 $x=6r$、$y=4r$、$z=5r$（$r\\neq0$），代入：$2x:3y:z=12r:12r:5r=12:12:5$。"
+        },
+        {
+          "stem": "已知 $x:y=2:7$，$y:z=7:3$，$3x:y:2z$ 化成最簡整數比是哪一個？",
+          "options": [
+            "$6:7:6$",
+            "$2:7:3$",
+            "$5:8:5$",
+            "$4:7:9$"
+          ],
+          "answer": 0,
+          "explanation": "兩個比的 $y$ 都對應 $7$，直接併成 $x:y:z=2:7:3$。 設 $x=2r$、$y=7r$、$z=3r$（$r\\neq0$），代入：$3x:y:2z=6r:7r:6r=6:7:6$。"
+        },
+        {
+          "stem": "已知 $x:z=4:3$，$y:z=5:6$，$x:2y:3z$ 化成最簡整數比是哪一個？",
+          "options": [
+            "$4:5:9$",
+            "$8:5:6$",
+            "$9:7:9$",
+            "$12:5:3$"
+          ],
+          "answer": 0,
+          "explanation": "$z$ 對應 $3$ 和 $6$，化成公倍數 $6$：$x:z=(4\\times2):(3\\times2)=8:6$，$y:z=5:6$，所以 $x:y:z=8:5:6$。 設 $x=8r$、$y=5r$、$z=6r$（$r\\neq0$），代入：$x:2y:3z=8r:10r:18r=4:5:9$。"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "求兩兩相加減的連比",
+      "variants": [
+        {
+          "stem": "已知 $x:y:z=2:5:6$，$(x+y):(y+z):(z+x)$ 化成最簡整數比是哪一個？",
+          "options": [
+            "$7:11:8$",
+            "$2:5:6$",
+            "$8:11:7$",
+            "$11:7:8$"
+          ],
+          "answer": 0,
+          "explanation": "設 $x=2r$、$y=5r$、$z=6r$（$r\\neq0$），代入：$(x+y):(y+z):(z+x)=(2r+5r):(5r+6r):(6r+2r)=7r:11r:8r=7:11:8$。"
+        },
+        {
+          "stem": "已知 $x:y:z=7:3:4$，$(x-y):(y-z):(z-x)$ 化成最簡整數比是哪一個？",
+          "options": [
+            "$4:(-1):(-3)$",
+            "$4:1:3$",
+            "$7:3:4$",
+            "$3:1:(-4)$"
+          ],
+          "answer": 0,
+          "explanation": "設 $x=7r$、$y=3r$、$z=4r$（$r\\neq0$），代入：$(x-y):(y-z):(z-x)=(7r-3r):(3r-4r):(4r-7r)=4r:(-r):(-3r)=4:(-1):(-3)$。"
+        },
+        {
+          "stem": "已知 $x:y=4:5$，$y:z=2:7$，$(y-x):(z-y):(z-x)$ 化成最簡整數比是哪一個？",
+          "options": [
+            "$2:25:27$",
+            "$8:10:35$",
+            "$27:25:2$",
+            "$25:2:27$"
+          ],
+          "answer": 0,
+          "explanation": "$y$ 對應 $5$ 和 $2$，化成公倍數 $10$：$x:y=(4\\times2):(5\\times2)=8:10$，$y:z=(2\\times5):(7\\times5)=10:35$，所以 $x:y:z=8:10:35$。 設 $x=8r$、$y=10r$、$z=35r$（$r\\neq0$），代入：$(y-x):(z-y):(z-x)=(10r-8r):(35r-10r):(35r-8r)=2r:25r:27r=2:25:27$。"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "求兩個式子的比",
+      "variants": [
+        {
+          "stem": "已知 $x:y:z=1:2:3$，$(x+y+z):(2x-y+z)$ 化成最簡整數比是哪一個？",
+          "options": [
+            "$2:1$",
+            "$1:2$",
+            "$7:3$",
+            "$3:2$"
+          ],
+          "answer": 0,
+          "explanation": "設 $x=r$、$y=2r$、$z=3r$（$r\\neq0$），則 $x+y+z=6r$、$2x-y+z=3r$，所以 $(x+y+z):(2x-y+z)=6r:3r=2:1$。"
+        },
+        {
+          "stem": "已知 $x:y:z=2:3:4$，$(x+2y):(3z-y)$ 化成最簡整數比是哪一個？",
+          "options": [
+            "$8:9$",
+            "$9:8$",
+            "$1:1$",
+            "$4:5$"
+          ],
+          "answer": 0,
+          "explanation": "設 $x=2r$、$y=3r$、$z=4r$（$r\\neq0$），則 $x+2y=8r$、$3z-y=9r$，所以 $(x+2y):(3z-y)=8r:9r=8:9$。"
+        },
+        {
+          "stem": "已知 $x:y:z=3:1:2$，$(x-y+z):(x+y)$ 化成最簡整數比是哪一個？",
+          "options": [
+            "$1:1$",
+            "$5:4$",
+            "$4:5$",
+            "$3:2$"
+          ],
+          "answer": 0,
+          "explanation": "設 $x=3r$、$y=r$、$z=2r$（$r\\neq0$），則 $x-y+z=4r$、$x+y=4r$，所以 $(x-y+z):(x+y)=4r:4r=1:1$。"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "按比例分配總量",
+      "variants": [
+        {
+          "stem": "甲、乙、丙三人合買一份禮物共 $840$ 元，甲、乙、丙出錢的比是 $5:2:7$。乙是多少元？",
+          "options": [
+            "$120$ 元",
+            "$60$ 元",
+            "$168$ 元",
+            "$280$ 元"
+          ],
+          "answer": 0,
+          "explanation": "設甲、乙、丙分別是 $5r$、$2r$、$7r$ 元（$r>0$），$14r=840$，$r=60$，乙是 $2\\times60=120$ 元。也可以算 $840\\times\\dfrac{2}{14}=120$。"
+        },
+        {
+          "stem": "$1200$ 毫升的果汁倒進大、中、小三個瓶子，三瓶恰好都裝滿，大瓶、中瓶、小瓶的容量比是 $7:3:2$。大瓶是多少毫升？",
+          "options": [
+            "$700$ 毫升",
+            "$100$ 毫升",
+            "$840$ 毫升",
+            "$400$ 毫升"
+          ],
+          "answer": 0,
+          "explanation": "設大瓶、中瓶、小瓶分別是 $7r$、$3r$、$2r$ 毫升（$r>0$），$12r=1200$，$r=100$，大瓶是 $7\\times100=700$ 毫升。也可以算 $1200\\times\\dfrac{7}{12}=700$。"
+        },
+        {
+          "stem": "$540$ 本新書分給忠班、孝班、仁班，三班所得本數的比依序是 $4:5:6$。仁班是多少本？",
+          "options": [
+            "$216$ 本",
+            "$36$ 本",
+            "$324$ 本",
+            "$180$ 本"
+          ],
+          "answer": 0,
+          "explanation": "設忠班、孝班、仁班分別是 $4r$、$5r$、$6r$ 本（$r>0$），$15r=540$，$r=36$，仁班是 $6\\times36=216$ 本。也可以算 $540\\times\\dfrac{6}{15}=216$。"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "先求連比再分配",
+      "variants": [
+        {
+          "stem": "甲:乙＝$3:4$，乙:丙＝$2:3$，三人共有 $780$ 元。丙是多少元？",
+          "options": [
+            "$360$ 元",
+            "$\\dfrac{585}{2}$ 元",
+            "$180$ 元",
+            "$60$ 元"
+          ],
+          "answer": 0,
+          "explanation": "設甲、乙、丙為 $x$、$y$、$z$。$y$ 對應 $4$ 和 $2$，化成公倍數 $4$：$x:y=3:4$，$y:z=(2\\times2):(3\\times2)=4:6$，所以 $x:y:z=3:4:6$。 所以丙是 $780\\times\\dfrac{6}{13}=360$ 元。"
+        },
+        {
+          "stem": "$x:y=5:2$，$x:z=5:3$，且 $x+y+z=200$。$y$是多少？",
+          "options": [
+            "$40$",
+            "$60$",
+            "$20$",
+            "$\\dfrac{400}{11}$"
+          ],
+          "answer": 0,
+          "explanation": "兩個比的 $x$ 都對應 $5$，直接併成 $x:y:z=5:2:3$。 所以$y$是 $200\\times\\dfrac{2}{10}=40$ 。"
+        },
+        {
+          "stem": "A 桶、B 桶的水量比是 $2:3$，B 桶、C 桶的水量比是 $4:5$，三桶共 $350$ 公升。A 桶是多少公升？",
+          "options": [
+            "$80$ 公升",
+            "$\\dfrac{700}{11}$ 公升",
+            "$120$ 公升",
+            "$10$ 公升"
+          ],
+          "answer": 0,
+          "explanation": "設A 桶、B 桶、C 桶為 $x$、$y$、$z$。$y$ 對應 $3$ 和 $4$，化成公倍數 $12$：$x:y=(2\\times4):(3\\times4)=8:12$，$y:z=(4\\times3):(5\\times3)=12:15$，所以 $x:y:z=8:12:15$。 所以A 桶是 $350\\times\\dfrac{8}{35}=80$ 公升。"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "三角形內角的比",
+      "variants": [
+        {
+          "stem": "$\\triangle ABC$ 中，$\\angle A:\\angle B:\\angle C=1:2:3$，$\\angle C$ 是幾度？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 210\" width=\"360\" height=\"210\" font-family=\"Times New Roman, serif\" font-size=\"18\"><polygon points=\"50.0,180.0 310.0,180.0 245.0,67.4\" fill=\"#eef3fb\" stroke=\"#1f2a56\" stroke-width=\"2\"/><text x=\"34.0\" y=\"198.0\" text-anchor=\"middle\" font-style=\"italic\">A</text><text x=\"322.0\" y=\"198.0\" text-anchor=\"middle\" font-style=\"italic\">B</text><text x=\"245.0\" y=\"57.4\" text-anchor=\"middle\" font-style=\"italic\">C</text><text x=\"229.8\" y=\"99.7\" text-anchor=\"middle\" fill=\"#e5484d\" font-weight=\"bold\">?</text></svg>",
+          "options": [
+            "$90$ 度",
+            "$180$ 度",
+            "$30$ 度",
+            "$54$ 度"
+          ],
+          "answer": 0,
+          "explanation": "三角形內角和是 $180^\\circ$，$\\angle C=180^\\circ\\times\\dfrac{3}{6}=90^\\circ$。"
+        },
+        {
+          "stem": "$\\triangle ABC$ 中，$\\angle A:\\angle B:\\angle C=3:4:8$，$\\angle C$ 是幾度？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 210\" width=\"360\" height=\"210\" font-family=\"Times New Roman, serif\" font-size=\"18\"><polygon points=\"50.0,180.0 310.0,180.0 207.2,65.8\" fill=\"#eef3fb\" stroke=\"#1f2a56\" stroke-width=\"2\"/><text x=\"34.0\" y=\"198.0\" text-anchor=\"middle\" font-style=\"italic\">A</text><text x=\"322.0\" y=\"198.0\" text-anchor=\"middle\" font-style=\"italic\">B</text><text x=\"207.2\" y=\"55.8\" text-anchor=\"middle\" font-style=\"italic\">C</text><text x=\"200.8\" y=\"98.4\" text-anchor=\"middle\" fill=\"#e5484d\" font-weight=\"bold\">?</text></svg>",
+          "options": [
+            "$96$ 度",
+            "$192$ 度",
+            "$12$ 度",
+            "$36$ 度"
+          ],
+          "answer": 0,
+          "explanation": "三角形內角和是 $180^\\circ$，$\\angle C=180^\\circ\\times\\dfrac{8}{15}=96^\\circ$。"
+        },
+        {
+          "stem": "$\\triangle ABC$ 中，$\\angle A:\\angle B=1:3$，$\\angle B:\\angle C=3:5$，$\\angle C$ 是幾度？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 210\" width=\"360\" height=\"210\" font-family=\"Times New Roman, serif\" font-size=\"18\"><polygon points=\"50.0,180.0 310.0,180.0 264.9,101.8\" fill=\"#eef3fb\" stroke=\"#1f2a56\" stroke-width=\"2\"/><text x=\"34.0\" y=\"198.0\" text-anchor=\"middle\" font-style=\"italic\">A</text><text x=\"322.0\" y=\"198.0\" text-anchor=\"middle\" font-style=\"italic\">B</text><text x=\"264.9\" y=\"91.8\" text-anchor=\"middle\" font-style=\"italic\">C</text><text x=\"245.1\" y=\"126.0\" text-anchor=\"middle\" fill=\"#e5484d\" font-weight=\"bold\">?</text></svg>",
+          "options": [
+            "$100$ 度",
+            "$200$ 度",
+            "$20$ 度",
+            "$90$ 度"
+          ],
+          "answer": 0,
+          "explanation": "設 $\\angle A$、$\\angle B$、$\\angle C$ 為 $x$、$y$、$z$。兩個比的 $y$ 都對應 $3$，直接併成 $x:y:z=1:3:5$。 三角形內角和是 $180^\\circ$，$\\angle C=180^\\circ\\times\\dfrac{5}{9}=100^\\circ$。"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "部分占全部的幾分之幾",
+      "variants": [
+        {
+          "stem": "已知 $x:y:z=4:5:7$。$x$占全部的幾分之幾？",
+          "options": [
+            "$\\dfrac{1}{4}$",
+            "$\\dfrac{1}{3}$",
+            "$\\dfrac{1}{5}$",
+            "$\\dfrac{3}{4}$"
+          ],
+          "answer": 0,
+          "explanation": "把全部看成 $4+5+7=16$ 份，$x$占 $4$ 份，所以是 $\\dfrac{4}{16}=\\dfrac{1}{4}$。"
+        },
+        {
+          "stem": "甲、乙、丙三人出資的比是 $2:3:5$。甲、乙兩人合起來占全部的幾分之幾？",
+          "options": [
+            "$\\dfrac{1}{2}$",
+            "$\\dfrac{1}{3}$",
+            "$\\dfrac{1}{5}$",
+            "$\\dfrac{1}{4}$"
+          ],
+          "answer": 0,
+          "explanation": "把全部看成 $2+3+5=10$ 份，甲、乙兩人合起來占 $2+3=5$ 份，所以是 $\\dfrac{5}{10}=\\dfrac{1}{2}$。"
+        },
+        {
+          "stem": "一杯飲料由糖漿、茶、冰塊按 $1:12:3$ 調成。糖漿占全部的幾分之幾？",
+          "options": [
+            "$\\dfrac{1}{16}$",
+            "$\\dfrac{1}{15}$",
+            "$\\dfrac{1}{17}$",
+            "$\\dfrac{15}{16}$"
+          ],
+          "answer": 0,
+          "explanation": "把全部看成 $1+12+3=16$ 份，糖漿占 $1$ 份，所以是 $\\dfrac{1}{16}$。"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "重疊的兩段",
+      "variants": [
+        {
+          "stem": "如圖，竹竿 $\\overline{AC}$ 和掃把 $\\overline{BD}$ 綁在一起，重疊的部分是 $\\overline{BC}$，全長 $\\overline{AD}=120$ 公分。若 $\\overline{AB}:\\overline{BC}=3:1$，$\\overline{BC}:\\overline{CD}=1:2$，竹竿 $\\overline{AC}$ 長多少公分？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 170\" width=\"400\" height=\"170\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"30.0\" y=\"30\" width=\"226.7\" height=\"14\" fill=\"#cfe8d4\" stroke=\"#2f7d4a\" stroke-width=\"1.5\"/><rect x=\"200.0\" y=\"54\" width=\"170.0\" height=\"14\" fill=\"#f3dcc2\" stroke=\"#a0612b\" stroke-width=\"1.5\"/><text x=\"143.3\" y=\"24\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\">竹竿</text><text x=\"285.0\" y=\"86\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\">掃把</text><line x1=\"30.0\" y1=\"26\" x2=\"30.0\" y2=\"100\" stroke=\"#8a90a8\" stroke-dasharray=\"3 3\"/><text x=\"30.0\" y=\"116\" text-anchor=\"middle\" font-style=\"italic\">A</text><line x1=\"200.0\" y1=\"26\" x2=\"200.0\" y2=\"100\" stroke=\"#8a90a8\" stroke-dasharray=\"3 3\"/><text x=\"200.0\" y=\"116\" text-anchor=\"middle\" font-style=\"italic\">B</text><line x1=\"256.7\" y1=\"26\" x2=\"256.7\" y2=\"100\" stroke=\"#8a90a8\" stroke-dasharray=\"3 3\"/><text x=\"256.7\" y=\"116\" text-anchor=\"middle\" font-style=\"italic\">C</text><line x1=\"370.0\" y1=\"26\" x2=\"370.0\" y2=\"100\" stroke=\"#8a90a8\" stroke-dasharray=\"3 3\"/><text x=\"370.0\" y=\"116\" text-anchor=\"middle\" font-style=\"italic\">D</text><line x1=\"30.0\" y1=\"132\" x2=\"370.0\" y2=\"132\" stroke=\"#1f2a56\" stroke-width=\"1.3\"/><line x1=\"30.0\" y1=\"126\" x2=\"30.0\" y2=\"138\" stroke=\"#1f2a56\"/><line x1=\"370.0\" y1=\"126\" x2=\"370.0\" y2=\"138\" stroke=\"#1f2a56\"/><text x=\"200.0\" y=\"156\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#1f2a56\">120 公分</text><text x=\"143.3\" y=\"43\" text-anchor=\"middle\" font-size=\"18\" fill=\"#e5484d\" font-weight=\"bold\">?</text></svg>",
+          "options": [
+            "$80$ 公分",
+            "$60$ 公分",
+            "$40$ 公分",
+            "$\\dfrac{480}{7}$ 公分"
+          ],
+          "answer": 0,
+          "explanation": "$\\overline{AB}:\\overline{BC}=3:1$，$\\overline{BC}:\\overline{CD}=1:2$，合併得 $\\overline{AB}:\\overline{BC}:\\overline{CD}=3:1:2$（共 $6$ 份）。$\\overline{AC}$占 $3+1=4$ 份：$120\\times\\dfrac{4}{6}=80$（公分）。"
+        },
+        {
+          "stem": "如圖，兩條木條 $\\overline{AC}$、$\\overline{BD}$ 重疊 $\\overline{BC}$ 釘成全長 $\\overline{AD}=150$ 公分。若 $\\overline{AB}:\\overline{BC}=4:1$，$\\overline{BC}:\\overline{CD}=2:5$，$\\overline{BD}$ 長多少公分？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 170\" width=\"400\" height=\"170\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"30.0\" y=\"30\" width=\"226.7\" height=\"14\" fill=\"#cfe8d4\" stroke=\"#2f7d4a\" stroke-width=\"1.5\"/><rect x=\"211.3\" y=\"54\" width=\"158.7\" height=\"14\" fill=\"#f3dcc2\" stroke=\"#a0612b\" stroke-width=\"1.5\"/><line x1=\"30.0\" y1=\"26\" x2=\"30.0\" y2=\"100\" stroke=\"#8a90a8\" stroke-dasharray=\"3 3\"/><text x=\"30.0\" y=\"116\" text-anchor=\"middle\" font-style=\"italic\">A</text><line x1=\"211.3\" y1=\"26\" x2=\"211.3\" y2=\"100\" stroke=\"#8a90a8\" stroke-dasharray=\"3 3\"/><text x=\"211.3\" y=\"116\" text-anchor=\"middle\" font-style=\"italic\">B</text><line x1=\"256.7\" y1=\"26\" x2=\"256.7\" y2=\"100\" stroke=\"#8a90a8\" stroke-dasharray=\"3 3\"/><text x=\"256.7\" y=\"116\" text-anchor=\"middle\" font-style=\"italic\">C</text><line x1=\"370.0\" y1=\"26\" x2=\"370.0\" y2=\"100\" stroke=\"#8a90a8\" stroke-dasharray=\"3 3\"/><text x=\"370.0\" y=\"116\" text-anchor=\"middle\" font-style=\"italic\">D</text><line x1=\"30.0\" y1=\"132\" x2=\"370.0\" y2=\"132\" stroke=\"#1f2a56\" stroke-width=\"1.3\"/><line x1=\"30.0\" y1=\"126\" x2=\"30.0\" y2=\"138\" stroke=\"#1f2a56\"/><line x1=\"370.0\" y1=\"126\" x2=\"370.0\" y2=\"138\" stroke=\"#1f2a56\"/><text x=\"200.0\" y=\"156\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#1f2a56\">150 公分</text><text x=\"290.7\" y=\"67\" text-anchor=\"middle\" font-size=\"18\" fill=\"#e5484d\" font-weight=\"bold\">?</text></svg>",
+          "options": [
+            "$70$ 公分",
+            "$90$ 公分",
+            "$20$ 公分",
+            "$80$ 公分"
+          ],
+          "answer": 0,
+          "explanation": "$\\overline{AB}:\\overline{BC}=4:1$，$\\overline{BC}:\\overline{CD}=2:5$，合併得 $\\overline{AB}:\\overline{BC}:\\overline{CD}=8:2:5$（共 $15$ 份）。$\\overline{BD}$占 $2+5=7$ 份：$150\\times\\dfrac{7}{15}=70$（公分）。"
+        },
+        {
+          "stem": "如圖，兩根水管 $\\overline{AC}$、$\\overline{BD}$ 接在一起，重疊 $\\overline{BC}$，全長 $\\overline{AD}=200$ 公分。若 $\\overline{AB}:\\overline{BC}=5:2$，$\\overline{BC}:\\overline{CD}=2:3$，$\\overline{AC}$ 長多少公分？",
+          "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 170\" width=\"400\" height=\"170\" font-family=\"Times New Roman, serif\" font-size=\"17\"><rect x=\"30.0\" y=\"30\" width=\"238.0\" height=\"14\" fill=\"#cfe8d4\" stroke=\"#2f7d4a\" stroke-width=\"1.5\"/><rect x=\"200.0\" y=\"54\" width=\"170.0\" height=\"14\" fill=\"#f3dcc2\" stroke=\"#a0612b\" stroke-width=\"1.5\"/><line x1=\"30.0\" y1=\"26\" x2=\"30.0\" y2=\"100\" stroke=\"#8a90a8\" stroke-dasharray=\"3 3\"/><text x=\"30.0\" y=\"116\" text-anchor=\"middle\" font-style=\"italic\">A</text><line x1=\"200.0\" y1=\"26\" x2=\"200.0\" y2=\"100\" stroke=\"#8a90a8\" stroke-dasharray=\"3 3\"/><text x=\"200.0\" y=\"116\" text-anchor=\"middle\" font-style=\"italic\">B</text><line x1=\"268.0\" y1=\"26\" x2=\"268.0\" y2=\"100\" stroke=\"#8a90a8\" stroke-dasharray=\"3 3\"/><text x=\"268.0\" y=\"116\" text-anchor=\"middle\" font-style=\"italic\">C</text><line x1=\"370.0\" y1=\"26\" x2=\"370.0\" y2=\"100\" stroke=\"#8a90a8\" stroke-dasharray=\"3 3\"/><text x=\"370.0\" y=\"116\" text-anchor=\"middle\" font-style=\"italic\">D</text><line x1=\"30.0\" y1=\"132\" x2=\"370.0\" y2=\"132\" stroke=\"#1f2a56\" stroke-width=\"1.3\"/><line x1=\"30.0\" y1=\"126\" x2=\"30.0\" y2=\"138\" stroke=\"#1f2a56\"/><line x1=\"370.0\" y1=\"126\" x2=\"370.0\" y2=\"138\" stroke=\"#1f2a56\"/><text x=\"200.0\" y=\"156\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#1f2a56\">200 公分</text><text x=\"149.0\" y=\"43\" text-anchor=\"middle\" font-size=\"18\" fill=\"#e5484d\" font-weight=\"bold\">?</text></svg>",
+          "options": [
+            "$140$ 公分",
+            "$100$ 公分",
+            "$60$ 公分",
+            "$\\dfrac{350}{3}$ 公分"
+          ],
+          "answer": 0,
+          "explanation": "$\\overline{AB}:\\overline{BC}=5:2$，$\\overline{BC}:\\overline{CD}=2:3$，合併得 $\\overline{AB}:\\overline{BC}:\\overline{CD}=5:2:3$（共 $10$ 份）。$\\overline{AC}$占 $5+2=7$ 份：$200\\times\\dfrac{7}{10}=140$（公分）。"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "已知兩量的差求另一量",
+      "variants": [
+        {
+          "stem": "已知 $x:y:z=3:5:7$，且 $z$ 比 $x$ 多 $12$。$y$是多少？",
+          "options": [
+            "$15$",
+            "$4$",
+            "$3$",
+            "$27$"
+          ],
+          "answer": 0,
+          "explanation": "設$x$、$y$、$z$為 $3r$、$5r$、$7r$，$z$比$x$多 $4r=12$，$r=3$，$y$是 $5\\times3=15$ 。"
+        },
+        {
+          "stem": "甲、乙、丙三人的存款比是 $2:5:6$，丙比甲多 $20$ 元。乙是多少元？",
+          "options": [
+            "$25$ 元",
+            "$\\dfrac{100}{13}$ 元",
+            "$5$ 元",
+            "$45$ 元"
+          ],
+          "answer": 0,
+          "explanation": "設甲、乙、丙為 $2r$、$5r$、$6r$，丙比甲多 $4r=20$，$r=5$，乙是 $5\\times5=25$ 元。"
+        },
+        {
+          "stem": "已知 $x:y:z=4:9:6$，且 $y$ 比 $z$ 多 $15$。$x$是多少？",
+          "options": [
+            "$20$",
+            "$\\dfrac{60}{19}$",
+            "$5$",
+            "$35$"
+          ],
+          "answer": 0,
+          "explanation": "設$x$、$y$、$z$為 $4r$、$9r$、$6r$，$y$比$z$多 $3r=15$，$r=5$，$x$是 $4\\times5=20$ 。"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "配方情境：做好幾份",
+      "variants": [
+        {
+          "stem": "一杯 $300$ 毫升的奶茶由紅茶、牛奶、糖漿按 $6:3:1$ 調成。做 $4$ 杯，牛奶需要多少毫升？",
+          "options": [
+            "$360$ 毫升",
+            "$90$ 毫升",
+            "$\\dfrac{3600}{11}$ 毫升",
+            "$120$ 毫升"
+          ],
+          "answer": 0,
+          "explanation": "$4$ 份共 $300\\times4=1200$ 毫升。牛奶占 $\\dfrac{3}{10}$：$1200\\times\\dfrac{3}{10}=360$ 毫升。"
+        },
+        {
+          "stem": "一包 $500$ 公克的綜合堅果，杏仁、腰果、核桃的重量比是 $5:3:2$。$3$ 包裡，核桃需要多少公克？",
+          "options": [
+            "$300$ 公克",
+            "$100$ 公克",
+            "$\\dfrac{3000}{11}$ 公克",
+            "$150$ 公克"
+          ],
+          "answer": 0,
+          "explanation": "$3$ 份共 $500\\times3=1500$ 公克。核桃占 $\\dfrac{2}{10}$：$1500\\times\\dfrac{2}{10}=300$ 公克。"
+        },
+        {
+          "stem": "一瓶 $250$ 毫升的飲料由果汁、氣泡水、糖漿按 $3:6:1$ 調成。做 $6$ 瓶，果汁需要多少毫升？",
+          "options": [
+            "$450$ 毫升",
+            "$75$ 毫升",
+            "$\\dfrac{4500}{11}$ 毫升",
+            "$150$ 毫升"
+          ],
+          "answer": 0,
+          "explanation": "$6$ 份共 $250\\times6=1500$ 毫升。果汁占 $\\dfrac{3}{10}$：$1500\\times\\dfrac{3}{10}=450$ 毫升。"
+        }
+      ]
+    }
+  ]
+}

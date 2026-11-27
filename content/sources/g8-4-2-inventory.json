@@ -1,0 +1,208 @@
+{
+  "source": {
+    "pdf": "八年級/115上_國中_數學_教材資源_課本_學用PDF_二年級/10-115國中數學2上-課本-4-2-學用(115f231566).pdf",
+    "pages": {
+      "pdfPages": "1-19",
+      "printedPages": "161-179",
+      "printedPage": "pdfPage + 160"
+    },
+    "answers": "八年級/115上_國中_數學_教材資源_備課用書_備課PDF_二年級/05-115國中數學2上-備課-L04(115f231513).pdf（備課 PDF 第 24–42 頁＝課本 p.161–179，備課 PDF 第 n 頁＝課本 p.(n＋137)；紅字解答、教學眉批、關鍵提問、會考觀測站、數問速答）。每一題的官方答案都由 scripts/lessons-src/g8-4-2-check.py 用 SymPy 核對（eq：lhs＝rhs 的全部實數解；none＝無解；square：□ 使式子成為完全平方式；ident：兩式恆等時求未知數；value：數值）。",
+    "curriculum": "學習表現 a-IV-6（理解一元二次方程式及其解的意義，能以因式分解和配方法求解和驗算，並能運用到日常生活的情境解決問題）、n-IV-9（使用計算機計算比值、複雜的數式、小數或根式等四則運算與三角比的近似值問題）；學習內容 A-8-7（一元二次方程式的解法與應用：利用因式分解、配方法、公式解一元二次方程式）：備課用書 01-115國中數學2上-備課-目次(115f231509).pdf 第 34–35 頁（教學活動連結分析表 4-2，授課 6 節）。",
+    "assessmentForms": "課堂作答形式與課本原題的差異：解方程式一律改為數值填空，問「較大／較小的解」「重根」「配方後右邊的數」「判別式的值」（一格一個數；根式答案設 form＝simplest-radical，要化成最簡根式，分數寫成 a/b、根式寫成 (1+√13)/3），完整過程由學生寫在課本、老師巡視；無解的題目改問配方後右邊的數或判別式（負數＝無解）；p.165 第 2 個隨堂（三格兩空）只取 3 格；p.163 拼正方形改為拖拉操作；其餘提問、操作、錯誤分析、出場券、自評與暖身皆為自編，各頁 source 欄有標示。",
+    "answerCheck": "自行計算（SymPy）與備課用書紅字全部一致，沒有不一致的題目。",
+    "pageImages": "八年級/115上_視覺化互動教學/textbook-pages/4-2/page-NN.png（NN＝PDF 頁）",
+    "crops": "public/lesson-assets/g8-4-2/，pymupdf 2.5x 渲染；box 見 scripts/textbook-crops/g8-4-2-boxes.json（以 927×1157 頁面預覽圖為準），42 張，只截題目框、重點框與講解框，不截例題解答",
+    "lessons": {
+      "g8-4-2a": "平方根解法：p.161–162（x²＝49、(x＋3)²＝49；例 1 與隨堂；例 2 與隨堂）＋p.178 自我評量第 1 題 (1)(2)",
+      "g8-4-2b": "x²＋mx 的配方：p.163–165（拼正方形、配方法的意義、例 3 與兩個隨堂、(m/2)² 的結論）＋p.178 自我評量第 2 題",
+      "g8-4-2c": "配方法解一元二次方程式（二次項係數為 1）：p.166–169（x²＋6x＋4＝0 的過程、例 4、例 5、例 6 與隨堂）＋p.178 自我評量第 1 題 (3)(4)",
+      "g8-4-2d": "二次項係數不為 1、重根與無解：p.170–171（例 7、例 8 與隨堂）＋p.179 自我評量第 3、4 題",
+      "g8-4-2e": "公式解與判別式：p.172–175（公式解的推導、三種情形、判別式、例 9 與隨堂）＋p.179 自我評量第 5 題 (1)",
+      "g8-4-2f": "判別式等於或小於 0、係數為分數或負數：p.175–177（例 10、例 11 與隨堂、重點回顧）＋p.179 自我評量第 5 題 (2)(3)(4)"
+    },
+    "notIncluded": "p.177 重點回顧只放截圖（第 2、6 堂自評頁）。備課用書會考觀測站與數問速答的題目放進課後檢核、魔王戰與回家作業並註明出處。p.250 迷思逃脫不在本 PDF。",
+    "sectionHours": "備課用書教學活動連結分析表：4-2 授課 6 節，本單元切成 6 堂（每堂 45 分鐘）。"
+  },
+  "items": [
+    {"kind": "concept", "label": "平方根解法引言：x²＝49、(x＋3)²＝49", "pdfPage": 1, "printedPage": 161, "crop": {"file": "sqrt-intro.png"},
+     "problems": [{"type": "eq", "expr": "(x＋3)²＝49", "answer": "x＝4 或 x＝−10", "lhs": "(x+3)**2", "rhs": "49", "roots": ["4", "-10"], "official": "一致"}]},
+    {"kind": "example", "label": "例 1 利用平方根求解", "pdfPage": 1, "printedPage": 161, "crop": {"file": "ex1.png"},
+     "problems": [{"type": "eq", "expr": "4x²＝5", "answer": "x＝±√5/2", "lhs": "4*x**2", "rhs": "5", "roots": ["sqrt(5)/2", "-sqrt(5)/2"], "official": "一致"}]},
+    {"kind": "practice", "label": "例 1 隨堂", "pdfPage": 1, "printedPage": 161, "crop": {"file": "ex1-practice.png"},
+     "problems": [
+       {"type": "eq", "expr": "x²＝21", "answer": "x＝±√21", "lhs": "x**2", "rhs": "21", "roots": ["sqrt(21)", "-sqrt(21)"], "official": "一致"},
+       {"type": "eq", "expr": "9x²＝4", "answer": "x＝±2/3", "lhs": "9*x**2", "rhs": "4", "roots": ["2/3", "-2/3"], "official": "一致"}]},
+    {"kind": "example", "label": "例 2 平方根求解", "pdfPage": 2, "printedPage": 162, "crop": {"file": "ex2.png"},
+     "problems": [
+       {"type": "eq", "expr": "(x＋3)²＝5", "answer": "x＝−3±√5", "lhs": "(x+3)**2", "rhs": "5", "roots": ["-3+sqrt(5)", "-3-sqrt(5)"], "official": "一致"},
+       {"type": "eq", "expr": "(2x−1)²＝12", "answer": "x＝(1±2√3)/2（或 1/2±√3）", "lhs": "(2*x-1)**2", "rhs": "12", "roots": ["(1+2*sqrt(3))/2", "(1-2*sqrt(3))/2"], "official": "一致"}]},
+    {"kind": "practice", "label": "例 2 隨堂", "pdfPage": 2, "printedPage": 162, "crop": {"file": "ex2-practice.png"},
+     "problems": [
+       {"type": "eq", "expr": "(x＋2)²＝3", "answer": "x＝−2±√3", "lhs": "(x+2)**2", "rhs": "3", "roots": ["-2+sqrt(3)", "-2-sqrt(3)"], "official": "一致"},
+       {"type": "eq", "expr": "(3x−2)²＝8", "answer": "x＝(2±2√2)/3", "lhs": "(3*x-2)**2", "rhs": "8", "roots": ["(2+2*sqrt(2))/3", "(2-2*sqrt(2))/3"], "official": "一致"}]},
+    {"kind": "exam", "label": "備課 p.244 99 基測第 26 題：(x−√17)²＝100 的正根 a、(y−4)²＝17 的正根 b，a−b", "pdfPage": 2, "printedPage": 162,
+     "problems": [{"type": "value", "expr": "a−b", "answer": "6（選 B）", "value": "(sqrt(17)+10)-(4+sqrt(17))", "want": "6", "official": "一致"}]},
+    {"kind": "concept", "label": "x²＋mx 的配方：1 個 x²、6 個 x、需要 9 個 1（附件 8）", "pdfPage": 3, "printedPage": 163, "crop": {"file": "tiles.png"},
+     "problems": [{"type": "square", "expr": "x²＋6x＋□", "answer": "□＝9", "poly": "x**2+6*x+B", "want": "9", "official": "一致"}]},
+    {"kind": "keybox", "label": "完全平方式與配方法的意義", "pdfPage": 3, "printedPage": 163, "crop": {"file": "complete-def.png"},
+     "problems": [{"type": "square", "expr": "x²−6x＋□", "answer": "□＝9", "poly": "x**2-6*x+B", "want": "9", "official": "一致"}]},
+    {"kind": "exam", "label": "備課 p.245 會考觀測站（搭配課文）", "pdfPage": 3, "printedPage": 163,
+     "problems": [
+       {"type": "value", "expr": "x²＋px＋q＝0 配方得 x−1/2＝±√2，p＋q", "answer": "−11/4", "value": "-1+(Rational(1,4)-2)", "want": "-11/4", "official": "一致（x²−x−7/4＝0，p＝−1、q＝−7/4）"},
+       {"type": "ident", "expr": "x²−6x＋q＝0 配方成 (x＋p)²＝5，p−q", "answer": "−7", "lhs": "x**2-6*x+q", "rhs": "(x+p)**2-5", "unk": ["p", "q"], "target": "p-q", "want": "-7", "official": "一致"},
+       {"type": "ident", "expr": "x²＋8x＋1＝0 配方成 (x＋a)²＝b，a＋b", "answer": "19", "lhs": "x**2+8*x+1", "rhs": "(x+a)**2-b", "unk": ["a", "b"], "target": "a+b", "want": "19", "official": "一致"}]},
+    {"kind": "example", "label": "例 3 配成完全平方式", "pdfPage": 4, "printedPage": 164, "crop": {"file": "ex3.png"},
+     "problems": [
+       {"type": "square", "expr": "x²＋8x＋□", "answer": "16，(x＋4)²", "poly": "x**2+8*x+B", "want": "16", "official": "一致"},
+       {"type": "square", "expr": "x²＋5x＋□", "answer": "25/4，(x＋5/2)²", "poly": "x**2+5*x+B", "want": "25/4", "official": "一致"},
+       {"type": "square", "expr": "x²−4/3x＋□", "answer": "4/9，(x−2/3)²", "poly": "x**2-Rational(4,3)*x+B", "want": "4/9", "official": "一致"}]},
+    {"kind": "exam", "label": "備課 p.246 會考觀測站（搭配例 3）", "pdfPage": 4, "printedPage": 164,
+     "problems": [
+       {"type": "square", "expr": "x²−20x＋□", "answer": "100", "poly": "x**2-20*x+B", "want": "100", "official": "一致"},
+       {"type": "square", "expr": "x²＋14x＋□", "answer": "49", "poly": "x**2+14*x+B", "want": "49", "official": "一致"},
+       {"type": "square", "expr": "x²＋22x＋□", "answer": "121", "poly": "x**2+22*x+B", "want": "121", "official": "一致"},
+       {"type": "square", "expr": "x²−26x＋□", "answer": "169", "poly": "x**2-26*x+B", "want": "169", "official": "一致"}]},
+    {"kind": "practice", "label": "p.165 隨堂 1（填□）", "pdfPage": 5, "printedPage": 165, "crop": {"file": "ex3-practice.png"},
+     "problems": [
+       {"type": "square", "expr": "x²−12x＋□", "answer": "36", "poly": "x**2-12*x+B", "want": "36", "official": "一致"},
+       {"type": "square", "expr": "x²＋9x＋□", "answer": "81/4", "poly": "x**2+9*x+B", "want": "81/4", "official": "一致"},
+       {"type": "square", "expr": "x²＋1/4x＋□", "answer": "1/64", "poly": "x**2+Rational(1,4)*x+B", "want": "1/64", "official": "一致"}]},
+    {"kind": "keybox", "label": "結論：x²±mx 加上 (m/2)² 配成 (x±m/2)²", "pdfPage": 5, "printedPage": 165, "crop": {"file": "rule.png"}, "problems": []},
+    {"kind": "practice", "label": "p.165 隨堂 2（填兩格）", "pdfPage": 5, "printedPage": 165, "crop": {"file": "rule-practice.png"},
+     "problems": [
+       {"type": "ident", "expr": "x²−16x＋□＝(x−△)²", "answer": "64、8", "lhs": "x**2-16*x+a", "rhs": "(x-b)**2", "unk": ["a", "b"], "target": "a", "want": "64", "also": {"b": "8"}, "official": "一致"},
+       {"type": "ident", "expr": "x²＋7x＋□＝(x＋△)²", "answer": "49/4、7/2", "lhs": "x**2+7*x+a", "rhs": "(x+b)**2", "unk": ["a", "b"], "target": "a", "want": "49/4", "also": {"b": "7/2"}, "official": "一致"},
+       {"type": "ident", "expr": "x²−2/5x＋□＝(x−△)²", "answer": "1/25、1/5", "lhs": "x**2-Rational(2,5)*x+a", "rhs": "(x-b)**2", "unk": ["a", "b"], "target": "a", "want": "1/25", "also": {"b": "1/5"}, "official": "一致"}]},
+    {"kind": "exam", "label": "備課 p.247 會考觀測站（搭配隨堂）", "pdfPage": 5, "printedPage": 165,
+     "problems": [
+       {"type": "square", "expr": "9x²−42x＋m 為完全平方式", "answer": "49", "poly": "9*x**2-42*x+B", "want": "49", "official": "一致"},
+       {"type": "squarem", "expr": "x²＋mx＋169 為完全平方式", "answer": "±26", "poly": "x**2+B*x+169", "want": ["26", "-26"], "official": "一致"},
+       {"type": "square", "expr": "x²＋2x＋3 再加上 k 可配成完全平方式", "answer": "−2", "poly": "x**2+2*x+3+B", "want": "-2", "official": "一致"}]},
+    {"kind": "concept", "label": "配方法解 x²＋6x＋4＝0", "pdfPage": 6, "printedPage": 166, "crop": {"file": "method.png"},
+     "problems": [{"type": "eq", "expr": "x²＋6x＋4＝0", "answer": "x＝−3±√5", "lhs": "x**2+6*x+4", "rhs": "0", "roots": ["-3+sqrt(5)", "-3-sqrt(5)"], "official": "一致"}]},
+    {"kind": "exam", "label": "備課 p.248 會考觀測站（搭配課文）", "pdfPage": 6, "printedPage": 166,
+     "problems": [
+       {"type": "eq", "expr": "x²＋6x＋7＝0", "answer": "x＝−3±√2", "lhs": "x**2+6*x+7", "rhs": "0", "roots": ["-3+sqrt(2)", "-3-sqrt(2)"], "official": "一致"},
+       {"type": "eq", "expr": "x²＋4x＋2＝0", "answer": "x＝−2±√2", "lhs": "x**2+4*x+2", "rhs": "0", "roots": ["-2+sqrt(2)", "-2-sqrt(2)"], "official": "一致"}]},
+    {"kind": "example", "label": "例 4 二次項係數為 1", "pdfPage": 7, "printedPage": 167, "crop": {"file": "ex4.png"},
+     "problems": [{"type": "eq", "expr": "x²−8x＋13＝0", "answer": "x＝4±√3", "lhs": "x**2-8*x+13", "rhs": "0", "roots": ["4+sqrt(3)", "4-sqrt(3)"], "official": "一致"}]},
+    {"kind": "practice", "label": "例 4 隨堂", "pdfPage": 7, "printedPage": 167, "crop": {"file": "ex4-practice.png"},
+     "problems": [
+       {"type": "eq", "expr": "x²−10x＋15＝0", "answer": "x＝5±√10", "lhs": "x**2-10*x+15", "rhs": "0", "roots": ["5+sqrt(10)", "5-sqrt(10)"], "official": "一致"},
+       {"type": "eq", "expr": "x²＋4x＋1＝0", "answer": "x＝−2±√3", "lhs": "x**2+4*x+1", "rhs": "0", "roots": ["-2+sqrt(3)", "-2-sqrt(3)"], "official": "一致"}]},
+    {"kind": "exam", "label": "備課 p.249 會考觀測站（搭配例 4）", "pdfPage": 7, "printedPage": 167,
+     "problems": [
+       {"type": "eq", "expr": "x²−2x−5＝0", "answer": "x＝1±√6", "lhs": "x**2-2*x-5", "rhs": "0", "roots": ["1+sqrt(6)", "1-sqrt(6)"], "official": "一致"},
+       {"type": "eq", "expr": "x²−7x＋11＝0", "answer": "x＝(7±√5)/2", "lhs": "x**2-7*x+11", "rhs": "0", "roots": ["(7+sqrt(5))/2", "(7-sqrt(5))/2"], "official": "一致"}]},
+    {"kind": "example", "label": "例 5 不易因式分解的方程式", "pdfPage": 8, "printedPage": 168, "crop": {"file": "ex5.png"},
+     "problems": [{"type": "eq", "expr": "x²−2x−899＝0", "answer": "x＝31 或 x＝−29", "lhs": "x**2-2*x-899", "rhs": "0", "roots": ["31", "-29"], "official": "一致"}]},
+    {"kind": "practice", "label": "例 5 隨堂", "pdfPage": 8, "printedPage": 168, "crop": {"file": "ex5-practice.png"},
+     "problems": [{"type": "eq", "expr": "x²＋4x−396＝0", "answer": "x＝18 或 x＝−22", "lhs": "x**2+4*x-396", "rhs": "0", "roots": ["18", "-22"], "official": "一致"}]},
+    {"kind": "exam", "label": "備課 p.250 101 基測第 31 題：x²−2x−3599＝0 的兩根 a＞b，2a−b", "pdfPage": 8, "printedPage": 168,
+     "problems": [{"type": "eq", "expr": "x²−2x−3599＝0", "answer": "a＝61、b＝−59，2a−b＝181（選 D）", "lhs": "x**2-2*x-3599", "rhs": "0", "roots": ["61", "-59"], "official": "一致"}]},
+    {"kind": "example", "label": "例 6 配方法的應用", "pdfPage": 9, "printedPage": 169, "crop": {"file": "ex6.png"},
+     "problems": [{"type": "ident", "expr": "x²−12x＋p＝0 配方成 (x−6)²＝4", "answer": "p＝32", "lhs": "x**2-12*x+p", "rhs": "(x-6)**2-4", "unk": ["p"], "target": "p", "want": "32", "official": "一致"}]},
+    {"kind": "practice", "label": "例 6 隨堂", "pdfPage": 9, "printedPage": 169, "crop": {"file": "ex6-practice.png"},
+     "problems": [{"type": "ident", "expr": "x²−8x＋15＝0 配方成 (x−p)²＝k", "answer": "p＝4，k＝1", "lhs": "x**2-8*x+15", "rhs": "(x-p)**2-k", "unk": ["p", "k"], "target": "p", "want": "4", "also": {"k": "1"}, "official": "一致"}]},
+    {"kind": "exam", "label": "備課 p.251 會考觀測站（搭配例 6）", "pdfPage": 9, "printedPage": 169,
+     "problems": [
+       {"type": "ident", "expr": "2x²＋4x＋a 化成 b(x＋c)²＋5，a＋b＋c", "answer": "10（選 B）", "lhs": "2*x**2+4*x+a", "rhs": "b*(x+c)**2+5", "unk": ["a", "b", "c"], "target": "a+b+c", "want": "10", "official": "一致"},
+       {"type": "eq", "expr": "x²−8x＋b＝0 可配方成 (x−a)²＝5，則 x²−8x＋b＝5 配方成 (x−4)²＝10", "answer": "選 B (x−a)²＝10", "lhs": "x**2-8*x+11", "rhs": "5", "roots": ["4+sqrt(10)", "4-sqrt(10)"], "official": "一致（a＝4、b＝11）"}]},
+    {"kind": "example", "label": "例 7 二次項係數不為 1", "pdfPage": 10, "printedPage": 170, "crop": {"file": "ex7.png"},
+     "problems": [{"type": "eq", "expr": "2x²＋5x＋1＝0", "answer": "x＝−5/4±√17/4（或 (−5±√17)/4）", "lhs": "2*x**2+5*x+1", "rhs": "0", "roots": ["(-5+sqrt(17))/4", "(-5-sqrt(17))/4"], "official": "一致"}]},
+    {"kind": "practice", "label": "例 7 隨堂", "pdfPage": 10, "printedPage": 170, "crop": {"file": "ex7-practice.png"},
+     "problems": [
+       {"type": "eq", "expr": "3x²−6x＋2＝0", "answer": "x＝1±√3/3（或 (3±√3)/3）", "lhs": "3*x**2-6*x+2", "rhs": "0", "roots": ["1+sqrt(3)/3", "1-sqrt(3)/3"], "official": "一致"},
+       {"type": "eq", "expr": "2x²＋3x＝−1", "answer": "x＝−1/2 或 x＝−1", "lhs": "2*x**2+3*x", "rhs": "-1", "roots": ["-1/2", "-1"], "official": "一致"}]},
+    {"kind": "exam", "label": "備課 p.252 會考觀測站（搭配例 7）", "pdfPage": 10, "printedPage": 170,
+     "problems": [
+       {"type": "eq", "expr": "4x²−9x＋3＝0", "answer": "x＝(9±√33)/8", "lhs": "4*x**2-9*x+3", "rhs": "0", "roots": ["(9+sqrt(33))/8", "(9-sqrt(33))/8"], "official": "一致"},
+       {"type": "eq", "expr": "7x²−x−2＝0", "answer": "x＝(1±√57)/14", "lhs": "7*x**2-x-2", "rhs": "0", "roots": ["(1+sqrt(57))/14", "(1-sqrt(57))/14"], "official": "一致"},
+       {"type": "ident", "expr": "9x²＋mx−20＝0 的解為 2/3±2√6/3，求 m", "answer": "−12", "lhs": "9*x**2+m*x-20", "rhs": "9*(x-Rational(2,3))**2-24", "unk": ["m"], "target": "m", "want": "-12", "official": "一致（x−2/3＝±2√6/3 ⇒ (x−2/3)²＝24/9）"}]},
+    {"kind": "example", "label": "例 8 重根與無解", "pdfPage": 11, "printedPage": 171, "crop": {"file": "ex8.png"},
+     "problems": [
+       {"type": "eq", "expr": "x²−10x＋25＝0", "answer": "x＝5（重根）", "lhs": "x**2-10*x+25", "rhs": "0", "roots": ["5"], "official": "一致"},
+       {"type": "none", "expr": "2x²＋6x＋11＝0", "answer": "(x＋3/2)²＝−13/4，無解", "lhs": "2*x**2+6*x+11", "rhs": "0", "k": "-13/4", "h": "3/2", "official": "一致"}]},
+    {"kind": "practice", "label": "例 8 隨堂", "pdfPage": 11, "printedPage": 171, "crop": {"file": "ex8-practice.png"},
+     "problems": [
+       {"type": "eq", "expr": "3x²＋6x＋3＝0", "answer": "x＝−1（重根）", "lhs": "3*x**2+6*x+3", "rhs": "0", "roots": ["-1"], "official": "一致"},
+       {"type": "none", "expr": "x²−4x＋13＝0", "answer": "(x−2)²＝−9，無解", "lhs": "x**2-4*x+13", "rhs": "0", "k": "-9", "h": "-2", "official": "一致"}]},
+    {"kind": "exam", "label": "備課 p.253 會考觀測站（搭配例 8）", "pdfPage": 11, "printedPage": 171,
+     "problems": [
+       {"type": "eq", "expr": "x²＋12x＋36＝0", "answer": "x＝−6（重根）", "lhs": "x**2+12*x+36", "rhs": "0", "roots": ["-6"], "official": "一致"},
+       {"type": "none", "expr": "4x²−36x＋83＝0", "answer": "無解", "lhs": "4*x**2-36*x+83", "rhs": "0", "k": "-1/2", "h": "-9/2", "official": "一致"}]},
+    {"kind": "concept", "label": "公式解的推導：解 3x²＋5x＋1＝0 與 ax²＋bx＋c＝0（a＞0）", "pdfPage": 12, "printedPage": 172, "crop": {"file": "derive-top.png"},
+     "problems": [{"type": "eq", "expr": "3x²＋5x＋1＝0", "answer": "x＝(−5±√13)/6", "lhs": "3*x**2+5*x+1", "rhs": "0", "roots": ["(-5+sqrt(13))/6", "(-5-sqrt(13))/6"], "official": "一致"}]},
+    {"kind": "keybox", "label": "b²−4ac＞0、＝0、＜0 三種情形；公式解與判別式", "pdfPage": 13, "printedPage": 173, "crop": {"file": "formula-box.png"}, "problems": []},
+    {"kind": "exam", "label": "備課 p.255 會考觀測站：ax²＋bx＋c＝0 有解 ⇔ b²−4ac≥0（選 C）", "pdfPage": 13, "printedPage": 173, "problems": [{"type": "text", "expr": "有解的條件", "answer": "b²−4ac≥0"}]},
+    {"kind": "example", "label": "例 9 判別式大於 0", "pdfPage": 14, "printedPage": 174, "crop": {"file": "ex9.png"},
+     "problems": [
+       {"type": "eq", "expr": "x²＋3x−28＝0", "answer": "判別式 121，x＝4 或 x＝−7", "lhs": "x**2+3*x-28", "rhs": "0", "roots": ["4", "-7"], "disc": "121", "official": "一致"},
+       {"type": "eq", "expr": "3x²−2x＝4", "answer": "判別式 52，x＝(1±√13)/3", "lhs": "3*x**2-2*x", "rhs": "4", "roots": ["(1+sqrt(13))/3", "(1-sqrt(13))/3"], "disc": "52", "official": "一致"}]},
+    {"kind": "exam", "label": "備課 p.256 112 會考第 10 題：3x²−11x−1＝0 的兩解 a＞b，a＝(11＋√133)/6（選 D）", "pdfPage": 14, "printedPage": 174,
+     "problems": [{"type": "eq", "expr": "3x²−11x−1＝0", "answer": "a＝(11＋√133)/6", "lhs": "3*x**2-11*x-1", "rhs": "0", "roots": ["(11+sqrt(133))/6", "(11-sqrt(133))/6"], "official": "一致"}]},
+    {"kind": "practice", "label": "例 9 隨堂", "pdfPage": 15, "printedPage": 175, "crop": {"file": "ex9-practice.png"},
+     "problems": [
+       {"type": "eq", "expr": "x²−3x−7＝0", "answer": "x＝(3±√37)/2", "lhs": "x**2-3*x-7", "rhs": "0", "roots": ["(3+sqrt(37))/2", "(3-sqrt(37))/2"], "disc": "37", "official": "一致"},
+       {"type": "eq", "expr": "4x²−11x＋6＝0", "answer": "x＝2 或 x＝3/4", "lhs": "4*x**2-11*x+6", "rhs": "0", "roots": ["2", "3/4"], "disc": "25", "official": "一致"}]},
+    {"kind": "example", "label": "例 10 判別式等於或小於 0", "pdfPage": 15, "printedPage": 175, "crop": {"file": "ex10.png"},
+     "problems": [
+       {"type": "eq", "expr": "9x²＋6x＋1＝0", "answer": "x＝−1/3（重根）", "lhs": "9*x**2+6*x+1", "rhs": "0", "roots": ["-1/3"], "disc": "0", "official": "一致"},
+       {"type": "none", "expr": "x²−3x＋4＝0", "answer": "判別式 −7，無解", "lhs": "x**2-3*x+4", "rhs": "0", "disc": "-7", "official": "一致"}]},
+    {"kind": "practice", "label": "例 10 隨堂", "pdfPage": 15, "printedPage": 175, "crop": {"file": "ex10-practice.png"},
+     "problems": [
+       {"type": "eq", "expr": "4x²−4x＋1＝0", "answer": "x＝1/2（重根）", "lhs": "4*x**2-4*x+1", "rhs": "0", "roots": ["1/2"], "disc": "0", "official": "一致"},
+       {"type": "none", "expr": "4x²＋8x＋5＝0", "answer": "判別式 −16，無解", "lhs": "4*x**2+8*x+5", "rhs": "0", "disc": "-16", "official": "一致"}]},
+    {"kind": "exam", "label": "備課 p.257 會考觀測站（搭配例 10）", "pdfPage": 15, "printedPage": 175,
+     "problems": [
+       {"type": "eq", "expr": "x(5x＋4)＝(x＋1)(x−1)", "answer": "x＝−1/2（重根）", "lhs": "x*(5*x+4)", "rhs": "(x+1)*(x-1)", "roots": ["-1/2"], "official": "一致"},
+       {"type": "none", "expr": "(x＋1)²＝x−2", "answer": "無解", "lhs": "(x+1)**2", "rhs": "x-2", "disc": "-11", "official": "一致"}]},
+    {"kind": "example", "label": "例 11 係數為分數或負數", "pdfPage": 16, "printedPage": 176, "crop": {"file": "ex11.png"},
+     "problems": [{"type": "eq", "expr": "−3/2x²＋x＋1＝0", "answer": "x＝(1±√7)/3", "lhs": "-Rational(3,2)*x**2+x+1", "rhs": "0", "roots": ["(1+sqrt(7))/3", "(1-sqrt(7))/3"], "official": "一致"}]},
+    {"kind": "practice", "label": "例 11 隨堂", "pdfPage": 16, "printedPage": 176, "crop": {"file": "ex11-practice.png"},
+     "problems": [{"type": "eq", "expr": "−x²＋3x＋1＝0", "answer": "x＝(3±√13)/2", "lhs": "-x**2+3*x+1", "rhs": "0", "roots": ["(3+sqrt(13))/2", "(3-sqrt(13))/2"], "disc": "13", "official": "一致"}]},
+    {"kind": "exam", "label": "備課 p.258 會考觀測站（搭配例 11）", "pdfPage": 16, "printedPage": 176,
+     "problems": [
+       {"type": "eq", "expr": "1/2x²＋1/6x−1＝0", "answer": "x＝(−1±√73)/6", "lhs": "Rational(1,2)*x**2+Rational(1,6)*x-1", "rhs": "0", "roots": ["(-1+sqrt(73))/6", "(-1-sqrt(73))/6"], "official": "一致"},
+       {"type": "eq", "expr": "1/2x²＋1/2x＋1/16＝0", "answer": "x＝(−2±√2)/4", "lhs": "Rational(1,2)*x**2+Rational(1,2)*x+Rational(1,16)", "rhs": "0", "roots": ["(-2+sqrt(2))/4", "(-2-sqrt(2))/4"], "official": "一致"}]},
+    {"kind": "summary", "label": "重點回顧 1–3：平方根解法、配成完全平方式、配方法", "pdfPage": 17, "printedPage": 177, "crop": {"file": "summary-123.png"},
+     "problems": [
+       {"type": "eq", "expr": "(x−1)²＝2", "answer": "x＝1±√2", "lhs": "(x-1)**2", "rhs": "2", "roots": ["1+sqrt(2)", "1-sqrt(2)"], "official": "一致"},
+       {"type": "eq", "expr": "x²−6x−3＝0", "answer": "x＝3±2√3", "lhs": "x**2-6*x-3", "rhs": "0", "roots": ["3+2*sqrt(3)", "3-2*sqrt(3)"], "official": "一致"}]},
+    {"kind": "summary", "label": "重點回顧 4：公式解流程圖", "pdfPage": 17, "printedPage": 177, "crop": {"file": "summary-4.png"}, "problems": []},
+    {"kind": "exam", "label": "備課 p.259 數問速答（○╳）", "pdfPage": 17, "printedPage": 177,
+     "problems": [
+       {"type": "eq", "expr": "(1) 若 x²＝144，則 x＝12（╳）", "answer": "x＝±12", "lhs": "x**2", "rhs": "144", "roots": ["12", "-12"], "official": "一致"},
+       {"type": "squarem", "expr": "(2) x²＋mx＋25 可配成完全平方式，m＝±10（○）", "answer": "±10", "poly": "x**2+B*x+25", "want": ["10", "-10"], "official": "一致"},
+       {"type": "square", "expr": "(3) x²＋8x＋m 可配成完全平方式，m＝±16（╳）", "answer": "m＝16", "poly": "x**2+8*x+B", "want": "16", "official": "一致"},
+       {"type": "none", "expr": "(4) 3x²＋4x＋7＝0 無解（○）", "answer": "判別式 −68", "lhs": "3*x**2+4*x+7", "rhs": "0", "disc": "-68", "official": "一致"}]},
+    {"kind": "self", "label": "自我評量第 1 題", "pdfPage": 18, "printedPage": 178, "crop": {"file": "self1-12.png"},
+     "problems": [
+       {"type": "eq", "expr": "(1) 16x²＝7", "answer": "x＝±√7/4", "lhs": "16*x**2", "rhs": "7", "roots": ["sqrt(7)/4", "-sqrt(7)/4"], "official": "一致"},
+       {"type": "eq", "expr": "(2) (2x＋6)²＝8", "answer": "x＝−3±√2", "lhs": "(2*x+6)**2", "rhs": "8", "roots": ["-3+sqrt(2)", "-3-sqrt(2)"], "official": "一致"},
+       {"type": "eq", "expr": "(3) x²＋4x−3＝0", "answer": "x＝−2±√7", "lhs": "x**2+4*x-3", "rhs": "0", "roots": ["-2+sqrt(7)", "-2-sqrt(7)"], "official": "一致"},
+       {"type": "eq", "expr": "(4) x²−8x＝384", "answer": "x＝24 或 x＝−16", "lhs": "x**2-8*x", "rhs": "384", "roots": ["24", "-16"], "official": "一致"}]},
+    {"kind": "self", "label": "自我評量第 2 題：1 個 x²、8 個 x，至少還要幾個 1", "pdfPage": 18, "printedPage": 178,
+     "problems": [{"type": "square", "expr": "x²＋8x＋□", "answer": "16 個", "poly": "x**2+8*x+B", "want": "16", "official": "一致"}]},
+    {"kind": "exam", "label": "備課 p.260 會考觀測站（搭配自評第 1、4 題）", "pdfPage": 18, "printedPage": 178,
+     "problems": [
+       {"type": "eq", "expr": "(9x−21)²＝25", "answer": "x＝16/9 或 x＝26/9", "lhs": "(9*x-21)**2", "rhs": "25", "roots": ["16/9", "26/9"], "official": "一致"},
+       {"type": "none", "expr": "(x＋1)²＋81＝0", "answer": "無解", "lhs": "(x+1)**2+81", "rhs": "0", "disc": "-324", "official": "一致"},
+       {"type": "eq", "expr": "4x²＋9x＋3＝0", "answer": "x＝−9/8±√33/8", "lhs": "4*x**2+9*x+3", "rhs": "0", "roots": ["(-9+sqrt(33))/8", "(-9-sqrt(33))/8"], "official": "一致"},
+       {"type": "eq", "expr": "x²−32x−833＝0", "answer": "x＝−17 或 x＝49", "lhs": "x**2-32*x-833", "rhs": "0", "roots": ["-17", "49"], "official": "一致"}]},
+    {"kind": "self", "label": "自我評量第 3 題", "pdfPage": 19, "printedPage": 179, "crop": {"file": "self3.png"},
+     "problems": [{"type": "ident", "expr": "2x²−8x−p＝0 配方成 (x−2)²＝9", "answer": "p＝10", "lhs": "2*x**2-8*x-p", "rhs": "2*((x-2)**2-9)", "unk": ["p"], "target": "p", "want": "10", "official": "一致"}]},
+    {"kind": "self", "label": "自我評量第 4 題（配方法）", "pdfPage": 19, "printedPage": 179, "crop": {"file": "self4.png"},
+     "problems": [
+       {"type": "eq", "expr": "(1) 2x²−8x＝1", "answer": "x＝2±3√2/2", "lhs": "2*x**2-8*x", "rhs": "1", "roots": ["2+3*sqrt(2)/2", "2-3*sqrt(2)/2"], "official": "一致"},
+       {"type": "eq", "expr": "(2) 3x²＋5x＋1＝0", "answer": "x＝(−5±√13)/6", "lhs": "3*x**2+5*x+1", "rhs": "0", "roots": ["(-5+sqrt(13))/6", "(-5-sqrt(13))/6"], "official": "一致"}]},
+    {"kind": "self", "label": "自我評量第 5 題（公式解）", "pdfPage": 19, "printedPage": 179, "crop": {"file": "self5-12.png"},
+     "problems": [
+       {"type": "eq", "expr": "(1) 2x²−5x＋1＝0", "answer": "x＝(5±√17)/4", "lhs": "2*x**2-5*x+1", "rhs": "0", "roots": ["(5+sqrt(17))/4", "(5-sqrt(17))/4"], "disc": "17", "official": "一致"},
+       {"type": "none", "expr": "(2) 6x²−7x＋3＝0", "answer": "判別式 −23，無解", "lhs": "6*x**2-7*x+3", "rhs": "0", "disc": "-23", "official": "一致"},
+       {"type": "eq", "expr": "(3) 4/3x²＋3＝4x", "answer": "x＝3/2（重根）", "lhs": "Rational(4,3)*x**2+3", "rhs": "4*x", "roots": ["3/2"], "official": "一致"},
+       {"type": "eq", "expr": "(4) −x²＋4x＋12＝0", "answer": "x＝6 或 x＝−2", "lhs": "-x**2+4*x+12", "rhs": "0", "roots": ["6", "-2"], "disc": "64", "official": "一致"}]},
+    {"kind": "exam", "label": "備課 p.261 111 會考第 10 題：(x−2)²＝3 的兩根 a＞b，2a＋b＝6＋√3（選 C）", "pdfPage": 19, "printedPage": 179,
+     "problems": [{"type": "value", "expr": "2a＋b", "answer": "6＋√3", "value": "2*(2+sqrt(3))+(2-sqrt(3))", "want": "6+sqrt(3)", "official": "一致"}]}
+  ]
+}

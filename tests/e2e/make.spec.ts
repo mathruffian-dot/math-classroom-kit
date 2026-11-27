@@ -34,7 +34,7 @@ test('make: build an expression from the cards, live value, hand in when it hits
   await expect(tp.getByTestId('lesson-card').first()).toBeVisible();
   const cl = (await (await tp.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   await tp.request.patch(`/api/classes/${cl.id}`, { headers: { Origin: baseURL }, data: { requireCode: false } });
-  await tp.getByTestId('lesson-card').filter({ hasText: '最簡根式' }).getByRole('button', { name: '開始上課' }).click();
+  await tp.getByTestId('lesson-card').filter({ hasText: '最簡根式與分母有理化' }).getByRole('button', { name: '開始上課' }).click();
   await tp.locator('#start-form select').selectOption('demo-class');
   await tp.locator('#start-form').getByRole('button', { name: '開始上課' }).click();
   await expect(tp.getByTestId('session-slide')).toBeVisible();

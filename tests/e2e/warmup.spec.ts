@@ -55,7 +55,7 @@ test('warm-up first page: estimate within tolerance, class goal bar celebrates a
     return id;
   };
   // 2-2(2) 第一頁：估一估 2√3
-  const b = await startLesson('最簡根式');
+  const b = await startLesson('最簡根式與分母有理化');
   await expect(tp.locator('.slide-stage h1')).toContainText('估一估');
   const students = [];
   for (const [seat, w, h] of [[36, 390, 844], [37, 1080, 810], [38, 1080, 810]] as const) {

@@ -1,0 +1,1576 @@
+{
+  "schemaVersion": 1,
+  "id": "g8-4-2b",
+  "title": "4-2 配方法與公式解（2）x²＋mx 的配方",
+  "description": "用 x²、x、1 的磚拼出大正方形，找出 x²＋mx 要加上多少才能配成完全平方式；練習一次項係數是奇數、分數時的配方。例題與隨堂皆附課本截圖。",
+  "subject": "數學・八年級 4-2",
+  "duration": 45,
+  "objectives": [
+    "能用正方形面積圖說明 x²＋mx 要加上多少才會成為完全平方式",
+    "能把 x²＋mx、x²－mx 配成完全平方式，並寫成完全平方的形式",
+    "能說明什麼叫配方法"
+  ],
+  "slides": [
+    {
+      "id": "b-recall",
+      "phase": "提取練習",
+      "eyebrow": "01 / 先想起 1-1、4-2(1)",
+      "title": "完全平方式",
+      "body": "今天要把式子「配」成完全平方式。先複習 1-1 的和、差的平方公式。",
+      "source": "自編提取練習（複習 1-1 乘法公式、4-2(1) 平方根解法）",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 3.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 6,
+            "y": 3,
+            "text": "$(a+b)^2=a^2+2ab+b^2$",
+            "size": 26,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "text": "$(x+2)^2=x^2+2\\cdot x\\cdot2+2^2$",
+            "size": 24,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "text": "$=x^2+4x+4$",
+            "size": 24,
+            "color": "#5a3fd6",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          }
+        ],
+        "steps": [
+          "和的平方公式",
+          "把 a 換成 x、b 換成 2",
+          "整理"
+        ]
+      },
+      "activity": {
+        "id": "b-recall-q",
+        "type": "numeric",
+        "prompt": "暖身：直接寫出答案",
+        "items": [
+          {
+            "prompt": "$(x-11)^2=x^2-22x+\\square$，□ 是多少？",
+            "answer": "121"
+          },
+          {
+            "prompt": "$\\left(x+\\dfrac{1}{2}\\right)^2=x^2+x+\\square$，□ 是多少？",
+            "answer": "1/4"
+          },
+          {
+            "prompt": "$(x-3)^2=10$ 較大的解",
+            "answer": "3+√10"
+          }
+        ],
+        "form": "simplest-radical",
+        "explanation": "(1) $11^2=121$。(2) $\\left(\\dfrac{1}{2}\\right)^2=\\dfrac{1}{4}$。(3) $x-3=\\pm\\sqrt{10}$，$x=3\\pm\\sqrt{10}$。"
+      },
+      "notes": "提取練習約 3 分鐘。第 1、2 題反過來想：一次項係數是 2b，常數項是 b²。"
+    },
+    {
+      "id": "b-predict",
+      "phase": "預測",
+      "eyebrow": "02 / 先猜再拼",
+      "title": "x²＋6x 要加多少才是完全平方式？",
+      "body": "若 x²＋6x＋□ 是一個完全平方式，□ 是多少？先猜，等一下用磚拼拼看。",
+      "source": "課本 4-2 p.163（x²＋6x＋□ 是一個完全平方式，□＝？）",
+      "visual": "cards",
+      "activity": {
+        "id": "b-predict-q",
+        "type": "single",
+        "prompt": "x²＋6x＋□ 是完全平方式，□＝？",
+        "options": [
+          "$6$",
+          "$9$",
+          "$12$",
+          "$36$"
+        ],
+        "explanation": "先看全班的選擇分布，答案留到接下來的操作或講解再揭曉。"
+      },
+      "notes": "先公布統計、不公布答案。選 6、12 的同學沒有想到常數項是平方數；選 36 的同學把 6 直接平方。下一頁用磚拼一拼。 解說（不放在學生端，下一頁操作或講解後由老師說明）：$x^2+6x+9=x^2+2\\cdot x\\cdot3+3^2=(x+3)^2$，所以 □＝$9$。選 $36$ 的同學把 $6$ 平方了，要先除以 $2$。"
+    },
+    {
+      "id": "b-tiles",
+      "phase": "具體操作",
+      "eyebrow": "03 / 拼拼看（附件 8）",
+      "title": "補幾個小正方形，才拼得成大正方形？",
+      "body": "把 x 長條平分到右邊和下面，再補上小正方形 1。先把 m 拉到 10，補到剛好拼成大正方形再送出。",
+      "source": "自編操作，對應課本 4-2 p.163 拼正方形（附件 8）",
+      "interactive": {
+        "view": {
+          "xMin": -1,
+          "xMax": 13.2,
+          "yMin": -0.8,
+          "yMax": 12.3,
+          "aspect": "equal"
+        },
+        "params": [
+          {
+            "id": "m",
+            "label": "$x$ 長條的個數 $m$",
+            "min": 2,
+            "max": 10,
+            "step": 2,
+            "value": 6
+          },
+          {
+            "id": "n",
+            "label": "補上的小正方形 $1$ 的個數",
+            "min": 0,
+            "max": 30,
+            "step": 1,
+            "value": 0
+          }
+        ],
+        "shapes": [
+          {
+            "type": "rect",
+            "x": 0,
+            "y": "m/2",
+            "w": 4,
+            "h": 4,
+            "fill": "rgba(123,97,255,.26)",
+            "color": "#7b61ff",
+            "width": 2
+          },
+          {
+            "type": "text",
+            "x": 2,
+            "y": "m/2+2",
+            "text": "$x^2$",
+            "size": 20,
+            "color": "#5a3fd6"
+          },
+          {
+            "type": "rect",
+            "x": 4,
+            "y": "m/2",
+            "w": 1,
+            "h": 4,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "m/2>0"
+          },
+          {
+            "type": "text",
+            "x": 4.5,
+            "y": "m/2+2",
+            "text": "$x$",
+            "size": 14,
+            "color": "#1d4fa3",
+            "show": "m/2>0"
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": "m/2-1-0",
+            "w": 4,
+            "h": 1,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "m/2>0"
+          },
+          {
+            "type": "text",
+            "x": 2,
+            "y": "m/2-0.5-0",
+            "text": "$x$",
+            "size": 14,
+            "color": "#1d4fa3",
+            "show": "m/2>0"
+          },
+          {
+            "type": "rect",
+            "x": 5,
+            "y": "m/2",
+            "w": 1,
+            "h": 4,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "m/2>1"
+          },
+          {
+            "type": "text",
+            "x": 5.5,
+            "y": "m/2+2",
+            "text": "$x$",
+            "size": 14,
+            "color": "#1d4fa3",
+            "show": "m/2>1"
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": "m/2-1-1",
+            "w": 4,
+            "h": 1,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "m/2>1"
+          },
+          {
+            "type": "text",
+            "x": 2,
+            "y": "m/2-0.5-1",
+            "text": "$x$",
+            "size": 14,
+            "color": "#1d4fa3",
+            "show": "m/2>1"
+          },
+          {
+            "type": "rect",
+            "x": 6,
+            "y": "m/2",
+            "w": 1,
+            "h": 4,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "m/2>2"
+          },
+          {
+            "type": "text",
+            "x": 6.5,
+            "y": "m/2+2",
+            "text": "$x$",
+            "size": 14,
+            "color": "#1d4fa3",
+            "show": "m/2>2"
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": "m/2-1-2",
+            "w": 4,
+            "h": 1,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "m/2>2"
+          },
+          {
+            "type": "text",
+            "x": 2,
+            "y": "m/2-0.5-2",
+            "text": "$x$",
+            "size": 14,
+            "color": "#1d4fa3",
+            "show": "m/2>2"
+          },
+          {
+            "type": "rect",
+            "x": 7,
+            "y": "m/2",
+            "w": 1,
+            "h": 4,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "m/2>3"
+          },
+          {
+            "type": "text",
+            "x": 7.5,
+            "y": "m/2+2",
+            "text": "$x$",
+            "size": 14,
+            "color": "#1d4fa3",
+            "show": "m/2>3"
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": "m/2-1-3",
+            "w": 4,
+            "h": 1,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "m/2>3"
+          },
+          {
+            "type": "text",
+            "x": 2,
+            "y": "m/2-0.5-3",
+            "text": "$x$",
+            "size": 14,
+            "color": "#1d4fa3",
+            "show": "m/2>3"
+          },
+          {
+            "type": "rect",
+            "x": 8,
+            "y": "m/2",
+            "w": 1,
+            "h": 4,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "m/2>4"
+          },
+          {
+            "type": "text",
+            "x": 8.5,
+            "y": "m/2+2",
+            "text": "$x$",
+            "size": 14,
+            "color": "#1d4fa3",
+            "show": "m/2>4"
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": "m/2-1-4",
+            "w": 4,
+            "h": 1,
+            "fill": "rgba(47,128,237,.26)",
+            "color": "#2f80ed",
+            "show": "m/2>4"
+          },
+          {
+            "type": "text",
+            "x": 2,
+            "y": "m/2-0.5-4",
+            "text": "$x$",
+            "size": 14,
+            "color": "#1d4fa3",
+            "show": "m/2>4"
+          },
+          {
+            "type": "rect",
+            "x": 4,
+            "y": "m/2-1-0",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>0 && m/2>0 && n>0*m/2+0"
+          },
+          {
+            "type": "rect",
+            "x": 5,
+            "y": "m/2-1-0",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>0 && m/2>1 && n>0*m/2+1"
+          },
+          {
+            "type": "rect",
+            "x": 6,
+            "y": "m/2-1-0",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>0 && m/2>2 && n>0*m/2+2"
+          },
+          {
+            "type": "rect",
+            "x": 7,
+            "y": "m/2-1-0",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>0 && m/2>3 && n>0*m/2+3"
+          },
+          {
+            "type": "rect",
+            "x": 8,
+            "y": "m/2-1-0",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>0 && m/2>4 && n>0*m/2+4"
+          },
+          {
+            "type": "rect",
+            "x": 4,
+            "y": "m/2-1-1",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>1 && m/2>0 && n>1*m/2+0"
+          },
+          {
+            "type": "rect",
+            "x": 5,
+            "y": "m/2-1-1",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>1 && m/2>1 && n>1*m/2+1"
+          },
+          {
+            "type": "rect",
+            "x": 6,
+            "y": "m/2-1-1",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>1 && m/2>2 && n>1*m/2+2"
+          },
+          {
+            "type": "rect",
+            "x": 7,
+            "y": "m/2-1-1",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>1 && m/2>3 && n>1*m/2+3"
+          },
+          {
+            "type": "rect",
+            "x": 8,
+            "y": "m/2-1-1",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>1 && m/2>4 && n>1*m/2+4"
+          },
+          {
+            "type": "rect",
+            "x": 4,
+            "y": "m/2-1-2",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>2 && m/2>0 && n>2*m/2+0"
+          },
+          {
+            "type": "rect",
+            "x": 5,
+            "y": "m/2-1-2",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>2 && m/2>1 && n>2*m/2+1"
+          },
+          {
+            "type": "rect",
+            "x": 6,
+            "y": "m/2-1-2",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>2 && m/2>2 && n>2*m/2+2"
+          },
+          {
+            "type": "rect",
+            "x": 7,
+            "y": "m/2-1-2",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>2 && m/2>3 && n>2*m/2+3"
+          },
+          {
+            "type": "rect",
+            "x": 8,
+            "y": "m/2-1-2",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>2 && m/2>4 && n>2*m/2+4"
+          },
+          {
+            "type": "rect",
+            "x": 4,
+            "y": "m/2-1-3",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>3 && m/2>0 && n>3*m/2+0"
+          },
+          {
+            "type": "rect",
+            "x": 5,
+            "y": "m/2-1-3",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>3 && m/2>1 && n>3*m/2+1"
+          },
+          {
+            "type": "rect",
+            "x": 6,
+            "y": "m/2-1-3",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>3 && m/2>2 && n>3*m/2+2"
+          },
+          {
+            "type": "rect",
+            "x": 7,
+            "y": "m/2-1-3",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>3 && m/2>3 && n>3*m/2+3"
+          },
+          {
+            "type": "rect",
+            "x": 8,
+            "y": "m/2-1-3",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>3 && m/2>4 && n>3*m/2+4"
+          },
+          {
+            "type": "rect",
+            "x": 4,
+            "y": "m/2-1-4",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>4 && m/2>0 && n>4*m/2+0"
+          },
+          {
+            "type": "rect",
+            "x": 5,
+            "y": "m/2-1-4",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>4 && m/2>1 && n>4*m/2+1"
+          },
+          {
+            "type": "rect",
+            "x": 6,
+            "y": "m/2-1-4",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>4 && m/2>2 && n>4*m/2+2"
+          },
+          {
+            "type": "rect",
+            "x": 7,
+            "y": "m/2-1-4",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>4 && m/2>3 && n>4*m/2+3"
+          },
+          {
+            "type": "rect",
+            "x": 8,
+            "y": "m/2-1-4",
+            "w": 1,
+            "h": 1,
+            "fill": "rgba(18,163,154,.26)",
+            "color": "#12a39a",
+            "show": "m/2>4 && m/2>4 && n>4*m/2+4"
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4,
+                0
+              ],
+              [
+                "4+m/2",
+                0
+              ]
+            ],
+            "color": "#9aa3c0",
+            "width": 1.4,
+            "dash": true
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                "4+m/2",
+                0
+              ],
+              [
+                "4+m/2",
+                "m/2"
+              ]
+            ],
+            "color": "#9aa3c0",
+            "width": 1.4,
+            "dash": true
+          },
+          {
+            "type": "text",
+            "x": 6.5,
+            "y": 11.4,
+            "text": "$x^2+{m}x+{n}$",
+            "size": 20,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6.5,
+            "y": 10.3,
+            "text": "拼成邊長 $x+{m/2}$ 的大正方形！",
+            "size": 16,
+            "color": "#16824f",
+            "show": "n==m/2*m/2"
+          },
+          {
+            "type": "text",
+            "x": 6.5,
+            "y": 10.3,
+            "text": "角落還有空格",
+            "size": 15,
+            "color": "#ff8a3d",
+            "show": "n<m/2*m/2"
+          },
+          {
+            "type": "text",
+            "x": 6.5,
+            "y": 10.3,
+            "text": "小正方形太多了，放不進角落",
+            "size": 15,
+            "color": "#e5484d",
+            "show": "n>m/2*m/2"
+          }
+        ],
+        "caption": "x 長條平分成兩半，一半放右邊、一半放下面；角落要補幾個小正方形？"
+      },
+      "activity": {
+        "id": "b-tiles-q",
+        "type": "manipulate",
+        "prompt": "把 m 拉到 10（x²＋10x），補上小正方形，剛好拼成大正方形時按「送出我的操作」。",
+        "check": "m==10 && n==25",
+        "record": [
+          "m",
+          "n"
+        ],
+        "explanation": "$10$ 條 $x$ 平分成兩邊各 $5$ 條，角落缺 $5\\times5=25$ 個小正方形：$x^2+10x+25=(x+5)^2$。"
+      },
+      "notes": "具體操作（CRA）。可以先讓學生用 m＝6 試（課本的例子），再改成 10。補太多或太少都拼不成正方形。關鍵：角落是邊長 m/2 的正方形。"
+    },
+    {
+      "id": "b-def",
+      "phase": "圖式連結",
+      "eyebrow": "04 / 配方法",
+      "title": "x²＋2·x·b＋b²＝(x＋b)²",
+      "body": "磚拼出來的大正方形，對照和的平方公式。像這樣加上適當的項配成完全平方式，叫做配方法。",
+      "source": "課本 4-2 p.163（拼正方形、完全平方式、配方法的意義）；IRS 為自編",
+      "figures": [
+        {
+          "src": "g8-4-2/tiles.png",
+          "alt": "課本 p.163 拼正方形"
+        },
+        {
+          "src": "g8-4-2/complete-def.png",
+          "alt": "課本 p.163 完全平方式與配方法"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 4.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 6,
+            "y": 4,
+            "text": "$x^2+6x+\\square$",
+            "size": 26,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 3,
+            "text": "$=\\textcolor{#7b61ff}{x}^2+2\\cdot\\textcolor{#7b61ff}{x}\\cdot\\textcolor{#2f80ed}{3}+\\square$",
+            "size": 24,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "text": "$=\\textcolor{#7b61ff}{x}^2+2\\cdot\\textcolor{#7b61ff}{x}\\cdot\\textcolor{#2f80ed}{3}+\\textcolor{#2f80ed}{3}^2$",
+            "size": 24,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "text": "$=(\\textcolor{#7b61ff}{x}+\\textcolor{#2f80ed}{3})^2$",
+            "size": 24,
+            "color": "#5a3fd6",
+            "step": 3,
+            "focus": [
+              3
+            ]
+          }
+        ],
+        "steps": [
+          "課本的例子",
+          "一次項 6x 寫成 2·x·3：b 是 3（藍色）",
+          "補上 b²＝3²＝9",
+          "配成完全平方式"
+        ]
+      },
+      "activity": {
+        "id": "b-def-q",
+        "type": "numeric",
+        "prompt": "對照和、差的平方公式，填出數字",
+        "items": [
+          {
+            "prompt": "$x^2+4x+\\square$ 是完全平方式，□＝？",
+            "answer": "4"
+          },
+          {
+            "prompt": "$x^2-4x+4=(x-\\square)^2$，□＝？",
+            "answer": "2"
+          }
+        ],
+        "form": "simplest-radical",
+        "explanation": "(1) $x^2+2\\cdot x\\cdot2+2^2=(x+2)^2$，□＝$4$。(2) $x^2-2\\cdot x\\cdot2+2^2=(x-2)^2$。"
+      },
+      "notes": "圖式連結：x² 的紫色、一次項拆成 2·x·b，b 的藍色就是大正方形多出來的邊長。x²−6x＋9 用差的平方公式。"
+    },
+    {
+      "id": "b-ex3",
+      "phase": "工作範例",
+      "eyebrow": "05 / 例 3 配成完全平方式",
+      "title": "一次項係數除以 2，再平方",
+      "body": "先自己算，再按「下一步」對照三小題：一次項寫成 2·x·a，補上 a²。",
+      "source": "課本原題：4-2 p.164（改為數值填空）",
+      "figures": [
+        {
+          "src": "g8-4-2/ex3.png",
+          "alt": "課本 p.164 例 3 題目"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 3.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 2,
+            "y": 3,
+            "text": "(1) $x^2+8x+\\square$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              8
+            ]
+          },
+          {
+            "type": "text",
+            "x": 2,
+            "y": 2,
+            "text": "$=x^2+2\\cdot x\\cdot4+4^2$",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              8
+            ]
+          },
+          {
+            "type": "text",
+            "x": 2,
+            "y": 1,
+            "text": "$=(x+4)^2$",
+            "size": 17,
+            "color": "#5a3fd6",
+            "step": 2,
+            "focus": [
+              2,
+              8
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4,
+                0.4
+              ],
+              [
+                4,
+                3.5
+              ]
+            ],
+            "color": "#c9d0ea",
+            "width": 1.2,
+            "dash": true,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 3,
+            "text": "(2) $x^2+5x+\\square$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 3,
+            "focus": [
+              3,
+              8
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "text": "$=x^2+2\\cdot x\\cdot\\dfrac{5}{2}+\\left(\\dfrac{5}{2}\\right)^2$",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 4,
+            "focus": [
+              4,
+              8
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "text": "$=\\left(x+\\dfrac{5}{2}\\right)^2$",
+            "size": 17,
+            "color": "#5a3fd6",
+            "step": 5,
+            "focus": [
+              5,
+              8
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                8,
+                0.4
+              ],
+              [
+                8,
+                3.5
+              ]
+            ],
+            "color": "#c9d0ea",
+            "width": 1.2,
+            "dash": true,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "type": "text",
+            "x": 10,
+            "y": 3,
+            "text": "(3) $x^2-\\dfrac{4}{3}x+\\square$",
+            "size": 18,
+            "color": "#1f2a56",
+            "step": 6,
+            "focus": [
+              6,
+              8
+            ]
+          },
+          {
+            "type": "text",
+            "x": 10,
+            "y": 2,
+            "text": "$=x^2-2\\cdot x\\cdot\\dfrac{2}{3}+\\left(\\dfrac{2}{3}\\right)^2$",
+            "size": 17,
+            "color": "#1f2a56",
+            "step": 7,
+            "focus": [
+              7,
+              8
+            ]
+          },
+          {
+            "type": "text",
+            "x": 10,
+            "y": 1,
+            "text": "$=\\left(x-\\dfrac{2}{3}\\right)^2$",
+            "size": 17,
+            "color": "#5a3fd6",
+            "step": 8,
+            "focus": [
+              8
+            ]
+          }
+        ],
+        "steps": [
+          "(1) 題目",
+          "a＝4，□＝4²＝16",
+          "和的平方",
+          "(2) 題目",
+          "a＝5/2，□＝(5/2)²＝25/4",
+          "和的平方",
+          "(3) 題目：一次項是負的",
+          "a＝2/3，□＝(2/3)²＝4/9",
+          "差的平方"
+        ]
+      },
+      "activity": {
+        "id": "b-ex3-q",
+        "type": "numeric",
+        "prompt": "先自己算例 3，填出每一題的 □",
+        "items": [
+          {
+            "prompt": "(1) □",
+            "answer": "16"
+          },
+          {
+            "prompt": "(2) □",
+            "answer": "25/4"
+          },
+          {
+            "prompt": "(3) □",
+            "answer": "4/9"
+          }
+        ],
+        "form": "simplest-radical",
+        "explanation": "(1) $4^2=16$。(2) $\\left(\\dfrac{5}{2}\\right)^2=\\dfrac{25}{4}$。(3) $\\left(\\dfrac{2}{3}\\right)^2=\\dfrac{4}{9}$。"
+      },
+      "notes": "工作範例。教學眉批：x 項係數是正數對照和的平方公式，負數對照差的平方公式；□ 一定是正的。(3) 答 16/9 的同學忘了先除以 2。 鷹架安排：工作範例（學生先在課本上試算，再按「下一步」逐行對照）→ 半完成範例只留關鍵的一步 → 隨堂撤除提示，先紙筆獨立完成。"
+    },
+    {
+      "id": "b-ex3-faded",
+      "phase": "半完成範例",
+      "eyebrow": "06 / 只剩最後一步",
+      "title": "a 找到了，最後平方換你",
+      "body": "x²＋3x＋□：3x 已經寫成 2·x·(3/2)，最後補上的 □ 是多少？",
+      "source": "自編半完成範例，對應課本 4-2 p.164 例 3",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 3.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 6,
+            "y": 3,
+            "text": "$x^2+3x+\\square$",
+            "size": 26,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "text": "$=x^2+2\\cdot x\\cdot\\dfrac{3}{2}+\\square$",
+            "size": 24,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "text": "$\\square=\\ ?$",
+            "size": 24,
+            "color": "#e5484d"
+          }
+        ],
+        "caption": "前面的步驟都已經寫好，最後一行（紅字）換你。"
+      },
+      "activity": {
+        "id": "b-ex3-faded-q",
+        "type": "numeric",
+        "prompt": "$x^2+3x+\\square$ 是完全平方式，□＝？",
+        "answer": "9/4",
+        "form": "simplest-radical",
+        "explanation": "$\\square=\\left(\\dfrac{3}{2}\\right)^2=\\dfrac{9}{4}$，$x^2+3x+\\dfrac{9}{4}=\\left(x+\\dfrac{3}{2}\\right)^2$。"
+      },
+      "notes": "半完成範例。答 3/2 的同學只做了一半（還要平方）；答 9 的同學沒有除以 2。"
+    },
+    {
+      "id": "b-ex3-practice",
+      "phase": "隨堂練習",
+      "eyebrow": "07 / p.165 隨堂 1",
+      "title": "換你配：填 □",
+      "body": "課本隨堂原題。先在課本上寫成 x²±2·x·a＋a² 的樣子，再填 □。左圖用另一題示範。",
+      "source": "課本原題：4-2 p.165（改為數值填空）；左圖示範的數字為自編",
+      "figures": [
+        {
+          "src": "g8-4-2/ex3-practice.png",
+          "alt": "課本 p.165 隨堂練習"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 3.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 6,
+            "y": 3,
+            "text": "示範：$x^2-24x+\\square$",
+            "size": 26,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "text": "$=x^2-2\\cdot x\\cdot12+12^2$",
+            "size": 24,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "text": "$=(x-12)^2$，□＝$144$",
+            "size": 24,
+            "color": "#5a3fd6",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          }
+        ],
+        "steps": [
+          "示範（另一題）",
+          "a＝12",
+          "差的平方"
+        ]
+      },
+      "activity": {
+        "id": "b-ex3-practice-q",
+        "type": "numeric",
+        "prompt": "填出 □（分數寫成 a/b）",
+        "items": [
+          {
+            "prompt": "(1) $x^2-12x+\\square$",
+            "answer": "36"
+          },
+          {
+            "prompt": "(2) $x^2+9x+\\square$",
+            "answer": "81/4"
+          },
+          {
+            "prompt": "(3) $x^2+\\dfrac{1}{4}x+\\square$",
+            "answer": "1/64"
+          }
+        ],
+        "form": "simplest-radical",
+        "explanation": "(1) $6^2=36$。(2) $\\left(\\dfrac{9}{2}\\right)^2=\\dfrac{81}{4}$。(3) $\\left(\\dfrac{1}{8}\\right)^2=\\dfrac{1}{64}$。"
+      },
+      "notes": "教用版：(1) 36；(2) 81/4；(3) 1/64。(3) 答 1/16 的同學：1/4 除以 2 是 1/8，不是 1/4。 鷹架安排：翻到這一頁前，先請學生在課本上獨立寫完整過程；寫完再開放 IRS，填的數只用來核對。答對不等於過程完整，請巡視或抽查紙筆（根式要化成最簡根式，例如 √12 寫成 2√3）。"
+    },
+    {
+      "id": "b-rule",
+      "phase": "圖式連結",
+      "eyebrow": "08 / 結論",
+      "title": "x²±mx 加上 (m/2)²",
+      "body": "觀察例 3：□ 都是「一次項係數的一半」的平方。按「下一步」看兩個公式。",
+      "source": "課本 4-2 p.165（觀察例 3 的結論）；IRS 為自編",
+      "figures": [
+        {
+          "src": "g8-4-2/rule.png",
+          "alt": "課本 p.165 x²＋mx、x²－mx 的配方結論"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 2.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "text": "$x^2+\\textcolor{#2f80ed}{m}x+\\left(\\dfrac{\\textcolor{#2f80ed}{m}}{2}\\right)^2=\\left(x+\\dfrac{\\textcolor{#2f80ed}{m}}{2}\\right)^2$",
+            "size": 26,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "text": "$x^2-\\textcolor{#2f80ed}{m}x+\\left(\\dfrac{\\textcolor{#2f80ed}{m}}{2}\\right)^2=\\left(x-\\dfrac{\\textcolor{#2f80ed}{m}}{2}\\right)^2$",
+            "size": 24,
+            "color": "#5a3fd6",
+            "step": 1,
+            "focus": [
+              1
+            ]
+          }
+        ],
+        "steps": [
+          "一次項是 ＋mx：配成和的平方",
+          "一次項是 －mx：配成差的平方（加的還是正的）"
+        ]
+      },
+      "activity": {
+        "id": "b-rule-q",
+        "type": "numeric",
+        "prompt": "直接用結論填 □",
+        "items": [
+          {
+            "prompt": "$x^2+18x+\\square$",
+            "answer": "81"
+          },
+          {
+            "prompt": "$x^2-11x+\\square$",
+            "answer": "121/4"
+          }
+        ],
+        "form": "simplest-radical",
+        "explanation": "(1) $\\left(\\dfrac{18}{2}\\right)^2=81$。(2) $\\left(\\dfrac{11}{2}\\right)^2=\\dfrac{121}{4}$。"
+      },
+      "notes": "教學眉批：學生做下一頁的隨堂時，提醒直接用這個結論作答，不必再對照乘法公式。"
+    },
+    {
+      "id": "b-rule-practice",
+      "phase": "隨堂練習",
+      "eyebrow": "09 / p.165 隨堂 2",
+      "title": "兩個空格一起填",
+      "body": "課本隨堂原題。每一題先在課本上填好兩個空格，IRS 只填其中一格。左圖用另一題示範。",
+      "source": "課本原題：4-2 p.165 隨堂練習（第 2 個，改為數值填空：每題取一格）；左圖示範為自編",
+      "figures": [
+        {
+          "src": "g8-4-2/rule-practice.png",
+          "alt": "課本 p.165 隨堂練習（填兩格）"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 3.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 6,
+            "y": 3,
+            "text": "示範：$x^2+3x+\\underline{\\quad}=(x+\\underline{\\quad})^2$",
+            "size": 26,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "text": "$m=3$，$\\dfrac{m}{2}=\\dfrac{3}{2}$",
+            "size": 24,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "text": "$x^2+3x+\\dfrac{9}{4}=\\left(x+\\dfrac{3}{2}\\right)^2$",
+            "size": 24,
+            "color": "#5a3fd6",
+            "step": 2,
+            "focus": [
+              2
+            ]
+          }
+        ],
+        "steps": [
+          "示範（另一題）",
+          "一次項係數的一半",
+          "前一格是 (m/2)²，後一格是 m/2"
+        ]
+      },
+      "activity": {
+        "id": "b-rule-practice-q",
+        "type": "numeric",
+        "prompt": "先在課本上填好兩格，再填問的那一格（分數寫成 a/b）",
+        "items": [
+          {
+            "prompt": "(1) $x^2-16x+\\underline{\\quad}=(x-\\underline{\\quad})^2$ 的第一格",
+            "answer": "64"
+          },
+          {
+            "prompt": "(2) $x^2+7x+\\underline{\\quad}=(x+\\underline{\\quad})^2$ 的第二格",
+            "answer": "7/2"
+          },
+          {
+            "prompt": "(3) $x^2-\\dfrac{2}{5}x+\\underline{\\quad}=(x-\\underline{\\quad})^2$ 的第一格",
+            "answer": "1/25"
+          }
+        ],
+        "form": "simplest-radical",
+        "explanation": "(1) $64$、$8$。(2) $\\dfrac{49}{4}$、$\\dfrac{7}{2}$。(3) $\\dfrac{1}{25}$、$\\dfrac{1}{5}$。"
+      },
+      "notes": "教用版：(1) 64、8；(2) 49/4、7/2；(3) 1/25、1/5。巡視時看另一格有沒有填對。示範題 x²＋3x 與半完成範例同一式，是刻意讓學生看到「兩格的關係」。 鷹架安排：翻到這一頁前，先請學生在課本上獨立寫完整過程；寫完再開放 IRS，填的數只用來核對。答對不等於過程完整，請巡視或抽查紙筆（根式要化成最簡根式，例如 √12 寫成 2√3）。"
+    },
+    {
+      "id": "b-mix",
+      "phase": "交錯練習",
+      "eyebrow": "10 / 會考觀測站",
+      "title": "反過來想：缺的是哪一個數？",
+      "body": "先辨認每一題缺的是哪一項。想一想：完全平方式的三項之間有什麼關係？",
+      "source": "備課用書 p.247 會考觀測站（搭配隨堂）三題（改為數值填空）",
+      "visual": "steps",
+      "bullets": [
+        "首項和末項都是平方：a² 與 b²",
+        "中間項是 2ab",
+        "先找出 a、b，再補缺的那一個"
+      ],
+      "activity": {
+        "id": "b-mix-q",
+        "type": "numeric",
+        "prompt": "填出問的數",
+        "items": [
+          {
+            "prompt": "$9x^2-42x+m$ 為完全平方式，$m=$？",
+            "answer": "49"
+          },
+          {
+            "prompt": "$x^2+mx+169$ 為完全平方式，$m$ 的正值是多少？",
+            "answer": "26"
+          },
+          {
+            "prompt": "$x^2+2x+3$ 再加上常數 $k$ 後是完全平方式，$k=$？",
+            "answer": "-2"
+          }
+        ],
+        "form": "simplest-radical",
+        "explanation": "(1) $9x^2-42x+49=(3x)^2-2\\cdot3x\\cdot7+7^2=(3x-7)^2$。(2) $169=13^2$，$x^2\\pm26x+169=(x\\pm13)^2$，$m=\\pm26$。(3) $x^2+2x+1=(x+1)^2$，$3+k=1$，$k=-2$。"
+      },
+      "notes": "交錯練習（會考觀測站）。(2) 的答案是 m＝±26，IRS 只填正值；請學生在課本上寫出兩個值。(3) 答 1 的同學沒有看到原本就有 ＋3。"
+    },
+    {
+      "id": "b-error",
+      "phase": "錯誤分析",
+      "eyebrow": "11 / 當小老師",
+      "title": "小華配出來的完全平方式",
+      "body": "小華說：x²－30x＋□＝(x－15)²，□＝15。在畫布圈出錯誤、更正並說明。",
+      "source": "自編錯誤分析，對應課本 4-2 p.164–165",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 12,
+          "yMin": 0.2,
+          "yMax": 4.9,
+          "aspect": "fill"
+        },
+        "shapes": [
+          {
+            "type": "text",
+            "x": 6,
+            "y": 4,
+            "text": "小華：$x^2-30x+\\square$",
+            "size": 25,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 3,
+            "text": "$\\dfrac{30}{2}=15$",
+            "size": 23,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 2,
+            "text": "□＝$15$，$x^2-30x+15=(x-15)^2$？",
+            "size": 23,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 1,
+            "text": "檢查：(x－15)² 展開後＝？",
+            "size": 23,
+            "color": "#e5484d"
+          }
+        ],
+        "caption": "這是同學的做法：找出第一個錯的步驟，最後一行（紅字）換你改正。"
+      },
+      "activity": {
+        "id": "b-error-q",
+        "type": "canvas",
+        "prompt": "小華：x²－30x＋□，30÷2＝15，所以 □＝15，x²－30x＋15＝(x－15)²。① 圈出錯誤 ② 寫出正確的 □ 與完全平方式 ③ 說明錯在哪裡，並展開驗算",
+        "canvas": "grid",
+        "allowPhoto": true,
+        "aiAllowed": true,
+        "rubric": {
+          "criteria": [
+            {
+              "id": "find",
+              "label": "找出錯誤",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "只說有錯，或沒有指出錯誤的步驟"
+                },
+                {
+                  "score": 1,
+                  "description": "指出第一個錯誤的步驟"
+                },
+                {
+                  "score": 2,
+                  "description": "指出第一個錯誤的步驟，並說明錯誤的原因"
+                }
+              ]
+            },
+            {
+              "id": "fix",
+              "label": "更正",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有更正，或更正錯誤"
+                },
+                {
+                  "score": 1,
+                  "description": "更正了出錯的步驟，但沒有算完題目要求的答案"
+                },
+                {
+                  "score": 2,
+                  "description": "從出錯的步驟起重算，題目要求的每一個答案都正確"
+                }
+              ]
+            },
+            {
+              "id": "check",
+              "label": "驗算",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有驗算，或只寫要驗算卻沒有算"
+                },
+                {
+                  "score": 1,
+                  "description": "有一步可以核對的驗算，但只驗算了一部分"
+                },
+                {
+                  "score": 2,
+                  "description": "用代回原題或其他方法完成驗算，計算正確"
+                }
+              ]
+            }
+          ],
+          "reference": "錯在只算了一次項係數的一半，沒有再平方：□＝(30/2)²＝15²＝225。正確：x²－30x＋225＝(x－15)²。驗算：(x－15)²＝x²－2·x·15＋15²＝x²－30x＋225。",
+          "graderNotes": "find 0 分（只說有錯，或沒有指出錯誤的步驟）：只寫「小華錯了」；find 0 分（只說有錯，或沒有指出錯誤的步驟）：只重述題幹「小華說 □＝15」；find 0 分（只說有錯，或沒有指出錯誤的步驟）：只照抄小華的式子，沒有指出哪一步；find 1 分（指出第一個錯誤的步驟）：圈出「□＝15」；find 2 分（指出第一個錯誤的步驟，並說明錯誤的原因）：圈出「□＝15」，並說明一次項係數的一半還要再平方；fix 0 分（沒有更正，或更正錯誤）：寫出 □＝30；fix 1 分（更正了出錯的步驟，但沒有算完題目要求的答案）：寫出 □＝15²，沒有算出值也沒寫完全平方式；fix 2 分（從出錯的步驟起重算，題目要求的每一個答案都正確）：寫出 □＝225，x²－30x＋225＝(x－15)²；check 0 分（沒有驗算，或只寫要驗算卻沒有算）：只寫「展開就對了」；check 1 分（有一步可以核對的驗算，但只驗算了一部分）：自己寫出 (x－15)² 的中間項 2·x·(－15)＝－30x，沒有算出常數項；check 2 分（用代回原題或其他方法完成驗算，計算正確）：展開 (x－15)²＝x²－30x＋225，和配好的式子相同。"
+        }
+      },
+      "notes": "收件後按「AI 批改」，覆核後發回。對照具體操作頁：角落是 15×15 個小正方形，不是 15 個。"
+    },
+    {
+      "id": "b-exit",
+      "phase": "出場券",
+      "eyebrow": "12 / 用自己的話說",
+      "title": "x²＋mx 要加上什麼？",
+      "body": "用文字描述拼磚的方式說明，並自己舉例、展開驗證。",
+      "source": "自編出場券，對應課本 4-2 p.163–165",
+      "visual": "steps",
+      "bullets": [
+        "x 長條要怎麼分？",
+        "角落缺的是什麼形狀？",
+        "一次項是負的時候呢？"
+      ],
+      "activity": {
+        "id": "b-exit-q",
+        "type": "short",
+        "prompt": "x²＋mx（m＞0）要加上什麼才能配成完全平方式？請用文字說明 x 長條怎麼分、角落缺什麼，並自己舉一個例子、展開驗證。",
+        "aiAllowed": true,
+        "rubric": {
+          "criteria": [
+            {
+              "id": "explain",
+              "label": "說明",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有說明，或只重述題目、照抄頁面上的提示或前頁的內容"
+                },
+                {
+                  "score": 1,
+                  "description": "用自己的例子說出部分理由，但不完整"
+                },
+                {
+                  "score": 2,
+                  "description": "依序完整說明，每一步都有理由"
+                }
+              ]
+            },
+            {
+              "id": "example",
+              "label": "舉例並驗證",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有例子，或只抄課本、前頁已公布的例子"
+                },
+                {
+                  "score": 1,
+                  "description": "舉出正確的例子，但沒有驗證"
+                },
+                {
+                  "score": 2,
+                  "description": "用自己選的數字舉例，並驗證結果正確"
+                }
+              ]
+            }
+          ],
+          "reference": "加上 (m/2)²，配成 (x＋m/2)²。m 是正偶數時，m 條 x 長條平分成兩半，各 m/2 條放在 x² 的右邊和下面（m 是正數但不是偶數時，把 mx 看成兩塊長 x、寬 m/2 的長方形），角落缺一個邊長 m/2 的正方形，面積 (m/2)²。自編例：x²＋48x 加上 24²＝576，配成 (x＋24)²；展開 (x＋24)²＝x²＋48x＋576 驗證。一次項是 −mx（m＞0）時，長方形沒有負的寬度，改用代數：展開 (x－m/2)²＝x²－mx＋(m/2)²，所以也是加上 (m/2)²。",
+          "graderNotes": "explain 0 分（沒有說明，或只重述題目、照抄頁面上的提示或前頁的內容）：只重述題目「x²＋mx 要加上什麼」；explain 0 分（沒有說明，或只重述題目、照抄頁面上的提示或前頁的內容）：只照抄頁面提示「x 長條要怎麼分？」；explain 0 分（沒有說明，或只重述題目、照抄頁面上的提示或前頁的內容）：只寫「加一個數讓它變成完全平方式」（重述題目的任務）；explain 0 分（沒有說明，或只重述題目、照抄頁面上的提示或前頁的內容）：只照錄前頁「長條平分到右邊和下面」，沒有用自己的例子說明；explain 1 分（用自己的例子說出部分理由，但不完整）：用自己的例子 x²＋154x 寫出 154÷2＝77，說明長條平分成兩組各 77 條，但沒有說角落為什麼缺一個邊長 77 的正方形；explain 2 分（依序完整說明，每一步都有理由）：說明 m 條 x 長條平分到右邊和下面，角落缺一個邊長 m/2 的正方形，所以要加 (m/2)²，配成 (x＋m/2)²，並用自己的例子寫出 154÷2＝77，x²＋154x＋77²＝(x＋77)²；example 0 分（沒有例子，或只抄課本、前頁已公布的例子）：沒有舉例；example 0 分（沒有例子，或只抄課本、前頁已公布的例子）：只抄課本的 x²＋6x＋9＝(x＋3)² 或前頁操作的 x²＋10x＋25；example 1 分（舉出正確的例子，但沒有驗證）：舉 x²＋48x，寫出 48÷2＝24，加上 24²＝576 配成 (x＋24)²，沒有展開驗證；example 2 分（用自己選的數字舉例，並驗證結果正確）：舉 x²＋48x，加上 576 配成 (x＋24)²，展開 (x＋24)²＝x²＋48x＋576 驗證。"
+        }
+      }
+    },
+    {
+      "id": "b-reflect",
+      "phase": "後設認知",
+      "eyebrow": "最後 / 給自己打分數",
+      "title": "今天的內容，我掌握了多少？",
+      "body": "誠實評估，下一節課會從大家最沒把握的地方開始複習。",
+      "source": "自編自評，對應課本 4-2 p.163–165",
+      "visual": "cards",
+      "notes": "3 分以下的學生，下節課開頭用提取練習再做一次。",
+      "activity": {
+        "id": "b-reflect-q",
+        "type": "scale",
+        "prompt": "我能把 x²＋mx、x²－mx 配成完全平方式",
+        "min": 1,
+        "max": 5,
+        "minLabel": "還需要再看一次",
+        "maxLabel": "可以教別人"
+      }
+    }
+  ]
+}

@@ -1,0 +1,864 @@
+[
+ {
+  "id": "a-recall-q#1",
+  "answer": "3",
+  "prompt": "$x\\cdot x\\cdot x=x^{\\square}$",
+  "kind": "value",
+  "expr": "3"
+ },
+ {
+  "id": "a-recall-q#2",
+  "answer": "6",
+  "prompt": "$-2(5x-3)=-10x+\\square$",
+  "kind": "coef",
+  "expr": "-2*(5*x-3)",
+  "deg": 0
+ },
+ {
+  "id": "a-recall-q#3",
+  "answer": "8",
+  "prompt": "$(4x-1)-(x+7)=3x-\\square$",
+  "kind": "coef",
+  "expr": "-((4*x-1)-(x+7))",
+  "deg": 0
+ },
+ {
+  "id": "a-rule-q#1",
+  "answer": "14",
+  "prompt": "$7\\cdot2x^3=\\square x^3$",
+  "kind": "coef",
+  "expr": "7*2*x**3",
+  "deg": 3
+ },
+ {
+  "id": "a-rule-q#2",
+  "answer": "-15",
+  "prompt": "$(-3x)\\cdot5x=\\square x^2$",
+  "kind": "coef",
+  "expr": "(-3*x)*(5*x)",
+  "deg": 2
+ },
+ {
+  "id": "a-rule-q#3",
+  "answer": "-4",
+  "prompt": "$x^2\\cdot(-4x)=\\square x^3$",
+  "kind": "coef",
+  "expr": "x**2*(-4*x)",
+  "deg": 3
+ },
+ {
+  "id": "a-ex1-q#1",
+  "answer": "9",
+  "prompt": "(1) $(3x)^2=\\square x^2$",
+  "kind": "coef",
+  "expr": "(3*x)**2",
+  "deg": 2
+ },
+ {
+  "id": "a-ex1-q#2",
+  "answer": "6",
+  "prompt": "(2) $2x\\cdot(3x+2)=\\square x^2+4x$",
+  "kind": "coef",
+  "expr": "2*x*(3*x+2)",
+  "deg": 2
+ },
+ {
+  "id": "a-ex1-q#3",
+  "answer": "-24",
+  "prompt": "(3) $(x+8)\\cdot(-3x)=-3x^2+\\square x$",
+  "kind": "coef",
+  "expr": "(x+8)*(-3*x)",
+  "deg": 1
+ },
+ {
+  "id": "a-ex1-faded-q",
+  "answer": "35",
+  "prompt": "$(2x-7)\\cdot5x=10x^2-\\square x$，□ 是多少？",
+  "kind": "coef",
+  "expr": "-(2*x-7)*5*x",
+  "deg": 1
+ },
+ {
+  "id": "a-ex1-practice-q#1",
+  "answer": "1",
+  "prompt": "(1) $(-x)^2=\\square x^2$",
+  "kind": "coef",
+  "expr": "(-x)**2",
+  "deg": 2
+ },
+ {
+  "id": "a-ex1-practice-q#2",
+  "answer": "42",
+  "prompt": "(2) $6x\\cdot(7x+1)=\\square x^2+6x$",
+  "kind": "coef",
+  "expr": "6*x*(7*x+1)",
+  "deg": 2
+ },
+ {
+  "id": "a-ex1-practice-q#3",
+  "answer": "-20",
+  "prompt": "(3) $(-5x+1)\\cdot4x=\\square x^2+4x$",
+  "kind": "coef",
+  "expr": "(-5*x+1)*4*x",
+  "deg": 2
+ },
+ {
+  "id": "a-ex2-q#1",
+  "answer": "-7",
+  "prompt": "$x$ 項的係數",
+  "kind": "coef",
+  "expr": "(2*x-3)*(5*x+4)",
+  "deg": 1
+ },
+ {
+  "id": "a-ex2-q#2",
+  "answer": "-12",
+  "prompt": "常數項",
+  "kind": "coef",
+  "expr": "(2*x-3)*(5*x+4)",
+  "deg": 0
+ },
+ {
+  "id": "a-ex2-faded-q",
+  "answer": "-10",
+  "prompt": "$(3x+2)(x-4)=3x^2+\\square x-8$，□ 是多少？",
+  "kind": "coef",
+  "expr": "(3*x+2)*(x-4)",
+  "deg": 1
+ },
+ {
+  "id": "a-ex2-practice-q#1",
+  "answer": "7",
+  "prompt": "(1) $(2x-1)(3x+5)=6x^2+\\square x-5$",
+  "kind": "coef",
+  "expr": "(2*x-1)*(3*x+5)",
+  "deg": 1
+ },
+ {
+  "id": "a-ex2-practice-q#2",
+  "answer": "5",
+  "prompt": "(2) $(x+2)(4x-3)=4x^2+\\square x-6$",
+  "kind": "coef",
+  "expr": "(x+2)*(4*x-3)",
+  "deg": 1
+ },
+ {
+  "id": "a-ex2-practice-q#3",
+  "answer": "-13",
+  "prompt": "(3) $(4x-5)(x-2)=4x^2+\\square x+10$",
+  "kind": "coef",
+  "expr": "(4*x-5)*(x-2)",
+  "deg": 1
+ },
+ {
+  "id": "b-recall-q#1",
+  "answer": "10",
+  "prompt": "$(x+5)^2=x^2+\\square x+25$",
+  "kind": "coef",
+  "expr": "(x+5)**2",
+  "deg": 1
+ },
+ {
+  "id": "b-recall-q#2",
+  "answer": "36",
+  "prompt": "$(x-6)(x+6)=x^2-\\square$",
+  "kind": "coef",
+  "expr": "-(x-6)*(x+6)",
+  "deg": 0
+ },
+ {
+  "id": "b-recall-q#3",
+  "answer": "5",
+  "prompt": "$(x+2)(x+3)=x^2+\\square x+6$",
+  "kind": "coef",
+  "expr": "(x+2)*(x+3)",
+  "deg": 1
+ },
+ {
+  "id": "b-ex3-q#1",
+  "answer": "1",
+  "prompt": "(1) $(2x^2-3x+1)(3x+5)$ 的 $x^2$ 項係數",
+  "kind": "coef",
+  "expr": "(2*x**2-3*x+1)*(3*x+5)",
+  "deg": 2
+ },
+ {
+  "id": "b-ex3-q#2",
+  "answer": "-12",
+  "prompt": "(1) $(2x^2-3x+1)(3x+5)$ 的 $x$ 項係數",
+  "kind": "coef",
+  "expr": "(2*x**2-3*x+1)*(3*x+5)",
+  "deg": 1
+ },
+ {
+  "id": "b-ex3-q#3",
+  "answer": "-12",
+  "prompt": "(2) $(2x^2-5)(3x-6)$ 的 $x^2$ 項係數",
+  "kind": "coef",
+  "expr": "(2*x**2-5)*(3*x-6)",
+  "deg": 2
+ },
+ {
+  "id": "b-ex3-faded-q",
+  "answer": "-8",
+  "prompt": "$(x^2-4x+2)(2x+3)$ 的 $x$ 項係數是多少？",
+  "kind": "coef",
+  "expr": "(x**2-4*x+2)*(2*x+3)",
+  "deg": 1
+ },
+ {
+  "id": "b-ex3-practice-q#1",
+  "answer": "4",
+  "prompt": "(1) $(x+2)(3x^2-2x+6)$ 的 $x^2$ 項係數",
+  "kind": "coef",
+  "expr": "(x+2)*(3*x**2-2*x+6)",
+  "deg": 2
+ },
+ {
+  "id": "b-ex3-practice-q#2",
+  "answer": "2",
+  "prompt": "(1) $(x+2)(3x^2-2x+6)$ 的 $x$ 項係數",
+  "kind": "coef",
+  "expr": "(x+2)*(3*x**2-2*x+6)",
+  "deg": 1
+ },
+ {
+  "id": "b-ex3-practice-q#3",
+  "answer": "-12",
+  "prompt": "(2) $(3x-1)(2x^2-4)$ 的 $x$ 項係數",
+  "kind": "coef",
+  "expr": "(3*x-1)*(2*x**2-4)",
+  "deg": 1
+ },
+ {
+  "id": "b-formula-q#1",
+  "answer": "64",
+  "prompt": "$(8x)^2=\\square x^2$",
+  "kind": "coef",
+  "expr": "(8*x)**2",
+  "deg": 2
+ },
+ {
+  "id": "b-formula-q#2",
+  "answer": "20",
+  "prompt": "$(2x+5)^2=4x^2+\\square x+25$",
+  "kind": "coef",
+  "expr": "(2*x+5)**2",
+  "deg": 1
+ },
+ {
+  "id": "b-formula-q#3",
+  "answer": "81",
+  "prompt": "$(x-9)(x+9)=x^2-\\square$",
+  "kind": "coef",
+  "expr": "-(x-9)*(x+9)",
+  "deg": 0
+ },
+ {
+  "id": "b-ex4-q#1",
+  "answer": "8",
+  "prompt": "(1) $(x+4)^2$ 的 $x$ 項係數",
+  "kind": "coef",
+  "expr": "(x+4)**2",
+  "deg": 1
+ },
+ {
+  "id": "b-ex4-q#2",
+  "answer": "-6",
+  "prompt": "(2) $(3x-1)^2$ 的 $x$ 項係數",
+  "kind": "coef",
+  "expr": "(3*x-1)**2",
+  "deg": 1
+ },
+ {
+  "id": "b-ex4-q#3",
+  "answer": "-49",
+  "prompt": "(3) $(5x-7)(5x+7)$ 的常數項",
+  "kind": "coef",
+  "expr": "(5*x-7)*(5*x+7)",
+  "deg": 0
+ },
+ {
+  "id": "b-ex4-faded-q",
+  "answer": "24",
+  "prompt": "$(4x-3)^2=16x^2-\\square x+9$，□ 是多少？",
+  "kind": "coef",
+  "expr": "-(4*x-3)**2",
+  "deg": 1
+ },
+ {
+  "id": "b-ex4-practice-q#1",
+  "answer": "12",
+  "prompt": "(1) $(6x+1)^2$ 的 $x$ 項係數",
+  "kind": "coef",
+  "expr": "(6*x+1)**2",
+  "deg": 1
+ },
+ {
+  "id": "b-ex4-practice-q#2",
+  "answer": "-9",
+  "prompt": "(3) $(2x+3)(2x-3)$ 的常數項",
+  "kind": "coef",
+  "expr": "(2*x+3)*(2*x-3)",
+  "deg": 0
+ },
+ {
+  "id": "b-ex4-practice-q#3",
+  "answer": "-20",
+  "prompt": "$(2-5x)^2$ 的 $x$ 項係數",
+  "kind": "coef",
+  "expr": "(2-5*x)**2",
+  "deg": 1
+ },
+ {
+  "id": "c-recall-q#1",
+  "answer": "8",
+  "prompt": "$2(3x+1)+2(x+4)=\\square x+10$",
+  "kind": "coef",
+  "expr": "2*(3*x+1)+2*(x+4)",
+  "deg": 1
+ },
+ {
+  "id": "c-recall-q#2",
+  "answer": "2",
+  "prompt": "$(x+3)(x-1)=x^2+\\square x-3$",
+  "kind": "coef",
+  "expr": "(x+3)*(x-1)",
+  "deg": 1
+ },
+ {
+  "id": "c-recall-q#3",
+  "answer": "5",
+  "prompt": "$(2x+1)(x+2)=2x^2+\\square x+2$",
+  "kind": "coef",
+  "expr": "(2*x+1)*(x+2)",
+  "deg": 1
+ },
+ {
+  "id": "c-ex5-q#1",
+  "answer": "6",
+  "prompt": "周長 $=\\square x+10$",
+  "kind": "coef",
+  "expr": "2*(2*x+2)+2*(x+3)",
+  "deg": 1
+ },
+ {
+  "id": "c-ex5-q#2",
+  "answer": "8",
+  "prompt": "面積 $=\\square x+8$",
+  "kind": "coef",
+  "expr": "(2*x+2)*(x+3)-(2*x-2)*(x+1)",
+  "deg": 1
+ },
+ {
+  "id": "c-ex5-practice-q#1",
+  "answer": "20",
+  "prompt": "周長 $=\\square x-14$",
+  "kind": "coef",
+  "expr": "2*(5*x-6)+2*(5*x-1)",
+  "deg": 1
+ },
+ {
+  "id": "c-ex5-practice-q#2",
+  "answer": "-17",
+  "prompt": "面積 $=15x^2+\\square x+6$",
+  "kind": "coef",
+  "expr": "(5*x-6)*(5*x-1)-(5*x-9)*2*x",
+  "deg": 1
+ },
+ {
+  "id": "c-ex6-q#1",
+  "answer": "7",
+  "prompt": "(1) $5x\\times(\\quad)=35x^2$，$(\\quad)=\\square x$",
+  "kind": "coef",
+  "expr": "35*x**2/(5*x)",
+  "deg": 1
+ },
+ {
+  "id": "c-ex6-q#2",
+  "answer": "7/5",
+  "prompt": "(2) $5x\\times(\\quad)=7x^2$，$(\\quad)=\\square x$",
+  "kind": "coef",
+  "expr": "7*x**2/(5*x)",
+  "deg": 1
+ },
+ {
+  "id": "c-ex6-faded-q",
+  "answer": "9/2",
+  "prompt": "$4x\\times(\\quad)=18x^2$，$(\\quad)=\\square x$，□ 是多少？（分數寫成 a/b）",
+  "kind": "coef",
+  "expr": "18*x**2/(4*x)",
+  "deg": 1
+ },
+ {
+  "id": "c-ex6-practice-q#1",
+  "answer": "-3",
+  "prompt": "(1) $5x^2\\times(\\quad)=-15x^3$，$(\\quad)=\\square x$",
+  "kind": "coef",
+  "expr": "-15*x**3/(5*x**2)",
+  "deg": 1
+ },
+ {
+  "id": "c-ex6-practice-q#2",
+  "answer": "1/2",
+  "prompt": "(2) $5x\\times(\\quad)=\\dfrac{5}{2}x^2$，$(\\quad)=\\square x$",
+  "kind": "coef",
+  "expr": "Rational(5,2)*x**2/(5*x)",
+  "deg": 1
+ },
+ {
+  "id": "c-ex6-practice-q#3",
+  "answer": "-4",
+  "prompt": "$-6x\\times(\\quad)=24x^2$，$(\\quad)=\\square x$",
+  "kind": "coef",
+  "expr": "24*x**2/(-6*x)",
+  "deg": 1
+ },
+ {
+  "id": "c-terms-q#1",
+  "answer": "9",
+  "prompt": "商式 $=\\square x$",
+  "kind": "divq",
+  "num": "36*x**2",
+  "den": "4*x",
+  "deg": 1
+ },
+ {
+  "id": "c-terms-q#2",
+  "answer": "0",
+  "prompt": "餘式 $=\\square$",
+  "kind": "divr",
+  "num": "36*x**2",
+  "den": "4*x"
+ },
+ {
+  "id": "d-recall-q#1",
+  "answer": "11",
+  "prompt": "$44x^2\\div(4x)=\\square x$",
+  "kind": "coef",
+  "expr": "44*x**2/(4*x)",
+  "deg": 1
+ },
+ {
+  "id": "d-recall-q#2",
+  "answer": "-4",
+  "prompt": "$(-8x)\\div(2x)=\\square$",
+  "kind": "coef",
+  "expr": "-8*x/(2*x)",
+  "deg": 0
+ },
+ {
+  "id": "d-recall-q#3",
+  "answer": "3",
+  "prompt": "$59\\div7$ 的餘數",
+  "kind": "value",
+  "expr": "59 % 7"
+ },
+ {
+  "id": "d-steps-q#1",
+  "answer": "3",
+  "prompt": "商式的常數項",
+  "kind": "divq",
+  "num": "10*x**2+6*x-7",
+  "den": "2*x",
+  "deg": 0
+ },
+ {
+  "id": "d-steps-q#2",
+  "answer": "-7",
+  "prompt": "餘式",
+  "kind": "divr",
+  "num": "10*x**2+6*x-7",
+  "den": "2*x"
+ },
+ {
+  "id": "d-ex7-q#1",
+  "answer": "3",
+  "prompt": "商式的 $x$ 項係數",
+  "kind": "divq",
+  "num": "9*x**2-6*x+5",
+  "den": "3*x",
+  "deg": 1
+ },
+ {
+  "id": "d-ex7-q#2",
+  "answer": "-2",
+  "prompt": "商式的常數項",
+  "kind": "divq",
+  "num": "9*x**2-6*x+5",
+  "den": "3*x",
+  "deg": 0
+ },
+ {
+  "id": "d-ex7-q#3",
+  "answer": "5",
+  "prompt": "餘式",
+  "kind": "divr",
+  "num": "9*x**2-6*x+5",
+  "den": "3*x"
+ },
+ {
+  "id": "d-ex7-practice-q#1",
+  "answer": "-4",
+  "prompt": "(1) $(5x^2-4x+7)\\div x$ 的商式常數項",
+  "kind": "divq",
+  "num": "5*x**2-4*x+7",
+  "den": "x",
+  "deg": 0
+ },
+ {
+  "id": "d-ex7-practice-q#2",
+  "answer": "7",
+  "prompt": "(1) $(5x^2-4x+7)\\div x$ 的餘式",
+  "kind": "divr",
+  "num": "5*x**2-4*x+7",
+  "den": "x"
+ },
+ {
+  "id": "d-ex7-practice-q#3",
+  "answer": "-2",
+  "prompt": "(2) $(4x^2-6x)\\div(-2x)$ 的商式 $x$ 項係數",
+  "kind": "divq",
+  "num": "4*x**2-6*x",
+  "den": "-2*x",
+  "deg": 1
+ },
+ {
+  "id": "d-ex8-q#1",
+  "answer": "2",
+  "prompt": "商式的 $x$ 項係數",
+  "kind": "divq",
+  "num": "4*x**2-2*x+5",
+  "den": "2*x+1",
+  "deg": 1
+ },
+ {
+  "id": "d-ex8-q#2",
+  "answer": "-2",
+  "prompt": "商式的常數項",
+  "kind": "divq",
+  "num": "4*x**2-2*x+5",
+  "den": "2*x+1",
+  "deg": 0
+ },
+ {
+  "id": "d-ex8-q#3",
+  "answer": "7",
+  "prompt": "餘式",
+  "kind": "divr",
+  "num": "4*x**2-2*x+5",
+  "den": "2*x+1"
+ },
+ {
+  "id": "d-ex8-faded-q#1",
+  "answer": "-4",
+  "prompt": "商式的常數項",
+  "kind": "divq",
+  "num": "6*x**2+x-10",
+  "den": "2*x+3",
+  "deg": 0
+ },
+ {
+  "id": "d-ex8-faded-q#2",
+  "answer": "2",
+  "prompt": "餘式",
+  "kind": "divr",
+  "num": "6*x**2+x-10",
+  "den": "2*x+3"
+ },
+ {
+  "id": "d-ex8-practice-q#1",
+  "answer": "-5",
+  "prompt": "(1) $(6x^2-17x-7)\\div(3x-1)$ 的商式常數項",
+  "kind": "divq",
+  "num": "6*x**2-17*x-7",
+  "den": "3*x-1",
+  "deg": 0
+ },
+ {
+  "id": "d-ex8-practice-q#2",
+  "answer": "-12",
+  "prompt": "(1) $(6x^2-17x-7)\\div(3x-1)$ 的餘式",
+  "kind": "divr",
+  "num": "6*x**2-17*x-7",
+  "den": "3*x-1"
+ },
+ {
+  "id": "d-ex8-practice-q#3",
+  "answer": "6",
+  "prompt": "(2) $(-4x^2+12x+1)\\div(-2x+1)$ 的餘式",
+  "kind": "divr",
+  "num": "-4*x**2+12*x+1",
+  "den": "-2*x+1"
+ },
+ {
+  "id": "e-recall-q#1",
+  "answer": "2/5",
+  "prompt": "$2x\\div(5x)=\\square$",
+  "kind": "coef",
+  "expr": "2*x/(5*x)",
+  "deg": 0
+ },
+ {
+  "id": "e-recall-q#2",
+  "answer": "-5/4",
+  "prompt": "$1-\\dfrac{9}{4}=\\square$",
+  "kind": "value",
+  "expr": "1-Rational(9,4)"
+ },
+ {
+  "id": "e-recall-q#3",
+  "answer": "4",
+  "prompt": "$(2x^2-3x+4)\\div x$ 的餘式",
+  "kind": "divr",
+  "num": "2*x**2-3*x+4",
+  "den": "x"
+ },
+ {
+  "id": "e-ex9-q#1",
+  "answer": "1/3",
+  "prompt": "商式的常數項",
+  "kind": "divq",
+  "num": "3*x**2+6*x+1",
+  "den": "3*x+5",
+  "deg": 0
+ },
+ {
+  "id": "e-ex9-q#2",
+  "answer": "-2/3",
+  "prompt": "餘式",
+  "kind": "divr",
+  "num": "3*x**2+6*x+1",
+  "den": "3*x+5"
+ },
+ {
+  "id": "e-ex9-faded-q#1",
+  "answer": "1/4",
+  "prompt": "商式的常數項",
+  "kind": "divq",
+  "num": "4*x**2+2*x+3",
+  "den": "4*x+1",
+  "deg": 0
+ },
+ {
+  "id": "e-ex9-faded-q#2",
+  "answer": "11/4",
+  "prompt": "餘式",
+  "kind": "divr",
+  "num": "4*x**2+2*x+3",
+  "den": "4*x+1"
+ },
+ {
+  "id": "e-ex9-practice-q#1",
+  "answer": "-1/2",
+  "prompt": "(1) $(2x^2+2x+1)\\div(2x+3)$ 的商式常數項",
+  "kind": "divq",
+  "num": "2*x**2+2*x+1",
+  "den": "2*x+3",
+  "deg": 0
+ },
+ {
+  "id": "e-ex9-practice-q#2",
+  "answer": "5/2",
+  "prompt": "(1) $(2x^2+2x+1)\\div(2x+3)$ 的餘式",
+  "kind": "divr",
+  "num": "2*x**2+2*x+1",
+  "den": "2*x+3"
+ },
+ {
+  "id": "e-ex9-practice-q#3",
+  "answer": "1/3",
+  "prompt": "(2) $(x^2-12x+5)\\div(3x+9)$ 的商式 $x$ 項係數",
+  "kind": "divq",
+  "num": "x**2-12*x+5",
+  "den": "3*x+9",
+  "deg": 1
+ },
+ {
+  "id": "e-ex10-q#1",
+  "answer": "-3/4",
+  "prompt": "商式的常數項",
+  "kind": "divq",
+  "num": "4*x**2+1",
+  "den": "4*x+3",
+  "deg": 0
+ },
+ {
+  "id": "e-ex10-q#2",
+  "answer": "13/4",
+  "prompt": "餘式",
+  "kind": "divr",
+  "num": "4*x**2+1",
+  "den": "4*x+3"
+ },
+ {
+  "id": "e-ex10-faded-q#1",
+  "answer": "-3",
+  "prompt": "商式的常數項",
+  "kind": "divq",
+  "num": "x**2-6",
+  "den": "x+3",
+  "deg": 0
+ },
+ {
+  "id": "e-ex10-faded-q#2",
+  "answer": "3",
+  "prompt": "餘式",
+  "kind": "divr",
+  "num": "x**2-6",
+  "den": "x+3"
+ },
+ {
+  "id": "e-ex10-practice-q#1",
+  "answer": "-3",
+  "prompt": "(1) $(3x^2-5)\\div(x+1)$ 的商式常數項",
+  "kind": "divq",
+  "num": "3*x**2-5",
+  "den": "x+1",
+  "deg": 0
+ },
+ {
+  "id": "e-ex10-practice-q#2",
+  "answer": "-2",
+  "prompt": "(1) $(3x^2-5)\\div(x+1)$ 的餘式",
+  "kind": "divr",
+  "num": "3*x**2-5",
+  "den": "x+1"
+ },
+ {
+  "id": "e-ex10-practice-q#3",
+  "answer": "-1/2",
+  "prompt": "(2) $(2x^2-1)\\div(2x+1)$ 的餘式",
+  "kind": "divr",
+  "num": "2*x**2-1",
+  "den": "2*x+1"
+ },
+ {
+  "id": "f-recall-q#1",
+  "answer": "2",
+  "prompt": "$47\\div9$ 的餘數",
+  "kind": "value",
+  "expr": "47 % 9"
+ },
+ {
+  "id": "f-recall-q#2",
+  "answer": "-7",
+  "prompt": "$(2x+1)(x-4)=2x^2+\\square x-4$",
+  "kind": "coef",
+  "expr": "(2*x+1)*(x-4)",
+  "deg": 1
+ },
+ {
+  "id": "f-recall-q#3",
+  "answer": "6",
+  "prompt": "$(x^2+4x-12)\\div(x-2)$ 的商式常數項",
+  "kind": "divq",
+  "num": "x**2+4*x-12",
+  "den": "x-2",
+  "deg": 0
+ },
+ {
+  "id": "f-relation-q",
+  "answer": "11",
+  "prompt": "某一題除法的除式是 $x+2$、商式是 $x+4$、餘式是 $3$。乘回去再加餘式：$(x+2)(x+4)+3=x^2+6x+\\square$，□ 是多少？",
+  "kind": "coef",
+  "expr": "(x+2)*(x+4)+3",
+  "deg": 0
+ },
+ {
+  "id": "f-ex11-q#1",
+  "answer": "-3",
+  "prompt": "A 的 $x$ 項係數",
+  "kind": "coef",
+  "expr": "(2*x-5)*(3*x+6)+3",
+  "deg": 1
+ },
+ {
+  "id": "f-ex11-q#2",
+  "answer": "-27",
+  "prompt": "A 的常數項",
+  "kind": "coef",
+  "expr": "(2*x-5)*(3*x+6)+3",
+  "deg": 0
+ },
+ {
+  "id": "f-ex11-faded-q",
+  "answer": "1",
+  "prompt": "$A=(x+4)(2x-1)+5=2x^2+7x+\\square$，□ 是多少？",
+  "kind": "coef",
+  "expr": "(x+4)*(2*x-1)+5",
+  "deg": 0
+ },
+ {
+  "id": "f-ex11-practice-q#1",
+  "answer": "-3",
+  "prompt": "A 的 $x^2$ 項係數",
+  "kind": "coef",
+  "expr": "(-3*x+1)*(x+5)+2",
+  "deg": 2
+ },
+ {
+  "id": "f-ex11-practice-q#2",
+  "answer": "-14",
+  "prompt": "A 的 $x$ 項係數",
+  "kind": "coef",
+  "expr": "(-3*x+1)*(x+5)+2",
+  "deg": 1
+ },
+ {
+  "id": "f-ex11-practice-q#3",
+  "answer": "7",
+  "prompt": "A 的常數項",
+  "kind": "coef",
+  "expr": "(-3*x+1)*(x+5)+2",
+  "deg": 0
+ },
+ {
+  "id": "f-ex12-q#1",
+  "answer": "2",
+  "prompt": "A 的 $x$ 項係數",
+  "kind": "coef",
+  "expr": "(2*x**2-7*x-8-7)/(x-5)",
+  "deg": 1
+ },
+ {
+  "id": "f-ex12-q#2",
+  "answer": "3",
+  "prompt": "A 的常數項",
+  "kind": "coef",
+  "expr": "(2*x**2-7*x-8-7)/(x-5)",
+  "deg": 0
+ },
+ {
+  "id": "f-ex12-faded-q",
+  "answer": "-2",
+  "prompt": "$A=(3x^2+x-2)\\div(x+1)=3x+\\square$，□ 是多少？",
+  "kind": "coef",
+  "expr": "(3*x**2+x-2)/(x+1)",
+  "deg": 0
+ },
+ {
+  "id": "f-ex12-practice-q#1",
+  "answer": "-3",
+  "prompt": "$-3x^2-x+5$ 除以 A 得商式 $x+4$，餘式 $-39$：A 的 $x$ 項係數",
+  "kind": "coef",
+  "expr": "(-3*x**2-x+5+39)/(x+4)",
+  "deg": 1
+ },
+ {
+  "id": "f-ex12-practice-q#2",
+  "answer": "11",
+  "prompt": "同上：A 的常數項",
+  "kind": "coef",
+  "expr": "(-3*x**2-x+5+39)/(x+4)",
+  "deg": 0
+ },
+ {
+  "id": "f-ex12-practice-q#3",
+  "answer": "-3",
+  "prompt": "$4x^2+5x-3$ 除以 A 得商式 $x+2$，餘式 $3$：A 的常數項",
+  "kind": "coef",
+  "expr": "(4*x**2+5*x-3-3)/(x+2)",
+  "deg": 0
+ }
+]

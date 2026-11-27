@@ -25,7 +25,7 @@ async function loginTeacher(page: Page) {
   expect(refreshed.ok(), await refreshed.text()).toBeTruthy();
   await page.reload();
 }
-async function start(page: Page, context: BrowserContext, title = '和的平方公式') {
+async function start(page: Page, context: BrowserContext, title = '和的平方公式：用面積') {
   await page.getByTestId('lesson-card').filter({ hasText: title }).getByRole('button', { name: '開始上課' }).click();
   await page.locator('#start-form select').selectOption('demo-class');
   await page.locator('#start-form').getByRole('button', { name: '開始上課' }).click();
@@ -205,11 +205,46 @@ test('teacher and students complete numeric, manipulate and handwritten answers 
 });
 
 for (const [lessonTitle, tag] of [
-  ['和的平方公式', 'g8-1-1'],
+  ['和的平方公式：用面積', 'g8-1-1-sum-square'],
+  ['1-1 乘法公式（1）', 'g8-1-1a'],
+  ['1-1 乘法公式（2）', 'g8-1-1b'],
+  ['1-1 乘法公式（3）', 'g8-1-1c'],
+  ['1-1 乘法公式（4）', 'g8-1-1d'],
+  ['1-2 多項式的加減（1）', 'g8-1-2a'],
+  ['1-2 多項式的加減（2）', 'g8-1-2b'],
+  ['1-2 多項式的加減（3）', 'g8-1-2c'],
+  ['1-2 多項式的加減（4）', 'g8-1-2d'],
+  ['1-3 多項式的乘除（1）', 'g8-1-3a'],
+  ['1-3 多項式的乘除（2）', 'g8-1-3b'],
+  ['1-3 多項式的乘除（3）', 'g8-1-3c'],
+  ['1-3 多項式的乘除（4）', 'g8-1-3d'],
+  ['1-3 多項式的乘除（5）', 'g8-1-3e'],
+  ['1-3 多項式的乘除（6）', 'g8-1-3f'],
+  ['2-1 平方根的意義（1）', 'g8-2-1a'],
+  ['2-1 平方根的意義（2）', 'g8-2-1b'],
+  ['2-1 平方根的意義（3）', 'g8-2-1c'],
+  ['2-1 平方根的意義（4）', 'g8-2-1d'],
+  ['2-1 平方根的意義（5）', 'g8-2-1e'],
+  ['2-1 平方根的意義（6）', 'g8-2-1f'],
+  ['5 統計資料處理（1）', 'g8-5a'],
+  ['5 統計資料處理（2）', 'g8-5b'],
+  ['5 統計資料處理（3）', 'g8-5c'],
+  ['5 統計資料處理（4）', 'g8-5d'],
   ['2-2 根式的運算（1）', 'g8-2-2a'],
   ['2-2 根式的運算（2）', 'g8-2-2b'],
   ['2-2 根式的運算（3）', 'g8-2-2c'],
   ['2-2 根式的運算（4）', 'g8-2-2d'],
+  ['1-1 連比例（1）', 'g9-1-1a'],
+  ['1-1 連比例（2）', 'g9-1-1b'],
+  ['1-1 連比例（3）', 'g9-1-1c'],
+  ['1-2 比例線段（1）', 'g9-1-2a'],
+  ['1-2 比例線段（2）', 'g9-1-2b'],
+  ['1-2 比例線段（3）', 'g9-1-2c'],
+  ['1-2 比例線段（4）', 'g9-1-2d'],
+  ['1-3 縮放與相似（1）', 'g9-1-3a'],
+  ['1-3 縮放與相似（2）', 'g9-1-3b'],
+  ['1-3 縮放與相似（3）', 'g9-1-3c'],
+  ['1-3 縮放與相似（4）', 'g9-1-3d'],
   ['1-4 相似三角形的應用（1）', 'g9-1-4a'],
   ['1-4 相似三角形的應用（2）', 'g9-1-4b'],
   ['1-4 相似三角形的應用（3）', 'g9-1-4c'],
@@ -224,6 +259,19 @@ for (const [lessonTitle, tag] of [
   ['3-2 利用十字交乘法因式分解（2）', 'g8-3-2b'],
   ['3-2 利用十字交乘法因式分解（3）', 'g8-3-2c'],
   ['3-2 利用十字交乘法因式分解（4）', 'g8-3-2d'],
+  ['4-1 因式分解法解一元二次方程式（1）', 'g8-4-1a'],
+  ['4-1 因式分解法解一元二次方程式（2）', 'g8-4-1b'],
+  ['4-1 因式分解法解一元二次方程式（3）', 'g8-4-1c'],
+  ['4-1 因式分解法解一元二次方程式（4）', 'g8-4-1d'],
+  ['4-2 配方法與公式解（1）', 'g8-4-2a'],
+  ['4-2 配方法與公式解（2）', 'g8-4-2b'],
+  ['4-2 配方法與公式解（3）', 'g8-4-2c'],
+  ['4-2 配方法與公式解（4）', 'g8-4-2d'],
+  ['4-2 配方法與公式解（5）', 'g8-4-2e'],
+  ['4-2 配方法與公式解（6）', 'g8-4-2f'],
+  ['4-3 應用問題（1）', 'g8-4-3a'],
+  ['4-3 應用問題（2）', 'g8-4-3b'],
+  ['4-3 應用問題（3）', 'g8-4-3c'],
   ['2-1 點、直線與圓之間的位置關係（1）', 'g9-2-1a'],
   ['2-1 點、直線與圓之間的位置關係（2）', 'g9-2-1b'],
   ['2-1 點、直線與圓之間的位置關係（3）', 'g9-2-1c'],
@@ -231,6 +279,17 @@ for (const [lessonTitle, tag] of [
   ['2-2 圓心角、圓周角與弧的關係（2）', 'g9-2-2b'],
   ['2-2 圓心角、圓周角與弧的關係（3）', 'g9-2-2c'],
   ['2-2 圓心角、圓周角與弧的關係（4）', 'g9-2-2d'],
+  ['3-1 證明與推理（1）', 'g9-3-1a'],
+  ['3-1 證明與推理（2）', 'g9-3-1b'],
+  ['3-1 證明與推理（3）', 'g9-3-1c'],
+  ['3-1 證明與推理（4）', 'g9-3-1d'],
+  ['3-1 證明與推理（5）', 'g9-3-1e'],
+  ['3-2 三角形的外心、內心與重心（1）', 'g9-3-2a'],
+  ['3-2 三角形的外心、內心與重心（2）', 'g9-3-2b'],
+  ['3-2 三角形的外心、內心與重心（3）', 'g9-3-2c'],
+  ['3-2 三角形的外心、內心與重心（4）', 'g9-3-2d'],
+  ['3-2 三角形的外心、內心與重心（5）', 'g9-3-2e'],
+  ['3-2 三角形的外心、內心與重心（6）', 'g9-3-2f'],
 ] as const)
 test(`every page of ${tag} fits one screen on projector, iPad and phone`, async ({ browser }) => {
   test.setTimeout(150_000);
@@ -269,7 +328,7 @@ test(`every page of ${tag} fits one screen on projector, iPad and phone`, async 
 test('teacher edits a lesson with live preview, sees AI drafts labelled, and settings never echo the API key', async ({ browser }) => {
   const teacher = await surface(browser, 1440, 900);
   await loginTeacher(teacher.page);
-  await teacher.page.getByTestId('lesson-card').filter({ hasText: '和的平方公式' }).getByRole('button', { name: '編輯' }).click();
+  await teacher.page.getByTestId('lesson-card').filter({ hasText: '和的平方公式：用面積' }).getByRole('button', { name: '編輯' }).click();
   await expect(teacher.page.locator('#preview-stage .viz')).toBeVisible();
   await teacher.page.locator('#preview-slide').selectOption('6');
   await expect(teacher.page.locator('#preview-stage h1')).toContainText('小明');

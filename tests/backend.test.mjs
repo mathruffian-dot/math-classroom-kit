@@ -21,7 +21,7 @@ const hwReal=await import(pathToFileURL(join(dir,'real','homework.mjs')).href);
 const {SupabaseStore,DurableStore,SessionSplitStore,MAX_SNAPSHOT_BYTES}=await import(pathToFileURL(join(dir,'worker','storage.mjs')).href);
 const {ClassroomDurableObject}=await import(pathToFileURL(join(dir,'worker','index.mjs')).href);
 const {aggregateVotes,normalizeGrade,extractJson,isReasoning,numberedWork,parseMarks,chat}=await import(pathToFileURL(join(dir,'worker','ai.mjs')).href);
-const {judgePhotoFinals,validateAnswer,validateActivity,validateLesson,validateRaidBank}=await import(pathToFileURL(join(dir,'worker','validation.mjs')).href);
+const {judgeNumeric,judgePhotoFinals,validateAnswer,validateActivity,validateLesson,validateRaidBank}=await import(pathToFileURL(join(dir,'worker','validation.mjs')).href);
 const expr=await import(pathToFileURL(join(dir,'shared','expr.mjs')).href);
 const {practiceStatus}=await import(pathToFileURL(join(dir,'shared','practice.mjs')).href);
 const quizLib=await import(pathToFileURL(join(dir,'shared','quiz.mjs')).href);
@@ -91,6 +91,11 @@ test('student scope, hidden keys, activity gating, deduplication, and snapshot i
   const after=(await f.call(`/api/sessions/${session.id}`,'GET',null,'student')).body;
   assert.deepEqual(after.lesson.slides[index].activity.correct,activity.correct);assert(after.lesson.slides.every(s=>!('notes'in s)));
   assert.equal(after.aggregate.submitted,1);
+  // 公布結果後不再收新作答（正解已送到學生端）；收回公布即重新開放
+  const late={...submit,submissionId:'late-1'};
+  assert.equal((await f.call(`/api/sessions/${session.id}/answers`,'POST',late,'student')).status,409);
+  await f.call(`/api/sessions/${session.id}/control`,'POST',{action:'results',value:false});
+  assert.equal((await f.call(`/api/sessions/${session.id}/answers`,'POST',late,'student')).status,200);
 });
 
 test('animations stay locked for students until results are shown on that slide; video ranges pass through',async()=>{
@@ -593,8 +598,92 @@ test('student input: full-width characters and keypad parentheses are read corre
 test('simplest radical form and multi-item numeric questions are judged per item',async()=>{
   for(const ok of ['2√3','3+2√2','√6/3','-5√2','7','(3+√2)/2','2sqrt(3)','√(15)','4√6/3+√2','(2/3)√6','-2√2/3','√130/10',
     // 作答鍵盤先按「分數」再打負號：負號在係數括號裡
-    '(-2)/(3)√(2)','(-2/3)√(2)','-((2)/(3))√(2)','((-2)/(3))√(2)','(-2√(2))/(3)'])assert.equal(expr.isSimplestRadical(ok),true,ok);
-  for(const bad of ['√12','1/√2','√2+√2','4√8','√4','3+1+√2','2√3/√3','3/(√7-2)','√5/√3','(-2)/3√8','(-2)/√3','(-1)/(√2)','√13√5','√(13)√(5)','2√3√2'])assert.equal(expr.isSimplestRadical(bad),false,bad);
+    '(-2)/(3)√(2)','(-2/3)√(2)','-((2)/(3))√(2)','((-2)/(3))√(2)','(-2√(2))/(3)','(1+2√3)/4','(3-√5)/2','5/2'])assert.equal(expr.isSimplestRadical(ok),true,ok);
+  for(const bad of ['√12','1/√2','√2+√2','4√8','√4','3+1+√2','2√3/√3','3/(√7-2)','√5/√3','(-2)/3√8','(-2)/√3','(-1)/(√2)','√13√5','√(13)√(5)','2√3√2',
+    // 還能約分
+    '(2+4√3)/4','2√3/4','(2/4)√3','-6√5/3','(6-3√2)/3'])assert.equal(expr.isSimplestRadical(bad),false,bad);
+  // 正確答案是根式時，小數近似值不算對；有理數答案照常。
+  const sr={id:'sr',type:'numeric',prompt:'x＝？',form:'simplest-radical',answer:'(1+√5)/2'};
+  assert.equal(judgeNumeric(sr,'(1+√5)/2').correct,true);
+  assert.equal(judgeNumeric(sr,String((1+Math.sqrt(5))/2)).correct,false);
+  assert.equal(judgeNumeric(sr,'(2+2√5)/4').correct,false);
+  assert.equal(judgeNumeric({...sr,answer:'5/2'},'2.5').correct,true);
+  // 作答鍵盤的負分數：已約分的對、未約分的錯；只把一項換成近似值也錯；前置負號的整個分數照樣合格。
+  const kb={id:'kb',type:'numeric',prompt:'化簡',form:'simplest-radical',answer:'-2√2/3'};
+  assert.equal(judgeNumeric(kb,'(-2)/(3)√(2)').correct,true);
+  assert.equal(judgeNumeric(kb,'(-4)/(6)√(2)').correct,false);
+  assert.equal(judgeNumeric(kb,'(-4/6)√(2)').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'(1+2√3)/2'},'(2+√3×4)/4').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'(1+2√3)/2'},'1/2+√3').correct,true);
+  assert.equal(judgeNumeric({...kb,answer:'-4√2+√3'},'-4√2+1.732050808').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'-4√2+√3'},'√3-4√2').correct,true);
+  assert.equal(judgeNumeric({...kb,answer:'(-5+√13)/6'},'-(5-√(13))/(6)').correct,true);
+  assert.equal(expr.isSimplestRadical('√2^2'),false);
+  // 有限小數是精確分數：0.5+√3 等於 1/2+√3；教材答案寫小數時，學生只寫近似值仍判錯。
+  assert.equal(judgeNumeric({...kb,answer:'(1+2√3)/2'},'0.5+√3').correct,true);
+  assert.equal(judgeNumeric({...kb,answer:'0.5+√3'},'2.232050808').correct,false);
+  // 連續乘除也要約分；根號內的分數、零係數項都不是最簡
+  assert.equal(judgeNumeric({...kb,answer:'√3/2'},'3√3/2/3').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'√3'},'(1/2)×2√3').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'√3/2'},'sqrt(3/4)').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'0'},'0√3').correct,false);
+  // 大數不溢位：兩個很接近的分數不算精確相等
+  assert.equal(expr.compareRadical('100000001/100000002','100000000/100000001'),'differ');
+  assert.equal(expr.compareRadical('!2','2'),'unknown');
+  // 乘數位置、字面精度、極小小數、取餘數、零項
+  assert.equal(judgeNumeric({...kb,answer:'√3/2'},'√3/2').correct,true);
+  assert.equal(judgeNumeric({...kb,answer:'√3/2'},'√3/4×2').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'√3'},'√3/2×2').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'√3'},'1.0000000000000001√3').correct,false);
+  assert.equal(expr.compareRadical('9007199254740993','9007199254740992'),'differ');
+  assert.equal(judgeNumeric({...kb,answer:'√3'},'√3+0.0000000001').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'√3'},'1.732050808%2').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'0'},'0×√3').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'√3'},'0+√3').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'0'},'0').correct,true);
+  assert.equal(judgeNumeric({...kb,answer:'(1+2√3)/2'},'0.5+√3').correct,true);
+  // 第 5 版：分母只能是正整數、殘缺小數、零、比較式、浮點誤差、巢狀根號
+  assert.equal(judgeNumeric({...kb,answer:'√3/2'},'√3/4/0.5').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'√3'},'3/+√3').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'2√3'},'2.√3').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'0'},'0.0').correct,true);
+  assert.equal(judgeNumeric({...kb,answer:'0'},'0.0√3').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'1'},'2>1').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'(100000001√2-141421358)/3'},'100000001√2/3-141421358/3').correct,true);
+  assert.equal(expr.compareRadical('√(2√3)','√6'),'unsupported');
+  assert.equal(expr.isExactRadical('2.√3'),false);
+  assert.throws(()=>validateActivity({...kb,answer:'2.√3'}),/不是最簡根式/);
+  // 第 6 版：有限小數係數、兩分數相乘、+0、零項 .0、巢狀根號多一層括號、條件運算、大根數、0^0
+  assert.equal(judgeNumeric({...kb,answer:'√3/2'},'0.5√(3)').correct,true);
+  assert.equal(judgeNumeric({...kb,answer:'1/2'},'(3/4)(2/3)').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'0'},'+0').correct,true);
+  assert.equal(judgeNumeric({...kb,answer:'√3'},'√3+.0').correct,false);
+  assert.equal(expr.compareRadical('√((2)√3)','√6'),'unsupported');
+  assert.equal(judgeNumeric({...kb,answer:'1'},'2?1:0').correct,false);
+  assert.equal(expr.compareRadical('√1000003/√1000003','1'),'exact');
+  assert.equal(expr.compareRadical('0^0','1'),'unknown');
+  // 第 7 版：形式改由剖析樹判斷
+  for(const ok of ['(√(3)/(2))','-(5-√(13))/(6)','0','+0','0.0','.0','0.5√(3)','0.5+√3','100000001√2/3-141421358/3'])assert.equal(expr.isSimplestRadical(ok),true,ok);
+  assert.equal(judgeNumeric({...kb,answer:'17/16'},'1 1/16').correct,true);
+  assert.equal(judgeNumeric({...kb,answer:'17/16'},'1 7/16').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'17/16'},'１　１／１６').correct,true);
+  assert.equal(judgeNumeric({...kb,answer:'17/16'},'１　７／１６').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'17/16'},'1 1/16').correct,true);
+  assert.equal(judgeNumeric({...kb,answer:'17/16'},'(1+(1)/(16))').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'√3/2'},'√(3)/(+2)').correct,true);
+  assert.equal(judgeNumeric({...kb,answer:'(√2+√3+1)/2'},'(√(2)+(√(3)+1))/(2)').correct,true);
+  assert.equal(judgeNumeric({...kb,answer:'25/4'},'2 5/4').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'17/16'},'1 1/(16)').correct,true);
+  assert.equal(judgeNumeric({...kb,answer:'17/16'},'1 7/(16)').correct,false);
+  assert.throws(()=>expr.parseNumberAnswer('1 7'));
+  assert.equal(judgeNumeric({...kb,answer:'60/13'},'6 0/13').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'4+√3'},'4-(-√(3))').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'(-5+√13)/6'},'(-5-(-√(13)))/(6)').correct,false);
+  assert.equal(judgeNumeric({...kb,answer:'(√2+√3+1)/2'},'(√(2)+((√(3)+1)))/(2)').correct,true);
+  assert.equal(expr.compareRadical('((((101/100)^12)^12)^12)^12','1'),'unknown');
+  for(const bad of ['2(1√(3))','-(-2)','2⁴'])assert.equal(expr.isSimplestRadical(bad),false,bad);
+  assert.equal(expr.parseNumberAnswer('2⁴'),16);
+  for(const bad of ['(1/3)√(3)(3/2)','(1)/(3)√(3)((3)/(2))','√(3)+0/(1)','(0)/(1)√(3)','√(3)2','√(2)3','0.','2.√3','√3/4/0.5'])assert.equal(expr.isSimplestRadical(bad),false,bad);
   const {f,lesson,session}=await setup();
   const item={id:'items-q',type:'numeric',prompt:'化成最簡根式',form:'simplest-radical',items:[{prompt:'√12',answer:'2√3'},{prompt:'√18',answer:'3√2'},{prompt:'1/√2',answer:'√2/2'}]};
   const custom={...lesson,id:'items-lesson',slides:[{id:'s1',title:'化簡',body:'',activity:item}]};

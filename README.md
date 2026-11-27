@@ -77,6 +77,65 @@ npm run dev
 | 八上 2-2 根式的運算（2）最簡根式與分母有理化 | 13 | `content/lessons/g8-2-2b.json` |
 | 八上 2-2 根式的運算（3）根式的加減與混合運算 | 13 | `content/lessons/g8-2-2c.json` |
 | 八上 2-2 根式的運算（4）乘法公式與根式 | 12 | `content/lessons/g8-2-2d.json` |
+| 八上 1-1 乘法公式（1）分配律 | 14 | `content/lessons\g8-1-1a.json` |
+| 八上 1-1 乘法公式（2）和的平方公式 | 13 | `content/lessons\g8-1-1b.json` |
+| 八上 1-1 乘法公式（3）差的平方公式 | 13 | `content/lessons\g8-1-1c.json` |
+| 八上 1-1 乘法公式（4）平方差公式 | 14 | `content/lessons\g8-1-1d.json` |
+| 八上 1-2 多項式的加減（1）多項式、項與係數 | 11 | `content/lessons\g8-1-2a.json` |
+| 八上 1-2 多項式的加減（2）次數、升冪與降冪、同類項 | 13 | `content/lessons\g8-1-2b.json` |
+| 八上 1-2 多項式的加減（3）多項式的加法 | 13 | `content/lessons\g8-1-2c.json` |
+| 八上 1-2 多項式的加減（4）多項式的減法與加減混合 | 14 | `content/lessons\g8-1-2d.json` |
+| 八上 1-3 多項式的乘除（1）單項式的乘法與一次式相乘 | 13 | `content/lessons\g8-1-3a.json` |
+| 八上 1-3 多項式的乘除（2）直式乘法與乘法公式 | 13 | `content/lessons\g8-1-3b.json` |
+| 八上 1-3 多項式的乘除（3）周長與面積、乘除互逆 | 12 | `content/lessons\g8-1-3c.json` |
+| 八上 1-3 多項式的乘除（4）多項式的直式除法 | 12 | `content/lessons\g8-1-3d.json` |
+| 八上 1-3 多項式的乘除（5）商式有分數、缺項補零 | 12 | `content/lessons\g8-1-3e.json` |
+| 八上 1-3 多項式的乘除（6）被除式＝除式×商式＋餘式 | 13 | `content/lessons\g8-1-3f.json` |
+| 八上 2-1 平方根的意義（1）根號與 √a 的意義 | 13 | `content/lessons\g8-2-1a.json` |
+| 八上 2-1 平方根的意義（2）√(a²) 的值與完全平方數 | 14 | `content/lessons\g8-2-1b.json` |
+| 八上 2-1 平方根的意義（3）利用質因數分解求根號的值 | 11 | `content/lessons\g8-2-1c.json` |
+| 八上 2-1 平方根的意義（4）十分逼近法與計算機 | 11 | `content/lessons\g8-2-1d.json` |
+| 八上 2-1 平方根的意義（5）平方根的意義 | 13 | `content/lessons\g8-2-1e.json` |
+| 八上 2-1 平方根的意義（6）平方根的應用與總複習 | 11 | `content/lessons\g8-2-1f.json` |
+| 八上 4-1 因式分解法解一元二次方程式（1）一元二次方程式的意義與解 | 14 | `content/lessons\g8-4-1a.json` |
+| 八上 4-1 因式分解法解一元二次方程式（2）A×B＝0 與提公因式 | 14 | `content/lessons\g8-4-1b.json` |
+| 八上 4-1 因式分解法解一元二次方程式（3）乘法公式與十字交乘法 | 13 | `content/lessons\g8-4-1c.json` |
+| 八上 4-1 因式分解法解一元二次方程式（4）係數化簡與求另一解 | 13 | `content/lessons\g8-4-1d.json` |
+| 八上 4-2 配方法與公式解（1）平方根解法 | 13 | `content/lessons\g8-4-2a.json` |
+| 八上 4-2 配方法與公式解（2）x²＋mx 的配方 | 13 | `content/lessons\g8-4-2b.json` |
+| 八上 4-2 配方法與公式解（3）配方法解方程式（二次項係數為 1） | 14 | `content/lessons\g8-4-2c.json` |
+| 八上 4-2 配方法與公式解（4）二次項係數不為 1、重根與無解 | 13 | `content/lessons\g8-4-2d.json` |
+| 八上 4-2 配方法與公式解（5）公式解與判別式 | 12 | `content/lessons\g8-4-2e.json` |
+| 八上 4-2 配方法與公式解（6）重根、無解與係數為分數或負數 | 12 | `content/lessons\g8-4-2f.json` |
+| 八上 4-3 應用問題（1）解題步驟、支付與整數問題 | 15 | `content/lessons\g8-4-3a.json` |
+| 八上 4-3 應用問題（2）路寬與收費問題 | 13 | `content/lessons\g8-4-3b.json` |
+| 八上 4-3 應用問題（3）利用計算機求解的近似值 | 11 | `content/lessons\g8-4-3c.json` |
+| 八上 5 統計資料處理（1）相對次數分配表與折線圖 | 12 | `content/lessons\g8-5a.json` |
+| 八上 5 統計資料處理（2）累積次數分配表與折線圖 | 11 | `content/lessons\g8-5b.json` |
+| 八上 5 統計資料處理（3）累積次數分配折線圖的判讀 | 12 | `content/lessons\g8-5c.json` |
+| 八上 5 統計資料處理（4）累積相對次數分配表與折線圖 | 14 | `content/lessons\g8-5d.json` |
+| 九上 1-1 連比例（1）連比與由兩個比求連比 | 15 | `content/lessons\g9-1-1a.json` |
+| 九上 1-1 連比例（2）由兩數關係求連比、連比例式 | 14 | `content/lessons\g9-1-1b.json` |
+| 九上 1-1 連比例（3）連比例式的運算與應用 | 14 | `content/lessons\g9-1-1c.json` |
+| 九上 1-2 比例線段（1）面積與底邊、平行線截比例線段 | 14 | `content/lessons\g9-1-2a.json` |
+| 九上 1-2 比例線段（2）性質②與判斷平行 | 14 | `content/lessons\g9-1-2b.json` |
+| 九上 1-2 比例線段（3）三角形兩邊中點連線段 | 12 | `content/lessons\g9-1-2c.json` |
+| 九上 1-2 比例線段（4）平行線截比例線段的應用 | 14 | `content/lessons\g9-1-2d.json` |
+| 九上 1-3 縮放與相似（1）縮放圖形 | 14 | `content/lessons\g9-1-3a.json` |
+| 九上 1-3 縮放與相似（2）相似多邊形 | 14 | `content/lessons\g9-1-3b.json` |
+| 九上 1-3 縮放與相似（3）相似三角形的判別：角 | 12 | `content/lessons\g9-1-3c.json` |
+| 九上 1-3 縮放與相似（4）SAS 與 SSS 相似性質 | 14 | `content/lessons\g9-1-3d.json` |
+| 九上 3-1 證明與推理（1）幾何證明的意義與寫法 | 12 | `content/lessons\g9-3-1a.json` |
+| 九上 3-1 證明與推理（2）全等與相似性質的應用 | 10 | `content/lessons\g9-3-1b.json` |
+| 九上 3-1 證明與推理（3）判別平行四邊形與特殊三角形 | 11 | `content/lessons\g9-3-1c.json` |
+| 九上 3-1 證明與推理（4）代數證明：奇數與偶數 | 11 | `content/lessons\g9-3-1d.json` |
+| 九上 3-1 證明與推理（5）代數證明：倍數與大小 | 10 | `content/lessons\g9-3-1e.json` |
+| 九上 3-2 三角形的外心、內心與重心（1）外心的意義與性質 | 11 | `content/lessons\g9-3-2a.json` |
+| 九上 3-2 三角形的外心、內心與重心（2）鈍角、直角、等腰三角形的外心 | 13 | `content/lessons\g9-3-2b.json` |
+| 九上 3-2 三角形的外心、內心與重心（3）內心的意義與性質 | 11 | `content/lessons\g9-3-2c.json` |
+| 九上 3-2 三角形的外心、內心與重心（4）內心與面積、內切圓半徑 | 13 | `content/lessons\g9-3-2d.json` |
+| 九上 3-2 三角形的外心、內心與重心（5）重心的意義與性質 | 12 | `content/lessons\g9-3-2e.json` |
+| 九上 3-2 三角形的外心、內心與重心（6）重心與面積、應用 | 14 | `content/lessons\g9-3-2f.json` |
 
 **課本截圖**：放在 `public/lesson-assets/`。截圖有著作權，所以**不進 git**，只放在專案資料夾，部署時會一起上傳。重製方式見 `scripts/textbook-crops/`。
 

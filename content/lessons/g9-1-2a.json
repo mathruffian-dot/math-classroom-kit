@@ -1,0 +1,3568 @@
+{
+  "schemaVersion": 1,
+  "id": "g9-1-2a",
+  "title": "1-2 比例線段（1）面積與底邊、平行線截比例線段",
+  "description": "先操作「同高的兩個三角形」比較面積與底邊；再拖曳和底邊平行的直線，觀察它把三角形兩邊截成的線段，用面積說明其中的關係。例 1、例 2 與隨堂。",
+  "subject": "數學・九年級 1-2",
+  "duration": 45,
+  "objectives": [
+    "能說明同高三角形的面積與底邊之間的關係，並求面積比",
+    "能用面積說明平行線截比例線段性質",
+    "能寫出 DE // BC 時正確的比例式並求線段長"
+  ],
+  "slides": [
+    {
+      "id": "a-retrieve",
+      "phase": "提取練習",
+      "eyebrow": "01 / 先想起舊工具",
+      "title": "比例式、三角形面積、平行線間的距離",
+      "body": "今天會用到三個舊工具：解比例式、三角形面積＝底×高÷2、兩平行線間的距離處處相等。",
+      "source": "對應課本 1-2 p.20 學習時光機（IRS 數字為自編）",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "segment",
+            "points": [
+              [
+                0.6,
+                8
+              ],
+              [
+                9.4,
+                8
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                0.6,
+                2.5
+              ],
+              [
+                9.4,
+                2.5
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.85,
+            "y": 8,
+            "text": "L",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.9,
+            "y": 2.5,
+            "text": "M",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                2.5,
+                8
+              ],
+              [
+                2.5,
+                2.5
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 2.4,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                7,
+                8
+              ],
+              [
+                7,
+                2.5
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 2.4,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                2.88,
+                2.5
+              ],
+              [
+                2.88,
+                2.88
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.4,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                2.5,
+                2.88
+              ],
+              [
+                2.88,
+                2.88
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.4,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                7.38,
+                2.5
+              ],
+              [
+                7.38,
+                2.88
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.4,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                7,
+                2.88
+              ],
+              [
+                7.38,
+                2.88
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.4,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.6,
+            "y": 8.6,
+            "text": "$L\\,/\\!/\\,M$ ⇒ 兩條垂直線段一樣長",
+            "size": 16,
+            "color": "#5a3fd6",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          }
+        ],
+        "steps": [
+          "平行線間的距離處處相等"
+        ]
+      },
+      "activity": {
+        "id": "a-retrieve-q",
+        "type": "numeric",
+        "prompt": "先想起三個舊工具",
+        "items": [
+          {
+            "prompt": "解比例式 5：8＝10：x，x＝？",
+            "answer": "16"
+          },
+          {
+            "prompt": "三角形的底是 8、高是 5，面積＝？",
+            "answer": "20"
+          },
+          {
+            "prompt": "L // M，兩線的距離是 6。A 在 L 上、B、C 在 M 上，BC＝7，△ABC 的面積＝？",
+            "answer": "21"
+          }
+        ],
+        "explanation": "(1) 內項乘積＝外項乘積：5x＝80，x＝16。(2) 8×5÷2＝20。(3) A 到 BC 的距離就是兩平行線的距離 6，面積＝7×6÷2＝21。"
+      },
+      "notes": "第 (3) 題鋪陳「平行線間同底的三角形面積相等」：不管 A 在 L 上哪裡，高都是 6。"
+    },
+    {
+      "id": "a-predict",
+      "phase": "預測",
+      "eyebrow": "02 / 先猜",
+      "title": "兩個三角形，面積比是多少？",
+      "body": "D 在 BC 上，BD＝4、DC＝12，連 AD 把 △ABC 分成兩塊。先猜：△ABD 面積：△ADC 面積是多少？",
+      "source": "對應課本 1-2 p.20（預測數字為自編）",
+      "activity": {
+        "id": "a-predict-q",
+        "type": "single",
+        "prompt": "△ABD 面積：△ADC 面積＝？",
+        "options": [
+          "1：3",
+          "1：4",
+          "3：1",
+          "要知道高才能比"
+        ],
+        "explanation": "兩個三角形的高都是 A 到 BC 的距離，面積比只看底：4：12＝1：3。下一頁拖拖看。"
+      },
+      "notes": "預測頁不設正解（只看分布），保留疑問到下一頁的拖拉操作。選 1：4 的學生是把 DC 換成 BC；選「要知道高」的學生還沒想到兩個三角形的高相同。"
+    },
+    {
+      "id": "a-explore",
+      "phase": "具體操作",
+      "eyebrow": "03 / 拖拖看",
+      "title": "同一個高的兩個三角形",
+      "body": "拖藍點 D 改變兩段底邊，拖橘點 A 左右移動（高不變）。看兩塊面積和兩段底邊。",
+      "source": "對應課本 1-2 p.20（可拖曳的圖為自編）",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "points": [
+          {
+            "id": "A",
+            "x": 4,
+            "y": 8.5,
+            "snap": 0.5,
+            "lock": "x",
+            "minX": 0.5,
+            "maxX": 10.5,
+            "color": "#ff7a45"
+          },
+          {
+            "id": "D",
+            "x": 7,
+            "y": 2,
+            "snap": 0.5,
+            "lock": "x",
+            "minX": 1.5,
+            "maxX": 9.5,
+            "color": "#2f80ed"
+          }
+        ],
+        "shapes": [
+          {
+            "type": "segment",
+            "points": [
+              [
+                0.2,
+                2
+              ],
+              [
+                10.8,
+                2
+              ]
+            ],
+            "color": "#c3c8da",
+            "width": 1.2,
+            "dash": true
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                "Ax",
+                8.5
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                "Dx",
+                2
+              ]
+            ],
+            "fill": "rgba(47,128,237,.22)",
+            "color": "#1f2a56",
+            "width": 2
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                "Ax",
+                8.5
+              ],
+              [
+                "Dx",
+                2
+              ],
+              [
+                10,
+                2
+              ]
+            ],
+            "fill": "rgba(255,138,61,.26)",
+            "color": "#1f2a56",
+            "width": 2
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                "Ax",
+                8.5
+              ],
+              [
+                "Ax",
+                2
+              ]
+            ],
+            "color": "#7b61ff",
+            "width": 1.6,
+            "dash": true
+          },
+          {
+            "type": "text",
+            "x": "Ax+0.45",
+            "y": 5.25,
+            "text": "h",
+            "size": 16,
+            "color": "#7b61ff"
+          },
+          {
+            "type": "text",
+            "x": "Ax",
+            "y": 9,
+            "text": "A",
+            "size": 17,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 0.6,
+            "y": 1.55,
+            "text": "B",
+            "size": 17,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 10.4,
+            "y": 1.55,
+            "text": "C",
+            "size": 17,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": "Dx",
+            "y": 1.45,
+            "text": "D",
+            "size": 17,
+            "color": "#1d4fa3"
+          },
+          {
+            "type": "text",
+            "x": 15,
+            "y": 9.8,
+            "text": "兩個三角形的高都是 h ＝ 6.5",
+            "size": 15,
+            "color": "#5a3fd6"
+          },
+          {
+            "type": "text",
+            "x": 15,
+            "y": 8.4,
+            "text": "$\\overline{BD}$ ＝ {Dx-1}，$\\overline{DC}$ ＝ {10-Dx}",
+            "size": 16,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 15,
+            "y": 7,
+            "text": "$\\triangle ABD$ 面積 ＝ {(Dx-1)*6.5/2}",
+            "size": 16,
+            "color": "#1d4fa3"
+          },
+          {
+            "type": "text",
+            "x": 15,
+            "y": 5.8,
+            "text": "$\\triangle ADC$ 面積 ＝ {(10-Dx)*6.5/2}",
+            "size": 16,
+            "color": "#b4541a"
+          },
+          {
+            "type": "text",
+            "x": 15,
+            "y": 4.2,
+            "text": "面積的比值 ＝ {round((Dx-1)/(10-Dx)*100)/100}",
+            "size": 16,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 15,
+            "y": 3,
+            "text": "$\\overline{BD}\\div\\overline{DC}$ ＝ {round((Dx-1)/(10-Dx)*100)/100}",
+            "size": 16,
+            "color": "#1f2a56"
+          }
+        ],
+        "readouts": [
+          {
+            "label": "△ABD 面積",
+            "expr": "(Dx-1)*6.5/2",
+            "digits": 2
+          },
+          {
+            "label": "△ADC 面積",
+            "expr": "(10-Dx)*6.5/2",
+            "digits": 2
+          },
+          {
+            "label": "BD ÷ DC",
+            "expr": "(Dx-1)/(10-Dx)",
+            "digits": 2
+          }
+        ],
+        "caption": "拖橘點 A（只能左右移動）和藍點 D（在 BC 上移動），比較兩塊面積和兩段底邊"
+      },
+      "activity": {
+        "id": "a-explore-q",
+        "type": "manipulate",
+        "prompt": "拖 D，讓 △ABD 面積：△ADC 面積＝1：2，再按「送出我的操作」。",
+        "check": "abs(2*(Dx-1)-(10-Dx))<0.01",
+        "record": [
+          "Ax",
+          "Dx"
+        ],
+        "explanation": "BD：DC 也要是 1：2，D 在 BC 的三等分點（BD＝3）。固定 D、左右移動 A 時，高和兩段底都不變，兩塊面積各自不變；固定 A、移動 D，兩塊面積才隨底的長短改變，而面積比一直等於 BD：DC。"
+      },
+      "notes": "具體操作（CRA）。追問：D 不動、A 往右移，兩塊面積變了嗎？（都不變，因為高不變、底不變）D 移動時，面積比跟誰一樣？"
+    },
+    {
+      "id": "a-key",
+      "phase": "圖式連結",
+      "eyebrow": "04 / 兩種情況",
+      "title": "兩種情況：比較底和高",
+      "body": "先作答；公布後按「下一步」看兩種情況，比較兩個三角形的底和高。",
+      "source": "對應課本 1-2 p.20 說明（IRS 為自編）",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                1,
+                5.8
+              ],
+              [
+                0.4,
+                1.4
+              ],
+              [
+                5,
+                1.4
+              ]
+            ],
+            "fill": "rgba(255,201,60,.24)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                3.6,
+                5.8
+              ],
+              [
+                0.4,
+                1.4
+              ],
+              [
+                5,
+                1.4
+              ]
+            ],
+            "fill": "rgba(47,128,237,.15)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1,
+                5.8
+              ],
+              [
+                3.6,
+                5.8
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.9,
+            "y": 6.25,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.7,
+            "y": 6.25,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.05,
+            "y": 1.05,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 5.35,
+            "y": 1.05,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                1,
+                5.8
+              ],
+              [
+                1,
+                1.4
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 1.6,
+            "dash": true,
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.6,
+                5.8
+              ],
+              [
+                3.6,
+                1.4
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 1.6,
+            "dash": true,
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                7.4,
+                9.6
+              ],
+              [
+                5.6,
+                6.2
+              ],
+              [
+                6.6,
+                6.2
+              ]
+            ],
+            "fill": "rgba(255,138,61,.3)",
+            "color": "#1f2a56",
+            "width": 2,
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                7.4,
+                9.6
+              ],
+              [
+                6.6,
+                6.2
+              ],
+              [
+                9.6,
+                6.2
+              ]
+            ],
+            "fill": "rgba(47,128,237,.2)",
+            "color": "#1f2a56",
+            "width": 2,
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                7.4,
+                9.6
+              ],
+              [
+                7.4,
+                6.2
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 1.6,
+            "dash": true,
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 5.3,
+            "y": 5.85,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.6,
+            "y": 5.75,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.9,
+            "y": 5.85,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.8,
+            "y": 9.4,
+            "text": "❶ $\\triangle ABC$、$\\triangle DBC$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.8,
+            "y": 7.5,
+            "text": "同底、高相等 ⇒ 面積相等",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.8,
+            "y": 5.6000000000000005,
+            "text": "❷ $\\triangle ABD$、$\\triangle ADC$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.8,
+            "y": 3.700000000000001,
+            "text": "同高 ⇒ 面積比＝底的比",
+            "size": 15,
+            "color": "#5a3fd6",
+            "step": 3,
+            "focus": [
+              3
+            ]
+          }
+        ],
+        "steps": [
+          "❶ 兩個三角形的底和高，哪些一樣？",
+          "底相等、高相等：面積相等",
+          "❷ 高相等、底不相等",
+          "Key point：高相等時，面積比＝對應底邊的比"
+        ]
+      },
+      "activity": {
+        "id": "a-key-q",
+        "type": "single",
+        "prompt": "左圖 ❶ 中 AD // BC。若 △ABC 面積是 20，△DBC 面積是多少？",
+        "options": [
+          "10",
+          "40",
+          "20",
+          "要知道 AD 的長才能算"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "△ABC、△DBC 同底 BC，AD // BC 使兩個高相等，所以面積相等＝20。高相等時，面積比＝對應底邊的比（課本 p.20 Key point）。"
+      },
+      "notes": "課本 p.20。重點是「高相等」：同一個頂點、底在同一直線上，或頂點在和底平行的直線上，高都相等。"
+    },
+    {
+      "id": "a-ex1",
+      "phase": "工作範例",
+      "eyebrow": "05 / 例 1 面積與底邊",
+      "title": "同高的三角形，面積比＝底的比",
+      "body": "先自己算：D 在 AB 上，AD＝3、DB＝5。兩題都輸入比值（前項÷後項，分數或等值小數均可）。",
+      "source": "對應課本 1-2 p.21（題目同課本）",
+      "figures": [
+        {
+          "src": "g9-1-2/ex1.png",
+          "alt": "課本 p.21 例 1"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                6.91,
+                9.26
+              ],
+              [
+                0.7,
+                1.64
+              ],
+              [
+                9.3,
+                1.64
+              ]
+            ],
+            "fill": "rgba(255,138,61,.26)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 7.1,
+            "y": 9.62,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.3,
+            "y": 1.24,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.69,
+            "y": 1.23,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.4,
+            "y": 6.77,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.58,
+                6.4
+              ],
+              [
+                9.3,
+                1.64
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                9.3,
+                1.64
+              ],
+              [
+                4.13,
+                5.85
+              ]
+            ],
+            "color": "#7b61ff",
+            "width": 1.4,
+            "dash": true,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.37,
+                6.14
+              ],
+              [
+                4.66,
+                5.9
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.4,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.42,
+                5.61
+              ],
+              [
+                4.66,
+                5.9
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.4,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.73,
+            "y": 5.95,
+            "text": "E",
+            "size": 16,
+            "color": "#7b61ff",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 5.32,
+            "y": 8.18,
+            "text": "3",
+            "size": 15,
+            "color": "#b4541a",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 2.21,
+            "y": 4.37,
+            "text": "5",
+            "size": 15,
+            "color": "#b4541a",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                9.3,
+                1.64
+              ],
+              [
+                4.13,
+                5.85
+              ]
+            ],
+            "color": "#7b61ff",
+            "width": 3,
+            "step": 0,
+            "focus": [
+              0,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                6.91,
+                9.26
+              ],
+              [
+                4.58,
+                6.4
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5,
+            "step": 1,
+            "focus": [
+              1,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.58,
+                6.4
+              ],
+              [
+                0.7,
+                1.64
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 4.5,
+            "step": 1,
+            "focus": [
+              1,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.58,
+                6.4
+              ],
+              [
+                0.7,
+                1.64
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 4.5,
+            "step": 3,
+            "focus": [
+              3,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                6.91,
+                9.26
+              ],
+              [
+                0.7,
+                1.64
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 2.5,
+            "step": 3,
+            "focus": [
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9.4,
+            "text": "$\\overline{CE}$ 是三個三角形共同的高",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7.800000000000001,
+            "text": "(1) $\\triangle ADC$：$\\triangle DBC$＝$\\overline{AD}$：$\\overline{DB}$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 6.2,
+            "text": "＝3：5",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 4.6,
+            "text": "(2) $\\triangle DBC$：$\\triangle ABC$＝$\\overline{DB}$：$\\overline{AB}$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 3,
+            "focus": [
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 3,
+            "text": "＝5：(3＋5)＝5：8",
+            "size": 15,
+            "color": "#5a3fd6",
+            "step": 4,
+            "focus": [
+              4
+            ]
+          }
+        ],
+        "steps": [
+          "過 C 作 AB 的高 CE",
+          "高相同，面積比＝底的比",
+          "代入 AD＝3、DB＝5",
+          "△DBC 的底是 DB，△ABC 的底是 AB",
+          "AB＝AD＋DB"
+        ]
+      },
+      "activity": {
+        "id": "a-ex1-q",
+        "type": "numeric",
+        "prompt": "例 1（請輸入比值：分數或等值小數均可）",
+        "items": [
+          {
+            "prompt": "(1) △ADC 面積：△DBC 面積的比值＝？",
+            "answer": "3/5"
+          },
+          {
+            "prompt": "(2) △DBC 面積：△ABC 面積的比值＝？",
+            "answer": "5/8"
+          }
+        ],
+        "explanation": "(1) 同高 CE，面積比＝AD：DB＝3：5。(2) 面積比＝DB：AB＝5：(3＋5)＝5：8。比值可以寫成約分前的分數，平台依數值判分。"
+      },
+      "notes": "課本 p.21 例 1，教用答案 (1) 3：5 (2) 5：8。鷹架安排：工作範例先讓學生看圖、自己試算並作答，再按「下一步」一行一行對答案；每一行都問「這一行用到哪一個性質？」。"
+    },
+    {
+      "id": "a-semi",
+      "phase": "半完成範例",
+      "eyebrow": "06 / 換你完成最後一步",
+      "title": "由面積比求面積",
+      "body": "D 在 AB 上，AD＝2、DB＝7，△ABC 面積是 36。前面的步驟寫好了，完成最後一步：△ADC 面積＝？",
+      "source": "對應課本 1-2 p.21（自編半完成範例，接例 1）",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                5.45,
+                8.33
+              ],
+              [
+                0.7,
+                2.57
+              ],
+              [
+                9.3,
+                2.57
+              ]
+            ],
+            "fill": "rgba(255,201,60,.24)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 5.53,
+            "y": 8.72,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.27,
+            "y": 2.21,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.73,
+            "y": 2.22,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.25,
+            "y": 7.43,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.39,
+                7.05
+              ],
+              [
+                9.3,
+                2.57
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.5,
+            "y": 8.04,
+            "text": "2",
+            "size": 15,
+            "color": "#b4541a",
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 2.12,
+            "y": 5.16,
+            "text": "7",
+            "size": 15,
+            "color": "#b4541a",
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                5.45,
+                8.33
+              ],
+              [
+                4.39,
+                7.05
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5,
+            "step": 0,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9.2,
+            "text": "$\\triangle ADC$、$\\triangle ABC$ 同高（$C$ 到 $\\overline{AB}$）",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7.499999999999999,
+            "text": "$\\triangle ADC$：$\\triangle ABC$＝$\\overline{AD}$：$\\overline{AB}$＝2：9",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 5.799999999999999,
+            "text": "$\\triangle ADC$＝36×$\\tfrac{2}{9}$＝？",
+            "size": 15,
+            "color": "#e5484d",
+            "step": 0,
+            "focus": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 4.1,
+            "text": "$\\triangle ADC$＝8",
+            "size": 15,
+            "color": "#5a3fd6",
+            "step": 1,
+            "focus": [
+              1
+            ]
+          }
+        ],
+        "steps": [
+          "已寫好的步驟：同高、面積比＝底的比。換你算最後一步",
+          "答案"
+        ]
+      },
+      "activity": {
+        "id": "a-semi-q",
+        "type": "numeric",
+        "prompt": "△ADC 面積＝？",
+        "items": [
+          {
+            "prompt": "△ADC 面積＝？",
+            "answer": "8"
+          }
+        ],
+        "explanation": "△ADC：△ABC＝2：9，△ADC＝36×2/9＝8。"
+      },
+      "notes": "半完成範例：前三步在公布前就看得到（第 0 步），只留最後的計算。"
+    },
+    {
+      "id": "a-ex1-practice",
+      "phase": "隨堂練習",
+      "eyebrow": "07 / 隨堂練習",
+      "title": "例 1 隨堂：梯形被分成三塊",
+      "body": "先在課本上寫完再作答（寫成比值）。左圖是另一組數字的示範（AD＝4、BC＝10）。",
+      "source": "對應課本 1-2 p.21（IRS 是課本原題；左圖的示範數字為自編）",
+      "figures": [
+        {
+          "src": "g9-1-2/ex1-practice.png",
+          "alt": "課本 p.21 例 1 隨堂練習"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                2.59,
+                7.6
+              ],
+              [
+                0.7,
+                3.3
+              ],
+              [
+                9.3,
+                3.3
+              ],
+              [
+                6.03,
+                7.6
+              ]
+            ],
+            "fill": "rgba(229,72,77,.16)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                2.59,
+                7.6
+              ],
+              [
+                5,
+                3.3
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                6.03,
+                7.6
+              ],
+              [
+                5,
+                3.3
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                2.85,
+                3
+              ],
+              [
+                2.85,
+                3.6
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                7.15,
+                3
+              ],
+              [
+                7.15,
+                3.6
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 1.8,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 2.27,
+            "y": 7.89,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.24,
+            "y": 3,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.77,
+            "y": 3.02,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.26,
+            "y": 7.95,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 5.08,
+            "y": 2.71,
+            "text": "M",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.31,
+            "y": 8.15,
+            "text": "4",
+            "size": 15,
+            "color": "#b4541a",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 5,
+            "y": 2.75,
+            "text": "10",
+            "size": 15,
+            "color": "#b4541a",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                0.7,
+                3.3
+              ],
+              [
+                5,
+                3.3
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 4.5,
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                5,
+                3.3
+              ],
+              [
+                9.3,
+                3.3
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 4.5,
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                2.59,
+                7.6
+              ],
+              [
+                6.03,
+                7.6
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5,
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9.2,
+            "text": "$\\overline{BM}$＝$\\overline{MC}$＝5",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7.499999999999999,
+            "text": "三個三角形的高都是梯形的高",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 5.799999999999999,
+            "text": "面積比＝$\\overline{BM}$：$\\overline{AD}$：$\\overline{MC}$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 4.1,
+            "text": "＝5：4：5",
+            "size": 15,
+            "color": "#5a3fd6",
+            "step": 3,
+            "focus": [
+              3
+            ]
+          }
+        ],
+        "steps": [
+          "M 是中點",
+          "AD // BC，三個三角形同高",
+          "面積比＝底的比",
+          "示範的結果"
+        ]
+      },
+      "activity": {
+        "id": "a-ex1-practice-q",
+        "type": "numeric",
+        "prompt": "例 1 隨堂（AD＝7、BC＝12，寫成比值）",
+        "items": [
+          {
+            "prompt": "(1) △ABM 面積：△AMD 面積的比值＝？",
+            "answer": "6/7"
+          },
+          {
+            "prompt": "(2) △AMD 面積：△DMC 面積的比值＝？",
+            "answer": "7/6"
+          }
+        ],
+        "explanation": "(1) BM＝MC＝6，三個三角形同高，△ABM：△AMD＝BM：AD＝6：7。(2) △AMD：△DMC＝AD：MC＝7：6。合起來是 6：7：6。"
+      },
+      "notes": "課本 p.21 隨堂，教用答案 6：7：6（拆成兩個比值作答）。鷹架安排：隨堂先請學生在課本上獨立寫完，再開放 IRS；左圖是另一組數字的示範，寫完再看。"
+    },
+    {
+      "id": "a-slide",
+      "phase": "具體操作",
+      "eyebrow": "08 / 拖曳平行線",
+      "title": "和底邊平行的直線，把兩邊截成什麼？",
+      "body": "上下拖綠點移動和 BC 平行的直線，交 AB、AC 於 D、E；左右拖橘點換一個三角形。比較兩邊被截成的比。",
+      "source": "對應課本 1-2 p.22 平行線截比例線段（可拖曳的圖為自編）",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "points": [
+          {
+            "id": "A",
+            "x": 3.5,
+            "y": 9.5,
+            "snap": 0.5,
+            "lock": "x",
+            "minX": 2,
+            "maxX": 9,
+            "color": "#ff7a45"
+          },
+          {
+            "id": "P",
+            "x": 0.3,
+            "y": 5.5,
+            "snap": 0.5,
+            "lock": "y",
+            "minY": 2.5,
+            "maxY": 8.5,
+            "color": "#12a39a"
+          }
+        ],
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                "Ax",
+                9.5
+              ],
+              [
+                1,
+                1.5
+              ],
+              [
+                10,
+                1.5
+              ]
+            ],
+            "fill": "rgba(255,201,60,.24)",
+            "color": "#1f2a56",
+            "width": 2.2
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                0.2,
+                "Py"
+              ],
+              [
+                10.8,
+                "Py"
+              ]
+            ],
+            "color": "#12a39a",
+            "width": 1.2,
+            "dash": true
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                "1+(Ax-1)*(Py-1.5)/8",
+                "Py"
+              ],
+              [
+                "10+(Ax-10)*(Py-1.5)/8",
+                "Py"
+              ]
+            ],
+            "color": "#12a39a",
+            "width": 3.2
+          },
+          {
+            "type": "text",
+            "x": "Ax",
+            "y": 10,
+            "text": "A",
+            "size": 17,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 0.6,
+            "y": 1.05,
+            "text": "B",
+            "size": 17,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 10.4,
+            "y": 1.05,
+            "text": "C",
+            "size": 17,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": "1+(Ax-1)*(Py-1.5)/8-0.5",
+            "y": "Py+0.3",
+            "text": "D",
+            "size": 17,
+            "color": "#0f766e"
+          },
+          {
+            "type": "text",
+            "x": "10+(Ax-10)*(Py-1.5)/8+0.5",
+            "y": "Py+0.3",
+            "text": "E",
+            "size": 17,
+            "color": "#0f766e"
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                "Ax",
+                9.5
+              ],
+              [
+                "1+(Ax-1)*(Py-1.5)/8",
+                "Py"
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                "1+(Ax-1)*(Py-1.5)/8",
+                "Py"
+              ],
+              [
+                1,
+                1.5
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 4.5
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                "Ax",
+                9.5
+              ],
+              [
+                "10+(Ax-10)*(Py-1.5)/8",
+                "Py"
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                "10+(Ax-10)*(Py-1.5)/8",
+                "Py"
+              ],
+              [
+                10,
+                1.5
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 4.5
+          },
+          {
+            "type": "text",
+            "x": 15,
+            "y": 9.8,
+            "text": "$\\overline{DE}\\,/\\!/\\,\\overline{BC}$（綠線一直平行底邊）",
+            "size": 15,
+            "color": "#0f766e"
+          },
+          {
+            "type": "text",
+            "x": 15,
+            "y": 8.5,
+            "text": "$\\overline{AD}$ ＝ {round((hypot(Ax-1,8)*(9.5-Py)/8)*100)/100}，$\\overline{DB}$ ＝ {round((hypot(Ax-1,8)*(Py-1.5)/8)*100)/100}",
+            "size": 15,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 15,
+            "y": 7.4,
+            "text": "$\\overline{AE}$ ＝ {round((hypot(Ax-10,8)*(9.5-Py)/8)*100)/100}，$\\overline{EC}$ ＝ {round((hypot(Ax-10,8)*(Py-1.5)/8)*100)/100}",
+            "size": 15,
+            "color": "#1f2a56"
+          },
+          {
+            "type": "text",
+            "x": 15,
+            "y": 5.9,
+            "text": "$\\overline{AD}\\div\\overline{DB}$ ＝ {round(((hypot(Ax-1,8)*(9.5-Py)/8)/(hypot(Ax-1,8)*(Py-1.5)/8))*100)/100}",
+            "size": 17,
+            "color": "#1d4fa3"
+          },
+          {
+            "type": "text",
+            "x": 15,
+            "y": 4.7,
+            "text": "$\\overline{AE}\\div\\overline{EC}$ ＝ {round(((hypot(Ax-10,8)*(9.5-Py)/8)/(hypot(Ax-10,8)*(Py-1.5)/8))*100)/100}",
+            "size": 17,
+            "color": "#1d4fa3"
+          }
+        ],
+        "readouts": [
+          {
+            "label": "AD ÷ DB",
+            "expr": "(hypot(Ax-1,8)*(9.5-Py)/8)/(hypot(Ax-1,8)*(Py-1.5)/8)",
+            "digits": 2
+          },
+          {
+            "label": "AE ÷ EC",
+            "expr": "(hypot(Ax-10,8)*(9.5-Py)/8)/(hypot(Ax-10,8)*(Py-1.5)/8)",
+            "digits": 2
+          }
+        ],
+        "caption": "上下拖綠點移動平行線，左右拖橘點 A 換一個三角形，比較兩邊被截成的比"
+      },
+      "activity": {
+        "id": "a-slide-q",
+        "type": "manipulate",
+        "prompt": "拖綠點，讓 AD：DB＝1：3，再看 AE：EC 是多少，然後按「送出我的操作」。",
+        "check": "abs((9.5-Py)/8-0.25)<0.01",
+        "record": [
+          "Ax",
+          "Py"
+        ],
+        "explanation": "AD：DB＝1：3 時，AE：EC 也是 1：3。換一個三角形（拖橘點）也一樣。"
+      },
+      "notes": "具體操作：讓學生看到「不管平行線在哪裡、三角形長什麼樣子，兩邊的比都一樣」。下一頁用面積說明為什麼。"
+    },
+    {
+      "id": "a-why",
+      "phase": "圖式連結",
+      "eyebrow": "09 / 為什麼會一樣",
+      "title": "用面積說明（問題探索）",
+      "body": "DE // BC、AD：DB＝a：b。課本用三個三角形的面積說明 AE：EC 也是 a：b。先作答，公布後按「下一步」看推理。",
+      "source": "對應課本 1-2 p.22 問題探索（IRS 為自編）",
+      "figures": [
+        {
+          "src": "g9-1-2/explore-q.png",
+          "alt": "課本 p.22 問題探索：題目與圖 1"
+        },
+        {
+          "src": "g9-1-2/explore-123.png",
+          "alt": "課本 p.22 問題探索 (1)～(3) 與圖 2～4"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                6.91,
+                8.83
+              ],
+              [
+                0.7,
+                2.07
+              ],
+              [
+                9.3,
+                2.07
+              ]
+            ],
+            "fill": "rgba(255,201,60,.24)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 7.05,
+            "y": 9.21,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.27,
+            "y": 1.72,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.68,
+            "y": 1.65,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.88,
+            "y": 6.16,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.36,
+            "y": 6.11,
+            "text": "E",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                4.3,
+                5.99
+              ],
+              [
+                7.91,
+                5.99
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                6.91,
+                8.83
+              ],
+              [
+                4.3,
+                5.99
+              ],
+              [
+                7.91,
+                5.99
+              ]
+            ],
+            "fill": "rgba(47,128,237,.35)",
+            "color": "rgba(0,0,0,0)",
+            "width": 0.5,
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                0.7,
+                2.07
+              ],
+              [
+                4.3,
+                5.99
+              ],
+              [
+                7.91,
+                5.99
+              ]
+            ],
+            "fill": "rgba(18,163,154,.3)",
+            "color": "rgba(0,0,0,0)",
+            "width": 0.5,
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                0.7,
+                2.07
+              ],
+              [
+                7.91,
+                5.99
+              ]
+            ],
+            "color": "#12a39a",
+            "width": 2,
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                9.3,
+                2.07
+              ],
+              [
+                4.3,
+                5.99
+              ],
+              [
+                7.91,
+                5.99
+              ]
+            ],
+            "fill": "rgba(229,72,77,.25)",
+            "color": "rgba(0,0,0,0)",
+            "width": 0.5,
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                9.3,
+                2.07
+              ],
+              [
+                4.3,
+                5.99
+              ]
+            ],
+            "color": "#e5484d",
+            "width": 2,
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                0.7,
+                2.07
+              ],
+              [
+                4.3,
+                5.99
+              ],
+              [
+                7.91,
+                5.99
+              ]
+            ],
+            "fill": "rgba(18,163,154,.3)",
+            "color": "rgba(0,0,0,0)",
+            "width": 0.5,
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [
+                9.3,
+                2.07
+              ],
+              [
+                4.3,
+                5.99
+              ],
+              [
+                7.91,
+                5.99
+              ]
+            ],
+            "fill": "rgba(229,72,77,.25)",
+            "color": "rgba(0,0,0,0)",
+            "width": 0.5,
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9.4,
+            "text": "連 $\\overline{BE}$：$\\triangle ADE$：$\\triangle BDE$＝$a$：$b$",
+            "size": 14,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7.7,
+            "text": "連 $\\overline{CD}$：$\\triangle ADE$：$\\triangle CDE$＝$\\overline{AE}$：$\\overline{EC}$",
+            "size": 14,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 6,
+            "text": "$\\overline{DE}$ // $\\overline{BC}$ ⇒ $\\triangle BDE$＝$\\triangle CDE$",
+            "size": 14,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 4.300000000000001,
+            "text": "所以 $\\overline{AE}$：$\\overline{EC}$＝$a$：$b$",
+            "size": 14,
+            "color": "#5a3fd6",
+            "step": 3,
+            "focus": [
+              3
+            ]
+          }
+        ],
+        "steps": [
+          "(1) 同高：以 AD、DB 為底",
+          "(2) 同高：以 AE、EC 為底",
+          "(3) 同底 DE，DE // BC 使高相等",
+          "(4) 兩個面積比的後項相等，所以兩個比相等"
+        ]
+      },
+      "activity": {
+        "id": "a-why-q",
+        "type": "single",
+        "prompt": "第 (3) 步為什麼 △BDE 和 △CDE 的面積相等？",
+        "options": [
+          "$\\overline{BD}＝\\overline{CE}$",
+          "同底 $\\overline{DE}$，而且 $\\overline{DE}$ // $\\overline{BC}$，$B$、$C$ 到 $\\overline{DE}$ 的距離相等",
+          "兩個三角形全等",
+          "$D$、$E$ 是兩邊的中點"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "平行線間的距離處處相等：B、C 都在和 DE 平行的 BC 上，所以兩個三角形的高相等，又同底 DE，面積相等。"
+      },
+      "notes": "課本 p.22 問題探索，可搭配書末 [3] 的證明。真假以一般位置的座標判斷（check.py 的 G＝a-why 的座標）。"
+    },
+    {
+      "id": "a-ex2",
+      "phase": "工作範例",
+      "eyebrow": "10 / 例 2 性質①",
+      "title": "平行線截比例線段性質①",
+      "body": "先自己算：DE // BC，AD＝6、DB＝9、AE＝4，EC 是多少？",
+      "source": "對應課本 1-2 p.24（題目同課本）",
+      "figures": [
+        {
+          "src": "g9-1-2/ex2.png",
+          "alt": "課本 p.24 例 2"
+        },
+        {
+          "src": "g9-1-2/prop1-key.png",
+          "alt": "課本 p.23 Key point 平行線截比例線段性質①"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                8.18,
+                8.71
+              ],
+              [
+                0.7,
+                2.19
+              ],
+              [
+                9.3,
+                2.19
+              ]
+            ],
+            "fill": "rgba(255,138,61,.26)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.4,
+            "y": 9.06,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.25,
+            "y": 1.87,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.66,
+            "y": 1.74,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.81,
+            "y": 6.33,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.08,
+            "y": 6.21,
+            "text": "E",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                5.19,
+                6.1
+              ],
+              [
+                8.63,
+                6.1
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 6.32,
+            "y": 7.82,
+            "text": "6",
+            "size": 15,
+            "color": "#b4541a",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 2.58,
+            "y": 4.56,
+            "text": "9",
+            "size": 15,
+            "color": "#b4541a",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 8.95,
+            "y": 7.5,
+            "text": "4",
+            "size": 15,
+            "color": "#b4541a",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.51,
+            "y": 4.24,
+            "text": "?",
+            "size": 15,
+            "color": "#e5484d",
+            "focus": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                5.19,
+                6.1
+              ],
+              [
+                8.63,
+                6.1
+              ]
+            ],
+            "color": "#12a39a",
+            "width": 3,
+            "step": 0,
+            "focus": [
+              0,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                8.18,
+                8.71
+              ],
+              [
+                5.19,
+                6.1
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5,
+            "step": 1,
+            "focus": [
+              1,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                5.19,
+                6.1
+              ],
+              [
+                0.7,
+                2.19
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 4.5,
+            "step": 1,
+            "focus": [
+              1,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                8.18,
+                8.71
+              ],
+              [
+                8.63,
+                6.1
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5,
+            "step": 1,
+            "focus": [
+              1,
+              4
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                8.63,
+                6.1
+              ],
+              [
+                9.3,
+                2.19
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 4.5,
+            "step": 1,
+            "focus": [
+              1,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9.4,
+            "text": "$\\overline{DE}$ // $\\overline{BC}$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7.8500000000000005,
+            "text": "$\\overline{AD}$：$\\overline{DB}$＝$\\overline{AE}$：$\\overline{EC}$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 6.300000000000001,
+            "text": "6：9＝4：$\\overline{EC}$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 4.75,
+            "text": "6$\\overline{EC}$＝36",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 3,
+            "focus": [
+              3,
+              4
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 3.2,
+            "text": "$\\overline{EC}$＝6",
+            "size": 15,
+            "color": "#5a3fd6",
+            "step": 4,
+            "focus": [
+              4
+            ]
+          }
+        ],
+        "steps": [
+          "已知平行",
+          "平行線截比例線段性質①",
+          "代入",
+          "內項乘積＝外項乘積",
+          "答案"
+        ]
+      },
+      "activity": {
+        "id": "a-ex2-q",
+        "type": "numeric",
+        "prompt": "例 2：EC 的長",
+        "items": [
+          {
+            "prompt": "EC＝？",
+            "answer": "6"
+          }
+        ],
+        "explanation": "AD：DB＝AE：EC，6：9＝4：EC，6EC＝36，EC＝6。"
+      },
+      "notes": "課本 p.24 例 2，教用答案 6。課本 p.23 的三種比例式（截圖）在這一頁一起整理。鷹架安排：工作範例先讓學生看圖、自己試算並作答，再按「下一步」一行一行對答案；每一行都問「這一行用到哪一個性質？」。"
+    },
+    {
+      "id": "a-ex2-practice",
+      "phase": "隨堂練習",
+      "eyebrow": "11 / 隨堂練習",
+      "title": "例 2 隨堂：用全長列比例式",
+      "body": "先在課本上寫完再作答。左圖是另一組數字的示範（AB＝9、AC＝15、AD＝3）。",
+      "source": "對應課本 1-2 p.24（IRS 是課本原題；左圖的示範數字為自編）",
+      "figures": [
+        {
+          "src": "g9-1-2/ex2-practice.png",
+          "alt": "課本 p.24 例 2 隨堂練習"
+        }
+      ],
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                0.7,
+                8.68
+              ],
+              [
+                0.7,
+                2.22
+              ],
+              [
+                9.3,
+                2.22
+              ]
+            ],
+            "fill": "rgba(255,201,60,.24)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.42,
+            "y": 9,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.4,
+            "y": 1.72,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.75,
+            "y": 1.9,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.26,
+            "y": 6.68,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.77,
+            "y": 6.89,
+            "text": "E",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                0.7,
+                6.53
+              ],
+              [
+                3.57,
+                6.53
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.15,
+            "y": 7.61,
+            "text": "3",
+            "size": 15,
+            "color": "#b4541a",
+            "focus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                0.7,
+                8.68
+              ],
+              [
+                0.7,
+                6.53
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5,
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                0.7,
+                8.68
+              ],
+              [
+                3.57,
+                6.53
+              ]
+            ],
+            "color": "#2f80ed",
+            "width": 4.5,
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                3.57,
+                6.53
+              ],
+              [
+                9.3,
+                2.22
+              ]
+            ],
+            "color": "#ff8a3d",
+            "width": 4.5,
+            "step": 3,
+            "focus": [
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9.2,
+            "text": "$\\overline{AD}$：$\\overline{AB}$＝$\\overline{AE}$：$\\overline{AC}$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 7.499999999999999,
+            "text": "3：9＝$\\overline{AE}$：15",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 1,
+            "focus": [
+              1,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 5.799999999999999,
+            "text": "$\\overline{AE}$＝5",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 2,
+            "focus": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 4.1,
+            "text": "$\\overline{EC}$＝15－5＝10",
+            "size": 15,
+            "color": "#5a3fd6",
+            "step": 3,
+            "focus": [
+              3
+            ]
+          }
+        ],
+        "steps": [
+          "已知 AB、AC 的全長，用「部分：全長」",
+          "代入示範的數字",
+          "解比例式",
+          "EC＝AC－AE"
+        ]
+      },
+      "activity": {
+        "id": "a-ex2-practice-q",
+        "type": "numeric",
+        "prompt": "例 2 隨堂（AB＝12、AC＝18、AD＝6）",
+        "items": [
+          {
+            "prompt": "(1) AE＝？",
+            "answer": "9"
+          },
+          {
+            "prompt": "(2) EC＝？",
+            "answer": "9"
+          }
+        ],
+        "explanation": "(1) AD：AB＝AE：AC，6：12＝AE：18，AE＝9。(2) EC＝18－9＝9。"
+      },
+      "notes": "課本 p.24 隨堂，教用答案 AE＝9、EC＝9。鷹架安排：隨堂先請學生在課本上獨立寫完，再開放 IRS；左圖是另一組數字的示範，寫完再看。"
+    },
+    {
+      "id": "a-error",
+      "phase": "錯誤分析",
+      "eyebrow": "12 / 找錯",
+      "title": "小宇的 EC 對嗎？",
+      "body": "DE // BC，AD＝10、DB＝25、AE＝12，求 EC。小宇的寫法如右。找出第一個做錯的那一行，寫出更正和理由。",
+      "source": "對應課本 1-2 p.24（自編錯誤分析）",
+      "interactive": {
+        "view": {
+          "xMin": 0,
+          "xMax": 20,
+          "yMin": 0,
+          "yMax": 11,
+          "aspect": "equal"
+        },
+        "shapes": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                3.39,
+                9.17
+              ],
+              [
+                0.7,
+                1.73
+              ],
+              [
+                9.3,
+                1.73
+              ]
+            ],
+            "fill": "rgba(255,201,60,.24)",
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 3.28,
+            "y": 9.56,
+            "text": "A",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 0.35,
+            "y": 1.27,
+            "text": "B",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 9.71,
+            "y": 1.34,
+            "text": "C",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 2.28,
+            "y": 7.31,
+            "text": "D",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 5.31,
+            "y": 7.4,
+            "text": "E",
+            "size": 16,
+            "color": "#1f2a56",
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "segment",
+            "points": [
+              [
+                2.62,
+                7.05
+              ],
+              [
+                5.08,
+                7.05
+              ]
+            ],
+            "color": "#1f2a56",
+            "width": 2,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 2.49,
+            "y": 8.3,
+            "text": "10",
+            "size": 15,
+            "color": "#b4541a",
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 1.14,
+            "y": 4.58,
+            "text": "25",
+            "size": 15,
+            "color": "#b4541a",
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 4.67,
+            "y": 8.45,
+            "text": "12",
+            "size": 15,
+            "color": "#b4541a",
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 9.6,
+            "text": "小宇：",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 8.1,
+            "text": "① $\\overline{AD}$：$\\overline{DB}$＝$\\overline{AE}$：$\\overline{EC}$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 6.6,
+            "text": "② 10：25＝12：$\\overline{EC}$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 5.1,
+            "text": "③ 25$\\overline{EC}$＝120",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 3.5999999999999996,
+            "text": "④ $\\overline{EC}$＝$\\tfrac{24}{5}$",
+            "size": 15,
+            "color": "#1f2a56",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          },
+          {
+            "type": "text",
+            "x": 14.7,
+            "y": 2.0999999999999996,
+            "text": "哪一行開始錯？ ？",
+            "size": 15,
+            "color": "#e5484d",
+            "step": 0,
+            "focus": [
+              0
+            ]
+          }
+        ],
+        "steps": [
+          "小宇的寫法：找出開始錯的那一行"
+        ]
+      },
+      "activity": {
+        "id": "a-error-q",
+        "type": "canvas",
+        "prompt": "小宇從哪一行開始錯？寫出更正後的式子、理由和 EC 的長。",
+        "canvas": "grid",
+        "allowPhoto": true,
+        "aiAllowed": true,
+        "rubric": {
+          "criteria": [
+            {
+              "id": "find",
+              "label": "找出錯誤",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有指出哪一步做錯，或只說有錯"
+                },
+                {
+                  "score": 1,
+                  "description": "指出第一個做錯的步驟"
+                },
+                {
+                  "score": 2,
+                  "description": "指出第一個做錯的步驟，並說明為什麼錯"
+                }
+              ]
+            },
+            {
+              "id": "fix",
+              "label": "更正",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有更正，或只抄題目給的數、照抄錯例的結果"
+                },
+                {
+                  "score": 1,
+                  "description": "只寫出正確結果而沒有更正後的算式，或算式對但結果有誤"
+                },
+                {
+                  "score": 2,
+                  "description": "寫出更正後的算式，並用題目的數值算出正確結果"
+                }
+              ]
+            }
+          ],
+          "reference": "第③行錯：比例式「內項乘積＝外項乘積」，10：25＝12：EC 應該是 10×EC＝25×12，10EC＝300，EC＝30。（小宇把 25 和 EC 相乘、10 和 12 相乘，乘錯了項。）",
+          "graderNotes": "驗算：10：25＝12：30 兩邊比值都是 2/5。也可以看圖檢查：EC 應該比 AE 長。【舉例】「只寫「小宇錯了」」→ find 0、fix 0【舉例】「只寫 EC＝30，沒有指出哪一步」→ find 0、fix 1【舉例】「第③步錯，10×EC＝25×12＝300，EC＝30」→ find 1、fix 2【舉例】「第③步錯，因為交叉相乘要外項乘外項、內項乘內項；10×EC＝25×12＝300，EC＝30」→ find 2、fix 2【舉例】「第③步錯，要寫 10×EC＝25×12＝300，EC＝3」→ find 1、fix 1"
+        }
+      },
+      "notes": "常見迷思：比例式交叉相乘時搭錯項。收件後按「AI 批改」，覆核後發回。挑一兩份典型的寫法投影出來，請全班說出「哪一行、為什麼、怎麼改」。"
+    },
+    {
+      "id": "a-exit",
+      "phase": "出場券",
+      "eyebrow": "13 / 出場券",
+      "title": "用自己的話說",
+      "body": "回想拖拉、問題探索與例 2，用自己的話回答：圖在紙上畫，短答欄填你的數字、算式和推理。",
+      "source": "對應課本 1-2 p.20–23 Key point（自編出場券）",
+      "activity": {
+        "id": "a-exit-q",
+        "type": "short",
+        "prompt": "在紙上畫一個 △ABC 和 DE // BC，自訂 AD、DB、AE 的長（不要用課本或今天的數字），算出 EC；再用你的數字寫出 △ADE、△BDE、△CDE 之間的面積比，說明為什麼可以這樣算。",
+        "aiAllowed": true,
+        "rubric": {
+          "criteria": [
+            {
+              "id": "calc",
+              "label": "自訂數字求線段",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有自訂數字，或只抄課本的例子"
+                },
+                {
+                  "score": 1,
+                  "description": "有自訂數字，但沒有寫比例式、比例式對應錯或計算錯"
+                },
+                {
+                  "score": 2,
+                  "description": "自訂數字、寫出對應正確的比例式並算出結果"
+                }
+              ]
+            },
+            {
+              "id": "why",
+              "label": "用面積說明",
+              "points": 2,
+              "levels": [
+                {
+                  "score": 0,
+                  "description": "沒有說明，或只寫出性質的名稱"
+                },
+                {
+                  "score": 1,
+                  "description": "用自己的數字寫出其中一組面積比"
+                },
+                {
+                  "score": 2,
+                  "description": "用自己的數字寫出兩組面積比，並說明哪兩個三角形面積相等、為什麼"
+                }
+              ]
+            }
+          ],
+          "reference": "例：AD＝4、DB＝7、AE＝8，4：7＝8：EC，EC＝14。△ADE：△BDE＝4：7、△ADE：△CDE＝8：14＝4：7，△BDE＝△CDE（同底 DE、DE // BC 使高相等），所以 AD：DB＝AE：EC。",
+          "graderNotes": "用到 6、9、4（例 2）或 12、18、6（隨堂）等今天出現過的數字，calc 給 0。【舉例】「只寫「AD：DB＝AE：EC」」→ calc 0、why 0【舉例】「AD＝4、DB＝7、AE＝8，EC＝14」→ calc 1、why 0【舉例】「AD＝4、DB＝7、AE＝8，4：7＝8：EC，EC＝14；△ADE：△BDE＝4：7，△ADE：△CDE＝8：14，△BDE＝△CDE 因為同底 DE、高相等」→ calc 2、why 2【舉例】「AD＝4、DB＝7、AE＝8，4：11＝8：EC，EC＝22；△ADE：△BDE＝4：7」→ calc 1、why 1"
+        }
+      }
+    },
+    {
+      "id": "a-reflect",
+      "phase": "後設認知",
+      "eyebrow": "最後 / 給自己打分數",
+      "title": "今天的內容，我掌握了多少？",
+      "body": "誠實評估，下一節課會從大家最沒把握的地方開始複習。",
+      "source": "自編自評：對應課本 1-2 p.20–24 重點",
+      "visual": "cards",
+      "notes": "3 分以下的學生，下節課開頭用提取練習再做一次；可以請 4、5 分的同學上台說明「為什麼」。",
+      "activity": {
+        "id": "a-reflect-q",
+        "type": "scale",
+        "prompt": "我能用「同高」求面積比，並寫出平行線截比例線段的比例式",
+        "min": 1,
+        "max": 5,
+        "minLabel": "還需要再看一次",
+        "maxLabel": "可以教別人"
+      }
+    }
+  ]
+}

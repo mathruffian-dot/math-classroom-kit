@@ -59,7 +59,7 @@ test('iPad student: slide, keypad and canvas fit one screen with large touch tar
   await teacher.page.getByLabel('密碼').fill('11235813');
   await teacher.page.locator('#login-form').getByRole('button', { name: '登入' }).click();
   await expect(teacher.page.getByTestId('lesson-card').first()).toBeVisible();
-  await teacher.page.getByTestId('lesson-card').filter({ hasText: '最簡根式' }).getByRole('button', { name: '開始上課' }).click();
+  await teacher.page.getByTestId('lesson-card').filter({ hasText: '最簡根式與分母有理化' }).getByRole('button', { name: '開始上課' }).click();
   await teacher.page.locator('#start-form select').selectOption('demo-class');
   await teacher.page.locator('#start-form').getByRole('button', { name: '開始上課' }).click();
   await expect(teacher.page.getByTestId('session-slide')).toBeVisible();
