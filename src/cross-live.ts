@@ -566,7 +566,14 @@ async function submit(renderCard: () => void) {
   renderCard(); // 中性的「已送出／判定中」，鎖住
   const cards = Object.fromEntries(need.map((s) => [s, placed[s]]));
   try {
-    const r = await H.api<CrossLiveResult & { revision: number; over: boolean; team?: DuelTeam }>(`/sessions/${pend.session}/cross`, 'POST', { runId: pend.run, op: 'submit', itemId: it.id, cards, ...(it.kOptions ? { k } : {}), ...(sign !== null ? { sign } : {}) });
+    const send = () => H.api<CrossLiveResult & { revision: number; over: boolean; team?: DuelTeam }>(`/sessions/${pend.session}/cross`, 'POST', { runId: pend.run, op: 'submit', itemId: it.id, cards, ...(it.kOptions ? { k } : {}), ...(sign !== null ? { sign } : {}) });
+    // 拿到題目 0.3 秒內就送出（伺服器的最短間隔）：保持「判定中」，等一下自動再送一次，不跳錯誤
+    const r = await send().catch(async (e) => {
+      if ((e as { status?: number }).status !== 429 || (e as Error).message !== '太快了，等一下再試') throw e;
+      await new Promise((ok) => setTimeout(ok, 400));
+      if (crossLocal.pending !== pend) throw e;
+      return send();
+    });
     const now = H.view();
     ensureScope(now);
     // 晚到的回應：已經換頁、換課、換場（世代變了）或不是這一題，就不要動現在的畫面（自己的判定中也要清掉）

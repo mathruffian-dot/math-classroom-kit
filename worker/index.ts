@@ -60,6 +60,8 @@ const AI_LAST_ERROR = 'ai-last-error';
 const CROSS_DUE = 'cross-due';
 /** 批改期間多久檢查一次對戰有沒有到期（毫秒）。 */
 const CROSS_TICK = 1000;
+/** 兩次推送最少間隔（毫秒）。 */
+const BROADCAST_GAP = 500;
 /** 比對畫面有沒有變：伺服器時間（serverNow）每次都不同，不列入比對。 */
 function viewDigest(view: unknown): string {
   const { serverNow: _ignored, ...rest } = (view || {}) as { serverNow?: number };
@@ -272,12 +274,33 @@ export class ClassroomDurableObject {
   }
   /** 短時間內多次變更（例如全班一起交卷）合併成一次推送。 */
   private scheduleBroadcast() {
-    if (!this.state.getWebSockets || this.broadcastTimer) return;
+    if (!this.state.getWebSockets) return;
+    // 全班一起作答（例如十字交乘拔河每秒好幾次送出）時，每次推送都要替每條連線算一次畫面。
+    // 計時、排隊、執行中的推送共用一個狀態：同一時間最多一筆推送在排或在跑；期間又有變更就記下來，
+    // 這一筆做完再補推一次（上一次做完後至少隔 BROADCAST_GAP），佇列不會被推送塞滿。
+    if (this.broadcastBusy) {
+      this.broadcastDirty = true;
+      return;
+    }
+    this.broadcastBusy = true;
+    const wait = Math.max(250, this.lastBroadcast + BROADCAST_GAP - Date.now());
     this.broadcastTimer = setTimeout(() => {
       this.broadcastTimer = undefined;
-      void this.enqueue(() => this.broadcast()).catch(() => {});
-    }, 250);
+      void this.enqueue(() => this.broadcast())
+        .catch(() => {})
+        .finally(() => {
+          this.lastBroadcast = Date.now();
+          this.broadcastBusy = false;
+          if (this.broadcastDirty) {
+            this.broadcastDirty = false;
+            this.scheduleBroadcast();
+          }
+        });
+    }, wait);
   }
+  private lastBroadcast = 0;
+  private broadcastBusy = false;
+  private broadcastDirty = false;
   private async broadcast() {
     const sockets = this.state.getWebSockets?.() || [];
     if (!sockets.length) return;

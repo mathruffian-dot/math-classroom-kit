@@ -102,6 +102,10 @@ export class SupabaseStore<T> implements Store<T> {
 const PIECE_CHUNK = 1024 * 1024;
 type PieceManifest = { format: 'json-chunks-v2'; chunks: number; bytes: number };
 async function readPiece<T>(storage: StorageTransaction, key: string): Promise<T | undefined> {
+  return (await readPieceText<T>(storage, key))?.value;
+}
+/** 讀一份資料，連同原始 JSON 的摘要（不必為了比對內容再 stringify 一次）。 */
+async function readPieceText<T>(storage: StorageTransaction, key: string): Promise<{ value: T; digest: string } | undefined> {
   const m = await storage.get<PieceManifest>(`${key}:m`);
   if (!m) return undefined;
   assert(m.format === 'json-chunks-v2' && Number.isInteger(m.chunks) && m.chunks > 0, '資料索引損壞，請使用備份還原', 503);
@@ -111,7 +115,8 @@ async function readPiece<T>(storage: StorageTransaction, key: string): Promise<T
     assert(chunk instanceof Uint8Array && chunk.byteLength === Math.min(PIECE_CHUNK, m.bytes - i * PIECE_CHUNK), '資料區塊缺失，請使用備份還原', 503);
     bytes.set(chunk, i * PIECE_CHUNK);
   }
-  return JSON.parse(new TextDecoder().decode(bytes)) as T;
+  const text = new TextDecoder().decode(bytes);
+  return { value: JSON.parse(text) as T, digest: pieceDigest(text) };
 }
 /** 寫一份資料；回傳寫了幾列（給用量統計）。 */
 async function writePiece(txn: StorageTransaction, key: string, json: string): Promise<number> {
@@ -128,6 +133,14 @@ async function deletePiece(txn: StorageTransaction, key: string) {
   const m = await txn.get<PieceManifest>(`${key}:m`);
   for (let i = 0; i < (m?.chunks || 0); i++) await txn.delete(`${key}:c:${i}`);
   await txn.delete(`${key}:m`);
+}
+/** 遞迴凍結（共用的課程物件不能被某一次請求改到；改到會直接丟錯，不會默默改壞）。 */
+function deepFreeze<V>(value: V): V {
+  if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+    Object.freeze(value);
+    for (const v of Object.values(value as Record<string, unknown>)) deepFreeze(v);
+  }
+  return value;
 }
 function pieceDigest(text: string): string {
   let h = 0x811c9dc5;
@@ -161,18 +174,39 @@ export class SessionSplitStore<T extends SplitState<S>, S = unknown> implements 
     private legacy = new DurableStore<T>(storage),
   ) {}
   async read(): Promise<T | undefined> {
-    const main = await readPiece<T & { hot?: string[] }>(this.storage, 'main');
-    if (!main) return this.legacy.read(); // 舊版：全部在一份快照裡，下一次儲存時拆開
+    const piece = await readPieceText<T & { hot?: string[]; lessonIds?: string[] }>(this.storage, 'main');
+    if (!piece) return this.legacy.read(); // 舊版：全部在一份快照裡，下一次儲存時拆開
+    const main = piece.value;
     const sessions: Record<string, S> = {};
     for (const id of main.hot || []) {
       const s = await this.loadSession(id);
       if (s) sessions[id] = s;
     }
     this.known = new Set([...(main.hot || []), ...Object.keys(main.archive || {})]);
-    this.written.set('main', pieceDigest(JSON.stringify(main)));
-    const { hot: _hot, ...rest } = main;
-    return { ...rest, sessions } as unknown as T;
+    this.written.set('main', piece.digest);
+    const { hot: _hot, lessonIds, ...rest } = main;
+    if (!lessonIds) return { ...rest, sessions } as unknown as T; // 課程還在主檔裡（舊格式）：下一次儲存時拆開
+    // 課程分開存、而且讀過的課程留在記憶體（凍結，同一個物件給每一次請求用）：
+    // 主檔不再帶著全部課程內容，每次請求不用整份解析、比對、寫回。
+    const lessons: Record<string, unknown> = {};
+    for (const id of lessonIds) {
+      let hit = this.lessonCache.get(id);
+      if (!hit) {
+        const p = await readPieceText<unknown>(this.storage, `lesson:${id}`);
+        assert(p, '課程資料缺失，請使用備份還原', 503);
+        hit = { obj: deepFreeze(p.value), digest: p.digest };
+        this.lessonCache.set(id, hit);
+      }
+      lessons[id] = hit.obj;
+    }
+    for (const id of [...this.lessonCache.keys()]) if (!lessonIds.includes(id)) this.lessonCache.delete(id);
+    this.lessonsSplit = true;
+    return { ...rest, lessons, sessions } as unknown as T;
   }
+  /** 分開存的課程（課程 ID → 凍結的物件與內容摘要）；只有這個物件會寫課程，所以記憶體裡的就是最新的。 */
+  private lessonCache = new Map<string, { obj: unknown; digest: string }>();
+  /** 儲存空間裡的課程已經分開存了（還沒分開時，第一次儲存要寫全部課程）。 */
+  private lessonsSplit = false;
   countRows(rows: number) {
     this.extraRows += rows;
   }
@@ -201,13 +235,28 @@ export class SessionSplitStore<T extends SplitState<S>, S = unknown> implements 
     const keep = new Set([...hot, ...Object.keys(archive)]);
     const removed = [...this.known].filter((id) => !keep.has(id));
     value.archive = archive;
-    const mainJson = JSON.stringify({ ...value, sessions: undefined, hot }),
+    // 課程：同一個（凍結的）物件就是沒改過，不必 stringify；換了物件才比對內容、有變才寫
+    const lessonsIn = ((value as unknown as { lessons?: Record<string, unknown> }).lessons || {}) as Record<string, unknown>;
+    const lessonIds = Object.keys(lessonsIn);
+    const lessonPuts: [string, string, string, unknown][] = [];
+    for (const id of lessonIds) {
+      const obj = lessonsIn[id],
+        hit = this.lessonCache.get(id);
+      if (this.lessonsSplit && hit?.obj === obj) continue;
+      // 換了物件就直接寫（不靠 32 位元摘要判斷沒變，避免摘要碰撞時漏寫）
+      const json = JSON.stringify(obj);
+      lessonPuts.push([id, json, pieceDigest(json), obj]);
+    }
+    const lessonRemoved = this.lessonsSplit ? [...this.lessonCache.keys()].filter((id) => !(id in lessonsIn)) : [];
+    const mainJson = JSON.stringify({ ...value, sessions: undefined, lessons: undefined, hot, lessonIds }),
       mainDigest = pieceDigest(mainJson);
     const day = new Date(now).toISOString().slice(0, 10);
     await this.storage.transaction(async (txn) => {
       let rows = this.extraRows;
       for (const [id, json] of puts) rows += await writePiece(txn, `sess:${id}`, json);
       for (const id of removed) await deletePiece(txn, `sess:${id}`);
+      for (const [id, json] of lessonPuts) rows += await writePiece(txn, `lesson:${id}`, json);
+      for (const id of lessonRemoved) await deletePiece(txn, `lesson:${id}`);
       if (this.written.get('main') !== mainDigest) rows += await writePiece(txn, 'main', mainJson);
       if (!this.legacyChecked) {
         // 第一次拆開存：刪掉舊版的單一快照
@@ -223,13 +272,16 @@ export class SessionSplitStore<T extends SplitState<S>, S = unknown> implements 
     this.extraRows = 0;
     for (const [id, , d] of puts) this.written.set(id, d);
     for (const id of removed) this.written.delete(id);
+    for (const [id, , d, obj] of lessonPuts) this.lessonCache.set(id, { obj: deepFreeze(obj), digest: d });
+    for (const id of lessonRemoved) this.lessonCache.delete(id);
+    this.lessonsSplit = true;
     this.written.set('main', mainDigest);
     this.known = keep;
   }
   /** 用量：資料大小與今天寫入的列數（設定頁顯示，避免超過免費額度）。 */
   async usage(): Promise<StorageUsage> {
     let dataBytes = 0;
-    for (const key of ['main', ...[...this.known].map((id) => `sess:${id}`)]) dataBytes += (await this.storage.get<PieceManifest>(`${key}:m`))?.bytes || 0;
+    for (const key of ['main', ...[...this.known].map((id) => `sess:${id}`), ...[...this.lessonCache.keys()].map((id) => `lesson:${id}`)]) dataBytes += (await this.storage.get<PieceManifest>(`${key}:m`))?.bytes || 0;
     const day = new Date().toISOString().slice(0, 10);
     const u = await this.storage.get<{ day: string; rows: number }>('usage:rows');
     return { dataBytes, rowsToday: u?.day === day ? u.rows : 0, sessions: this.known.size };

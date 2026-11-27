@@ -2364,6 +2364,8 @@ const FILTER_LABEL = { all: '', unanswered: '未作答', correct: '答對', inco
 /** 搶答層：開放搶答時，學生畫面正中間出現大顆圓形按鈕；有人搶到時，全班畫面正中間顯示座號。 */
 let buzzPressed = '';
 let buzzDismissed = '';
+/** 按過的是「哪一堂課的第幾輪」搶答（每次開放 rounds.buzz 加一）：推送合併、跳過中間的重設畫面時，下一輪照樣可以按。 */
+const buzzRoundKey = (s: { id: string; rounds?: { buzz?: number } }) => `${s.id}:${s.rounds?.buzz ?? 0}`;
 function buzzLayerHtml() {
   const s = view?.session;
   if (s && !s.buzzOpen && !s.buzzWinner) buzzPressed = ''; // 老師重設後，下一輪可以再按
@@ -2376,7 +2378,7 @@ function buzzLayerHtml() {
   }
   if (user.role === 'teacher')
     return `<div class="buzz-layer waiting teacher"><div class="buzz-card"><span class="pulse">${icon('bolt')}搶答開放中…</span>${btn('取消', 'buzz-reset', 'quiet', 'x')}</div></div>`;
-  const pressed = buzzPressed === s.id;
+  const pressed = buzzPressed === buzzRoundKey(s);
   return `<div class="buzz-layer waiting" data-testid="buzz-layer"><button type="button" class="buzz-big" data-action="buzz" data-testid="buzz-button" ${pressed ? 'disabled' : ''} aria-label="搶答">${icon('bolt')}<span>${pressed ? '已按下' : '搶答'}</span></button><p>${pressed ? '等老師公布誰最快…' : '想回答就按！'}</p></div>`;
 }
 function renderBuzzLayer() {
@@ -3855,7 +3857,7 @@ async function action(el: HTMLElement) {
     case 'buzz-reset':
       return control('buzz-reset');
     case 'buzz':
-      buzzPressed = s.id;
+      buzzPressed = buzzRoundKey(s);
       renderBuzzLayer();
       await api(`/sessions/${s.id}/buzz`, 'POST', { submissionId: crypto.randomUUID() });
       return refreshSession();
