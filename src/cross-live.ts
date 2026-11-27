@@ -571,7 +571,12 @@ async function submit(renderCard: () => void) {
     const r = await send().catch(async (e) => {
       if ((e as { status?: number }).status !== 429 || (e as Error).message !== '太快了，等一下再試') throw e;
       await new Promise((ok) => setTimeout(ok, 400));
-      if (crossLocal.pending !== pend) throw e;
+      // 重送前再確認：還在同一個世代、同一頁、同一堂、同一場、同一題（離開了就不送，也不顯示錯誤）
+      const v2 = H.view();
+      if (crossLocal.pending !== pend || pend.gen !== crossLocal.gen || pend.route !== H.route() || v2?.session.id !== pend.session || v2?.cross?.run.id !== pend.run || (v2.cross.mine?.item && v2.cross.mine.item.id !== it.id)) {
+        if (crossLocal.pending === pend) crossLocal.pending = null;
+        throw Object.assign(new Error(''), { status: -1 });
+      }
       return send();
     });
     const now = H.view();
@@ -599,6 +604,7 @@ async function submit(renderCard: () => void) {
     if (crossLocal.pending === pend) crossLocal.pending = null;
     if (pend.gen !== crossLocal.gen) return;
     const status = (e as { status?: number }).status;
+    if (status === -1) return; // 重送前發現已經離開這一題：靜靜取消
     H.toast((e as Error).message, status !== 429);
     // 409（題目已送出）、429（冷卻中／限速）：和伺服器重新同步，冷卻倒數由 mine.cool 重建
     if (status === 409 || status === 429) H.resync();

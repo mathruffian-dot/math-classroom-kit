@@ -4011,7 +4011,9 @@ async function action(el: HTMLElement) {
     case 'buzz':
       buzzPressed = buzzRoundKey(s);
       renderBuzzLayer();
-      await api(`/sessions/${s.id}/buzz`, 'POST', { submissionId: crypto.randomUUID() });
+      await api(`/sessions/${s.id}/buzz`, 'POST', { submissionId: crypto.randomUUID(), round: s.rounds?.buzz ?? 0 }).catch((e) => {
+        if ((e as { status?: number }).status !== 409) throw e;
+      });
       return refreshSession();
     case 'buzz-dismiss':
       buzzDismissed = el.dataset.key || '';

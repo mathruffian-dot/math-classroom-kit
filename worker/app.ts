@@ -2810,6 +2810,8 @@ export async function handleApi(request: Request, ctx: AppContext): Promise<Resp
         assert(user.role === 'student', '只有學生可搶答', 403);
         identifier(body.submissionId);
         assert(!session.ended, '課堂已結束', 409);
+        // 帶了輪次（新版畫面）：上一輪按的、晚到的請求不能拿走這一輪
+        if (body.round !== undefined) assert(body.round === (session.rounds?.buzz ?? 0), '這一輪搶答已經結束', 409);
         if (session.buzzWinner) return json({ winner: session.buzzWinner });
         assert(session.buzzOpen, '搶答尚未開放', 409);
         session.buzzWinner = { seat: user.seat!, at: now() };

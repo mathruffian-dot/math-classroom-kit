@@ -731,7 +731,7 @@ test('wrong submit → 「答錯了，3 秒後再試」 countdown from the serve
     await expect(A.page.getByTestId('xl-card')).toHaveAttribute('data-mode', 'item');
     const s = await solve(A.page);
     await place(A.page, s.wrong, s.k);
-    const res = A.page.waitForResponse((r) => r.url().includes('/cross') && r.request().postDataJSON()?.op === 'submit');
+    const res = A.page.waitForResponse((r) => r.url().includes('/cross') && r.request().postDataJSON()?.op === 'submit' && r.status() === 200);
     await A.page.getByTestId('xl-submit').tap();
     await expect(A.page.getByTestId('xl-flash')).toHaveAttribute('data-ok', 'false');
     // 伺服器給的冷卻長度：同一個回應裡的 mine.cool − serverNow
