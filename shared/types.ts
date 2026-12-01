@@ -1161,6 +1161,8 @@ export interface BankQuestion {
   perf: string[];
   codes: string[];
   difficulty: string;
+  passRate?: number | null;
+  empiricalDifficulty?: string;
   qtype: BankQType;
   stem: string;
   options: string[];
@@ -1182,6 +1184,7 @@ export interface BankFilter {
   sourceSet?: string;
   year?: number;
   difficulty?: string;
+  passBand?: 'high' | 'mid' | 'low';
   qtype?: BankQType;
   q?: string;
 }

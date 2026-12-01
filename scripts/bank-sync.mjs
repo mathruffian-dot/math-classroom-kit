@@ -145,6 +145,8 @@ for (const q of questions) {
     perf: JSON.stringify(strList(q.perf)),
     codes: JSON.stringify(strList(q.codes)),
     difficulty: str(q.difficulty),
+    pass_rate: typeof q.pass_rate === 'number' && Number.isFinite(q.pass_rate) ? q.pass_rate : null,
+    empirical_difficulty: str(q.empirical_difficulty),
     qtype: q.type,
     stem: str(textOf(set)[textKey]).trim(),
     options: JSON.stringify(q.type === 'choice' ? ['A', 'B', 'C', 'D'] : []),
@@ -332,7 +334,7 @@ try {
   await pool(uploads, mode === 'local' ? 4 : jobs, (u) => target.put(u.key, u.file));
 
   const now = Date.now();
-  const COLS = ['id', 'source', 'source_set', 'source_note', 'year', 'num', 'book', 'chapter', 'section', 'topic', 'perf', 'codes', 'difficulty', 'qtype', 'stem', 'options', 'answer', 'answer_rich', 'solution', 'steps', 'trap', 'image_key', 'image_hash', 'solution_image_key', 'solution_image_hash', 'content_hash'];
+  const COLS = ['id', 'source', 'source_set', 'source_note', 'year', 'num', 'book', 'chapter', 'section', 'topic', 'perf', 'codes', 'difficulty', 'pass_rate', 'empirical_difficulty', 'qtype', 'stem', 'options', 'answer', 'answer_rich', 'solution', 'steps', 'trap', 'image_key', 'image_hash', 'solution_image_key', 'solution_image_hash', 'content_hash'];
   const changed = rows.filter((r) => {
     const o = old.get(r.id);
     return !o || o.content_hash !== r.content_hash || Number(o.active) !== 1;

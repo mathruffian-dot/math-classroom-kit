@@ -109,6 +109,8 @@ function questionView(r: Row): BankQuestion {
     perf: arr(r.perf),
     codes: arr(r.codes),
     difficulty: String(r.difficulty ?? ''),
+    passRate: r.pass_rate === null || r.pass_rate === undefined ? null : Number(r.pass_rate),
+    empiricalDifficulty: String(r.empirical_difficulty ?? ''),
     qtype: r.qtype as BankQType,
     stem: String(r.stem ?? ''),
     options: arr(r.options),
@@ -138,6 +140,10 @@ export function parseFilter(input: Record<string, unknown>): BankFilter {
   set('source', optText(input.source, '來源', 10));
   set('sourceSet', optText(input.sourceSet, '卷別', 30));
   set('difficulty', optText(input.difficulty, '難度', 4));
+  if (input.passBand !== undefined && input.passBand !== null && input.passBand !== '') {
+    assert(input.passBand === 'high' || input.passBand === 'mid' || input.passBand === 'low', '全國通過率區間格式不正確');
+    f.passBand = input.passBand;
+  }
   set('q', optText(input.q, '關鍵字', 60));
   if (input.year !== undefined && input.year !== null && input.year !== '') {
     const y = Number(input.year);
@@ -165,6 +171,9 @@ function filterSql(f: BankFilter): { where: string; params: unknown[] } {
   eq('year', f.year);
   eq('difficulty', f.difficulty);
   eq('qtype', f.qtype);
+  if (f.passBand === 'high') where.push('pass_rate >= 0.7');
+  else if (f.passBand === 'mid') where.push('pass_rate >= 0.45 AND pass_rate < 0.7');
+  else if (f.passBand === 'low') where.push('pass_rate IS NOT NULL AND pass_rate < 0.45');
   if (f.code !== undefined) {
     where.push('(EXISTS (SELECT 1 FROM json_each(bank_questions.codes) WHERE value = ?) OR EXISTS (SELECT 1 FROM json_each(bank_questions.perf) WHERE value = ?))');
     params.push(f.code, f.code);

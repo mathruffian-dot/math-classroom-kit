@@ -159,13 +159,15 @@ ${selectHtml('book', '冊別', fc.books.map((b) => [b.book, b.book.replace(/^B/,
 ${selectHtml('chapter', '章節', [...new Set(chapters)].map((c) => [c, c]), f.chapter)}
 ${selectHtml('code', '課綱代碼', fc.codes.map((c) => [c.code, `${c.code} ${c.text.slice(0, 24)}${c.text.length > 24 ? '…' : ''}`]), f.code)}
 ${selectHtml('difficulty', '難度', fc.difficulties.map((d) => [d, d]), f.difficulty)}
+${selectHtml('passBand', '全國通過率', [['high', '高通過率（≥70%）'], ['mid', '中通過率（45–69%）'], ['low', '低通過率（<45%）']], f.passBand)}
 ${selectHtml('qtype', '題型', [['choice', '選擇題'], ['essay', '非選題（第二階段才能出卷）']], f.qtype)}
 <label class="ws-kw">關鍵字<input name="q" type="search" value="${esc(f.q || '')}" placeholder="題號、主題、題幹、詳解" data-testid="ws-filter-q"></label>
 <div class="actions">${btn('搜尋', 'ws-search', 'primary', 'eye', 'data-testid="ws-search"')}${btn('清除條件', 'ws-clear', 'quiet', 'erase')}</div>
 </form>`;
 }
 function qMeta(q: BankQuestion) {
-  return `${tag(esc(q.source))}${tag(esc(q.sourceSet))}${q.book ? tag(esc(q.book)) : ''}${q.difficulty ? tag(esc(q.difficulty), q.difficulty === '難' ? 'red' : q.difficulty === '中' ? 'amber' : 'green') : ''}${q.qtype === 'essay' ? tag('非選', 'warn') : ''}`;
+  const rateTag = q.passRate !== null && q.passRate !== undefined ? tag(`通過率 ${Math.round(q.passRate * 100)}%`) : '';
+  return `${tag(esc(q.source))}${tag(esc(q.sourceSet))}${q.book ? tag(esc(q.book)) : ''}${q.difficulty ? tag(esc(q.difficulty), q.difficulty === '難' ? 'red' : q.difficulty === '中' ? 'amber' : 'green') : ''}${rateTag}${q.qtype === 'essay' ? tag('非選', 'warn') : ''}`;
 }
 function qCard(q: BankQuestion) {
   const inCart = cart.ids.includes(q.id);

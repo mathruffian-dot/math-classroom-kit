@@ -18,7 +18,7 @@ const { handleWorkshop, gradesCsv, parseSeat, WORKSHOP_GRACE_MS } = await import
 function d1() {
   const db = new DatabaseSync(':memory:');
   db.exec('PRAGMA foreign_keys = ON');
-  for (const f of ['0001_practice.sql', '0002_practice_question_hash.sql']) db.exec(readFileSync(`migrations/${f}`, 'utf8'));
+  for (const f of ['0001_practice.sql', '0002_practice_question_hash.sql', '0003_practice_pass_rate.sql']) db.exec(readFileSync(`migrations/${f}`, 'utf8'));
   const api = { calls: 0, before: null };
   const hit = (sql) => {
     api.calls++;
@@ -54,13 +54,13 @@ function d1() {
 }
 function seedBank(db) {
   const ins = db.raw.prepare(
-    "INSERT INTO bank_questions (id, source, source_set, year, num, book, chapter, topic, perf, codes, difficulty, qtype, stem, options, answer, solution, steps, trap, image_key, image_hash, solution_image_key, solution_image_hash, content_hash, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'h', 0)",
+    "INSERT INTO bank_questions (id, source, source_set, year, num, book, chapter, topic, perf, codes, difficulty, pass_rate, empirical_difficulty, qtype, stem, options, answer, solution, steps, trap, image_key, image_hash, solution_image_key, solution_image_hash, content_hash, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'h', 0)",
   );
   const q = (id, num, answer, extra = {}) =>
-    ins.run(id, extra.source ?? '會考', extra.set ?? '900', extra.year ?? 900, num, extra.book ?? 'B1', extra.chapter ?? '第1章', extra.topic ?? `題目${num}`, JSON.stringify(extra.perf ?? ['n-IV-2']), JSON.stringify(extra.codes ?? ['N-7-3']), extra.difficulty ?? '易', extra.qtype ?? 'choice', extra.stem ?? `題幹 ${num}`, JSON.stringify(extra.qtype === 'essay' ? [] : ['A', 'B', 'C', 'D']), answer, `詳解${num}`, JSON.stringify(['步驟一']), '易錯', `default/bank/${id}.png`, `hash-${id}`, extra.sol ? `default/bank/${id}_sol.png` : null, extra.sol ? `solhash-${id}` : null);
-  q('900-01', 1, 'A');
-  q('900-02', 2, 'C', { sol: true });
-  q('900-03', 3, 'D', { book: 'B2', chapter: '第2章', codes: ['A-7-5'], perf: ['a-IV-4'], difficulty: '難', stem: '含 50% 的關鍵字' });
+    ins.run(id, extra.source ?? '會考', extra.set ?? '900', extra.year ?? 900, num, extra.book ?? 'B1', extra.chapter ?? '第1章', extra.topic ?? `題目${num}`, JSON.stringify(extra.perf ?? ['n-IV-2']), JSON.stringify(extra.codes ?? ['N-7-3']), extra.difficulty ?? '易', extra.passRate ?? null, extra.empirical ?? '', extra.qtype ?? 'choice', extra.stem ?? `題幹 ${num}`, JSON.stringify(extra.qtype === 'essay' ? [] : ['A', 'B', 'C', 'D']), answer, `詳解${num}`, JSON.stringify(['步驟一']), '易錯', `default/bank/${id}.png`, `hash-${id}`, extra.sol ? `default/bank/${id}_sol.png` : null, extra.sol ? `solhash-${id}` : null);
+  q('900-01', 1, 'A', { passRate: 0.78, empirical: '高通過率(≥0.70)' });
+  q('900-02', 2, 'C', { sol: true, passRate: 0.56, empirical: '中通過率(0.45-0.69)' });
+  q('900-03', 3, 'D', { book: 'B2', chapter: '第2章', codes: ['A-7-5'], perf: ['a-IV-4'], difficulty: '難', passRate: 0.31, empirical: '低通過率(<0.45)', stem: '含 50% 的關鍵字' });
   q('HL1-01', 1, 'B', { source: '翰林', set: 'HL1', year: 110 });
   q('900-N1', 26, '(1) 3', { qtype: 'essay' });
   db.raw.prepare("INSERT INTO bank_codes (code, kind, text) VALUES ('N-7-3', 'content', '學習內容敘述')").run();
@@ -148,6 +148,11 @@ test('題庫篩選、關鍵字、課綱代碼、隨機抽題（只抽選擇題�
   assert.equal((await f.call('teacher', '/bank?source=翰林')).body.total, 1);
   assert.equal((await f.call('teacher', '/bank?year=110')).body.total, 1);
   assert.equal((await f.call('teacher', '/bank?qtype=essay')).body.total, 1);
+  assert.equal((await f.call('teacher', '/bank?passBand=high')).body.total, 1);
+  assert.equal((await f.call('teacher', '/bank?passBand=mid')).body.total, 1);
+  assert.equal((await f.call('teacher', '/bank?passBand=low')).body.total, 1);
+  assert.equal((await f.call('teacher', '/bank?passBand=high')).body.items[0].passRate, 0.78);
+  assert.equal((await f.call('teacher', '/bank?passBand=bad')).status, 400);
   assert.equal((await f.call('teacher', '/bank?difficulty=難')).body.total, 1);
   assert.equal((await f.call('teacher', '/bank?q=50%25')).body.total, 1, '% 不是萬用字元');
   assert.equal((await f.call('teacher', '/bank?q=_')).body.total, 0, '_ 不是萬用字元');
