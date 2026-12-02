@@ -1,6 +1,7 @@
 // 課後形成性評量與 PK 戰：老師＋3 台 iPad。
 // 驗證：全班同一份卷子、可前後翻與改答案、交卷、結束後看答案；PK 用座位表點選、抽籤＋配電腦、倒數、選了就鎖定、勝負。
 import { test, expect, type Page, type Browser, type BrowserContext } from '@playwright/test';
+import { openAllCourses } from './helpers';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -41,7 +42,7 @@ test('formative quiz for the class, then PK battles picked on the seat map and b
   await teacher.page.getByLabel('帳號').fill('teacher');
   await teacher.page.getByLabel('密碼').fill('11235813');
   await teacher.page.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(teacher.page.getByTestId('lesson-card').first()).toBeVisible();
+  await openAllCourses(teacher.page);
   const cl = (await (await teacher.page.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   await teacher.page.request.patch(`/api/classes/${cl.id}`, { headers: { Origin: baseURL }, data: { requireCode: false } });
   await teacher.page.getByTestId('lesson-card').filter({ hasText: '根式的乘除' }).getByRole('button', { name: '開始上課' }).click();
@@ -192,7 +193,7 @@ test('quiz extras: confidence bets, level pairing, spaced review in the next les
   await tp.getByLabel('帳號').fill('teacher');
   await tp.getByLabel('密碼').fill('11235813');
   await tp.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(tp.getByTestId('lesson-card').first()).toBeVisible();
+  await openAllCourses(tp);
   const cl = (await (await tp.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   await tp.request.patch(`/api/classes/${cl.id}`, { headers: { Origin: baseURL }, data: { requireCode: false } });
   const startLesson = async (title: string) => {

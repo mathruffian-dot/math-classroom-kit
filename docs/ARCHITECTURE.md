@@ -40,7 +40,8 @@ v0.1 的正式資料存於 `classroom_state` JSON payload，透過 atomic compar
 | `POST /api/login` | 公開 | 教師 email/password；學生 classCode/seat/code |
 | `POST /api/logout` | 已登入 | 登出 |
 | `GET /api/me` | 公開 | 目前使用者或 null |
-| `GET /api/dashboard` | 教師 | 課程、班級及場次 |
+| `GET /api/dashboard` | 教師 | 課程、班級及場次（加 `?lite=1` 只回傳課程摘要與 `raids` 清單，不含完整 `slides`） |
+| `GET /api/lessons/:id` | 課程教師 | 單一課程完整內容（含 `slides`） |
 | `PUT /api/lessons/:id` | 教師 | 驗證並儲存 `{lesson}` |
 | `DELETE /api/lessons/:id` | 教師 | 刪除課程 |
 | `POST /api/classes` | 教師 | 建班 `{name,seats}`，回傳識別碼 |

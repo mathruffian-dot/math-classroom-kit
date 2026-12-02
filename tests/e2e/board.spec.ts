@@ -1,5 +1,6 @@
 // 白板畫筆（觸控大螢幕／觸控筆）：漏掉 pointerup 時，下一筆不能接在上一筆後面；快速書寫的點要夠密。
 import { test, expect, type BrowserContext } from '@playwright/test';
+import { openAllCourses } from './helpers';
 
 const baseURL = process.env.E2E_BASE_URL || `http://127.0.0.1:${process.env.MCK_PORT || 8787}`;
 const contexts: BrowserContext[] = [];
@@ -18,6 +19,7 @@ test('pen strokes stay separate when a pointerup is lost (same pen pointerId)', 
   await page.getByLabel('帳號').fill('teacher');
   await page.getByLabel('密碼').fill('11235813');
   await page.locator('#login-form').getByRole('button', { name: '登入' }).click();
+  await openAllCourses(page);
   await page.getByTestId('lesson-card').filter({ hasText: '根式的乘除' }).getByRole('button', { name: '開始上課' }).click();
   await page.locator('#start-form select').selectOption('demo-class');
   await page.locator('#start-form').getByRole('button', { name: '開始上課' }).click();

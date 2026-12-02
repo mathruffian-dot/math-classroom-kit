@@ -1,6 +1,7 @@
 // 幾何題附圖：9-1-4 的課後檢核每題都有圖。學生手機的作答卡看得到圖、不會超出畫面；
 // 老師結束測驗後，在大螢幕點題目可以展開題目、附圖、選項與每個選項的人數。
 import { test, expect, type Browser, type BrowserContext } from '@playwright/test';
+import { openAllCourses } from './helpers';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -28,7 +29,7 @@ test('geometry quiz: every question shows its figure on the phone, and the teach
   await teacher.page.getByLabel('帳號').fill('teacher');
   await teacher.page.getByLabel('密碼').fill('11235813');
   await teacher.page.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(teacher.page.getByTestId('lesson-card').first()).toBeVisible();
+  await openAllCourses(teacher.page);
   const cl = (await (await teacher.page.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   await teacher.page.request.patch(`/api/classes/${cl.id}`, { headers: { Origin: baseURL }, data: { requireCode: false } });
   await teacher.page.getByTestId('lesson-card').filter({ hasText: 'sin、cos、tan' }).getByRole('button', { name: '開始上課' }).click();

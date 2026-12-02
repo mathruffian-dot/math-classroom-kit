@@ -26,7 +26,7 @@ async function teacherPage(browser: Browser) {
   await tp.getByLabel('帳號').fill('teacher');
   await tp.getByLabel('密碼').fill('11235813');
   await tp.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(tp.getByTestId('lesson-card').first()).toBeVisible();
+  await expect(tp.getByTestId('course-filter')).toBeVisible();
   const cl = (await (await tp.request.post('/api/classes', { headers, data: { name: `遊戲區測試${Date.now()}`, seats: 10 } })).json()).classroom;
   classes.push(cl.id);
   await tp.request.patch(`/api/classes/${cl.id}`, { headers, data: { requireCode: false } });
@@ -49,11 +49,17 @@ test('games area: picking a unit and class starts the raid at once; asks before 
   const { tp, classId } = await teacherPage(browser);
   await tp.goto('/#/games');
   await expect(tp.getByRole('heading', { name: '遊戲區' })).toBeVisible();
-  // 有魔王戰題庫的單元各一張卡片（伺服器決定），八上 3-2 有十字交乘的三種玩法
-  for (const key of ['g8-2-2', 'g8-2-3', 'g8-3-1', 'g9-1-4', 'g9-2-1', 'g9-2-2']) await expect(tp.getByTestId(`game-raid-${key}`).getByTestId('game-raid-start')).toBeVisible();
+  // 第一層先看到遊戲類別卡片：魔王戰、十字交乘對戰
+  await expect(tp.getByTestId('game-category-raid')).toBeVisible();
+  await expect(tp.getByTestId('game-category-cross')).toBeVisible();
+  await tp.getByTestId('game-category-cross').click();
   const cross = tp.getByTestId('game-unit-g8-3-2');
   await expect(cross.getByTestId('game-cross')).toBeVisible();
   await expect(cross.getByTestId('game-cross-live')).toBeVisible();
+  await tp.getByTestId('game-back-root').click();
+  await tp.getByTestId('game-category-raid').click();
+  // 有魔王戰題庫的單元各一張卡片（伺服器決定）
+  for (const key of ['g8-2-2', 'g8-2-3', 'g8-3-1', 'g9-1-4', 'g9-2-1', 'g9-2-2']) await expect(tp.getByTestId(`game-raid-${key}`).getByTestId('game-raid-start')).toBeVisible();
   await expect(tp.getByRole('button', { name: '九年級 1-4 1-4 相似三角形的應用：魔王戰：開始魔王戰' })).toBeVisible();
   if (process.env.MCK_SHOT_DIR) await tp.screenshot({ path: `${process.env.MCK_SHOT_DIR}/games-area.png`, fullPage: true });
   // iPad 直向寬度：遊戲區沒有橫向溢出，選單與按鈕夠大
@@ -204,6 +210,7 @@ test('games area: when two picks race, only the last one can ask or start; the d
     await route.continue();
   });
   await tp.goto('/#/games');
+  await tp.getByTestId('game-category-raid').click();
   // 先在 9-1-4 的卡選 A 班按開始，A 班的回應還沒到，又在 9-2-2 的卡選 B 班按開始
   const cardA = tp.getByTestId('game-raid-g9-1-4'),
     cardB = tp.getByTestId('game-raid-g9-2-2');
@@ -258,6 +265,7 @@ test('games area: a late reply to an earlier confirmed start (200 or 409 enter) 
     });
     await tp.goto('/#/dashboard');
     await tp.goto('/#/games');
+    if (await tp.getByTestId('game-category-raid').isVisible()) await tp.getByTestId('game-category-raid').click();
     const cardA = tp.getByTestId('game-raid-g9-1-4'),
       cardB = tp.getByTestId('game-raid-g9-2-2');
     // 卡片畫好、首頁資料載完再選班級（重畫會把選單改回上次的班級）

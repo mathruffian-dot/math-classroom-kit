@@ -30,9 +30,8 @@ try {
 function lint(lesson) {
   const warnings = [];
   const phases = lesson.slides.map((s) => s.phase || '');
-  if (!phases.some((p) => /提取|暖身|先備/.test(p))) warnings.push('沒有「提取練習」頁：建議第一頁先喚起舊知識。');
+  if (!phases.some((p) => /提取|先備/.test(p))) warnings.push('沒有「提取練習」頁：建議第一頁先喚起舊知識。');
   if (!phases.some((p) => /預測/.test(p))) warnings.push('沒有「預測」頁：建議在講解前先讓學生猜一猜。');
-  if (!phases.some((p) => /出場券|後設|自評/.test(p))) warnings.push('沒有「出場券／後設認知」頁。');
   if (!lesson.slides.some((s) => s.interactive)) warnings.push('整份課程沒有可操作視覺化（interactive）。');
   if (!lesson.slides.some((s) => s.activity?.type === 'canvas')) warnings.push('沒有手寫／拍照（canvas）題，無法看到學生的推理過程。');
   for (const [i, s] of lesson.slides.entries()) {
@@ -149,20 +148,8 @@ for (const file of files) {
       continue;
     }
   }
-  // 暖身例行活動放在 content/warmups/<課程 id>.json（scripts/lessons-src/warmups.mjs 產生）：插在課程最前面
+  // 暖身例行活動（content/warmups/*.json）：依老師 2026-12-02 規範，停用課前自動插入「暖身／哪一個不一樣？」頁以免打斷節奏。
   let warmupNote = '';
-  try {
-    const w = JSON.parse(await readFile(join(root, 'content/warmups', `${raw.id}.json`), 'utf8'));
-    for (const slide of w.slides || []) if (raw.slides.some((s) => s.id === slide.id)) throw new Error(`暖身頁 ID「${slide.id}」重複`);
-    raw.slides.unshift(...(w.slides || []));
-    warmupNote = `，暖身 ${(w.slides || []).length} 頁`;
-  } catch (e) {
-    if (e.code !== 'ENOENT') {
-      console.error(`✗ ${file}：暖身 — ${e.message}`);
-      errors++;
-      continue;
-    }
-  }
   // 根式湊數挑戰放在 content/make/<課程 id>.json（scripts/lessons-src/make-puzzles.mjs 產生）：放在上課內容最後、課後檢核頁前面
   let makeNote = '';
   try {

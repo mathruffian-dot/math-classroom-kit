@@ -1,6 +1,7 @@
 // YouTube 影片：老師端有縮圖卡片，點了在對話框播放（youtube-nocookie）；學生端不顯示。
 import { test, expect, type BrowserContext } from '@playwright/test';
 
+import { openAllCourses } from './helpers';
 const baseURL = process.env.E2E_BASE_URL || `http://127.0.0.1:${process.env.MCK_PORT || 8787}`;
 const contexts: BrowserContext[] = [];
 let sessionId = '';
@@ -18,7 +19,7 @@ test('teacher plays an embedded YouTube Short; students do not see the card', as
   await tp.getByLabel('帳號').fill('teacher');
   await tp.getByLabel('密碼').fill('11235813');
   await tp.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(tp.getByTestId('lesson-card').first()).toBeVisible();
+  await openAllCourses(tp);
   const headers = { Origin: baseURL };
   const cl = (await (await tp.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   await tp.request.patch(`/api/classes/${cl.id}`, { headers, data: { requireCode: false } });

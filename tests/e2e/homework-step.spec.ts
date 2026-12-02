@@ -1,6 +1,7 @@
 // 回家作業紅筆「圈出做錯的步驟」：圈要對齊照片（縮放也一樣）、標籤不蓋字、座標壞掉只顯示文字、舊紀錄照常顯示、老師可以改寫或刪除。
 // 不呼叫真的 AI：批改結果用固定的假 AI 回應（route 換掉 API 回覆），老師改寫走真的伺服器（示範批改）。截圖存到 artifacts/redpen-step/。
 import { test, expect, type Browser, type BrowserContext, type Page, type Route } from '@playwright/test';
+import { expectTeacherHome } from './helpers';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -81,7 +82,7 @@ async function setup(browser: Browser) {
   await tp.getByLabel('帳號').fill('teacher');
   await tp.getByLabel('密碼').fill('11235813');
   await tp.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(tp.getByTestId('lesson-card').first()).toBeVisible();
+  await expectTeacherHome(tp);
   const headers = { Origin: baseURL };
   const cl = (await (await tp.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   const created = await (await tp.request.post('/api/homework', { headers, data: { classId: cl.id, lessonId: 'g9-2-1a', seats: [1] } })).json();

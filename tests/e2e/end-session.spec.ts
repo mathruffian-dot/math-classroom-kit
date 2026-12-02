@@ -1,6 +1,7 @@
 // 結束課堂：九年級各課（含魔王戰、步驟格鬥的課）按「結束並保存」後，畫面不當掉、學生看到課堂已結束。
 import { test, expect, type BrowserContext } from '@playwright/test';
 
+import { expectTeacherHome } from './helpers';
 const baseURL = process.env.E2E_BASE_URL || `http://127.0.0.1:${process.env.MCK_PORT || 8787}`;
 const contexts: BrowserContext[] = [];
 const sessions: string[] = [];
@@ -14,7 +15,7 @@ test.beforeAll(async ({ browser }) => {
   await p.getByLabel('帳號').fill('teacher');
   await p.getByLabel('密碼').fill('11235813');
   await p.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(p.getByTestId('lesson-card').first()).toBeVisible();
+  await expectTeacherHome(p);
   storageState = await c.storageState();
   await c.close();
   const sc = await browser.newContext({ baseURL });
@@ -41,7 +42,7 @@ for (const lessonId of ['g9-1-4a', 'g9-1-4b', 'g9-1-4c', 'g9-2-1a', 'g9-2-1b', '
     tp.on('pageerror', (e) => errors.push(e.message));
     tp.on('response', (r) => { if (r.status() >= 500) errors.push(`${r.status()} ${r.url()}`); });
     await tp.goto('/');
-    await expect(tp.getByTestId('lesson-card').first()).toBeVisible();
+    await expectTeacherHome(tp);
     const headers = { Origin: baseURL };
     const d = await (await tp.request.get('/api/dashboard')).json();
     const cl = d.classes.find((c: { code: string }) => c.code === 'DEMO801');
@@ -67,7 +68,7 @@ for (const lessonId of ['g9-1-4a', 'g9-1-4b', 'g9-1-4c', 'g9-2-1a', 'g9-2-1b', '
     // 結束後再操作：主執行緒沒卡住
     expect(await tp.evaluate(() => 1 + 1)).toBe(2);
     await tp.getByRole('button', { name: '返回' }).click();
-    await expect(tp.getByTestId('lesson-card').first()).toBeVisible();
+    await expectTeacherHome(tp);
     expect(errors).toEqual([]);
   });
 }
@@ -77,7 +78,7 @@ test('ending while the network is down shows a clear message; trying again after
   contexts.push(teacher);
   const tp = await teacher.newPage();
   await tp.goto('/');
-  await expect(tp.getByTestId('lesson-card').first()).toBeVisible();
+  await expectTeacherHome(tp);
   const headers = { Origin: baseURL };
   const cl = (await (await tp.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   const id = (await (await tp.request.post('/api/sessions', { headers, data: { lessonId: 'g9-2-1a', classId: cl.id } })).json()).session.id;

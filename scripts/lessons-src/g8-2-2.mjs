@@ -271,7 +271,6 @@ const lessonA = {
         ),
       },
     },
-    reflect('a-reflect', '我能正確計算根式的乘法、除法並比較大小'),
   ],
 };
 
@@ -537,7 +536,6 @@ const lessonB = {
         ),
       },
     },
-    reflect('b-reflect', '我能化成最簡根式並做分母有理化'),
   ],
 };
 
@@ -826,7 +824,6 @@ const lessonC = {
         ),
       },
     },
-    reflect('c-reflect', '我能合併同類方根並做根式的混合運算'),
   ],
 };
 
@@ -1058,7 +1055,6 @@ const lessonD = {
         ),
       },
     },
-    reflect('d-reflect', '我能用乘法公式計算根式並將分母有理化'),
   ],
 };
 

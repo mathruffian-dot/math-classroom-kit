@@ -1,0 +1,18 @@
+請依照 math-classroom-kit/AGENTS.md 的規範，對「2026-12-02 數感課堂分層導覽、操作延遲優化與前後提問頁移除」做獨立唯讀程式碼與教材安全審核。
+
+請先閱讀：
+1. `AGENTS.md`
+2. `docs/REVIEW-2026-12-02-nav-perf-trim.md`
+3. 檢視 `git status` 與 `git diff`（主要改動為 `shared/types.ts`、`worker/app.ts`、`src/main.ts`、`src/styles.css`、`scripts/build-lessons.mjs`、`tests/backend.test.mjs`、`tests/content.test.mjs`、`tests/e2e/course-filter.spec.ts`、`tests/e2e/games.spec.ts`、`docs/AUTHORING.md` 及 `scripts/lessons-src/g*.mjs` / `content/lessons/*.json`）。
+
+請特別檢查以下高風險面向：
+1. 資料契約與權限：`GET /api/dashboard?lite=1`、`GET /api/lessons/:id` 是否有教師跨帳號越權讀取、學生越權讀取、或破壞既有 `Dashboard` 相容性的問題。
+2. 前端狀態一致性與競態：`src/main.ts` 的 3 秒 SWR 快取、`invalidateDashboard()` 涵蓋範圍（含建班、刪班、改課、開課、登出、編輯存檔等）、局部渲染 `#course-list` / `#games-stage` 與競態防護。
+3. 課程清理正確性：`scripts/build-lessons.mjs` 的 `findForbiddenIntroOutro` 是否誤擋正課頁或漏擋、全 86 課與 20 支產生器修改後結構是否完整（`quizPage`、`unitQuizPage`、`raidPage`、`crossPage` 未受破壞）。
+4. 測試涵蓋度與已知風險。
+
+請將結果清楚區分為兩大類：
+- 【阻擋（合併前必修）】：會造成安全漏洞、功能壞掉、資料損壞、或違反專案規則的問題；若沒有，請明確寫「無」。
+- 【應修／建議（可另案處理）】：可進一步改善之處與已知限制。
+
+全程使用繁體中文（台灣）。

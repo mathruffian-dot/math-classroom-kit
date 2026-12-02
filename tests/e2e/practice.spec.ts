@@ -1,6 +1,7 @@
 // 作答限時與補救練習：老師＋2 台 iPad。
 // 驗證：限時開放 → 時間到鎖住 → 老師加時間 → 原題再派一次給答錯的同學（只重做自己錯的小題）→ 逐題作答，老師端即時看到狀態。
 import { test, expect, type Page, type Browser, type BrowserContext } from '@playwright/test';
+import { openAllCourses } from './helpers';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -23,7 +24,7 @@ async function loginTeacher(page: Page) {
   await page.getByLabel('帳號').fill('teacher');
   await page.getByLabel('密碼').fill('11235813');
   await page.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(page.getByTestId('lesson-card').first()).toBeVisible();
+  await openAllCourses(page);
 }
 async function loginStudent(page: Page, seat: number) {
   await page.goto('/#/student');
@@ -54,7 +55,7 @@ test('time limit locks answers, teacher extends; wrong items are re-assigned as 
   await expect(teacher.page.getByTestId('session-slide')).toBeVisible();
   const sessionId = teacher.page.url().split('/session/')[1];
   cleanup.push({ context: teacher.context, id: sessionId });
-  await teacher.page.locator('.slide-dots button').nth(2).click(); // 第 1 頁是暖身；課本 p.73 隨堂（3 小題都是課本原題）
+  await teacher.page.locator('.slide-dots button').nth(1).click(); // 課本 p.73 隨堂（3 小題都是課本原題）
 
   // 預設限時 1 分鐘
   await expect(teacher.page.locator('#activity-seconds')).toHaveValue('60');

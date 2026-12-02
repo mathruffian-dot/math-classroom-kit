@@ -1,5 +1,6 @@
 // 作答鍵盤收起後再點答案框，鍵盤一定要再出現（iPad：滑動面板或按 ✕ 收起鍵盤時，答案框仍保有焦點）。
 import { test, expect, type Browser, type BrowserContext } from '@playwright/test';
+import { openAllCourses } from './helpers';
 
 const baseURL = process.env.E2E_BASE_URL || `http://127.0.0.1:${process.env.MCK_PORT || 8787}`;
 const contexts: BrowserContext[] = [];
@@ -24,7 +25,7 @@ async function setup(browser: Browser, seat: number, width = 820, height = 1180,
   await tp.getByLabel('帳號').fill('teacher');
   await tp.getByLabel('密碼').fill('11235813');
   await tp.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(tp.getByTestId('lesson-card').first()).toBeVisible();
+  await openAllCourses(tp);
   const cl = (await (await tp.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   await tp.request.patch(`/api/classes/${cl.id}`, { headers: { Origin: baseURL }, data: { requireCode: false } });
   await tp.getByTestId('lesson-card').filter({ hasText: '根式的乘除' }).getByRole('button', { name: '開始上課' }).click();
@@ -41,8 +42,8 @@ async function setup(browser: Browser, seat: number, width = 820, height = 1180,
   await p.locator('#login-form').getByRole('button', { name: '登入' }).click();
   await expect(p.getByTestId('session-slide')).toBeVisible();
 
-  // 第 3 頁：課本 p.73 隨堂（3 小題數值填答；第 1 頁是暖身）
-  await tp.locator('.slide-dots button').nth(2).click();
+  // 第 2 頁：課本 p.73 隨堂（3 小題數值填答）
+  await tp.locator('.slide-dots button').nth(1).click();
   await tp.getByTestId('toggle-activity').click();
   const tab = p.locator('.phone-tabs [data-tab="answer"]');
   if (await tab.isVisible()) await tab.click();

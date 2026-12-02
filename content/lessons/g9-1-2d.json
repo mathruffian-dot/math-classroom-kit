@@ -3219,25 +3219,6 @@
           "graderNotes": "兩段的比例要用到不同的頂點：EG 用 AE：AB，GF 用 CF：CD。作 DN // AB 的作法（平行四邊形＋三角形）同樣給滿分。【舉例】「只寫「連 AC」」→ calc 0、aux 0【舉例】「AD＝4、BC＝10、1：1，EF＝7」→ calc 1、aux 0【舉例】「AD＝4、BC＝10、1：1，連 AC 分成 △ABC、△CAD，EG＝10×½＝5、GF＝4×½＝2，EF＝5＋2＝7，兩個三角形各用性質②」→ calc 2、aux 2【舉例】「AD＝4、BC＝10、1：1，作 DN // AB，ABND 是平行四邊形所以 EM＝AD＝4，△DNC 中用性質② MF＝6×½＝3，EF＝4＋3＝7」→ calc 2、aux 2【舉例】「AD＝4、BC＝10、1：2，連 AC 分成 △ABC、△CAD，EG＝10×⅓、GF＝4×⅓，EF＝14/3」→ calc 1、aux 1"
         }
       }
-    },
-    {
-      "id": "d-reflect",
-      "phase": "後設認知",
-      "eyebrow": "最後 / 給自己打分數",
-      "title": "今天的內容，我掌握了多少？",
-      "body": "誠實評估，下一節課會從大家最沒把握的地方開始複習。",
-      "source": "自編自評：對應課本 1-2 p.31–38 重點",
-      "visual": "cards",
-      "notes": "3 分以下的學生，下節課開頭用提取練習再做一次；可以請 4、5 分的同學上台說明「為什麼」。",
-      "activity": {
-        "id": "d-reflect-q",
-        "type": "scale",
-        "prompt": "我能用平行線截比例線段性質解梯形、截線與作圖的問題",
-        "min": 1,
-        "max": 5,
-        "minLabel": "還需要再看一次",
-        "maxLabel": "可以教別人"
-      }
     }
   ]
 }

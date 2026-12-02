@@ -8,6 +8,7 @@
 // 先提公因式、首項為負：選正的最大公因數 → 第 2 步「提出負號」→ 十字交乘；直接選負的照樣可以。
 // 截圖：CROSS_SHOTS=1 時存到 artifacts/cross-2026-11-18c/（不寫進 artifacts/screenshots，也不動之前的截圖）。
 import { test, expect, type Page, type Browser, type BrowserContext } from '@playwright/test';
+import { expectTeacherHome, openCrossGames } from './helpers';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { CROSS_SIGN_FEEDBACK, CROSS_SLOTS, crossAnswer, crossItem, crossJudge, crossKAccepted, crossKFeedback, crossKOptions, crossMixLevel, crossPool, crossSeed, crossSignOptions, gcd, leadText, polyTex, signed, type CrossFill, type CrossItem, type CrossLevel, type CrossSlot } from '../../shared/cross';
@@ -34,7 +35,7 @@ async function login(page: Page) {
   await page.getByLabel('帳號').fill('teacher');
   await page.getByLabel('密碼').fill('11235813');
   await page.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(page.getByTestId('lesson-card').first()).toBeVisible();
+  await expectTeacherHome(page);
 }
 /**
  * 用舊網址 ?level= 打開（同時驗證舊網址相容）。freeze：答錯凍結的毫秒數（預設 0＝關掉，給「答錯後馬上改」的舊測試用；
@@ -168,6 +169,7 @@ test('desktop: open from 遊戲, drag cards with the mouse, live products, corre
   await login(page);
   // 入口：側欄「遊戲」→ 遊戲活動頁 → 十字交乘（大板操作）
   await page.locator('.nav-item[href="#/games"]').click();
+  await openCrossGames(page);
   await expect(page.getByTestId('game-cross')).toContainText('十字交乘（大板操作）');
   await page.getByTestId('open-cross-a1').click();
   await expect(page.getByTestId('cross-board')).toBeVisible();
@@ -472,6 +474,7 @@ test('picking each focus from 遊戲 opens the board on that focus; options show
   const page = await surface(browser, 1280, 900, false);
   await login(page);
   await page.locator('.nav-item[href="#/games"]').click();
+  await openCrossGames(page);
   const card = page.getByTestId('game-cross');
   await expect(card).toBeVisible();
   for (const f of CROSS_FOCUS) {

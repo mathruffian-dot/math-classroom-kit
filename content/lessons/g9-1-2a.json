@@ -3544,25 +3544,6 @@
           "graderNotes": "用到 6、9、4（例 2）或 12、18、6（隨堂）等今天出現過的數字，calc 給 0。【舉例】「只寫「AD：DB＝AE：EC」」→ calc 0、why 0【舉例】「AD＝4、DB＝7、AE＝8，EC＝14」→ calc 1、why 0【舉例】「AD＝4、DB＝7、AE＝8，4：7＝8：EC，EC＝14；△ADE：△BDE＝4：7，△ADE：△CDE＝8：14，△BDE＝△CDE 因為同底 DE、高相等」→ calc 2、why 2【舉例】「AD＝4、DB＝7、AE＝8，4：11＝8：EC，EC＝22；△ADE：△BDE＝4：7」→ calc 1、why 1"
         }
       }
-    },
-    {
-      "id": "a-reflect",
-      "phase": "後設認知",
-      "eyebrow": "最後 / 給自己打分數",
-      "title": "今天的內容，我掌握了多少？",
-      "body": "誠實評估，下一節課會從大家最沒把握的地方開始複習。",
-      "source": "自編自評：對應課本 1-2 p.20–24 重點",
-      "visual": "cards",
-      "notes": "3 分以下的學生，下節課開頭用提取練習再做一次；可以請 4、5 分的同學上台說明「為什麼」。",
-      "activity": {
-        "id": "a-reflect-q",
-        "type": "scale",
-        "prompt": "我能用「同高」求面積比，並寫出平行線截比例線段的比例式",
-        "min": 1,
-        "max": 5,
-        "minLabel": "還需要再看一次",
-        "maxLabel": "可以教別人"
-      }
     }
   ]
 }

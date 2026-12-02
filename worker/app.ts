@@ -12,9 +12,11 @@ import type {
   LearningRecord,
   LearningRecords,
   Lesson,
+  LessonSummary,
   PracticeEntry,
   QuizBank,
   QuizRun,
+  RaidGameSummary,
   Session,
   SessionView,
   Stroke,
@@ -749,6 +751,28 @@ function json(value: unknown, status = 200, extra?: Record<string, string>): Res
 function cleanLesson(lesson: Owned<Lesson> | Lesson): Lesson {
   const { ownerId: _, ...rest } = lesson as Owned<Lesson>;
   return rest;
+}
+function lessonSummary(lesson: Owned<Lesson> | Lesson): LessonSummary {
+  return {
+    id: lesson.id,
+    title: lesson.title,
+    description: lesson.description,
+    subject: lesson.subject,
+    duration: lesson.duration,
+    slideCount: lesson.slides.length,
+    vizCount: lesson.slides.filter((s) => s.interactive).length,
+    activityCount: lesson.slides.filter((s) => s.activity).length,
+    phases: lesson.slides
+      .map((s) => s.phase)
+      .filter((p): p is string => Boolean(p))
+      .slice(0, 10),
+  };
+}
+function listRaidGames(state: State, userId: string): RaidGameSummary[] {
+  return Object.values(state.lessons)
+    .filter((l) => l.ownerId === userId && raidBank(l.id) && l.slides.some((x) => x.raidPage))
+    .map((l) => ({ lessonId: l.id, lessonTitle: l.title, title: l.slides.find((x) => x.raidPage)!.title, section: raidBank(l.id)!.section || '' }))
+    .sort((a, b) => a.lessonId.localeCompare(b.lessonId, 'en', { numeric: true }));
 }
 function appMode(env: StorageEnv): 'demo' | 'cloudflare' | 'supabase' {
   const mode = env.APP_MODE || 'demo';
@@ -1662,10 +1686,10 @@ export async function handleApi(request: Request, ctx: AppContext): Promise<Resp
       requireTeacher(user);
       // 照片清理一天一次（老師每天都會打開首頁）
       await maybeSweep(state, ctx, vault);
+      const lite = url.searchParams.get('lite') === '1';
+      const ownedLessons = Object.values(state.lessons).filter((l) => l.ownerId === user.id);
       return json({
-        lessons: Object.values(state.lessons)
-          .filter((l) => l.ownerId === user.id)
-          .map(cleanLesson),
+        lessons: lite ? ownedLessons.map(lessonSummary) : ownedLessons.map(cleanLesson),
         classes: Object.values(state.classes)
           .filter((c) => c.ownerId === user.id)
           .map((c) => c.classroom),
@@ -1679,6 +1703,7 @@ export async function handleApi(request: Request, ctx: AppContext): Promise<Resp
           .map((s) => s.session)
           .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
         catalog: Object.keys(state.catalog || {}),
+        ...(lite ? { raids: listRaidGames(state, user.id) } : {}),
       });
     }
     const lessonMatch = path.match(/^\/api\/lessons\/([\w-]+)$/);
@@ -1686,6 +1711,10 @@ export async function handleApi(request: Request, ctx: AppContext): Promise<Resp
       requireTeacher(user);
       const id = identifier(lessonMatch[1]);
       assert(!state.lessons[id] || state.lessons[id].ownerId === user.id, '無權修改此課程', 403);
+      if (method === 'GET') {
+        assert(state.lessons[id], '找不到課程', 404);
+        return json({ lesson: cleanLesson(state.lessons[id]) });
+      }
       if (method === 'PUT') {
         const lesson = validateLesson(body.lesson);
         assert(lesson.id === id, '課程 ID 不一致');
@@ -1799,11 +1828,7 @@ export async function handleApi(request: Request, ctx: AppContext): Promise<Resp
     // 遊戲區：可以開魔王戰的單元（伺服器依題庫決定，不靠前端猜課程 ID）
     if (path === '/api/games' && method === 'GET') {
       requireTeacher(user);
-      const raids = Object.values(state.lessons)
-        .filter((l) => l.ownerId === user.id && raidBank(l.id) && l.slides.some((x) => x.raidPage))
-        .map((l) => ({ lessonId: l.id, lessonTitle: l.title, title: l.slides.find((x) => x.raidPage)!.title, section: raidBank(l.id)!.section || '' }))
-        .sort((a, b) => a.lessonId.localeCompare(b.lessonId, 'en', { numeric: true }));
-      return json({ raids });
+      return json({ raids: listRaidGames(state, user.id) });
     }
     // 遊戲區開魔王戰（兩步）：
     // 1. dryRun：伺服器算出計畫（直接進入正在打的那一場／開新課／取代別的課／在這一堂開戰），列出會被收起的活動，附上一個 token（課堂＋活動狀態的指紋）。

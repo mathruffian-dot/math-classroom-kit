@@ -10,6 +10,7 @@
 //   「答錯後馬上改」的舊測試用 ?test=1&freeze=0 關掉凍結。先提公因式、首項為負：一邊先提正的公因數＋提出負號。
 // 截圖：CROSS_SHOTS=1 時才寫，只寫到 artifacts/cross-2026-11-18c/。
 import { test, expect, type Page, type Browser, type BrowserContext } from '@playwright/test';
+import { expectTeacherHome, openCrossGames } from './helpers';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { CROSS_SLOTS, crossJudge, crossKAccepted, crossKFeedback, crossKOptions, crossSignOptions, gcd, polyTex, signed, type CrossFill, type CrossItem, type CrossSlot } from '../../shared/cross';
@@ -36,7 +37,7 @@ async function login(page: Page) {
   await page.getByLabel('帳號').fill('teacher');
   await page.getByLabel('密碼').fill('11235813');
   await page.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(page.getByTestId('lesson-card').first()).toBeVisible();
+  await expectTeacherHome(page);
 }
 const duel = (page: Page) => page.getByTestId('cross-duel');
 async function openDuel(page: Page, query: string) {
@@ -203,6 +204,7 @@ test('open from the 遊戲 card (focus + time picker), setup → countdown → p
   const page = await surface(browser, 1920, 1080, false);
   await login(page);
   await page.locator('.nav-item[href="#/games"]').click();
+  await openCrossGames(page);
   const card = page.getByTestId('game-cross-duel');
   await expect(card).toContainText('十字交乘（雙人大屏對戰）');
   await expect(card.getByTestId('xd-card-time-120')).toBeChecked();
@@ -645,6 +647,7 @@ test('test hook only lives with its own test page: test=1 stays in the URL after
   // 留一個舊 hook 的參照，離開測試頁：hook 撤掉
   await page.evaluate(() => ((window as unknown as { __old: unknown }).__old = (window as unknown as HookWindow).__crossDuelTest));
   await page.goto('/#/games');
+  await openCrossGames(page);
   await expect(page.getByTestId('game-cross-duel')).toBeVisible();
   expect(await hasHook()).toBe(false);
   // 一般網址開對局：沒有 hook，網址沒有 test=1；舊 hook 的參照也改不動這一局（時鐘、計時器照走）

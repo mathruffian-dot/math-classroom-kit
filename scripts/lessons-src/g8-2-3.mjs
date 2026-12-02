@@ -594,7 +594,6 @@ const lessonA = {
         ),
       },
     },
-    reflect('a-reflect', '我能用畢氏定理由兩邊求出直角三角形的第三邊'),
   ],
 };
 
@@ -906,7 +905,6 @@ const lessonB = {
       },
       notes: '收件後按「AI 批改」，覆核後發回。',
     },
-    reflect('b-reflect', '我能在圖形和生活情境中找出直角三角形，用畢氏定理解題'),
   ],
 };
 
@@ -1291,7 +1289,6 @@ const lessonC = {
         ),
       },
     },
-    reflect('c-reflect', '我能求出坐標平面上兩點的距離'),
   ],
 };
 

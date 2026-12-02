@@ -1,5 +1,6 @@
 // 根式湊數挑戰：投影片顯示目標與數字卡；學生點卡片與運算符號組成算式，即時看到值，湊到了再送出；公布後看全班的湊法。
 import { test, expect, type Page, type Browser, type BrowserContext } from '@playwright/test';
+import { openAllCourses } from './helpers';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -31,7 +32,7 @@ test('make: build an expression from the cards, live value, hand in when it hits
   await tp.getByLabel('帳號').fill('teacher');
   await tp.getByLabel('密碼').fill('11235813');
   await tp.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(tp.getByTestId('lesson-card').first()).toBeVisible();
+  await openAllCourses(tp);
   const cl = (await (await tp.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   await tp.request.patch(`/api/classes/${cl.id}`, { headers: { Origin: baseURL }, data: { requireCode: false } });
   await tp.getByTestId('lesson-card').filter({ hasText: '最簡根式與分母有理化' }).getByRole('button', { name: '開始上課' }).click();

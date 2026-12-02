@@ -2,6 +2,7 @@
 // 驗證：學生只用班級代碼＋座號登入（識別碼預設停用）、動畫在「公布結果」前鎖住、
 // 步驟化視覺化、課本截圖放大後工具照常可用、個人識別碼開關。
 import { test, expect, type Page, type Browser, type BrowserContext } from '@playwright/test';
+import { openAllCourses } from './helpers';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -24,7 +25,7 @@ async function loginTeacher(page: Page) {
   await page.getByLabel('帳號').fill('teacher');
   await page.getByLabel('密碼').fill('11235813');
   await page.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(page.getByTestId('lesson-card').first()).toBeVisible();
+  await openAllCourses(page);
 }
 async function setRequireCode(page: Page, on: boolean) {
   const r = await page.request.get('/api/dashboard');
@@ -68,7 +69,7 @@ test('phone keypad: √ and fraction keys type textbook answers without the syst
   await expect(teacher.page.getByTestId('session-slide')).toBeVisible();
   const sessionId = teacher.page.url().split('/session/')[1];
   cleanup.push({ context: teacher.context, id: sessionId });
-  await goSlide(teacher.page, 9); // 第 1 頁是暖身；例 5：4/(3√5)、√(7/18)、√0.7
+  await goSlide(teacher.page, 8); // 例 5：4/(3√5)、√(7/18)、√0.7
   await teacher.page.getByTestId('toggle-activity').click();
 
   const phone = await surface(browser, 390, 844, true);
@@ -116,7 +117,7 @@ test('negative fraction typed fraction-key-first is correct; teacher chips show 
   await expect(teacher.page.getByTestId('session-slide')).toBeVisible();
   const sessionId = teacher.page.url().split('/session/')[1];
   cleanup.push({ context: teacher.context, id: sessionId });
-  await goSlide(teacher.page, 3); // 第 1 頁是暖身；課本 p.73 隨堂：−10√3、8√2、−2√2/3
+  await goSlide(teacher.page, 2); // 課本 p.73 隨堂：−10√3、8√2、−2√2/3
   await teacher.page.getByTestId('toggle-activity').click();
 
   const ipad = await surface(browser, 820, 1180, true);
@@ -167,7 +168,7 @@ test('handwriting mode on the keypad: write, auto-recognize, fill the box, submi
   await expect(teacher.page.getByTestId('session-slide')).toBeVisible();
   const sessionId = teacher.page.url().split('/session/')[1];
   cleanup.push({ context: teacher.context, id: sessionId });
-  await goSlide(teacher.page, 3);
+  await goSlide(teacher.page, 2);
   await teacher.page.getByTestId('toggle-activity').click();
 
   const ipad = await surface(browser, 820, 1180, true);
@@ -235,8 +236,8 @@ test('2-2 classroom: students join with seat only, animation unlocks after resul
     await expect(s.page.getByTestId('session-slide')).toBeVisible();
   }
 
-  // 第 5 頁：例 1。學生端的動畫鎖住，直接讀檔也被擋
-  await goSlide(teacher.page, 5);
+  // 第 4 頁：例 1。學生端的動畫鎖住，直接讀檔也被擋
+  await goSlide(teacher.page, 4);
   for (const s of [desk, ipad, phone]) {
     await slideTab(s.page);
     await expect(s.page.getByTestId('animation-locked')).toBeVisible();
@@ -308,10 +309,10 @@ test('2-2 classroom: students join with seat only, animation unlocks after resul
   await shot(phone.page, 'phone-zoom');
   await phone.page.getByTestId('close-figure').click();
 
-  // 第 7 頁：例 2 比大小，步驟化（沒有滑桿；第 1 頁是暖身）
-  await goSlide(teacher.page, 7);
+  // 第 6 頁：例 2 比大小，步驟化（沒有滑桿）
+  await goSlide(teacher.page, 6);
   await slideTab(desk.page);
-  await expect(desk.page.locator('.room-progress span').first()).toHaveText('7');
+  await expect(desk.page.locator('.room-progress span').first()).toHaveText('6');
   // 公布結果前：學生只看到題目，解題步驟鎖住
   await expect(desk.page.locator('.viz-locked')).toBeVisible();
   await expect(desk.page.locator('[data-viz="next"]')).toHaveCount(0);

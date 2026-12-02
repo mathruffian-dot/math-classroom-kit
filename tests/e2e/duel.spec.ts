@@ -1,5 +1,6 @@
 // 根式步驟格鬥：老師開戰（自動分隊），學生在手機上每一步選規則、點數字卡填出下一行，大螢幕看到出招與血量，結束後有結算與「最需要加強的步驟」。
 import { test, expect, type Page, type Browser, type BrowserContext } from '@playwright/test';
+import { openAllCourses } from './helpers';
 import { mkdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -31,7 +32,7 @@ test('radical step duel: pick the rule, fill the next line with number cards, at
   await tp.getByLabel('帳號').fill('teacher');
   await tp.getByLabel('密碼').fill('11235813');
   await tp.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(tp.getByTestId('lesson-card').first()).toBeVisible();
+  await openAllCourses(tp);
   const cl = (await (await tp.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   await tp.request.patch(`/api/classes/${cl.id}`, { headers: { Origin: baseURL }, data: { requireCode: false } });
   await tp.getByTestId('lesson-card').filter({ hasText: '根式的乘除' }).getByRole('button', { name: '開始上課' }).click();

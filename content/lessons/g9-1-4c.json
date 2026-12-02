@@ -4233,24 +4233,6 @@
           "reference": "直角 △ABC 中 ∠C＝90°：sin A＝對邊/斜邊、cos A＝鄰邊/斜邊、tan A＝對邊/鄰邊。例：BC＝3、AC＝4、AB＝5，sin A＝3/5、cos A＝4/5、tan A＝3/4。"
         }
       }
-    },
-    {
-      "id": "c-reflect",
-      "phase": "後設認知",
-      "eyebrow": "最後 / 給自己打分數",
-      "title": "今天的內容，我掌握了多少？",
-      "body": "誠實評估，下一節課會從大家最沒把握的地方開始複習。",
-      "visual": "cards",
-      "notes": "3 分以下的學生，下節課開頭用提取練習再做一次；可用抽籤「答錯」請同學上台說明。",
-      "activity": {
-        "id": "c-reflect",
-        "type": "scale",
-        "prompt": "我能用 sin、cos、tan 和特殊直角三角形的邊長比解題",
-        "min": 1,
-        "max": 5,
-        "minLabel": "還需要再看一次",
-        "maxLabel": "可以教別人"
-      }
     }
   ]
 }

@@ -3704,3 +3704,63 @@ test('練功坊問身分（/api/practice/_whoami）：老師拿自己的班級�
   assert.equal(s.body.who.classroom.id,s.body.who.user.classId);
   assert.equal(s.body.who.classes,undefined,'學生拿不到班級清單');
 });
+
+test('儀表板輕量版（?lite=1）不含 slides 且含 raids，GET /api/lessons/:id 按需讀取完整課程',async()=>{
+  const {f}=await setup();
+  const full=await f.call('/api/dashboard');
+  const lite=await f.call('/api/dashboard?lite=1');
+  assert.equal(full.status,200);assert.equal(lite.status,200);
+  assert.equal(lite.body.lessons.length,full.body.lessons.length);
+  assert.ok(lite.body.lessons.length>0);
+  const first=lite.body.lessons[0];
+  assert.equal('slides' in first,false,'lite 版課程不可帶 slides');
+  assert.equal(typeof first.slideCount,'number');
+  assert.equal(typeof first.vizCount,'number');
+  assert.equal(typeof first.activityCount,'number');
+  assert.ok(Array.isArray(first.phases));
+  assert.ok(Array.isArray(lite.body.raids)&&lite.body.raids.some(g=>g.lessonId==='g8-2-2d'));
+  assert.ok(JSON.stringify(lite.body).length < JSON.stringify(full.body).length);
+
+  // GET /api/lessons/:id 按需讀取完整課程，並守住權限與 404
+  assert.equal((await f.call('/api/dashboard?lite=1','GET',null,'student')).status,403);
+  const one=await f.call(`/api/lessons/${first.id}`);
+  assert.equal(one.status,200);
+  assert.ok(Array.isArray(one.body.lesson.slides)&&one.body.lesson.slides.length===first.slideCount);
+  assert.equal((await f.call('/api/lessons/no-such-lesson-id')).status,404);
+  assert.equal((await f.call(`/api/lessons/${first.id}`,'GET',null,'student')).status,403);
+  f.data.lessons.foreign={...one.body.lesson,id:'foreign',ownerId:'teacher-two'};
+  assert.equal((await f.call('/api/lessons/foreign')).status,403);
+});
+
+test('課前暖身與課後後設認知自評頁禁止規則（含正規化、誤殺防護與 legacy 例外）',async()=>{
+  const {f,lesson}=await setup();
+  const s0=lesson.slides[0];
+  const mid={...s0,id:'mid-compare',phase:'比較分析',eyebrow:'02 / 比較解法',title:'哪一個不一樣？比較兩種解法',activity:{id:'mid-q',type:'single',prompt:'哪一個作法較簡潔？',options:['甲','乙'],correct:[0]}};
+  const tail={...s0,id:'tail-practice',phase:'精熟練習',eyebrow:'03 / 練習',title:'隨堂練習',activity:{id:'tail-q',type:'numeric',prompt:'計算 2+3',answer:'5'}};
+  // 正向：第 1 頁「提取練習」含「哪一個不一樣」但有標準答案的正式數學題＋中段正課含「哪一個不一樣」皆應放行
+  const firstGraded={...s0,id:'first-wodb-graded',phase:'提取練習',eyebrow:'01 / 提取練習',title:'哪一個不一樣？比較四個算式的值',activity:{id:'first-q',type:'single',prompt:'哪一個的值和其他三個不同？',options:['2+3','1+4','5+0','2×3'],correct:[3]}};
+  const okLesson={...lesson,slides:[firstGraded,mid,tail]};
+  assert.equal(validateLesson(okLesson).slides[1].title,'哪一個不一樣？比較兩種解法');
+  assert.equal((await f.call(`/api/lessons/${lesson.id}`,'PUT',{lesson:okLesson})).status,200);
+  // 負向：第 1 頁含空白／全形無正解「哪一個不一樣」、「估一估」或 phase「暖身」
+  const badWarm1={...lesson,slides:[{...s0,title:'　哪　一　個　不　一　樣 ？',activity:{id:'w1',type:'single',prompt:'選一個',options:['A','B']}},tail]};
+  const badWarm2={...lesson,slides:[{...s0,title:'估 一 估：面積大約是多少'},tail]};
+  const badWarm3={...lesson,slides:[s0,{...mid,phase:' 暖 身 '},tail]};
+  for(const bad of [badWarm1,badWarm2,badWarm3]){
+    assert.throws(()=>validateLesson(bad));
+    assert.equal((await f.call(`/api/lessons/${lesson.id}`,'PUT',{lesson:bad})).status,400);
+  }
+  // 負向：結尾自評量表（含標題、題幹「掌握了多少」、後設認知，或接在課後檢核／單元總測驗／魔王戰前面）
+  const badScale={...lesson,slides:[s0,{id:'end-rate',phase:'回顧',eyebrow:'最後 / 自評',title:'給自己打分數',body:'評估掌握度',activity:{id:'end-rate-q',type:'scale',prompt:'給自己幾分？',min:1,max:5}}]};
+  const badPromptScale={...lesson,slides:[s0,{id:'end-prompt-rate',phase:'回顧',eyebrow:'02 / 小結',title:'本節回顧',body:'自評',activity:{id:'end-prompt-q',type:'scale',prompt:'今天的內容，我掌握了多少？',min:1,max:5}}]};
+  const badEyebrowScale={...lesson,slides:[s0,{id:'end-eyebrow-rate',phase:'回顧',eyebrow:'02 / 今天的內容，我掌握了多少？',title:'本節回顧',body:'自評',activity:{id:'end-eyebrow-q',type:'scale',prompt:'學習回饋',min:1,max:5}}]};
+  const badBeforeQuizRaid={...lesson,slides:[s0,{id:'end-before-special',phase:'回顧',eyebrow:'02 / 小結',title:'學習把握度',body:'自評',activity:{id:'end-sp-q',type:'scale',prompt:'今天的內容，我掌握了多少？',min:1,max:5}},{id:'q1',phase:'測驗',title:'課後檢核',body:'',quizPage:true},{id:'u1',phase:'總測驗',title:'單元總測驗',body:'',unitQuizPage:true},{id:'r1',phase:'魔王戰',title:'魔王戰',body:'',raidPage:true}]};
+  const badMeta={...lesson,slides:[s0,{...mid,phase:'後設認知'}]};
+  for(const bad of [badScale,badPromptScale,badEyebrowScale,badBeforeQuizRaid,badMeta]){
+    assert.throws(()=>validateLesson(bad));
+    assert.equal((await f.call(`/api/lessons/${lesson.id}`,'PUT',{lesson:bad})).status,400);
+  }
+  // legacy 還原允許保留舊課程
+  assert.equal(validateLesson(badWarm1,{legacy:true}).slides.length,2);
+  assert.equal(validateLesson(badScale,{legacy:true}).slides.length,2);
+});

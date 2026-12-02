@@ -1,5 +1,6 @@
 // 彈幕：老師開啟 → iPad 學生送出（預設匿名）→ 老師畫面上由右至左飛過；紀錄只有老師看得到座號。
 import { test, expect, type Page, type Browser, type BrowserContext } from '@playwright/test';
+import { openAllCourses } from './helpers';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -30,7 +31,7 @@ test('teacher opens danmaku; anonymous student messages fly right to left over t
   await teacher.page.getByLabel('帳號').fill('teacher');
   await teacher.page.getByLabel('密碼').fill('11235813');
   await teacher.page.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(teacher.page.getByTestId('lesson-card').first()).toBeVisible();
+  await openAllCourses(teacher.page);
   const cl = (await (await teacher.page.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   await teacher.page.request.patch(`/api/classes/${cl.id}`, { headers: { Origin: baseURL }, data: { requireCode: false } });
   await teacher.page.getByTestId('lesson-card').filter({ hasText: '根式的乘除' }).getByRole('button', { name: '開始上課' }).click();

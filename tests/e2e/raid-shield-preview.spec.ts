@@ -4,6 +4,7 @@
 // 5 學生分析題作答（判斷＋理由）、6 分析題答錯鎖定、7 學生破防中、8 學生戰況區「普攻剩 25%・蓄力暫停」（沒有抗性提示時）。
 // 5 分鐘（一層，2026-11-02）：9 老師大螢幕單層護盾、10 學生戰況區。
 import { test, expect, type APIRequestContext, type Page } from '@playwright/test';
+import { openAllCourses } from './helpers';
 import { mkdir, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -26,7 +27,7 @@ test('raid shield preview screenshots', async ({ browser, playwright }) => {
   await tp.getByLabel('帳號').fill('teacher');
   await tp.getByLabel('密碼').fill('11235813');
   await tp.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(tp.getByTestId('lesson-card').first()).toBeVisible();
+  await openAllCourses(tp);
   const cl = (await (await tp.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   await tp.request.patch(`/api/classes/${cl.id}`, { headers, data: { requireCode: false } });
   await tp.getByTestId('lesson-card').filter({ hasText: '乘法公式與根式' }).getByRole('button', { name: '開始上課' }).click();

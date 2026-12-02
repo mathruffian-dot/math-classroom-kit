@@ -1,5 +1,6 @@
 // iPad 作答檢查：直向、橫向、mini、Pro 12.9，學生端的教材、作答鍵盤、畫布都要在一個畫面內、按鍵夠大。
 import { test, expect, type Page, type Browser, type BrowserContext } from '@playwright/test';
+import { openAllCourses } from './helpers';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -58,7 +59,7 @@ test('iPad student: slide, keypad and canvas fit one screen with large touch tar
   await teacher.page.getByLabel('帳號').fill('teacher');
   await teacher.page.getByLabel('密碼').fill('11235813');
   await teacher.page.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(teacher.page.getByTestId('lesson-card').first()).toBeVisible();
+  await openAllCourses(teacher.page);
   await teacher.page.getByTestId('lesson-card').filter({ hasText: '最簡根式與分母有理化' }).getByRole('button', { name: '開始上課' }).click();
   await teacher.page.locator('#start-form select').selectOption('demo-class');
   await teacher.page.locator('#start-form').getByRole('button', { name: '開始上課' }).click();
@@ -82,7 +83,7 @@ test('iPad student: slide, keypad and canvas fit one screen with large touch tar
   }
 
   // 例 5：三小題數值填答＋作答鍵盤
-  await go(9); // 第 1 頁是暖身
+  await go(8);
   for (const p of pads) {
     const tab = p.page.locator('.phone-tabs [data-tab="answer"]');
     if (await tab.isVisible()) await tab.click();
@@ -116,17 +117,17 @@ test('iPad student: slide, keypad and canvas fit one screen with large touch tar
   }
 
   // 例 4 的教材頁（步驟視覺化＋截圖）
-  await go(5, false);
+  await go(4, false);
   for (const p of pads) {
     const tab = p.page.locator('.phone-tabs [data-tab="slide"]');
     if (await tab.isVisible()) await tab.click();
-    await expect(p.page.locator('.room-progress span').first()).toHaveText('5');
+    await expect(p.page.locator('.room-progress span').first()).toHaveText('4');
     await fits(p.page, `${p.name} slide`);
     await shot(p.page, `${p.name}-slide`);
   }
 
   // 錯誤分析：手寫畫布
-  await go(13);
+  await go(12);
   for (const p of pads) {
     const tab = p.page.locator('.phone-tabs [data-tab="answer"]');
     if (await tab.isVisible()) await tab.click();

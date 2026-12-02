@@ -1484,25 +1484,6 @@
           "reference": "(a+b)² = (a+b)(a+b) = a² + ab + ba + b² = a² + 2ab + b²。面積圖上邊長 a+b 的正方形切成 a²、b² 與兩塊 ab，a² + b² 少算了兩塊長方形 2ab。"
         }
       }
-    },
-    {
-      "id": "reflect",
-      "phase": "後設認知",
-      "eyebrow": "10 / 給自己打分數",
-      "title": "我能用面積圖解釋和的平方公式嗎？",
-      "body": "誠實評估自己的理解程度。下一節課會從你們的自評與錯誤類型開始複習。",
-      "visual": "cards",
-      "notes": "後設認知自評。3 分以下的學生，下節課開頭用「提取練習」再操作一次面積模型（間隔複習）。",
-      "activity": {
-        "id": "reflect-confidence",
-        "type": "scale",
-        "prompt": "我能用面積圖向同學解釋 (a+b)² = a² + 2ab + b²",
-        "min": 1,
-        "max": 5,
-        "minLabel": "還需要再看一次",
-        "maxLabel": "可以教別人",
-        "aiAllowed": false
-      }
     }
   ]
 }

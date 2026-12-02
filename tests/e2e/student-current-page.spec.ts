@@ -4,6 +4,7 @@
 // 學生端一律用獨立的 browser context。
 import { test, expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
 
+import { expectTeacherHome } from './helpers';
 const baseURL = process.env.E2E_BASE_URL || `http://127.0.0.1:${process.env.MCK_PORT || 8787}`;
 const headers = { Origin: baseURL };
 const contexts: BrowserContext[] = [];
@@ -29,7 +30,7 @@ async function teacherRoom(browser: Browser) {
   await page.getByLabel('帳號').fill('teacher');
   await page.getByLabel('密碼').fill('11235813');
   await page.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(page.getByTestId('lesson-card').first()).toBeVisible();
+  await expectTeacherHome(page);
   // 這一班可能還有別的測試留下的課：學生進的是最新開的那一堂
   const cl = (await (await page.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   const res = await page.request.post('/api/sessions', { headers, data: { lessonId: 'g8-2-2a', classId: cl.id } });

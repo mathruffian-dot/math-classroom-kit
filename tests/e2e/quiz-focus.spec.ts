@@ -3,6 +3,7 @@
 // 用 9-3-1b（每題都有幾何附圖）實測：筆電、iPad 橫向、iPad 直向、手機（手機維持原本的單欄捲動）。
 // 學生端各用獨立的 browser context。
 import { test, expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import { openAllCourses } from './helpers';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -28,7 +29,7 @@ async function startQuiz(browser: Browser) {
   await teacher.page.getByLabel('帳號').fill('teacher');
   await teacher.page.getByLabel('密碼').fill('11235813');
   await teacher.page.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(teacher.page.getByTestId('lesson-card').first()).toBeVisible();
+  await openAllCourses(teacher.page);
   const cl = (await (await teacher.page.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   await teacher.page.request.patch(`/api/classes/${cl.id}`, { headers: { Origin: baseURL }, data: { requireCode: false } });
   await teacher.page.getByTestId('lesson-card').filter({ hasText: '3-1 證明與推理（2）' }).getByRole('button', { name: '開始上課' }).click();

@@ -1,6 +1,7 @@
 // 魔王戰：老師在 2-2(4) 最後一頁開戰，3 位同學選角色、各自選題型作答（答對、答錯鎖 5 秒），
 // 大螢幕顯示戰況（大招／防護罩寫出是哪些座號），結束後列出每個人的稱號。
 import { test, expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import { openAllCourses } from './helpers';
 import { mkdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -43,7 +44,7 @@ test('raid: the class fights the boss together, shields and ultimates name the s
   await tp.getByLabel('帳號').fill('teacher');
   await tp.getByLabel('密碼').fill('11235813');
   await tp.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(tp.getByTestId('lesson-card').first()).toBeVisible();
+  await openAllCourses(tp);
   const cl = (await (await tp.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   await tp.request.patch(`/api/classes/${cl.id}`, { headers: { Origin: baseURL }, data: { requireCode: false } });
   await tp.getByTestId('lesson-card').filter({ hasText: '乘法公式與根式' }).getByRole('button', { name: '開始上課' }).click();

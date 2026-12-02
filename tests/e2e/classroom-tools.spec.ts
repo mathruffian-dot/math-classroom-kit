@@ -1,6 +1,7 @@
 // 課堂工具：座位表（已作答／未作答／未上線）、只抽上線的學生、畫面正中間的大顆搶答鈕、放大的學生作答區。
 // 老師＋3 位 iPad 學生，各自獨立的瀏覽器 context（真的即時連線）。
 import { test, expect, type Page, type Browser, type BrowserContext } from '@playwright/test';
+import { openAllCourses } from './helpers';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -32,6 +33,7 @@ test('seat map, online-only draw, centered buzz button and larger answer panel',
   await teacher.page.getByLabel('帳號').fill('teacher');
   await teacher.page.getByLabel('密碼').fill('11235813');
   await teacher.page.locator('#login-form').getByRole('button', { name: '登入' }).click();
+  await openAllCourses(teacher.page);
   await teacher.page.getByTestId('lesson-card').filter({ hasText: '根式的乘除' }).getByRole('button', { name: '開始上課' }).click();
   await teacher.page.locator('#start-form select').selectOption('demo-class');
   await teacher.page.locator('#start-form').getByRole('button', { name: '開始上課' }).click();
@@ -53,9 +55,9 @@ test('seat map, online-only draw, centered buzz button and larger answer panel',
   for (const s of students) await expect(seat(teacher.page, s.n)).toHaveClass(/\bon\b/);
   await expect(seat(teacher.page, 1)).toHaveClass(/\boff\b/);
 
-  // 第 2 頁：提取練習（3 小題；第 1 頁是暖身）。開放作答，31、32 號交卷
-  await teacher.page.locator('.slide-dots button').nth(1).click();
-  await expect(teacher.page.locator('.room-progress span').first()).toHaveText('2');
+  // 第 1 頁：提取練習（3 小題）。開放作答，31、32 號交卷
+  await teacher.page.locator('.slide-dots button').nth(0).click();
+  await expect(teacher.page.locator('.room-progress span').first()).toHaveText('1');
   await teacher.page.getByTestId('toggle-activity').click();
   for (const s of students.slice(0, 2)) {
     const tab = s.page.locator('.phone-tabs [data-tab="answer"]');

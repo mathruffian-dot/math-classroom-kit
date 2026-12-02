@@ -1,4 +1,5 @@
 import { test, expect, type Page, type Browser, type BrowserContext } from '@playwright/test';
+import { expectTeacherHome, openAllCourses } from './helpers';
 import { mkdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -18,14 +19,16 @@ async function loginTeacher(page: Page) {
   await page.getByLabel('帳號').fill('teacher');
   await page.getByLabel('密碼').fill('11235813');
   await page.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(page.getByTestId('lesson-card').first()).toBeVisible();
+  await expectTeacherHome(page);
   // 重複使用的本機 Wrangler 可能保留舊版範例；只刷新本專案的範例課程。
   const sample = JSON.parse(await readFile(resolve(LESSON_FILE), 'utf8'));
   const refreshed = await page.request.put(`/api/lessons/${sample.id}`, { headers: { Origin: baseURL }, data: { lesson: sample } });
   expect(refreshed.ok(), await refreshed.text()).toBeTruthy();
   await page.reload();
+  await expectTeacherHome(page);
 }
 async function start(page: Page, context: BrowserContext, title = '和的平方公式：用面積') {
+  await openAllCourses(page);
   await page.getByTestId('lesson-card').filter({ hasText: title }).getByRole('button', { name: '開始上課' }).click();
   await page.locator('#start-form select').selectOption('demo-class');
   await page.locator('#start-form').getByRole('button', { name: '開始上課' }).click();
@@ -204,6 +207,9 @@ test('teacher and students complete numeric, manipulate and handwritten answers 
   await fitsViewport(ipad.page);
 });
 
+let cachedTeacherCookies: Awaited<ReturnType<BrowserContext['cookies']>> | null = null;
+let cachedIpadCookies: Awaited<ReturnType<BrowserContext['cookies']>> | null = null;
+let cachedPhoneCookies: Awaited<ReturnType<BrowserContext['cookies']>> | null = null;
 for (const [lessonTitle, tag] of [
   ['和的平方公式：用面積', 'g8-1-1-sum-square'],
   ['1-1 乘法公式（1）', 'g8-1-1a'],
@@ -294,13 +300,40 @@ for (const [lessonTitle, tag] of [
 test(`every page of ${tag} fits one screen on projector, iPad and phone`, async ({ browser }) => {
   test.setTimeout(150_000);
   const teacher = await surface(browser, 1920, 1080);
-  await loginTeacher(teacher.page);
+  if (cachedTeacherCookies) {
+    await teacher.context.addCookies(cachedTeacherCookies);
+    await teacher.page.goto('/');
+  }
+  if (!cachedTeacherCookies || (await teacher.page.locator('#login-form').isVisible())) {
+    await loginTeacher(teacher.page);
+    cachedTeacherCookies = await teacher.context.cookies();
+  } else {
+    await expectTeacherHome(teacher.page);
+  }
   await start(teacher.page, teacher.context, lessonTitle);
   const pages = await teacher.page.locator('.slide-dots button').count();
   const ipad = await surface(browser, 820, 1180, true);
-  await loginStudent(ipad.page, 3);
+  if (cachedIpadCookies) {
+    await ipad.context.addCookies(cachedIpadCookies);
+    await ipad.page.goto('/#/student');
+  }
+  if (!cachedIpadCookies || (await ipad.page.locator('#login-form').isVisible())) {
+    await loginStudent(ipad.page, 3);
+    cachedIpadCookies = await ipad.context.cookies();
+  } else {
+    await expect(ipad.page.getByTestId('session-slide')).toBeVisible();
+  }
   const phone = await surface(browser, 375, 667, true);
-  await loginStudent(phone.page, 4);
+  if (cachedPhoneCookies) {
+    await phone.context.addCookies(cachedPhoneCookies);
+    await phone.page.goto('/#/student');
+  }
+  if (!cachedPhoneCookies || (await phone.page.locator('#login-form').isVisible())) {
+    await loginStudent(phone.page, 4);
+    cachedPhoneCookies = await phone.context.cookies();
+  } else {
+    await expect(phone.page.getByTestId('session-slide')).toBeVisible();
+  }
   for (let n = 1; n <= pages; n++) {
     await goSlide(teacher.page, n);
     for (const p of [teacher.page, ipad.page, phone.page]) {
@@ -328,6 +361,7 @@ test(`every page of ${tag} fits one screen on projector, iPad and phone`, async 
 test('teacher edits a lesson with live preview, sees AI drafts labelled, and settings never echo the API key', async ({ browser }) => {
   const teacher = await surface(browser, 1440, 900);
   await loginTeacher(teacher.page);
+  await openAllCourses(teacher.page);
   await teacher.page.getByTestId('lesson-card').filter({ hasText: '和的平方公式：用面積' }).getByRole('button', { name: '編輯' }).click();
   await expect(teacher.page.locator('#preview-stage .viz')).toBeVisible();
   await teacher.page.locator('#preview-slide').selectOption('6');

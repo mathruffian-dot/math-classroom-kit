@@ -30,7 +30,10 @@ import type {
   StorageUsageInfo,
   User,
   Dashboard,
+  DashboardLite,
   Lesson,
+  LessonSummary,
+  RaidGameSummary,
   Slide,
   SessionView,
   Activity,
@@ -61,8 +64,37 @@ const app = document.querySelector<HTMLDivElement>('#app')!;
 const BRAND = '數感課堂';
 let config: AppConfig = { mode: 'demo', aiConfigured: false, version: '0.2.0' };
 let user: User | null = null,
-  dashboard: Dashboard | null = null,
+  dashboard: DashboardLite | null = null,
+  dashboardAt = 0,
+  dashboardDigest = '',
+  dashboardEpoch = 0,
+  dashboardOwner = '',
+  dashboardSeq = 0,
+  dashboardCommittedSeq = 0,
+  dashboardInflight: { seq: number; epoch: number; owner: string; promise: Promise<DashboardLite> } | null = null,
   view: SessionView | null = null;
+/** 同頁面重複呼叫 loadDashboard 時的短時快取窗口；切換路由則採先畫快取再背景強制更新（SWR）。 */
+const DASHBOARD_TTL_MS = 3_000;
+function invalidateDashboard(clearCache = false) {
+  dashboardEpoch++;
+  dashboardAt = 0;
+  dashboardDigest = '';
+  dashboardInflight = null;
+  if (clearCache) {
+    dashboard = null;
+    dashboardOwner = '';
+    dashboardCommittedSeq = ++dashboardSeq;
+  }
+}
+function liteDigest(d: DashboardLite): string {
+  return JSON.stringify([
+    d.lessons.map((l) => [l.id, l.title, l.description, l.subject, l.duration, l.phases, l.slideCount, l.vizCount, l.activityCount]),
+    d.classes.map((c) => [c.id, c.name, c.code, c.seats, c.requireCode]),
+    d.sessions.map((s) => [s.id, s.lessonId, s.classId, s.title, s.className, s.createdAt, s.ended, s.slideIndex]),
+    d.catalog || [],
+    d.raids?.map((r) => [r.lessonId, r.title, r.section || '']) || [],
+  ]);
+}
 let board: Whiteboard | null = null,
   poll: ReturnType<typeof setTimeout> | undefined;
 let currentTool: Tool = 'cursor',
@@ -207,31 +239,66 @@ function landing(role = 'teacher') {
   const studentFields = `<label>班級代碼<input name="classCode" autocomplete="off" value="${demo ? 'DEMO801' : ''}" required placeholder="由老師提供"></label><div class="field-row"><label>座號<input name="seat" type="number" inputmode="numeric" min="1" max="100" value="1" required></label><label>識別碼<input name="code" autocomplete="off" autocapitalize="characters" value="" placeholder="老師有要求才填"></label></div>`;
   app.innerHTML = `<section class="landing-art" aria-hidden="true"><div class="landing-brand">${brand()}</div><div class="hero-graph"><svg viewBox="0 0 400 300"><defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ffffff1c"/></pattern></defs><rect width="400" height="300" fill="url(#g)"/><rect x="60" y="70" width="150" height="150" fill="#7b61ff55" stroke="#b9a9ff" stroke-width="2"/><rect x="210" y="70" width="60" height="150" fill="#2f80ed55" stroke="#8fc0ff" stroke-width="2"/><rect x="60" y="220" width="150" height="60" fill="#2f80ed55" stroke="#8fc0ff" stroke-width="2"/><rect x="210" y="220" width="60" height="60" fill="#ff8a3d66" stroke="#ffc08f" stroke-width="2"/><text x="135" y="152" fill="#fff" font-size="26" text-anchor="middle">a²</text><text x="240" y="152" fill="#fff" font-size="20" text-anchor="middle">ab</text><text x="135" y="256" fill="#fff" font-size="20" text-anchor="middle">ab</text><text x="240" y="256" fill="#fff" font-size="20" text-anchor="middle">b²</text><circle cx="270" cy="70" r="9" fill="#ffc93c"/></svg></div><h1>看得見的數學，<br><span>摸得到的思考。</span></h1><p>拖拉滑桿、切開圖形、逐頁提問；學生手寫或拍照作答，依評量規準即時批改與紅筆回饋。</p><ul class="hero-points"><li>${icon('sliders')}可操作視覺化</li><li>${icon('chart')}每頁 IRS</li><li>${icon('stamp')}規準批改</li></ul></section><section class="login-card"><h2>進入課堂</h2><div class="segmented" role="group" aria-label="登入身分"><button class="${role === 'teacher' ? 'selected' : ''}" data-action="login-tab" data-role="teacher" aria-pressed="${role === 'teacher'}">${icon('book')}教師</button><button class="${role === 'student' ? 'selected' : ''}" data-action="login-tab" data-role="student" aria-pressed="${role === 'student'}">${icon('users')}學生</button></div><form id="login-form" data-role="${role}">${role === 'teacher' ? teacherFields : studentFields}<button type="submit" class="btn primary full">${icon('arrow')}<span>登入</span></button><p id="login-error" class="form-error" role="alert"></p></form><p class="login-foot">${icon('shield')}${demo ? (role === 'teacher' ? `示範帳號 ${esc(config.teacherHint || 'teacher')}・預設密碼 11235813` : '示範班 DEMO801・座號 1–40（老師開啟識別碼時：DEMO01–DEMO40）') : role === 'teacher' ? '首次登入使用部署時設定的帳號與預設密碼，登入後請立即修改。' : '班級代碼、座號由老師提供；老師開啟驗證時才需要識別碼。'}</p></section>`;
 }
-/** still：回應回來時還算數才寫入（例如遊戲區的舊卡片：老師已經按了別張卡就不覆寫）。 */
-async function loadDashboard(still?: () => boolean): Promise<Dashboard> {
-  const d = await api<Dashboard>('/dashboard');
-  if (still && !still()) return dashboard || d;
+/** still：回應回來時還算數才寫入；若期間已登出、切換教師、快取失效或已有更新請求提交則作廢並回傳 null。 */
+async function loadDashboard(still?: () => boolean, force = false): Promise<DashboardLite | null> {
+  const owner = user?.id || '';
+  if (!force && dashboard && dashboardOwner === owner && Date.now() - dashboardAt < DASHBOARD_TTL_MS) return dashboard;
+  const reqEpoch = dashboardEpoch;
+  let reqSeq: number;
+  let promise: Promise<DashboardLite>;
+  if (!force && dashboardInflight && dashboardInflight.epoch === reqEpoch && dashboardInflight.owner === owner) {
+    reqSeq = dashboardInflight.seq;
+    promise = dashboardInflight.promise;
+  } else {
+    reqSeq = ++dashboardSeq;
+    const entry = {
+      seq: reqSeq,
+      epoch: reqEpoch,
+      owner,
+      promise: api<DashboardLite>('/dashboard?lite=1').finally(() => {
+        if (dashboardInflight === entry) dashboardInflight = null;
+      }),
+    };
+    dashboardInflight = entry;
+    promise = entry.promise;
+  }
+  const d = await promise;
+  if (owner !== (user?.id || '') || reqEpoch !== dashboardEpoch || reqSeq < dashboardCommittedSeq || (still && !still()))
+    return null;
   dashboard = d;
+  dashboardOwner = owner;
+  dashboardAt = Date.now();
+  dashboardCommittedSeq = reqSeq;
+  dashboardDigest = liteDigest(d);
   return d;
 }
-function lessonThumb(l: Lesson) {
-  const phases = l.slides.map((s) => s.phase).filter(Boolean);
-  const viz = l.slides.filter((s) => s.interactive).length;
-  return `<div class="course-thumb"><span>${esc(l.subject || '數學')}</span><strong>${l.slides.length}<small>頁</small></strong><em>${viz} 個可操作圖・${l.slides.filter((s) => s.activity).length} 題 IRS</em>${phases.length ? `<div class="phase-strip">${phases
+function lessonThumb(l: LessonSummary | Lesson) {
+  const isFull = 'slides' in l;
+  const phases = isFull ? l.slides.map((s) => s.phase).filter(Boolean) : l.phases;
+  const slideCount = isFull ? l.slides.length : l.slideCount;
+  const vizCount = isFull ? l.slides.filter((s) => s.interactive).length : l.vizCount;
+  const actCount = isFull ? l.slides.filter((s) => s.activity).length : l.activityCount;
+  return `<div class="course-thumb"><span>${esc(l.subject || '數學')}</span><strong>${slideCount}<small>頁</small></strong><em>${vizCount} 個可操作圖・${actCount} 題 IRS</em>${phases.length ? `<div class="phase-strip">${phases
     .slice(0, 10)
     .map((p) => `<i title="${esc(p)}"></i>`)
     .join('')}</div>` : ''}</div>`;
 }
-/* ───── 我的課程：先選年級、再選單元（老師 2026-11-27：單元太多要分類） ───── */
+/* ───── 我的課程：先選年級、再選單元，再列出該單元課程 ───── */
 interface CourseInfo {
   grade: string; // '7'、'8'、'9'、'other'
   unit: string; // 單元鍵，例如 '8:3-1'；沒有單元的是 'other'
   unitName: string; // 「3-1 證明與推理」
   order: number[];
 }
-const COURSE_GRADE_NAME: Record<string, string> = { '7': '七年級', '8': '八年級', '9': '九年級', other: '其他' };
+const COURSE_GRADE_NAME: Record<string, string> = { '7': '七年級', '8': '八年級', '9': '九年級', other: '其他課程' };
+const COURSE_GRADE_NOTE: Record<string, string> = {
+  '7': '115 學年度七上基礎課綱單元與隨堂教材',
+  '8': '115 學年度八上乘法公式、根式、畢氏定理、因式分解與統計',
+  '9': '115 學年度九上連比例、相似形、圓、三心與推理證明',
+  other: '自建課程、匯入課程與範例教材',
+};
 /** 年級看課程 ID（g7／g8／g9 開頭的專案教材）；單元看課程名稱開頭的編號（「3-1 證明與推理（2）…」、「5 統計資料處理（1）…」）。自建課程放「其他」。 */
-function courseInfo(l: Lesson, catalog: string[] | undefined): CourseInfo {
+function courseInfo(l: LessonSummary, catalog: string[] | undefined): CourseInfo {
   const g = /^g([789])-/.exec(l.id)?.[1];
   if (!g || !catalog?.includes(l.id)) return { grade: 'other', unit: 'other', unitName: '其他課程', order: [999, 0] };
   // 編號後面要接空白或括號才算單元編號（「3D 幾何」不是第 3 章）
@@ -243,54 +310,94 @@ function courseInfo(l: Lesson, catalog: string[] | undefined): CourseInfo {
 }
 let courseSearch = '';
 function courseGrade() {
-  return prefs.get<string>('courseGrade', 'all');
+  return prefs.get<string>('courseGrade', 'root');
 }
 function courseUnit() {
   return prefs.get<string>('courseUnit', 'all');
 }
-function courseCard(l: Lesson, d: NonNullable<typeof dashboard>) {
+function courseCard(l: LessonSummary, d: NonNullable<typeof dashboard>) {
   return `<article class="course-card" data-testid="lesson-card">${lessonThumb(l)}<div class="course-details">${d.catalog?.includes(l.id) ? tag(`${icon('book')}專案教材`, 'green') : ''}<h3>${md(l.title)}</h3><p>${md(l.description)}</p><div class="course-meta">${icon('clock')}${l.duration} 分鐘</div><div class="course-actions">${btn('開始上課', 'start', 'primary', 'play', `data-id="${esc(l.id)}"`)}${btn('編輯', 'edit', 'secondary', 'pen', `data-id="${esc(l.id)}"`)}</div></div></article>`;
 }
-/** 目前有效的年級與單元：從這份課程清單算一次，篩選列和清單共用（記住的年級、單元不在清單裡就當作「全部」）。 */
+/** 目前有效的年級與單元：從這份課程清單算一次（記住的年級、單元不在清單裡就退回類別總覽）。 */
 function courseSelection(d: NonNullable<typeof dashboard>) {
   const infos = d.lessons.map((l) => ({ l, x: courseInfo(l, d.catalog) }));
   const grades = ['7', '8', '9', 'other'].filter((g) => infos.some(({ x }) => x.grade === g));
   const saved = courseGrade();
-  const grade = saved !== 'all' && grades.includes(saved) ? saved : 'all';
+  const grade = saved === 'root' || saved === 'all' || grades.includes(saved) ? saved : 'root';
   const units = new Map<string, { name: string; order: number[]; n: number }>();
   for (const { x } of infos) if (x.grade === grade) units.set(x.unit, { name: x.unitName, order: x.order, n: (units.get(x.unit)?.n || 0) + 1 });
-  const unit = grade !== 'all' && grade !== 'other' && units.has(courseUnit()) ? courseUnit() : 'all';
+  const unit = grade !== 'root' && grade !== 'all' && grade !== 'other' && units.has(courseUnit()) ? courseUnit() : 'all';
   return { infos, grades, grade, units, unit };
 }
 /** 搜尋比對用的文字：去掉排版記號、全形轉半形、不分大小寫。 */
 const searchText = (t: string) => plain(t).normalize('NFKC').replace(/\^/g, '').toLowerCase();
-/** 篩選列：年級、單元（選了年級才出現）、搜尋。 */
-function courseFilterHtml(d: NonNullable<typeof dashboard>) {
-  const { grades, grade, units, unit } = courseSelection(d);
+/** 搜尋列（固定不重繪，避免打字失去焦點）。 */
+function courseFilterHtml() {
   const searching = !!courseSearch.trim();
-  const gradeBtn = (g: string, name: string) =>
-    `<button type="button" class="chip ${grade === g ? 'selected' : ''}" data-action="course-grade" data-grade="${esc(g)}" aria-pressed="${grade === g}" data-testid="course-grade-${esc(g)}">${esc(name)}</button>`;
-  const unitBtns =
-    grade === 'all' || grade === 'other'
-      ? ''
-      : `<div class="course-units" role="group" aria-label="單元">${[`<button type="button" class="chip ${unit === 'all' ? 'selected' : ''}" data-action="course-unit" data-unit="all" aria-pressed="${unit === 'all'}">全部單元</button>`, ...[...units.entries()].sort((a, b) => a[1].order[0] - b[1].order[0] || a[1].order[1] - b[1].order[1]).map(([k, u]) => `<button type="button" class="chip ${unit === k ? 'selected' : ''}" data-action="course-unit" data-unit="${esc(k)}" aria-pressed="${unit === k}" data-testid="course-unit-${esc(k.replace(':', '-'))}">${esc(u.name)}<small>${u.n} 堂</small></button>`)].join('')}</div>`;
-  return `<section class="course-filter" data-testid="course-filter"><div class="course-grades" role="group" aria-label="年級">${gradeBtn('all', '全部')}${grades.map((g) => gradeBtn(g, COURSE_GRADE_NAME[g])).join('')}</div>${unitBtns}<label class="course-search">${icon('eye')}<input type="search" id="course-search" value="${esc(courseSearch)}" placeholder="搜尋課程名稱或說明" aria-label="搜尋課程" data-testid="course-search"></label><p class="muted small-text course-search-note" id="course-search-note" ${searching ? '' : 'hidden'}>搜尋全部年級的課程（年級、單元的選擇先不套用）</p></section>`;
+  return `<section class="course-filter" data-testid="course-filter"><label class="course-search">${icon('eye')}<input type="search" id="course-search" value="${esc(courseSearch)}" placeholder="跨年級快速搜尋課程名稱或說明" aria-label="搜尋課程" data-testid="course-search"></label><p class="muted small-text course-search-note" id="course-search-note" ${searching ? '' : 'hidden'}>搜尋全部年級的課程（先不套用類別／單元階層）</p></section>`;
 }
-/** 課程清單：依年級、單元分組，同一單元依課程 ID（a、b、c…）排；有搜尋字時跨年級找。 */
+/** 課程內容階層視圖：搜尋模式 → 年級類別總覽 → 單元卡片 → 該單元課程卡片。 */
 function courseListHtml(d: NonNullable<typeof dashboard>) {
   const q = searchText(courseSearch.trim());
-  const { infos, grade, unit } = courseSelection(d);
-  const rows = infos.filter(({ l, x }) => (q ? searchText(`${l.title} ${l.description}`).includes(q) : (grade === 'all' || x.grade === grade) && (unit === 'all' || x.unit === unit)));
+  const { infos, grades, grade, units, unit } = courseSelection(d);
   const gradeRank = (g: string) => (g === 'other' ? 99 : Number(g));
-  rows.sort((a, b) => gradeRank(a.x.grade) - gradeRank(b.x.grade) || a.x.order[0] - b.x.order[0] || a.x.order[1] - b.x.order[1] || (a.x.grade === 'other' ? 0 : a.l.id.localeCompare(b.l.id)));
-  const groups: { key: string; title: string; items: Lesson[] }[] = [];
+  const sortRows = (rows: typeof infos) =>
+    rows.sort((a, b) => gradeRank(a.x.grade) - gradeRank(b.x.grade) || a.x.order[0] - b.x.order[0] || a.x.order[1] - b.x.order[1] || (a.x.grade === 'other' ? 0 : a.l.id.localeCompare(b.l.id)));
+
+  // 1. 搜尋模式：跨年級直接顯示符合的課程卡
+  if (q) {
+    const rows = sortRows(infos.filter(({ l }) => searchText(`${l.title} ${l.description}`).includes(q)));
+    const empty = `<p class="empty-state" data-testid="course-empty">找不到「${esc(courseSearch.trim())}」的課程。</p>`;
+    const groups: { key: string; title: string; items: LessonSummary[] }[] = [];
+    for (const { l, x } of rows) {
+      const key = `${x.grade}|${x.unit}`;
+      if (groups[groups.length - 1]?.key !== key) groups.push({ key, title: x.grade === 'other' ? '其他課程（自建、匯入、範例）' : `${COURSE_GRADE_NAME[x.grade]} ${x.unitName}`, items: [] });
+      groups[groups.length - 1].items.push(l);
+    }
+    return groups.map((g) => `<section class="course-unit"><h2 class="course-unit-title">${esc(g.title)}<small>${g.items.length} 堂</small></h2><div class="course-grid">${g.items.map((l) => courseCard(l, d)).join('')}</div></section>`).join('') || empty;
+  }
+
+  // 2. 第一層：課程類別卡片（七年級／八年級／九年級／其他課程）
+  if (grade === 'root') {
+    const cards = grades.map((g) => {
+      const rows = infos.filter(({ x }) => x.grade === g);
+      const uCount = new Set(rows.map(({ x }) => x.unit)).size;
+      const badge = g === 'other' ? `${rows.length} 堂` : `${uCount} 個單元・${rows.length} 堂`;
+      const mark = g === 'other' ? '自建' : `${g}年級`;
+      return `<button type="button" class="category-card" data-action="course-grade" data-grade="${esc(g)}" data-testid="course-grade-${esc(g)}"><div class="category-badge">${esc(mark)}</div><div class="category-body"><strong>${esc(COURSE_GRADE_NAME[g])}</strong><span>${esc(COURSE_GRADE_NOTE[g] || '')}</span><small>${esc(badge)} ›</small></div></button>`;
+    });
+    return `<div class="drill-bar"><span class="drill-crumb"><strong>選擇課程類別</strong></span>${btn(`檢視全部課程（${d.lessons.length} 堂）`, 'course-grade', 'quiet', 'grid', 'data-grade="all" data-testid="course-grade-all"')}</div><div class="category-grid">${cards.join('')}</div><div class="course-grid" style="margin-top:20px"><div class="new-course-card">${icon('book')}<strong>新教材請由 agent 在專案裡製作</strong><span>在 content/lessons/ 新增 JSON（見 docs/AUTHORING.md），執行 npm run lessons 驗證後啟動或部署，就會出現在這裡並標示「專案教材」。</span>${btn('AI 快速草稿（實驗）', 'go-generate', 'quiet', 'wand')}</div></div>`;
+  }
+
+  // 3. 第二層（特定年級，尚未選單元）：列出該年級的所有單元卡片
+  if (grade !== 'all' && grade !== 'other' && unit === 'all') {
+    const sortedUnits = [...units.entries()].sort((a, b) => a[1].order[0] - b[1].order[0] || a[1].order[1] - b[1].order[1]);
+    const unitCards = sortedUnits.map(([k, u]) => {
+      const code = k.split(':')[1] || '';
+      return `<button type="button" class="category-card unit-card" data-action="course-unit" data-unit="${esc(k)}" data-testid="course-unit-${esc(k.replace(':', '-'))}"><div class="category-badge">${esc(code)}</div><div class="category-body"><strong>${esc(u.name)}</strong><span>點擊檢視本單元課堂投影片與練習</span><small>${u.n} 堂課 ›</small></div></button>`;
+    });
+    return `<div class="drill-bar">${btn('返回課程類別', 'course-grade', 'quiet', 'back', 'data-grade="root" data-testid="course-back-root"')}<span class="drill-crumb">我的課程 / <strong>${esc(COURSE_GRADE_NAME[grade])}</strong>（${sortedUnits.length} 個單元）</span></div><div class="category-grid">${unitCards.join('')}</div>`;
+  }
+
+  // 4. 第三層（特定單元、其他課程、或全部檢視）：只渲染對應課程卡
+  const rows = sortRows(infos.filter(({ x }) => (grade === 'all' || (x.grade === grade && (unit === 'all' || x.unit === unit)))));
+  const groups: { key: string; title: string; items: LessonSummary[] }[] = [];
   for (const { l, x } of rows) {
     const key = `${x.grade}|${x.unit}`;
     if (groups[groups.length - 1]?.key !== key) groups.push({ key, title: x.grade === 'other' ? '其他課程（自建、匯入、範例）' : `${COURSE_GRADE_NAME[x.grade]} ${x.unitName}`, items: [] });
     groups[groups.length - 1].items.push(l);
   }
-  const empty = q ? `<p class="empty-state" data-testid="course-empty">找不到「${esc(courseSearch.trim())}」的課程。</p>` : '';
-  return `${groups.map((g) => `<section class="course-unit"><h2 class="course-unit-title">${esc(g.title)}<small>${g.items.length} 堂</small></h2><div class="course-grid">${g.items.map((l) => courseCard(l, d)).join('')}</div></section>`).join('') || empty}<div class="course-grid"><div class="new-course-card">${icon('book')}<strong>新教材請由 agent 在專案裡製作</strong><span>在 content/lessons/ 新增 JSON（見 docs/AUTHORING.md），執行 npm run lessons 驗證後啟動或部署，就會出現在這裡並標示「專案教材」。</span>${btn('AI 快速草稿（實驗）', 'go-generate', 'quiet', 'wand')}</div></div>`;
+  const backBtn =
+    grade === 'all' || grade === 'other'
+      ? btn('返回課程類別', 'course-grade', 'quiet', 'back', 'data-grade="root" data-testid="course-back-root"')
+      : btn(`返回 ${COURSE_GRADE_NAME[grade]} 單元`, 'course-unit', 'quiet', 'back', 'data-unit="all" data-testid="course-back-grade"');
+  const crumb =
+    grade === 'all'
+      ? `我的課程 / <strong>全部課程（${rows.length} 堂）</strong>`
+      : grade === 'other'
+      ? `我的課程 / <strong>其他課程（${rows.length} 堂）</strong>`
+      : `我的課程 / ${esc(COURSE_GRADE_NAME[grade])} / <strong>${esc(units.get(unit)?.name || '')}</strong>`;
+  return `<div class="drill-bar">${backBtn}<span class="drill-crumb">${crumb}</span></div>${groups.map((g) => `<section class="course-unit"><h2 class="course-unit-title">${esc(g.title)}<small>${g.items.length} 堂</small></h2><div class="course-grid">${g.items.map((l) => courseCard(l, d)).join('')}</div></section>`).join('')}`;
 }
 function renderCourseList() {
   const host = document.querySelector('#course-list');
@@ -298,10 +405,19 @@ function renderCourseList() {
   const note = document.querySelector<HTMLElement>('#course-search-note');
   if (note) note.hidden = !courseSearch.trim();
 }
+function activeSessionsHtml(d: DashboardLite) {
+  const active = d.sessions.filter((s) => !s.ended);
+  return active.length
+    ? `<section class="active-sessions"><span class="live-dot"></span><strong>進行中的課堂</strong>${active.slice(0, 3).map((s) => btn(`${esc(s.className)}・${esc(s.title)}`, 'resume', 'secondary', 'play', `data-id="${esc(s.id)}"`)).join('')}</section>`
+    : '';
+}
+function renderActiveSessions() {
+  const host = document.querySelector('#active-sessions');
+  if (host && dashboard) host.innerHTML = activeSessionsHtml(dashboard);
+}
 function renderDashboard() {
   const d = dashboard!;
-  const active = d.sessions.filter((s) => !s.ended);
-  const body = `${active.length ? `<section class="active-sessions"><span class="live-dot"></span><strong>進行中的課堂</strong>${active.slice(0, 3).map((s) => btn(`${esc(s.className)}・${esc(s.title)}`, 'resume', 'secondary', 'play', `data-id="${esc(s.id)}"`)).join('')}</section>` : ''}${courseFilterHtml(d)}<div id="course-list">${courseListHtml(d)}</div>`;
+  const body = `<div id="active-sessions">${activeSessionsHtml(d)}</div>${courseFilterHtml()}<div id="course-list">${courseListHtml(d)}</div>`;
   shell(
     'dashboard',
     '我的課程',
@@ -309,13 +425,7 @@ function renderDashboard() {
     `${btn('匯入 JSON', 'import', 'secondary', 'upload', 'data-testid="import-lesson"')}${btn('新增課程', 'new-lesson', 'primary', 'plus')}`,
   );
 }
-/** 遊戲區：可以開魔王戰的單元（伺服器依題庫決定）。 */
-interface RaidGame {
-  lessonId: string;
-  lessonTitle: string;
-  title: string;
-  section: string;
-}
+type RaidGame = RaidGameSummary;
 const GRADE_NAME: Record<string, string> = { '7': '七年級', '8': '八年級', '9': '九年級' };
 /** 「八年級 2-2」：年級從課程 ID（g8-…）來，單元編號從課程名稱開頭來。 */
 function unitLabel(lessonId: string, lessonTitle: string) {
@@ -338,15 +448,97 @@ function raidGameCardHtml(g: RaidGame) {
     : '<p class="muted small-text">先到「班級」建立班級。</p>';
   return `<article class="course-card raid-game-card" data-testid="game-raid-${esc(g.lessonId.replace(/[a-z]$/, ''))}"><div class="course-thumb raid-game-thumb"><span>${esc(unit)}</span><strong>魔王<small>戰</small></strong><em>全班合作・整節題目</em></div><div class="course-details"><h3>${esc(g.title)}</h3><p>整節每個重點的題目都在裡面。按下就開戰：全班用 iPad 一起答題攻擊魔王，學生用平常的班級代碼＋座號登入。</p>${controls}</div></article>`;
 }
-/** 遊戲區：魔王戰（選單元）＋八年級 3-2 十字交乘的三種玩法。 */
+let gameCategory: 'root' | 'raid' | 'cross' = 'root';
+let gameRaidGrade = 'all';
+function gamesStageHtml(raids: RaidGame[]) {
+  if (gameCategory === 'raid') {
+    const grades = ['7', '8', '9'].filter((g) => raids.some((r) => new RegExp(`^g${g}-`).test(r.lessonId)));
+    const activeGrade = gameRaidGrade !== 'all' && grades.includes(gameRaidGrade) ? gameRaidGrade : 'all';
+    const shown = activeGrade === 'all' ? raids : raids.filter((r) => new RegExp(`^g${activeGrade}-`).test(r.lessonId));
+    const chips =
+      grades.length > 1
+        ? `<div class="course-grades" role="group" aria-label="魔王戰年級篩選">${[`<button type="button" class="chip ${activeGrade === 'all' ? 'selected' : ''}" data-action="game-raid-grade" data-grade="all">全部（${raids.length}）</button>`, ...grades.map((g) => `<button type="button" class="chip ${activeGrade === g ? 'selected' : ''}" data-action="game-raid-grade" data-grade="${esc(g)}">${esc(GRADE_NAME[g])}</button>`)].join('')}</div>`
+        : '';
+    return `<div class="drill-bar">${btn('返回遊戲類別', 'game-cat', 'quiet', 'back', 'data-cat="root" data-testid="game-back-root"')}<span class="drill-crumb">遊戲區 / <strong>魔王戰</strong>（選單元）</span></div>${chips}<section class="game-unit" data-testid="game-raids"><div class="games-grid">${shown.map(raidGameCardHtml).join('') || '<p class="empty-state">這個年級還沒有魔王戰題庫。</p>'}</div></section>`;
+  }
+  if (gameCategory === 'cross') {
+    return `<div class="drill-bar">${btn('返回遊戲類別', 'game-cat', 'quiet', 'back', 'data-cat="root" data-testid="game-back-root"')}<span class="drill-crumb">遊戲區 / <strong>十字交乘對戰</strong>（八年級 3-2）</span></div><section class="game-unit" data-testid="game-unit-g8-3-2"><div class="games-grid">${crossGameCardHtml()}${crossLiveGameCardHtml(dashboard?.sessions || [])}${crossDuelGameCardHtml()}</div></section>`;
+  }
+  return `<div class="drill-bar"><span class="drill-crumb"><strong>選擇遊戲類別</strong></span></div><div class="category-grid"><button type="button" class="category-card" data-action="game-cat" data-cat="raid" data-testid="game-category-raid"><div class="category-badge">魔王戰</div><div class="category-body"><strong>魔王戰：全班合作打怪</strong><span>整節重點題庫隨機抽題，全班 iPad 同時答題攻防</span><small>共 ${raids.length} 個單元可選 ›</small></div></button><button type="button" class="category-card" data-action="game-cat" data-cat="cross" data-testid="game-category-cross"><div class="category-badge">對戰</div><div class="category-body"><strong>十字交乘對戰（八上 3-2）</strong><span>大板教學工具、全班限時搶答、雙人大屏對戰</span><small>3 種互動玩法 ›</small></div></button></div>`;
+}
+function renderGamesStage(preserve = false) {
+  const host = document.querySelector('#games-stage');
+  if (!host || !dashboard) return;
+  const kept = new Map<string, { c?: string; d?: string; s?: string }>();
+  let crossState: { session?: string; focus?: string; escalate?: boolean; team?: boolean; duelTime?: string } | null = null;
+  if (preserve) {
+    for (const card of host.querySelectorAll<HTMLElement>('.raid-game-card[data-testid]')) {
+      kept.set(card.dataset.testid || '', {
+        c: card.querySelector<HTMLSelectElement>('[data-raid-class]')?.value,
+        d: card.querySelector<HTMLSelectElement>('[data-raid-difficulty]')?.value,
+        s: card.querySelector<HTMLSelectElement>('[data-raid-seconds]')?.value,
+      });
+    }
+    if (gameCategory === 'cross') {
+      crossState = {
+        session: host.querySelector<HTMLSelectElement>('#xl-game-session')?.value,
+        focus: host.querySelector<HTMLInputElement>('input[data-xl-focus="xl-game-focus"]:checked')?.value,
+        escalate: host.querySelector<HTMLInputElement>('#xl-game-focus-escalate')?.checked,
+        team: host.querySelector<HTMLInputElement>('#xl-game-team')?.checked,
+        duelTime: host.querySelector<HTMLInputElement>('input[name="xd-card-time"]:checked')?.value,
+      };
+    }
+  }
+  host.innerHTML = gamesStageHtml(dashboard.raids || []);
+  if (kept.size) {
+    for (const card of host.querySelectorAll<HTMLElement>('.raid-game-card[data-testid]')) {
+      const k = kept.get(card.dataset.testid || '');
+      if (!k) continue;
+      const setOpt = (sel: string, val?: string) => {
+        const el = card.querySelector<HTMLSelectElement>(sel);
+        if (el && val && [...el.options].some((o) => o.value === val)) el.value = val;
+      };
+      setOpt('[data-raid-class]', k.c);
+      setOpt('[data-raid-difficulty]', k.d);
+      setOpt('[data-raid-seconds]', k.s);
+    }
+  }
+  if (crossState) {
+    const sess = host.querySelector<HTMLSelectElement>('#xl-game-session');
+    if (sess && crossState.session && [...sess.options].some((o) => o.value === crossState!.session)) sess.value = crossState.session;
+    if (crossState.focus) {
+      const fEl = host.querySelector<HTMLInputElement>(`input[data-xl-focus="xl-game-focus"][value="${CSS.escape(crossState.focus)}"]`);
+      if (fEl) {
+        fEl.checked = true;
+        crossFocusChanged(fEl);
+      }
+    }
+    const escEl = host.querySelector<HTMLInputElement>('#xl-game-focus-escalate');
+    if (escEl && !escEl.disabled && crossState.escalate !== undefined) escEl.checked = crossState.escalate;
+    const teamEl = host.querySelector<HTMLInputElement>('#xl-game-team');
+    if (teamEl && crossState.team !== undefined) teamEl.checked = crossState.team;
+    if (crossState.duelTime) {
+      const dt = host.querySelector<HTMLInputElement>(`input[name="xd-card-time"][value="${CSS.escape(crossState.duelTime)}"]`);
+      if (dt) {
+        dt.checked = true;
+        dt.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+  }
+}
+/** 遊戲區：先選遊戲類別，再選單元或玩法（優先複用 dashboard?lite=1 附帶的 raids，零額外等待）。 */
 async function renderGames(still?: () => boolean) {
   const version = routeVersion;
-  const { raids } = await api<{ raids: RaidGame[] }>('/games');
+  let raids = dashboard?.raids;
+  if (!raids) {
+    raids = (await api<{ raids: RaidGame[] }>('/games')).raids;
+    if (dashboard) dashboard.raids = raids;
+  }
   if (version !== routeVersion || (still && !still())) return;
   shell(
     'games',
     '遊戲區',
-    `<p class="page-description">依單元挑遊戲。魔王戰選好班級就開戰，學生用平常的班級代碼＋座號登入；十字交乘的大板與雙人對戰在老師畫面直接操作。</p><section class="game-unit" data-testid="game-raids"><h2>魔王戰：選單元</h2><div class="games-grid">${raids.map(raidGameCardHtml).join('') || '<p class="empty-state">還沒有魔王戰題庫。</p>'}</div></section><section class="game-unit" data-testid="game-unit-g8-3-2"><h2>八年級 3-2 利用十字交乘法因式分解</h2><div class="games-grid">${crossGameCardHtml()}${crossLiveGameCardHtml(dashboard?.sessions || [])}${crossDuelGameCardHtml()}</div></section>`,
+    `<p class="page-description">先挑選遊戲類別，再選單元或玩法。魔王戰選好班級就開戰，學生用平常的班級代碼＋座號登入；十字交乘大板與雙人對戰在老師畫面直接操作。</p><div id="games-stage">${gamesStageHtml(raids)}</div>`,
   );
 }
 function renderClasses() {
@@ -3200,22 +3392,54 @@ async function renderRoute() {
       renderCrossBoard(app, currentRoute);
       return;
     }
-    await loadDashboard();
-    if (version !== routeVersion) return;
-    if (currentRoute === '/games') await renderGames();
-    else if (currentRoute === '/classes') renderClasses();
-    else if (currentRoute === '/records') renderRecords();
-    else if (currentRoute === '/learning') await renderLearning();
-    else if (currentRoute === '/homework') await renderHomeworkList();
-    else if (currentRoute === '/workshop' || currentRoute.startsWith('/workshop/')) await renderWorkshop(currentRoute);
-    else if (currentRoute.startsWith('/homework/')) await renderHomeworkDetail(currentRoute.split('/')[2]);
-    else if (currentRoute === '/settings') await renderSettings();
-    else if (currentRoute === '/generate') renderGenerate();
-    else if (currentRoute.startsWith('/lesson/')) {
-      const lesson = dashboard!.lessons.find((l) => l.id === currentRoute.split('/')[2]);
-      if (lesson) editLesson(lesson);
-      else navigate('/dashboard');
-    } else renderDashboard();
+    const drawCurrentRoute = async () => {
+      if (currentRoute === '/games') await renderGames();
+      else if (currentRoute === '/classes') renderClasses();
+      else if (currentRoute === '/records') renderRecords();
+      else if (currentRoute === '/learning') await renderLearning();
+      else if (currentRoute === '/homework') await renderHomeworkList();
+      else if (currentRoute === '/workshop' || currentRoute.startsWith('/workshop/')) await renderWorkshop(currentRoute);
+      else if (currentRoute.startsWith('/homework/')) await renderHomeworkDetail(currentRoute.split('/')[2]);
+      else if (currentRoute === '/settings') await renderSettings();
+      else if (currentRoute === '/generate') renderGenerate();
+      else if (currentRoute.startsWith('/lesson/')) {
+        const lid = currentRoute.split('/')[2];
+        try {
+          const { lesson } = await api<{ lesson: Lesson }>(`/lessons/${lid}`);
+          if (version !== routeVersion) return;
+          editLesson(lesson);
+        } catch (err) {
+          if (version !== routeVersion) return;
+          toast((err as Error).message, true);
+          return navigate('/dashboard');
+        }
+      } else renderDashboard();
+    };
+
+    const hadCache = !!dashboard && dashboardOwner === (user?.id || '');
+    const prevDigest = dashboardDigest;
+    if (hadCache) {
+      await drawCurrentRoute();
+      if (!currentRoute.startsWith('/lesson/')) {
+        void loadDashboard(() => version === routeVersion, true)
+          .then(async (fresh) => {
+            if (!fresh || version !== routeVersion || dashboardDigest === prevDigest) return;
+            if (currentRoute === '/games') renderGamesStage(true);
+            else if (currentRoute === '/dashboard' || currentRoute === '/') {
+              renderActiveSessions();
+              renderCourseList();
+            } else if (['/classes', '/records'].includes(currentRoute)) await drawCurrentRoute();
+          })
+          .catch(() => {});
+      }
+      return;
+    }
+
+    const loaded =
+      (await loadDashboard(() => version === routeVersion)) ||
+      (version === routeVersion && user?.role === 'teacher' ? await loadDashboard(() => version === routeVersion, true) : null);
+    if (!loaded || version !== routeVersion) return;
+    await drawCurrentRoute();
   } catch (e) {
     toast((e as Error).message, true);
     if (!app.innerHTML) app.innerHTML = '<p>讀取失敗，請重新整理。</p>';
@@ -3377,12 +3601,15 @@ async function chooseFile(handler: (data: any) => Promise<void>, maxBytes = 1_04
   });
   input.click();
 }
-async function showJoinInfo(code: string) {
+async function showJoinInfo(code: string, still?: () => boolean) {
+  const rv = routeVersion,
+    owner = user?.id || '';
   const url = new URL(location.href);
   url.hash = '/student';
   url.search = '';
   url.searchParams.set('class', code);
   const qr = await QRCode.toDataURL(url.href, { width: 260, margin: 2, errorCorrectionLevel: 'M', color: { dark: '#1f2a56ff', light: '#ffffffff' } });
+  if (rv !== routeVersion || owner !== (user?.id || '') || (still && !still())) return;
   modal(
     '學生加入課堂',
     `<div class="join-qr"><img src="${qr}" width="260" height="260" alt="學生入口 QR Code" data-testid="join-qr"></div><label>班級代碼<code class="class-code">${esc(code)}</code></label><label>學生入口<input readonly value="${esc(url.href)}" aria-label="學生入口連結"></label>${btn('複製連結', 'copy-student', 'primary full', 'arrow', `data-code="${esc(code)}"`)}<p class="muted small-text">${['127.0.0.1', 'localhost'].includes(location.hostname) ? '目前是本機網址，其他裝置連不到；部署後的 QR Code 才能讓學生掃描。' : '個人識別碼請個別發給學生，不要投影完整名冊。'}</p>`,
@@ -3463,6 +3690,7 @@ async function action(el: HTMLElement) {
       await api('/logout', 'POST', {});
       for (const key of Object.keys(localStorage).filter((k) => k.startsWith(pendingPrefix))) localStorage.removeItem(key);
       user = null;
+      invalidateDashboard(true);
       clearStudentHomework();
       view = null;
       newAssetEpoch();
@@ -3471,15 +3699,38 @@ async function action(el: HTMLElement) {
       return navigate('/dashboard');
     case 'dashboard':
       return navigate('/dashboard');
-    case 'course-grade':
-      prefs.set('courseGrade', el.dataset.grade || 'all');
+    case 'course-grade': {
+      const g = el.dataset.grade || 'root';
+      prefs.set('courseGrade', g);
       prefs.set('courseUnit', 'all');
       courseSearch = '';
-      return renderDashboard();
-    case 'course-unit':
+      const searchEl = document.querySelector<HTMLInputElement>('#course-search');
+      if (searchEl) searchEl.value = '';
+      renderCourseList();
+      return;
+    }
+    case 'course-unit': {
       prefs.set('courseUnit', el.dataset.unit || 'all');
       courseSearch = '';
-      return renderDashboard();
+      const searchEl = document.querySelector<HTMLInputElement>('#course-search');
+      if (searchEl) searchEl.value = '';
+      renderCourseList();
+      return;
+    }
+    case 'game-cat': {
+      const cat = el.dataset.cat;
+      gameCategory = cat === 'raid' || cat === 'cross' ? cat : 'root';
+      if (gameCategory !== 'raid') {
+        raidPick++;
+        if (document.querySelector('#modal-root [data-testid="game-raid-confirm"]')) closeModal();
+      }
+      renderGamesStage();
+      return;
+    }
+    case 'game-raid-grade':
+      gameRaidGrade = el.dataset.grade || 'all';
+      renderGamesStage();
+      return;
     case 'go-generate':
       return navigate('/generate');
     case 'edit':
@@ -3487,6 +3738,7 @@ async function action(el: HTMLElement) {
     case 'new-lesson': {
       const l = NEW_LESSON();
       await api(`/lessons/${l.id}`, 'PUT', { lesson: l });
+      invalidateDashboard();
       return navigate(`/lesson/${l.id}`);
     }
     case 'preview-lesson': {
@@ -3505,8 +3757,9 @@ async function action(el: HTMLElement) {
       const l = JSON.parse(document.querySelector<HTMLTextAreaElement>('#lesson-json')!.value);
       l.title = document.querySelector<HTMLInputElement>('#lesson-title')!.value;
       const saved = await api<{ lesson: Lesson }>(`/lessons/${l.id}`, 'PUT', { lesson: l });
+      invalidateDashboard();
       toast('教材已儲存');
-      await loadDashboard();
+      await loadDashboard(undefined, true);
       if (!currentRoute.endsWith(saved.lesson.id)) return navigate(`/lesson/${saved.lesson.id}`);
       return editLesson(saved.lesson);
     }
@@ -3515,12 +3768,14 @@ async function action(el: HTMLElement) {
         if (!lesson.slides) throw new Error('這不是課程 JSON。');
         lesson.id = `lesson-${crypto.randomUUID().slice(0, 8)}`;
         await api(`/lessons/${lesson.id}`, 'PUT', { lesson });
+        invalidateDashboard();
         toast('已匯入為新的課程');
         navigate('/dashboard');
       });
     case 'export-lesson': {
-      const l = dashboard?.lessons.find((l) => l.id === id);
-      if (l) download(`${l.id}.json`, JSON.stringify(l, null, 2));
+      if (!id) return;
+      const { lesson } = await api<{ lesson: Lesson }>(`/lessons/${id}`);
+      download(`${lesson.id}.json`, JSON.stringify(lesson, null, 2));
       return;
     }
     case 'review-lesson':
@@ -3562,7 +3817,9 @@ async function action(el: HTMLElement) {
       const typed = document.querySelector<HTMLInputElement>('#delete-class-code')!.value.trim().toUpperCase();
       if (typed !== el.dataset.code!.toUpperCase()) return toast('班級代碼不正確', true);
       await api(`/classes/${id}`, 'DELETE', Number(el.dataset.records) ? { withRecords: true } : undefined);
+      invalidateDashboard();
       closeModal();
+      await loadDashboard(undefined, true);
       await renderRoute();
       return toast('班級已刪除');
     }
@@ -3597,9 +3854,11 @@ async function action(el: HTMLElement) {
     case 'restore-file':
       return chooseFile(async (backup) => {
         await api('/restore', 'POST', { backup });
+        invalidateDashboard();
         forgetSession(); // 還原會沿用課堂 ID、revision 重新計算：之前記下的畫面都不能再用
         closeModal();
         toast('備份已匯入');
+        await loadDashboard(undefined, true);
         await renderRoute();
       }, 9 * 1024 * 1024);
     case 'export-session': {
@@ -3612,9 +3871,11 @@ async function action(el: HTMLElement) {
       return modal('刪除這次課堂？', `<p>作答、批改與作答照片都會刪除。請先確認已備份。</p>${btn('確認刪除', 'confirm-delete', 'danger-fill', 'trash', `data-id="${id}"`)}`);
     case 'confirm-delete':
       await api(`/sessions/${id}`, 'DELETE');
+      invalidateDashboard();
       dropInk(id!);
       forgetSession(id!);
       closeModal();
+      await loadDashboard(undefined, true);
       await renderRoute();
       return toast('課堂紀錄已刪除');
     case 'play-youtube': {
@@ -4151,10 +4412,17 @@ async function action(el: HTMLElement) {
     case 'confirm-end':
       closeModal();
       await control('end');
+      invalidateDashboard();
       return toast('課堂已結束');
     case 'join-info': {
-      const c = dashboard?.classes.find((c) => c.id === s.classId) || (await loadDashboard()).classes.find((c) => c.id === s.classId);
-      if (c) await showJoinInfo(c.code);
+      const rv = routeVersion,
+        owner = user?.id || '',
+        sid = s.id;
+      const stillHere = () => rv === routeVersion && owner === (user?.id || '') && view?.session.id === sid;
+      const c =
+        (dashboardOwner === owner ? dashboard?.classes.find((c) => c.id === s.classId) : undefined) ||
+        (await loadDashboard(stillHere))?.classes.find((c) => c.id === s.classId);
+      if (c && stillHere()) await showJoinInfo(c.code, stillHere);
       return;
     }
   }
@@ -4162,8 +4430,8 @@ async function action(el: HTMLElement) {
 /** pick：第幾次按「開始魔王戰」（raidPick）；className、unit：確認框寫出要開哪一班、哪個單元。 */
 type RaidGameOpts = { lessonId: string; classId: string; difficulty: string; seconds: number; pick: number; className: string; unit: string };
 const raidBody = (o: RaidGameOpts) => ({ lessonId: o.lessonId, classId: o.classId, difficulty: o.difficulty, seconds: o.seconds });
-/** 這次的計畫還算數：還在遊戲區、沒換過頁、而且是最後一次按的那張卡。 */
-const raidCurrent = (opts: RaidGameOpts, rv: number) => rv === routeVersion && currentRoute === '/games' && opts.pick === raidPick;
+/** 這次的計畫還算數：還在遊戲區且停在魔王戰分類、沒換過頁、而且是最後一次按的那張卡。 */
+const raidCurrent = (opts: RaidGameOpts, rv: number) => rv === routeVersion && currentRoute === '/games' && gameCategory === 'raid' && opts.pick === raidPick;
 const raidTarget = (opts: RaidGameOpts) => `<p class="muted">班級：${esc(opts.className)}　單元：${esc(opts.unit)}</p>`;
 type RaidGamePlan = { mode: 'enter' | 'start' | 'replace' | 'new'; sessionId: string | null; title?: string; busy: string[]; token: string };
 /**
@@ -4189,6 +4457,7 @@ async function startRaidGame(opts: RaidGameOpts, token: string, rv: number): Pro
   if (!raidCurrent(opts, rv)) return closeModal();
   try {
     const r = await api<{ sessionId: string }>('/games/raid', 'POST', { ...raidBody(opts), token });
+    invalidateDashboard();
     if (raidCurrent(opts, rv)) navigate(`/session/${r.sessionId}`);
   } catch (e) {
     const err = e as { status?: number; message: string; data?: { plan?: RaidGamePlan } };
@@ -4210,8 +4479,10 @@ async function raidGameError(e: unknown, rv: number, opts?: RaidGameOpts): Promi
   if (rv !== routeVersion || (opts && !raidCurrent(opts, rv))) return;
   if (err.status !== 409 && err.status !== 404) throw e;
   toast(err.message, true);
-  await loadDashboard(() => rv === routeVersion && currentRoute === '/games' && (!opts || raidCurrent(opts, rv)));
-  if (rv === routeVersion && currentRoute === '/games' && (!opts || raidCurrent(opts, rv))) await renderGames(opts ? () => raidCurrent(opts, rv) : undefined);
+  invalidateDashboard();
+  const loaded = await loadDashboard(() => rv === routeVersion && currentRoute === '/games' && (!opts || raidCurrent(opts, rv)), true);
+  if (loaded && rv === routeVersion && currentRoute === '/games' && (!opts || raidCurrent(opts, rv)))
+    await renderGames(opts ? () => raidCurrent(opts, rv) : undefined);
 }
 /*
  * 老師換頁：先在本機換頁（樂觀更新），換頁請求在背景送出，老師不用等兩次來回。
@@ -4566,6 +4837,7 @@ document.addEventListener('change', async (e) => {
       const result = await api<{ classroom: Classroom }>(`/classes/${el.dataset.requireCode}`, 'PATCH', { requireCode: el.checked });
       const c = dashboard?.classes.find((x) => x.id === result.classroom.id);
       if (c) c.requireCode = result.classroom.requireCode;
+      invalidateDashboard();
       toast(el.checked ? '已開啟：學生要輸入個人識別碼，原本的登入需重新登入。' : '已停用：學生只要班級代碼＋座號就能登入。');
       renderClasses();
     } catch (err) {
@@ -4628,7 +4900,8 @@ document.addEventListener('submit', (e) => {
         code: data.get('code'),
       });
       user = result.user;
-    newAssetEpoch();
+      invalidateDashboard(true);
+      newAssetEpoch();
       clearStudentHomework();
       if (new URLSearchParams(location.search).get('class')) history.replaceState(null, '', location.pathname + location.hash);
       navigate(user!.role === 'teacher' ? '/dashboard' : '/student');
@@ -4666,14 +4939,17 @@ document.addEventListener('submit', (e) => {
     }
     if (form.id === 'start-form') {
       const result = await api('/sessions', 'POST', { lessonId: form.dataset.lesson, classId: data.get('classId') });
+      invalidateDashboard();
       closeModal();
       navigate(`/session/${result.session.id}`);
     }
     if (form.id === 'class-form') {
       const result = await api('/classes', 'POST', { name: data.get('name'), seats: Number(data.get('seats')) });
+      invalidateDashboard();
       closeModal();
       download(`${result.classroom.code}-識別碼.json`, JSON.stringify(result, null, 2));
       toast('班級已建立，識別碼檔案已下載。');
+      await loadDashboard(undefined, true);
       await renderRoute();
     }
     if (form.id === 'grade-form' && view) {
@@ -4728,6 +5004,7 @@ document.addEventListener('submit', (e) => {
       });
       if (r.lesson) {
         await api(`/lessons/${r.lesson.id}`, 'PUT', { lesson: r.lesson });
+        invalidateDashboard();
         toast(r.mode === 'mock' ? '已建立模擬骨架（尚未設定 API key）' : '課程草稿已建立，請核對後再上課');
         navigate(`/lesson/${r.lesson.id}`);
       } else

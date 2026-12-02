@@ -3,6 +3,7 @@
 // Codex 第 1 輪：較新的推送勝過扣住的舊回應、失敗時排隊的頁面指令不送、離開課堂不畫回來、白板存檔順序與重試、統計同步中。
 // 另外：前後頁的課本截圖會預載，目前這一頁的截圖不用 lazy。
 import { test, expect, type APIResponse, type Page, type Route } from '@playwright/test';
+import { openAllCourses } from './helpers';
 
 const baseURL = process.env.E2E_BASE_URL || `http://127.0.0.1:${process.env.MCK_PORT || 8787}`;
 const headers = { Origin: baseURL };
@@ -20,7 +21,7 @@ async function teacherRoom(page: Page) {
   await page.getByLabel('帳號').fill('teacher');
   await page.getByLabel('密碼').fill('11235813');
   await page.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(page.getByTestId('lesson-card').first()).toBeVisible();
+  await openAllCourses(page);
   const cl = (await (await page.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   const res = await page.request.post('/api/sessions', { headers, data: { lessonId: 'g8-2-2a', classId: cl.id } });
   expect(res.ok(), await res.text()).toBeTruthy();

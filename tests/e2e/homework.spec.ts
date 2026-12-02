@@ -1,5 +1,6 @@
 // 回家作業：老師在課堂上派發（預設答對率最低的 1/3）→ 下載 zip（每人一份 A4 PDF＋全班合併 PDF＋解答）→ 學生掃 QR code 拍照上傳 → 批改發回（紅筆）→ 老師看結果、改判；學習紀錄頁。
 import { test, expect, type Browser, type BrowserContext, type APIRequestContext, type Page, type Request } from '@playwright/test';
+import { expectTeacherHome } from './helpers';
 import JSZip from 'jszip';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -34,7 +35,7 @@ test('teacher assigns differentiated homework; a student uploads the sheet and g
   await tp.getByLabel('帳號').fill('teacher');
   await tp.getByLabel('密碼').fill('11235813');
   await tp.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(tp.getByTestId('lesson-card').first()).toBeVisible();
+  await expectTeacherHome(tp);
   const headers = { Origin: baseURL };
   const cl = (await (await tp.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   await tp.request.patch(`/api/classes/${cl.id}`, { headers, data: { requireCode: false } });
@@ -162,7 +163,7 @@ async function teacherWithHomework(browser: Browser, graded = false) {
   await tp.getByLabel('帳號').fill('teacher');
   await tp.getByLabel('密碼').fill('11235813');
   await tp.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(tp.getByTestId('lesson-card').first()).toBeVisible();
+  await expectTeacherHome(tp);
   const headers = { Origin: baseURL };
   const cl = (await (await tp.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   await tp.request.patch(`/api/classes/${cl.id}`, { headers, data: { requireCode: false } });
@@ -395,7 +396,7 @@ async function teacherInSession(browser: Browser) {
   await tp.getByLabel('帳號').fill('teacher');
   await tp.getByLabel('密碼').fill('11235813');
   await tp.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(tp.getByTestId('lesson-card').first()).toBeVisible();
+  await expectTeacherHome(tp);
   const headers = { Origin: baseURL };
   const cl = (await (await tp.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   sessionId = (await (await tp.request.post('/api/sessions', { headers, data: { lessonId: 'g9-2-1a', classId: cl.id } })).json()).session.id;

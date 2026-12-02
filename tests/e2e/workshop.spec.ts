@@ -2,6 +2,7 @@
 // 題庫是 tests/fixtures/practice-bank 的自編假題目（playwright.config.ts 啟動前匯入暫存的本機 D1／R2）。
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 
+import { expectTeacherHome } from './helpers';
 const baseURL = process.env.E2E_BASE_URL || `http://127.0.0.1:${process.env.MCK_PORT || 8787}`;
 const shots = process.env.MCK_SHOT_DIR;
 const contexts: BrowserContext[] = [];
@@ -23,7 +24,7 @@ async function teacherLogin(page: Page) {
   await page.getByLabel('帳號').fill('teacher');
   await page.getByLabel('密碼').fill('11235813');
   await page.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(page.getByTestId('lesson-card').first()).toBeVisible();
+  await expectTeacherHome(page);
 }
 /**
  * 測試用的班級：自己啟動的測試伺服器上，示範班 DEMO801 沒開個人識別碼就直接用（不改它的設定）；

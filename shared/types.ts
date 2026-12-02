@@ -726,12 +726,36 @@ export interface SessionView {
    */
   danmakuQuota?: { limited: boolean; eligible: boolean; left: number };
 }
+export interface LessonSummary {
+  id: string;
+  title: string;
+  description: string;
+  subject: string;
+  duration: number;
+  slideCount: number;
+  vizCount: number;
+  activityCount: number;
+  phases: string[];
+}
+export interface RaidGameSummary {
+  lessonId: string;
+  lessonTitle: string;
+  title: string;
+  section: string;
+}
 export interface Dashboard {
   lessons: Lesson[];
   classes: Classroom[];
   sessions: Session[];
   /** 來自專案 content/lessons 的課程 ID。 */
   catalog?: string[];
+}
+export interface DashboardLite {
+  lessons: LessonSummary[];
+  classes: Classroom[];
+  sessions: Session[];
+  catalog?: string[];
+  raids?: RaidGameSummary[];
 }
 export type AppMode = 'demo' | 'cloudflare' | 'supabase';
 export interface AppConfig {

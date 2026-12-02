@@ -426,6 +426,40 @@ export function validateActivity(input: unknown, interactive?: Interactive): Act
   out.aiAllowed = a.aiAllowed === true;
   return out;
 }
+/** 檢查教師禁用的前後干擾頁（2026-12-02）：課前暖身／無正解「哪一個不一樣」／「估一估」，以及課後後設認知／給自己打分數。 */
+export function forbiddenIntroOutroSlides(slides: Lesson['slides']): string[] {
+  const norm = (v?: string) => (v || '').normalize('NFKC').replace(/\s+/g, '');
+  const isSpecial = (s: Lesson['slides'][number]) => !!(s.quizPage || s.unitQuizPage || s.raidPage || s.duelPage || s.crossPage);
+  const teachIndices = slides.flatMap((s, i) => (isSpecial(s) ? [] : [i]));
+  const firstTeach = teachIndices[0] ?? 0;
+  const prevTeach = teachIndices.length >= 2 ? teachIndices[teachIndices.length - 2] : firstTeach;
+  const hits: string[] = [];
+  for (const [i, s] of slides.entries()) {
+    const phase = norm(s.phase);
+    const eyebrow = norm(s.eyebrow);
+    const title = norm(s.title);
+    const prompt = norm(s.activity?.prompt);
+    const hasKey = !!(s.activity?.correct?.length || s.activity?.answer !== undefined || s.activity?.items?.length);
+    if (
+      phase === '暖身' ||
+      (i === firstTeach &&
+        (eyebrow.includes('暖身/') ||
+          title.includes('估一估') ||
+          (!hasKey && (title.includes('哪一個不一樣') || eyebrow.includes('哪一個不一樣')))))
+    )
+      hits.push(`第 ${i + 1} 頁「${s.title}」含禁用的課前暖身提問頁（依 2026-12-02 規範須移除）`);
+    if (
+      phase === '後設認知' ||
+      (s.activity?.type === 'scale' &&
+        !isSpecial(s) &&
+        i >= prevTeach &&
+        (eyebrow.includes('最後/') ||
+          [eyebrow, title, prompt].some((x) => x.includes('給自己打分數') || x.includes('掌握了多少'))))
+    )
+      hits.push(`第 ${i + 1} 頁「${s.title}」含禁用的課後後設認知自評頁（依 2026-12-02 規範須移除）`);
+  }
+  return hits;
+}
 /** legacy：備份還原用，接受舊版允許的頁 ID（含「--」），白板筆跡另由 inkOwners 保守過濾。 */
 export function validateLesson(input: unknown, opts: { legacy?: boolean } = {}): Lesson {
   const l = record(input);
@@ -568,6 +602,10 @@ export function validateLesson(input: unknown, opts: { legacy?: boolean } = {}):
     const lessons = u.lessons.map(identifier);
     assert(new Set(lessons).size === lessons.length && lessons.includes(out.id), '單元總測驗的課程不可重複，且要包含這一堂');
     out.unitQuiz = { title: str(u.title, '單元總測驗名稱', 90, 1), lessons };
+  }
+  if (!opts.legacy) {
+    const forbidden = forbiddenIntroOutroSlides(out.slides);
+    assert(!forbidden.length, forbidden.join('；'));
   }
   return out;
 }

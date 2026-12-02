@@ -1,6 +1,7 @@
 // 老師 2026-11-27 上九上 3-1：課後檢核「需要圖的題目沒有圖」。逐堂檢查學生端（獨立 browser context）：
 // 題庫裡有附圖的每一題，學生作答卡都要真的顯示圖（img 載入成功、看得到）。也檢查單元總測驗（12 題）。
 import { test, expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import { openAllCourses } from './helpers';
 import { mkdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -38,7 +39,7 @@ async function teacherStart(browser: Browser, title: string) {
   await t.page.getByLabel('帳號').fill('teacher');
   await t.page.getByLabel('密碼').fill('11235813');
   await t.page.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(t.page.getByTestId('lesson-card').first()).toBeVisible();
+  await openAllCourses(t.page);
   const cl = (await (await t.page.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   await t.page.request.patch(`/api/classes/${cl.id}`, { headers: { Origin: baseURL }, data: { requireCode: false } });
   await t.page.getByTestId('lesson-card').filter({ hasText: title }).getByRole('button', { name: '開始上課' }).click();
@@ -116,6 +117,7 @@ for (const L of LESSONS)
       // 單元總測驗（最後一堂的單元總測驗頁）：12 題，有附圖的都要顯示
       await t.page.getByTestId('quiz-end').click();
       await t.page.getByRole('button', { name: '關閉' }).first().click();
+      await expect(st.page.getByTestId('quiz-card')).toHaveCount(0);
       const u = slides.findIndex((x: { unitQuizPage?: boolean }) => x.unitQuizPage);
       expect(u).toBeGreaterThanOrEqual(0);
       await t.page.locator('.slide-dots button').nth(u).click();

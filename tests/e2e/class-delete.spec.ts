@@ -1,6 +1,7 @@
 // 班級頁可以刪除班級：要輸入班級代碼才會刪；有課堂紀錄時會一起刪掉。
 import { test, expect } from '@playwright/test';
 
+import { expectTeacherHome } from './helpers';
 const baseURL = process.env.E2E_BASE_URL || `http://127.0.0.1:${process.env.MCK_PORT || 8787}`;
 
 test('teacher deletes a class (and its records) after typing the class code', async ({ browser }) => {
@@ -10,7 +11,7 @@ test('teacher deletes a class (and its records) after typing the class code', as
   await tp.getByLabel('帳號').fill('teacher');
   await tp.getByLabel('密碼').fill('11235813');
   await tp.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(tp.getByTestId('lesson-card').first()).toBeVisible();
+  await expectTeacherHome(tp);
   const headers = { Origin: baseURL };
   const name = `刪除測試 ${Date.now()}`;
   const cl = (await (await tp.request.post('/api/classes', { headers, data: { name, seats: 2 } })).json()).classroom;

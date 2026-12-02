@@ -98,3 +98,17 @@ test('step-by-step visualizations: every ＝ chain in a lesson evaluates to the 
   }
   assert.ok(chains >= 15, `只檢查到 ${chains} 條算式鏈`);
 });
+
+test('catalog contains no forbidden pre-class warmup or post-class self-rating slides', async () => {
+  const catalog = JSON.parse(await readFile(join(root, 'content/catalog.generated.json'), 'utf8'));
+  assert.ok(Array.isArray(catalog.lessons) && catalog.lessons.length >= 80);
+  for (const lesson of catalog.lessons) {
+    for (const slide of lesson.slides) {
+      const phase = String(slide.phase || '');
+      const eyebrow = String(slide.eyebrow || '');
+      const title = String(slide.title || '');
+      assert.ok(phase !== '暖身' && !eyebrow.includes('暖身 /') && !title.includes('哪一個不一樣'), `${lesson.id}/${slide.id}: 不得含課前暖身提問頁`);
+      assert.ok(phase !== '後設認知' && !eyebrow.includes('給自己打分數') && !title.includes('掌握了多少'), `${lesson.id}/${slide.id}: 不得含課後後設認知自評頁`);
+    }
+  }
+});

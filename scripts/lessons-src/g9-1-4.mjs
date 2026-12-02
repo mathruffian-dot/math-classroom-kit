@@ -495,7 +495,6 @@ const lessonA = {
         ),
       },
     },
-    reflect('a-reflect', '我能用相似三角形測量高度、距離，並說明對應高的比'),
   ],
 };
 
@@ -799,7 +798,6 @@ const lessonB = {
         ),
       },
     },
-    reflect('b-reflect', '我能用相似比求面積，並用中點連線性質求周長與面積'),
   ],
 };
 
@@ -1175,7 +1173,6 @@ const lessonC = {
         ),
       },
     },
-    reflect('c-reflect', '我能用 sin、cos、tan 和特殊直角三角形的邊長比解題'),
   ],
 };
 

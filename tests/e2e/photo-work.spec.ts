@@ -1,6 +1,7 @@
 // 拍照作答：照片 → AI 辨識稿 → 學生核對修改 → 送出；老師端快速批改（依辨識稿）、投影講解。
 // 示範模式沒有 AI：伺服器回傳 window.__mckWorkMock 當作辨識結果。
 import { test, expect, type Page, type Browser, type BrowserContext } from '@playwright/test';
+import { openAllCourses } from './helpers';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { deflateSync } from 'node:zlib';
@@ -64,7 +65,7 @@ test('photo work: AI transcript to confirm, fast grading on the text, projector 
   await teacher.page.getByLabel('帳號').fill('teacher');
   await teacher.page.getByLabel('密碼').fill('11235813');
   await teacher.page.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(teacher.page.getByTestId('lesson-card').first()).toBeVisible();
+  await openAllCourses(teacher.page);
   const cl = (await (await teacher.page.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   await teacher.page.request.patch(`/api/classes/${cl.id}`, { headers: { Origin: baseURL }, data: { requireCode: false } });
   await teacher.page.getByTestId('lesson-card').filter({ hasText: '根式的乘除' }).getByRole('button', { name: '開始上課' }).click();
@@ -73,7 +74,7 @@ test('photo work: AI transcript to confirm, fast grading on the text, projector 
   await expect(teacher.page.getByTestId('session-slide')).toBeVisible();
   const sessionId = teacher.page.url().split('/session/')[1];
   cleanup.push({ context: teacher.context, id: sessionId });
-  await teacher.page.locator('.slide-dots button').nth(10).click(); // 錯誤分析（手寫／拍照）
+  await teacher.page.locator('.slide-dots button').nth(9).click(); // 錯誤分析（手寫／拍照）
   await teacher.page.getByTestId('toggle-activity').click();
 
   const students = [];
@@ -137,7 +138,7 @@ test('numeric question: type the answer or photograph the textbook work; AI read
   await teacher.page.getByLabel('帳號').fill('teacher');
   await teacher.page.getByLabel('密碼').fill('11235813');
   await teacher.page.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(teacher.page.getByTestId('lesson-card').first()).toBeVisible();
+  await openAllCourses(teacher.page);
   const cl = (await (await teacher.page.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   await teacher.page.request.patch(`/api/classes/${cl.id}`, { headers: { Origin: baseURL }, data: { requireCode: false } });
   await teacher.page.getByTestId('lesson-card').filter({ hasText: '根式的乘除' }).getByRole('button', { name: '開始上課' }).click();
@@ -146,7 +147,7 @@ test('numeric question: type the answer or photograph the textbook work; AI read
   await expect(teacher.page.getByTestId('session-slide')).toBeVisible();
   const sessionId = teacher.page.url().split('/session/')[1];
   cleanup.push({ context: teacher.context, id: sessionId });
-  await teacher.page.locator('.slide-dots button').nth(9).click(); // 例 3 隨堂（課本原題 2 題）
+  await teacher.page.locator('.slide-dots button').nth(8).click(); // 例 3 隨堂（課本原題 2 題）
   await teacher.page.getByTestId('toggle-activity').click();
 
   const students = [];

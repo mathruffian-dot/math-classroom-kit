@@ -1,0 +1,16 @@
+請依照 math-classroom-kit/AGENTS.md 的規範，對「2026-12-02 數感課堂分層導覽、操作延遲優化與前後提問頁移除」做最終唯讀複審（re-review #3）。
+
+請先閱讀：
+1. `AGENTS.md`
+2. `docs/CODEX-REREVIEW2-2026-12-02-nav-perf-trim.md`（上一輪二輪複審僅剩的一項阻擋：`scale` 結尾自評僅在 `eyebrow` 寫「今天的內容，我掌握了多少？」會回 200）
+3. `docs/REVIEW-2026-12-02-nav-perf-trim.md`
+4. 檢視 `worker/validation.ts`（`forbiddenIntroOutroSlides`）與 `tests/backend.test.mjs`（`badEyebrowScale` 反例測試）。
+
+請確認：
+- 上一輪唯一阻擋（#6 `eyebrow` 比對「掌握了多少」）是否已修復並有測試驗證、無新增阻擋問題。
+
+請將結果清楚區分為兩大類：
+- 【阻擋（合併前必修）】：若已全部解決且無新阻擋問題，請明確寫「無」。
+- 【應修／建議（可另案處理）】：列出可另案改善或已知限制。
+
+全程使用繁體中文（台灣）。

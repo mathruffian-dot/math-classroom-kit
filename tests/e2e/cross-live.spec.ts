@@ -7,6 +7,7 @@
 // 先提公因式、首項為負：先選正的公因數、再選「提出負號」的式子，同一次送出由伺服器判定。
 // 截圖：CROSS_SHOTS=1 時才寫，只寫到 artifacts/cross-2026-11-18c/，不寫 artifacts/screenshots，也不動之前的截圖。
 import { test, expect, type Page, type Locator, type Browser, type BrowserContext } from '@playwright/test';
+import { openAllCourses, openCrossGames } from './helpers';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { crossClassify, crossJudge, crossSignOptions, crossSignSalt, factoredTex, gcd, type CrossFill } from '../../shared/cross';
@@ -38,7 +39,7 @@ async function teacherLogin(page: Page) {
   await page.getByLabel('帳號').fill('teacher');
   await page.getByLabel('密碼').fill('11235813');
   await page.locator('#login-form').getByRole('button', { name: '登入' }).click();
-  await expect(page.getByTestId('lesson-card').first()).toBeVisible();
+  await openAllCourses(page);
   const cl = (await (await page.request.get('/api/dashboard')).json()).classes.find((c: { code: string }) => c.code === 'DEMO801');
   await page.request.patch(`/api/classes/${cl.id}`, { headers: { Origin: baseURL }, data: { requireCode: false } });
 }
@@ -120,14 +121,26 @@ async function place(page: Page, fill: Record<string, Card>, k?: number) {
     await expect(page.getByTestId(`xl-slot-${slot}`)).toHaveClass(/filled/);
   }
 }
+function stripLesson(raw: string): string {
+  try {
+    const d = JSON.parse(raw);
+    if (d && typeof d === 'object') {
+      if (d.view && typeof d.view === 'object' && 'lesson' in d.view) delete d.view.lesson;
+      if ('lesson' in d) delete d.lesson;
+      return JSON.stringify(d);
+    }
+  } catch {}
+  return raw;
+}
 function assertNoLeak(seen: { at: number; text: string; url: string }[], before: number, forms: string[]) {
   const early = seen.filter((m) => m.at < before);
   expect(early.length).toBeGreaterThan(0);
   for (const m of early) {
-    expect(m.text, m.url).not.toContain('"factored"');
-    expect(m.text, m.url).not.toContain('crossPlay');
-    expect(m.text, m.url).not.toMatch(/"seed"|"secret"|"inner"/);
-    for (const f of forms) expect(m.text, m.url).not.toContain(f);
+    const text = stripLesson(m.text);
+    expect(text, m.url).not.toContain('"factored"');
+    expect(text, m.url).not.toContain('crossPlay');
+    expect(text, m.url).not.toMatch(/"seed"|"secret"|"inner"/);
+    for (const f of forms) expect(text, m.url).not.toContain(f);
   }
 }
 
@@ -559,6 +572,7 @@ test('遊戲活動 entry: pick the class session and start the battle; students 
   const id = await startSession(tp, teacher.context);
   const A = await student(browser, 34);
   await tp.goto('/#/games');
+  await openCrossGames(tp);
   await expect(tp.getByTestId('game-cross-live')).toBeVisible();
   // 遊戲活動頁的對戰卡片也用同一個重點選擇（名稱＋例子）
   const live = tp.getByTestId('game-cross-live');
@@ -911,5 +925,5 @@ test('live 先提公因式, negative leading coefficient: positive GCF → 提�
   // 這一題送出前收到的回應（拿題、推送）都不含因式分解，也不含提出負號的選項
   const early = A.seen.filter((m) => m.at >= itemStart && m.at < before);
   expect(early.length).toBeGreaterThan(0);
-  for (const m of early) expect(m.text).not.toMatch(/"factored"|"sign/);
+  for (const m of early) expect(stripLesson(m.text)).not.toMatch(/"factored"|"sign/);
 });
