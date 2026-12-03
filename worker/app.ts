@@ -2,6 +2,7 @@ import type {
   Activity,
   AiSettings,
   Answer,
+  CanvasAnswer,
   Classroom,
   Credential,
   Danmaku,
@@ -23,6 +24,7 @@ import type {
   User,
 } from '../shared/types';
 import catalog from '../content/catalog.generated.json';
+import { LEGACY_CATALOG_LESSON_HASHES } from './legacy-catalog-hashes';
 import { normalizeChars, parseNumberAnswer } from '../shared/expr';
 import { PRACTICE_GRACE_MS, practiceStatus, practiceTotal } from '../shared/practice';
 import { PK_COUNTDOWN_MS, decide, quizLocked, quizOver } from '../shared/quiz';
@@ -200,8 +202,10 @@ export interface State {
   logins: Record<string, Login>;
   aiUsage: Record<string, number>;
   images?: Record<string, ImageMeta>;
-  /** 專案教材（content/lessons）同步紀錄：課程 ID → 內容雜湊。 */
+  /** 專案教材（content/lessons）同步紀錄：課程 ID → 原始目錄雜湊。 */
   catalog?: Record<string, string>;
+  /** 專案教材同步當下寫入之正規化課程雜湊：用來驗證既有課程未經教師手動編輯或還原。 */
+  catalogLessonHash?: Record<string, string>;
   /** 已封存的課堂（紀錄另外存、不在每次讀取時載入）：課堂 ID → 摘要。 */
   archive?: Record<string, { session: Session; ownerId: string }>;
   /** 回家作業摘要（詳細內容存在 vault 的 hw:<id>）。 */
@@ -819,22 +823,43 @@ function contentHash(text: string): string {
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
   return (h >>> 0).toString(16);
 }
+function lessonContentHash(lesson: Owned<Lesson> | Lesson): string {
+  const { ownerId: _o, updatedAt: _u, ...rest } = lesson as Owned<Lesson>;
+  return contentHash(JSON.stringify(rest));
+}
 /**
  * 專案教材以 repo 的 content/lessons 為準：agent 在專案裡新增或修改 JSON、部署後，
- * 教師登入時自動新增或更新（只更新內容有變的課程；已開始的課堂保留當時的快照）。
+ * 教師登入或載入首頁時自動新增或更新（只更新確認未遭修改的目錄課程；已開始的課堂保留當時的快照）。
  */
-function syncCatalog(state: State): void {
+function syncCatalog(state: State): boolean {
   state.catalog ||= {};
+  state.catalogLessonHash ||= {};
+  let changed = false;
   for (const raw of catalogLessons()) {
     const hash = contentHash(JSON.stringify(raw));
     const id = (raw as { id?: string }).id;
     if (!id || state.catalog[id] === hash) continue;
     const existing = state.lessons[id];
-    if (existing && existing.ownerId !== TEACHER_ID) continue;
+    if (existing) {
+      if (existing.ownerId !== TEACHER_ID || !state.catalog[id]) continue;
+      // 嚴格驗證既有課程確實未遭教師手動編輯或備份還原（比對已排除 updatedAt 之內容雜湊）：
+      // 新版比對 catalogLessonHash；舊版遷移比對已知歷史目錄（同版 catalogHash＋lessonHash 配對）。
+      const existingHash = lessonContentHash(existing);
+      const recordedHash = state.catalogLessonHash[id];
+      const untouched = recordedHash
+        ? existingHash === recordedHash
+        : (LEGACY_CATALOG_LESSON_HASHES[id]?.some(
+            (p) => p.catalogHash === state.catalog![id] && p.lessonHash === existingHash,
+          ) ?? false);
+      if (!untouched) continue;
+    }
     const lesson = validateLesson(raw);
     state.lessons[lesson.id] = { ...lesson, ownerId: TEACHER_ID };
     state.catalog[lesson.id] = hash;
+    state.catalogLessonHash[lesson.id] = lessonContentHash(lesson);
+    changed = true;
   }
+  return changed;
 }
 /**
  * 最簡根式的判定改進後（例如 (−2)/3√2 也算最簡），重新判定先前被標「還沒化成最簡根式」的作答。
@@ -1684,6 +1709,7 @@ export async function handleApi(request: Request, ctx: AppContext): Promise<Resp
     }
     if (path === '/api/dashboard' && method === 'GET') {
       requireTeacher(user);
+      if (user.id === TEACHER_ID && syncCatalog(state)) await store.write(state);
       // 照片清理一天一次（老師每天都會打開首頁）
       await maybeSweep(state, ctx, vault);
       const lite = url.searchParams.get('lite') === '1';
@@ -1719,6 +1745,8 @@ export async function handleApi(request: Request, ctx: AppContext): Promise<Resp
         const lesson = validateLesson(body.lesson);
         assert(lesson.id === id, '課程 ID 不一致');
         state.lessons[id] = { ...lesson, ownerId: user.id };
+        if (state.catalog && id in state.catalog) delete state.catalog[id];
+        if (state.catalogLessonHash && id in state.catalogLessonHash) delete state.catalogLessonHash[id];
         return save({ lesson });
       }
       if (method === 'DELETE') {
@@ -3095,6 +3123,8 @@ function restoreBackup(input: unknown, state: State, user: User): void {
       403,
     );
     draft.lessons[lesson.id] = { ...lesson, ownerId: user.id };
+    if (draft.catalog && lesson.id in draft.catalog) delete draft.catalog[lesson.id];
+    if (draft.catalogLessonHash && lesson.id in draft.catalogLessonHash) delete draft.catalogLessonHash[lesson.id];
   }
   const classMap = new Map<string, string>();
   for (const input of b.classes) {
@@ -3241,8 +3271,63 @@ function redact(text: string, max = 2000): string {
   return text
     .replace(/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/g, '[信箱已移除]')
     .replace(/(?:\+?886[- ]?|0)9\d{2}[- ]?\d{3}[- ]?\d{3}/g, '[電話已移除]')
+    .replace(/(?:\(?0\d{1,2}\)?[- ]?)\d{3,4}[- ]?\d{4}/g, '[電話已移除]')
     .replace(/[A-Z][12]\d{8}/g, '[識別資料已移除]')
+    .replace(/(?:學號|座號|班級|姓名)\s*[:：]?\s*[A-Za-z0-9\u4e00-\u9fff-]{1,12}/g, '[身分已移除]')
+    .replace(/[七八九\d]\s*年\s*[一二三四五六七八九十\d]+\s*班\s*(?:\d{1,2}\s*號)?/g, '[班級已移除]')
+    .replace(/(?:^|[\s，,（(])\d{1,2}\s*號(?=[\s，,。)）]|$)/g, ' [座號已移除]')
     .slice(0, max);
+}
+/** 僅接受純數學數值／代數式（禁止連續 2 個以上英文字母、總計 7 位以上數字（含帶連字號／區碼之電話或學號）、或中文敘述）。 */
+function safeMathToken(raw: string): string {
+  const s = raw.trim().replace(/\s+/g, ' ');
+  if (!s || s.length > 64) return '';
+  if (/[A-Za-z]{2,}/.test(s) || s.replace(/\D/g, '').length >= 7) return '';
+  if (!/^[0-9a-zA-Z\s+\-−–×*·÷/^().[\]{}√π°,，;；=<>≤≥±%]+$/.test(s)) return '';
+  return s;
+}
+/** 核發並驗證「教師已預覽去個資」之短效 HMAC 憑證，綁定教師、場次、分析類型與單題活動 ID（15 分鐘有效）。 */
+async function signAiConfirmToken(secret: string, userId: string, sessionId: string, task: string, activityId: string, exp = Date.now() + 15 * 60_000): Promise<string> {
+  const sig = await hash(`ai-confirm:${userId}:${sessionId}:${task}:${activityId}:${exp}`, secret);
+  return `${exp}.${sig}`;
+}
+async function verifyAiConfirmToken(token: unknown, secret: string, userId: string, sessionId: string, task: string, activityId: string): Promise<boolean> {
+  if (typeof token !== 'string') return false;
+  const dot = token.indexOf('.');
+  if (dot <= 0) return false;
+  const exp = Number(token.slice(0, dot));
+  const sig = token.slice(dot + 1);
+  if (!Number.isFinite(exp) || exp < Date.now() || !sig) return false;
+  const expected = await hash(`ai-confirm:${userId}:${sessionId}:${task}:${activityId}:${exp}`, secret);
+  if (sig.length !== expected.length) return false;
+  let diff = 0;
+  for (let i = 0; i < sig.length; i++) diff |= sig.charCodeAt(i) ^ expected.charCodeAt(i);
+  return diff === 0;
+}
+/** 嚴格白名單重建送交 AI 的單筆作答（絕不外流 imageId、原始 ocr 或 strokes 物件）。 */
+function whitelistCanvasEntry(v: CanvasAnswer | null, g: Grade | undefined, textCap: number, workCap: number) {
+  const entry: Record<string, unknown> = {};
+  if (v?.text) {
+    const t = redact(String(v.text), textCap).trim();
+    if (t) entry.text = t;
+  }
+  if (v?.work) {
+    const w = redact(String(v.work), workCap).trim();
+    if (w) entry.work = w;
+  }
+  if (g) {
+    if (g.transcript && !entry.work) {
+      const tr = redact(String(g.transcript), workCap).trim();
+      if (tr) entry.transcript = tr;
+    }
+    if (g.correct !== undefined) entry.verdict = g.correct ? '正確' : '有誤';
+    if (g.max > 0) entry.score = `${g.total}/${g.max}`;
+    if (g.feedback) {
+      const fb = redact(String(g.feedback), 200).trim();
+      if (fb) entry.feedback = fb;
+    }
+  }
+  return entry;
 }
 async function analyze(
   body: Record<string, unknown>,
@@ -3255,7 +3340,7 @@ async function analyze(
 ): Promise<unknown> {
   const task = String(body.task);
   assert(
-    ['lesson-review', 'response-summary', 'grade', 'lesson-generate'].includes(task),
+    ['lesson-review', 'response-summary', 'session-summary', 'grade', 'lesson-generate'].includes(task),
     '未知分析功能',
   );
   const config = await resolveAi(env, vault);
@@ -3299,20 +3384,354 @@ async function analyze(
     assert(activity, '找不到活動', 404);
     assert(!activity.sensitive && activity.aiAllowed, '此題未允許傳送至 AI，或標記為敏感題', 403);
     const answers = latestAnswers(s.answers, activityId);
-    content = JSON.stringify({
-      task: '匿名回答分類、常見迷思與下一步教學建議（數學概念層面）',
-      prompt: activity.prompt,
-      answers: answers.map((a) =>
-        typeof a.value === 'string'
-          ? redact(a.value)
-          : typeof a.value === 'object' && a.value && 'text' in a.value
-            ? redact(a.value.text || '')
-            : a.value,
-      ),
-    });
+    const enc = new TextEncoder();
+    const byteLen = (txt: string) => enc.encode(txt).length;
+    const BUDGET = 36_000;
+    const statsOnly = body.statsOnly === true;
+    const hasConfirmed = Array.isArray(body.confirmedTexts);
+    const optionCounts =
+      (activity.type === 'single' || activity.type === 'multiple') && activity.options?.length
+        ? activity.options.map((opt, idx) => ({
+            option: opt.slice(0, 100),
+            correct: !!activity.correct?.includes(idx),
+            count: answers.filter((a) =>
+              Array.isArray(a.value) ? (a.value as number[]).includes(idx) : a.value === idx,
+            ).length,
+          }))
+        : undefined;
+    const isFreeTextType = activity.type === 'canvas' || activity.type === 'short' || (activity.type === 'numeric' && !!activity.photoWork);
+    const buildPreviewLines = (): string[] =>
+      answers
+        .slice(0, 60)
+        .map((a) => {
+          if (typeof a.value === 'string') return redact(a.value, 300).trim();
+          if (typeof a.value === 'object' && a.value && !Array.isArray(a.value)) {
+            const entry = whitelistCanvasEntry(a.value as CanvasAnswer, s.grades?.[a.id], 260, 400);
+            const parts = [entry.text, entry.work, entry.transcript].filter(Boolean).map(String);
+            return parts.join('｜').trim();
+          }
+          return '';
+        })
+        .filter(Boolean);
+
     mock = () => ({
       mode: 'mock',
       text: `【規則示範分析，未呼叫 AI】\n已收到 ${answers.length} 份回答。\n建議保留原始答案，由教師確認分類及回饋；此模式不進行語意判讀，也不自動刪除或評分。`,
+    });
+
+    const previewLines = isFreeTextType ? buildPreviewLines() : [];
+    if (config && isFreeTextType && !statsOnly && !hasConfirmed) {
+      if (previewLines.length) {
+        const confirmToken = await signAiConfirmToken(state.secret, user.id, s.session.id, 'response-summary', activityId);
+        return {
+          mode: 'confirm',
+          preview: previewLines,
+          confirmToken,
+          text: '以下為已套用基本遮罩之學生自由文字／手寫摘要。請先確認已刪除姓名或可識別個資，再送交 AI；或改選「僅用匿名統計分析」。',
+        };
+      }
+    }
+    if (hasConfirmed && !statsOnly) {
+      assert(isFreeTextType && previewLines.length > 0, '目前沒有可供預覽確認的自由文字作答', 400);
+      assert(
+        await verifyAiConfirmToken(body.confirmToken, state.secret, user.id, s.session.id, 'response-summary', activityId),
+        '請先預覽並確認學生文字已去個資，再送交 AI 分析',
+        400,
+      );
+    }
+
+    const graded = answers.filter((x) => x.correct !== undefined);
+    const correct = graded.filter((x) => x.correct === true).length;
+    const wrong = graded.filter((x) => x.correct === false).length;
+    const payload: Record<string, unknown> = {
+      task: '匿名回答分類、常見迷思與下一步教學建議（數學概念層面）',
+      type: activity.type,
+      prompt: activity.prompt.slice(0, 240),
+      submitted: answers.length,
+      ...(graded.length ? { correct, wrong } : {}),
+    };
+    let summaryTruncated = false;
+    if (optionCounts) {
+      payload.optionCounts = optionCounts;
+    } else if (activity.type === 'numeric' && !activity.photoWork) {
+      const freq = new Map<string, number>();
+      for (const a of answers) {
+        const raw = Array.isArray(a.value) ? a.value.map((v) => String(v ?? '')).join('；') : String(a.value ?? '');
+        const clean = safeMathToken(redact(raw, 64));
+        if (clean) freq.set(clean, (freq.get(clean) || 0) + 1);
+      }
+      // 抑制僅出現 1 次的低頻單人原值，只送出至少 2 人重複出現的共同數值模式
+      const common = [...freq.entries()]
+        .filter(([, count]) => count >= 2)
+        .sort((x, y) => y[1] - x[1])
+        .slice(0, 20)
+        .map(([answer, count]) => ({ answer, count }));
+      if (common.length) payload.answerDistribution = common;
+    } else if (hasConfirmed && !statsOnly) {
+      const confirmed: string[] = [];
+      let used = byteLen(JSON.stringify(payload)) + 64;
+      for (const item of (body.confirmedTexts as unknown[]).slice(0, 60)) {
+        const clean = redact(String(item ?? ''), 400).trim();
+        if (!clean) continue;
+        const cost = byteLen(JSON.stringify(clean)) + 1;
+        if (used + cost > BUDGET) {
+          summaryTruncated = true;
+          payload.samplesTruncated = true;
+          break;
+        }
+        confirmed.push(clean);
+        used += cost;
+      }
+      payload.confirmedSamples = confirmed;
+    } else if (isFreeTextType) {
+      // 僅送出匿名對錯與規準統計，不送出未經教師確認之自由文字
+      const gradedCanvas = answers.map((a) => s.grades?.[a.id]).filter((g): g is Grade => !!g);
+      if (gradedCanvas.length) {
+        payload.gradedCount = gradedCanvas.length;
+        payload.gradedCorrect = gradedCanvas.filter((g) => g.correct === true).length;
+        payload.gradedWrong = gradedCanvas.filter((g) => g.correct === false).length;
+      }
+    }
+    if (summaryTruncated) finish = (text) => ({ mode: 'live', text, truncated: true });
+    content = JSON.stringify(payload);
+  } else if (task === 'session-summary') {
+    const s = ownedSession(state, identifier(body.sessionId), user);
+    const SESSION_SUMMARY_BUDGET_BYTES = 36_000;
+    const enc = new TextEncoder();
+    const byteLen = (txt: string) => enc.encode(txt).length;
+    const clip = (txt: string, max: number) => (txt.length > max ? `${txt.slice(0, max - 1)}…` : txt);
+    const hasConfirmed = Array.isArray(body.confirmedTexts);
+    const wantPreview = body.preview === true;
+
+    const choiceSummaries: Record<string, unknown>[] = [];
+    const numericSummaries: Record<string, unknown>[] = [];
+    const canvasSummaries: Record<string, unknown>[] = [];
+    const otherSummaries: Record<string, unknown>[] = [];
+    const freeTextPreview: string[] = [];
+    let totalAnswers = 0;
+    let rawSessionAnswers = 0;
+
+    for (const slide of s.lesson.slides) {
+      const a = slide.activity;
+      if (!a) continue;
+      const answers = latestAnswers(s.answers, a.id);
+      if (!answers.length) continue;
+      rawSessionAnswers += answers.length;
+      if (a.sensitive) continue;
+      if ((a.type === 'canvas' || a.type === 'short') && !a.aiAllowed) continue;
+      totalAnswers += answers.length;
+      const graded = answers.filter((x) => x.correct !== undefined);
+      const correct = graded.filter((x) => x.correct === true).length;
+      const wrong = graded.filter((x) => x.correct === false).length;
+
+      if (a.type === 'single' || a.type === 'multiple') {
+        const options = a.options || [];
+        const optionCounts = options.map((opt, idx) => ({
+          option: clip(opt, 80),
+          correct: !!a.correct?.includes(idx),
+          count: answers.filter((x) =>
+            Array.isArray(x.value) ? (x.value as number[]).includes(idx) : x.value === idx,
+          ).length,
+        }));
+        choiceSummaries.push({
+          type: a.type,
+          slide: clip(slide.title, 80),
+          prompt: clip(a.prompt, 160),
+          submitted: answers.length,
+          correct,
+          wrong,
+          optionCounts,
+        });
+      } else if (a.type === 'numeric') {
+        // 未授權（!aiAllowed）數值題僅送出題級對錯計數，不送個別輸入值；
+        // 已授權（aiAllowed）數值題亦只保留純數學算式（safeMathToken 排除文字與 7 位以上電話／學號）。
+        const wrongFreq = new Map<string, number>();
+        if (a.aiAllowed) {
+          for (const x of answers) {
+            if (x.correct !== false) continue;
+            if (typeof x.value === 'object' && x.value !== null && !Array.isArray(x.value)) {
+              const finals = s.grades?.[x.id]?.finals || [];
+              const clean = safeMathToken(redact(finals.join('；'), 64));
+              if (clean) wrongFreq.set(clean, (wrongFreq.get(clean) || 0) + 1);
+              continue;
+            }
+            const raw = Array.isArray(x.value)
+              ? x.value.map((v) => String(v ?? '')).join('；')
+              : String(x.value ?? '');
+            const clean = safeMathToken(redact(raw, 64));
+            if (clean) wrongFreq.set(clean, (wrongFreq.get(clean) || 0) + 1);
+          }
+        }
+        // 抑制僅出現 1 次的低頻單人原值，只送出至少 2 人重複出現的共同錯答模式
+        const topWrong = [...wrongFreq.entries()]
+          .filter(([, count]) => count >= 2)
+          .sort((x, y) => y[1] - x[1])
+          .slice(0, 10)
+          .map(([answer, count]) => ({ answer, count }));
+        numericSummaries.push({
+          slide: clip(slide.title, 80),
+          prompt: clip(a.prompt, 160),
+          reference: a.answer ? clip(String(a.answer), 40) : a.items?.map((it) => clip(String(it.answer), 32)).slice(0, 6),
+          submitted: answers.length,
+          correct,
+          wrong,
+          ...(topWrong.length ? { topWrong } : {}),
+        });
+      } else if (a.type === 'canvas') {
+        if (!a.aiAllowed) continue;
+        const gradedCanvas = answers.map((x) => s.grades?.[x.id]).filter((g): g is Grade => !!g);
+        canvasSummaries.push({
+          slide: clip(slide.title, 80),
+          prompt: clip(a.prompt, 160),
+          criteria: (a.rubric?.criteria.map((c) => clip(c.label, 40)) || []).slice(0, 6),
+          submitted: answers.length,
+          graded: gradedCanvas.length,
+          gradedCorrect: gradedCanvas.filter((g) => g.correct === true).length,
+          gradedWrong: gradedCanvas.filter((g) => g.correct === false).length,
+        });
+        for (const x of answers.slice(0, 20)) {
+          const entry = whitelistCanvasEntry(typeof x.value === 'object' && x.value ? (x.value as CanvasAnswer) : null, s.grades?.[x.id], 200, 320);
+          const snippet = [entry.text, entry.work, entry.transcript].filter(Boolean).map(String).join('｜').trim();
+          if (snippet) freeTextPreview.push(`[${clip(slide.title, 24)}] ${snippet}`);
+        }
+      } else if (a.type === 'short') {
+        if (!a.aiAllowed) continue;
+        otherSummaries.push({
+          type: 'short',
+          slide: clip(slide.title, 80),
+          prompt: clip(a.prompt, 160),
+          submitted: answers.length,
+        });
+        for (const x of answers.slice(0, 20)) {
+          const snippet = redact(String(x.value ?? ''), 200).trim();
+          if (snippet) freeTextPreview.push(`[${clip(slide.title, 24)}] ${snippet}`);
+        }
+      } else {
+        otherSummaries.push({
+          type: a.type,
+          slide: clip(slide.title, 80),
+          prompt: clip(a.prompt, 160),
+          submitted: answers.length,
+          correct,
+          wrong,
+        });
+      }
+    }
+
+    // 同步彙整本堂已執行的形成性評量／單元總測驗錯題統計（鍵值涵蓋題幹、選項、正解與附圖，避免重開或異圖同題幹被合併）
+    const quizMap = new Map<string, { stem: string; correctOption: string; total: number; wrong: number; wrongOptions: Record<string, number> }>();
+    for (const run of s.quizRuns || []) {
+      const bank = runBank(s.lesson.quiz, run);
+      if (!bank) continue;
+      const sheets = s.quizSheets?.[run.id] || {};
+      for (const [seat, sheet] of Object.entries(sheets)) {
+        if (seat === '0') continue;
+        const own = paperFor(bank, run, seat);
+        sheet.answers.forEach((choice, q) => {
+          if (choice === null) return;
+          const it = bank.slots[q]?.variants[own.picks[q]?.variant];
+          if (!it) return;
+          const key = `${run.mode}:${run.unit ? 'unit' : 'lesson'}:${bank.slots[q].id}:${contentHash(
+            JSON.stringify({ s: it.stem, o: it.options, a: it.answer, f: it.figure || '' }),
+          )}`;
+          const rec = quizMap.get(key) || {
+            stem: clip(it.stem, 160),
+            correctOption: clip(it.options[it.answer] || '', 80),
+            total: 0,
+            wrong: 0,
+            wrongOptions: {},
+          };
+          rec.total++;
+          if (!isCorrect(bank, own.picks, q, choice)) {
+            rec.wrong++;
+            const lbl = clip(it.options[choice] || String(choice), 80);
+            rec.wrongOptions[lbl] = (rec.wrongOptions[lbl] || 0) + 1;
+          }
+          quizMap.set(key, rec);
+        });
+      }
+    }
+    const quizSummaries = [...quizMap.values()]
+      .filter((x) => x.total > 0)
+      .sort((a, b) => b.wrong / b.total - a.wrong / a.total || b.wrong - a.wrong)
+      .slice(0, 10);
+
+    if (hasConfirmed) {
+      assert(freeTextPreview.length > 0, '本堂沒有可供預覽確認的已授權自由文字作答', 400);
+      assert(
+        await verifyAiConfirmToken(body.confirmToken, state.secret, user.id, s.session.id, 'session-summary', ''),
+        '請先預覽並確認學生文字已去個資，再送交 AI 分析',
+        400,
+      );
+    }
+
+    if (!totalAnswers && !quizSummaries.length) {
+      return {
+        mode: config ? 'live' : 'mock',
+        text: rawSessionAnswers
+          ? '目前沒有可供 AI 分析的作答（已收作答皆為敏感題或未授權 AI 分析之自由文字／手寫題）。'
+          : '本堂課目前尚未收到任何學生作答（選擇題、數值題、手寫題或課後測驗），請等學生送出作答後再整理全班迷思。',
+      };
+    }
+
+    // 預覽模式（供前端於正式送出前讓教師檢視並確認刪除自由文字中的個資）：不扣額度、不呼叫 AI，核發短效確認憑證。
+    if (wantPreview && config && freeTextPreview.length) {
+      const confirmToken = await signAiConfirmToken(state.secret, user.id, s.session.id, 'session-summary', '');
+      return {
+        mode: 'confirm',
+        preview: freeTextPreview.slice(0, 40),
+        confirmToken,
+        text: '以下為本堂已授權手寫／短答之去識別化文字摘要。請先確認無學生姓名或個資後再一併送交 AI，或選擇「僅用匿名統計分析」。',
+      };
+    }
+
+    // 全域 UTF-8 位元組上限（36,000 bytes）同時限制基礎統計與教師確認後的自由文字樣本，確保任何課程都不超過上限。
+    const payload: Record<string, unknown> = {
+      task: '依本堂課全班在選擇題、數值題、手寫／拍照題（與課後測驗）的匿名作答資料，整理：(1) 本堂全班掌握概況；(2) 3–5 個最關鍵的全班共同迷思，每項附上具體錯誤選項、常見錯答或手寫盲點作為證據；(3) 具體可執行的下一步補救教學建議。嚴禁出現座號或個人身分。',
+      lessonTitle: clip(s.lesson.title, 100),
+      choice: [] as unknown[],
+      numeric: [] as unknown[],
+      canvas: [] as unknown[],
+    };
+    const RESERVE_FOR_FLAGS = 96;
+    let truncated = false;
+    const tryPush = (field: 'choice' | 'numeric' | 'canvas' | 'other' | 'quiz' | 'confirmedSamples', item: unknown): boolean => {
+      const arr = (payload[field] ||= []) as unknown[];
+      arr.push(item);
+      if (byteLen(JSON.stringify(payload)) + RESERVE_FOR_FLAGS > SESSION_SUMMARY_BUDGET_BYTES) {
+        arr.pop();
+        if (!arr.length && (field === 'other' || field === 'quiz' || field === 'confirmedSamples')) delete payload[field];
+        truncated = true;
+        return false;
+      }
+      return true;
+    };
+    for (const item of choiceSummaries) if (!tryPush('choice', item)) break;
+    for (const item of numericSummaries) if (!tryPush('numeric', item)) break;
+    for (const item of canvasSummaries) if (!tryPush('canvas', item)) break;
+    for (const item of otherSummaries) if (!tryPush('other', item)) break;
+    for (const item of quizSummaries) if (!tryPush('quiz', item)) break;
+    if (hasConfirmed && !truncated) {
+      for (const raw of (body.confirmedTexts as unknown[]).slice(0, 60)) {
+        const clean = redact(String(raw ?? ''), 320).trim();
+        if (!clean) continue;
+        if (!tryPush('confirmedSamples', clean)) break;
+      }
+    }
+    if (truncated) {
+      payload.samplesTruncated = true;
+      finish = (text) => ({ mode: 'live', text, truncated: true });
+    }
+
+    content = JSON.stringify(payload);
+    const weakItems = [
+      ...choiceSummaries.filter((x) => Number(x.wrong) > 0).map((x) => `・[選擇] ${x.slide}：答錯 ${x.wrong}／${x.submitted} 人`),
+      ...numericSummaries.filter((x) => Number(x.wrong) > 0).map((x) => `・[數值] ${x.slide}：答錯 ${x.wrong}／${x.submitted} 人`),
+      ...quizSummaries.filter((x) => x.wrong > 0).slice(0, 3).map((x) => `・[測驗] ${x.stem.slice(0, 32)}：答錯 ${x.wrong}／${x.total} 人`),
+    ].slice(0, 5);
+    mock = () => ({
+      mode: 'mock',
+      text: `【規則示範分析，未呼叫 AI】\n已彙整本堂共 ${totalAnswers} 筆課堂作答（選擇題 ${choiceSummaries.length} 題、數值題 ${numericSummaries.length} 題、手寫／拍照題 ${canvasSummaries.length} 題${otherSummaries.length ? `、其他 ${otherSummaries.length} 題` : ''}）${quizSummaries.length ? `與 ${quizSummaries.length} 題課後測驗統計` : ''}。${weakItems.length ? `\n答錯較多的項目：\n${weakItems.join('\n')}` : ''}\n此模式為固定規則彙整，未呼叫 AI 語意判讀；設定 AI 金鑰後可自動歸納全班共同迷思與補救建議。`,
     });
   } else if (task === 'grade') {
     const s = ownedSession(state, identifier(body.sessionId), user),
@@ -3443,6 +3862,8 @@ async function analyze(
     if (task === 'grade') await store.write(state);
     return result;
   }
+  const contentSize = typeof content === 'string' ? content.length : JSON.stringify(content).length;
+  assert(contentSize <= 8_000_000, '分析內容過長，請縮小課程或回答範圍');
   const day = new Date().toISOString().slice(0, 10),
     usageKey = `${user.id}:${day}`,
     limit = config.dailyLimit;
@@ -3455,12 +3876,10 @@ async function analyze(
   state.aiUsage[usageKey] = (state.aiUsage[usageKey] || 0) + votes;
   for (const key of Object.keys(state.aiUsage)) if (!key.endsWith(day)) delete state.aiUsage[key];
   await store.write(state); // Reserve quota before external I/O, including failures.
-  const contentSize = typeof content === 'string' ? content.length : JSON.stringify(content).length;
-  assert(contentSize <= 8_000_000, '分析內容過長，請縮小課程或回答範圍');
   const operation = async () => {
     const settled = await Promise.allSettled(
       Array.from({ length: votes }, async () =>
-        finish(await chat(config, system, content, { maxTokens, timeoutMs, effort, json: task !== 'lesson-review' && task !== 'response-summary' })),
+        finish(await chat(config, system, content, { maxTokens, timeoutMs, effort, json: task !== 'lesson-review' && task !== 'response-summary' && task !== 'session-summary' })),
       ),
     );
     const runs = settled.filter((r) => r.status === 'fulfilled').map((r) => r.value);

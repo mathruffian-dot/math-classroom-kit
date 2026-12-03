@@ -3048,64 +3048,6 @@
         }
       },
       "notes": "常見迷思：把性質② 寫成 DE：BC＝AD：DB（就是預測頁選 1：2 的想法）。收件後按「AI 批改」，覆核後發回。挑一兩份典型的寫法投影出來，請全班說出「哪一行、為什麼、怎麼改」。"
-    },
-    {
-      "id": "b-exit",
-      "phase": "出場券",
-      "eyebrow": "13 / 出場券",
-      "title": "用自己的話說",
-      "body": "回想拖拉、例 3 與判斷平行，用自己的話回答。",
-      "source": "對應課本 1-2 p.25–28 Key point（自編出場券）",
-      "activity": {
-        "id": "b-exit-q",
-        "type": "short",
-        "prompt": "自訂 AD、DB、BC 的長（不要用課本或今天的數字），在 DE // BC 時求 DE；再自訂一組 AD、DB、AE、EC 的長，判斷 DE 和 BC 的位置關係並寫出理由。",
-        "aiAllowed": true,
-        "rubric": {
-          "criteria": [
-            {
-              "id": "prop2",
-              "label": "自訂數字求平行線段",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有自訂數字，或只抄課本的例子"
-                },
-                {
-                  "score": 1,
-                  "description": "有自訂數字，但沒有寫比例式、比例式對應錯或計算錯"
-                },
-                {
-                  "score": 2,
-                  "description": "自訂數字、寫出對應正確的比例式並算出結果"
-                }
-              ]
-            },
-            {
-              "id": "conv",
-              "label": "判斷位置關係",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有判斷，或只寫結論沒有理由"
-                },
-                {
-                  "score": 1,
-                  "description": "作出判斷，但理由的比例式對應不完整"
-                },
-                {
-                  "score": 2,
-                  "description": "作出判斷，並用自己的數值寫出兩個比來說明"
-                }
-              ]
-            }
-          ],
-          "reference": "例：AD＝1、DB＝4、BC＝10，DE：10＝1：5，DE＝2。另一組 AD＝2、DB＝6、AE＝3、EC＝9：2：6＝3：9，所以 DE // BC（若兩個比不相等則不平行，也正確）。",
-          "graderNotes": "判斷的結論只要和學生自己的數字一致就算對。【舉例】「只寫「DE：BC＝AD：AB」」→ prop2 0、conv 0【舉例】「AD＝1、DB＝4、BC＝10，DE＝2」→ prop2 1、conv 0【舉例】「AD＝1、DB＝4、BC＝10，DE：10＝1：5，DE＝2」→ prop2 2、conv 0【舉例】「AD＝1、DB＝4、BC＝10，DE：10＝1：4，DE＝2.5」→ prop2 1、conv 0【舉例】「AD＝2、DB＝6、AE＝3、EC＝9，平行，因為 2：6＝3：9」→ prop2 0、conv 2【舉例】「AD＝2、DB＝6、AE＝3、EC＝9，平行」→ prop2 0、conv 0"
-        }
-      }
     }
   ]
 }

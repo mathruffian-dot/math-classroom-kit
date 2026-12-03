@@ -221,12 +221,11 @@ ITEM_LINKS = {
 }
 ACTS = {
     'g8-5a': {'a-recall': ['q3'], 'a-predict': ['q8'], 'a-define': ['q1'], 'a-manip': ['q5'], 'a-ex1': ['q1'], 'a-ex2': ['q5'], 'a-compare': ['q8'], 'a-faded': ['q4'],
-              'a-practice': ['q1'], 'a-error': ['q5'], 'a-exit': ['q8']},
-    'g8-5b': {'b-predict': ['q2'], 'b-ex1': ['q1'], 'b-manip': ['q5'], 'b-ex2': ['q2', 'q3'], 'b-point': ['q6'], 'b-faded': ['q4'], 'b-practice': ['q1'], 'b-error': ['q5'],
-              'b-exit': ['q2', 'q3']},
-    'g8-5c': {'c-predict': ['q4'], 'c-manip': ['q8'], 'c-tongli': ['q1'], 'c-ex2': ['q6'], 'c-ex2b': ['q4'], 'c-practice': ['q2'], 'c-self3': ['q1'], 'c-exit': ['q4']},
+              'a-practice': ['q1'], 'a-error': ['q5']},
+    'g8-5b': {'b-predict': ['q2'], 'b-ex1': ['q1'], 'b-manip': ['q5'], 'b-ex2': ['q2', 'q3'], 'b-point': ['q6'], 'b-faded': ['q4'], 'b-practice': ['q1'], 'b-error': ['q5']},
+    'g8-5c': {'c-predict': ['q4'], 'c-manip': ['q8'], 'c-tongli': ['q1'], 'c-ex2': ['q6'], 'c-ex2b': ['q4'], 'c-practice': ['q2'], 'c-self3': ['q1']},
     'g8-5d': {'d-predict': ['q8'], 'd-ex1': ['q1'], 'd-manip': ['q1'], 'd-method': ['q2'], 'd-faded': ['q1'], 'd-practice': ['q1'], 'd-ex3a': ['q7'], 'd-ex3b': ['q7'],
-              'd-bmi': ['q3', 'q4'], 'd-self4': ['q4'], 'd-error': ['q4'], 'd-exit': ['q4', 'q5']},
+              'd-bmi': ['q3', 'q4'], 'd-self4': ['q4'], 'd-error': ['q4']},
 }
 LESSONS = [
     ('g8-5a', '5 統計資料處理（1）相對次數分配表與折線圖', f'八上課本 5-1 p.196–198、p.208 自我評量第 1、2 題；{GUIDE_P} p.290、p.300 會考觀測站；{GUIDE}', A_SPEC),

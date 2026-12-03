@@ -1,0 +1,407 @@
+{
+  "sharedStyle": "bright, friendly 2D cartoon game art matching the attached reference style, thick clean dark outlines, soft cel shading, saturated colors, cute and heroic (not scary or gory), no text, no letters, no numbers, no logos, no watermarks. Characters face the viewer at a slight 3/4 angle facing left, full body, centered, with generous empty margin, fully transparent background.",
+  "units": [
+    {
+      "unit": "g8-1-1",
+      "grade": 8,
+      "title": "1-1 乘法公式",
+      "dir": "/raid/g8-1-1",
+      "generate": true,
+      "bosses": {
+        "easy": {
+          "name": "展開方塊史萊姆",
+          "prompt": "a cute translucent sky-blue and mint jelly slime shaped like a bouncy rounded square divided internally into four glowing tiled geometric quadrants (one larger square, two side rectangles, one small corner square — area-model visual with zero letters or numbers), wearing a tiny golden bowtie, mischievous cute smile, facing left"
+        },
+        "normal": {
+          "name": "平方差石魔像",
+          "prompt": "a chunky terracotta-and-cobalt stone golem built from interlocking square armor plates, with a glowing notched corner square piece hovering beside its shoulder like a cut-out tile, holding two matched glowing crystal shields, stern cartoon eyebrows, facing left"
+        },
+        "hard": {
+          "name": "完全平方炎龍",
+          "prompt": "a majestic crimson-and-gold crystal dragon whose chest and spread wings glow with nested geometric square-grid mosaic tiles and warm golden fiery aura (abstract square geometry only, no readable symbols), fierce yet cartoon-heroic, wings spread, facing left"
+        }
+      }
+    },
+    {
+      "unit": "g8-1-2",
+      "grade": 8,
+      "title": "1-2 多項式的加減",
+      "dir": "/raid/g8-1-2",
+      "generate": true,
+      "bosses": {
+        "easy": {
+          "name": "同類項雙子史萊姆",
+          "prompt": "two cheerful twin jelly slimes snuggled side-by-side and partially merged (warm sunny yellow and bright coral orange) with matching little glowing leaf sprouts on their heads, juggling matching pairs of little glowing color beads, mischievous cute grin, facing left"
+        },
+        "normal": {
+          "name": "降冪積木魔像",
+          "prompt": "a sturdy stepped-tower golem built from neatly descending stacks of colorful glossy blocks (tall emerald pillar torso, medium sapphire shoulders, small amber fists stepping down from big to small), chunky and heavy, determined cartoon glare, facing left"
+        },
+        "hard": {
+          "name": "多項式拼接龍",
+          "prompt": "a vibrant violet-and-gold fantasy crystal dragon whose segmented body is assembled from glowing faceted prism blocks graduating from a large chest core to medium torso gems to a small sparkling tail crystal, glowing energy rings linking each segment, wings spread, facing left"
+        }
+      }
+    },
+    {
+      "unit": "g8-1-3",
+      "grade": 8,
+      "title": "1-3 多項式的乘除",
+      "dir": "/raid/g8-1-3",
+      "generate": true,
+      "bosses": {
+        "easy": {
+          "name": "分配律泡泡怪",
+          "prompt": "a playful magenta-and-cyan bubbly octopus-slime creature wearing a tiny starry wizard hat, cheerfully fanning out a neat 2-by-3 grid of glowing pastel crystal bubbles in front of it, cheeky cute grin, facing left"
+        },
+        "normal": {
+          "name": "長除法鐵甲巨像",
+          "prompt": "a heavy bronze-and-teal clockwork knight golem shaped like a stepped armored fortress with layered tiered shoulder plates, holding a glowing energy shield-cleaver, with a single bright little amber remainder gem orbiting above its helmet, stern eyebrows, facing left"
+        },
+        "hard": {
+          "name": "餘式風暴魔龍",
+          "prompt": "a dramatic cobalt-and-amber storm dragon emerging from a neat swirling vortex of floating crystal tiles and glowing geometric rings, with a bright glowing diamond orb orbiting its tail tip, wings spread, heroic cartoon boss feel, facing left"
+        }
+      }
+    },
+    {
+      "unit": "g8-2-1",
+      "grade": 8,
+      "title": "2-1 平方根的意義",
+      "dir": "/raid/g8-2-1",
+      "generate": true,
+      "bosses": {
+        "easy": {
+          "name": "完全平方豆丁怪",
+          "prompt": "a cute emerald-green seedling jelly creature sitting inside a neat 3-by-3 glowing jade mosaic checkerboard shell like a little crystal turtle, wearing tiny round golden spectacles, curious mischievous smile, facing left"
+        },
+        "normal": {
+          "name": "逼近法天平魔像",
+          "prompt": "a stout slate-blue and brass stone golem with two floating golden balance-scale pans suspended from its massive stone shoulders, weighing glowing blue crystal cubes against warm amber gems, stern cartoon brows, facing left"
+        },
+        "hard": {
+          "name": "正負雙影魔龍",
+          "prompt": "a striking twin-aura crystal dragon split symmetrically in luminous ice-blue and radiant rose-gold energy with mirrored crystalline horns and twin sweeping wings trailing opposite-colored glowing light ribbons, wings spread, facing left"
+        }
+      }
+    },
+    {
+      "unit": "g8-2-2",
+      "grade": 8,
+      "title": "2-2 根式的運算",
+      "dir": "/raid",
+      "generate": false,
+      "bosses": {
+        "easy": { "name": "根號史萊姆王" },
+        "normal": { "name": "無理數魔像" },
+        "hard": { "name": "混沌根式龍" }
+      }
+    },
+    {
+      "unit": "g8-2-3",
+      "grade": 8,
+      "title": "2-3 畢氏定理",
+      "dir": "/raid/g8-2-3",
+      "generate": true,
+      "bosses": {
+        "easy": {
+          "name": "直角磚塊小怪",
+          "prompt": "a cute sandy-gold and turquoise clay spirit shaped like a lively cartoon right-angled triangle wearing a tiny glowing golden square-corner badge tucked into its right-angle corner, bouncing on stubby stone feet with a playful wink, facing left"
+        },
+        "normal": {
+          "name": "商高巨岩魔像",
+          "prompt": "an imposing ancient-temple obsidian and glowing-gold stone golem with three luminous floating geometric square energy plates (two smaller squares and one large square) framing a glowing right-triangle crystal core in its chest, heavy and stern, facing left"
+        },
+        "hard": {
+          "name": "斜邊星辰飛龍",
+          "prompt": "a radiant indigo-and-cyan celestial dragon whose spread wings form crisp glowing golden right-triangle starlight constellations with bright mosaic squares shimmering along the wing edges (abstract geometry only, no readable symbols), majestic and heroic, facing left"
+        }
+      }
+    },
+    {
+      "unit": "g8-3-1",
+      "grade": 8,
+      "title": "3-1 因式分解",
+      "dir": "/raid/g8-3-1",
+      "generate": true,
+      "bosses": {
+        "easy": {
+          "name": "公因式黏黏球",
+          "prompt": "a cute lavender-and-lime jelly monster playfully splitting into two matching little orb-pals linked together by a bright glowing golden ribbon core in the center, wide mischievous cartoon eyes, facing left"
+        },
+        "normal": {
+          "name": "拆解鎖鏈巨像",
+          "prompt": "a chunky iron-and-sapphire rune golem adorned with glowing golden puzzle locks and neat interlocking crystal prism blocks cracking cleanly into two symmetric halves across its broad chest, stern expression, facing left"
+        },
+        "hard": {
+          "name": "分組裂變晶龍",
+          "prompt": "a powerful turquoise-and-crimson crystal dragon made of faceted prism armor plates that hover slightly apart in neatly paired twin formations linked by glowing arcane threads, spread wings, heroic cartoon feel, facing left"
+        }
+      }
+    },
+    {
+      "unit": "g8-3-2",
+      "grade": 8,
+      "title": "3-2 十字交乘法",
+      "dir": "/raid/g8-3-2",
+      "generate": true,
+      "bosses": {
+        "easy": {
+          "name": "十字交錯史萊姆",
+          "prompt": "a bouncy tangerine-orange and golden-yellow jelly slime knight wearing a cute tiny knight visor helmet, holding two crossed glowing candy-crystal short swords forming a neat X shape in front of its round belly, mischievous cute grin, facing left"
+        },
+        "normal": {
+          "name": "交乘齒輪魔像",
+          "prompt": "a chunky, heavy crimson-and-steel fantasy-clockwork golem with two huge glowing crossed diagonal golden energy beams and twin brass gears embedded across its broad armored chest plate, thick angular stone-and-metal arms, fierce cartoon eyebrows, facing left"
+        },
+        "hard": {
+          "name": "交叉雙刃魔龍",
+          "prompt": "a majestic obsidian-indigo and electric-violet cartoon dragon with twin crossed luminous magenta-gold energy blades flaring like an X-crest behind its shoulders and glowing diagonal crystal stripes along its spread wings (abstract geometric patterns only, no readable letters or symbols), wings spread, facing left"
+        }
+      }
+    },
+    {
+      "unit": "g8-4-1",
+      "grade": 8,
+      "title": "4-1 因式分解法解一元二次方程式",
+      "dir": "/raid/g8-4-1",
+      "generate": true,
+      "bosses": {
+        "easy": {
+          "name": "零點泡泡史萊姆",
+          "prompt": "a cute pearlescent aqua-and-pink jelly slime floating cheerfully inside a glowing golden circular portal hoop ring, with two tiny glowing pearl droplets orbiting beside it, playful mischievous smile, facing left"
+        },
+        "normal": {
+          "name": "雙根守門巨像",
+          "prompt": "a sturdy granite-and-emerald temple guardian golem with two glowing twin arched portals embedded side by side in its broad armored shoulders, each arch radiating warm golden keylight, chunky stone fists, stern gaze, facing left"
+        },
+        "hard": {
+          "name": "歸零雙翼魔龍",
+          "prompt": "a grand royal-blue and blazing-gold dragon whose sweeping wings frame a glowing concentric ring halo behind its chest and twin luminous crystal orbs floating beside its claws, wings spread, majestic cartoon boss feel, facing left"
+        }
+      }
+    },
+    {
+      "unit": "g8-4-2",
+      "grade": 8,
+      "title": "4-2 配方法與公式解",
+      "dir": "/raid/g8-4-2",
+      "generate": true,
+      "bosses": {
+        "easy": {
+          "name": "補方塊精靈史萊姆",
+          "prompt": "a cheerful mint-and-butter-yellow jelly slime happily holding a glowing golden corner puzzle cube above its head to complete its square crystal frame shell, cute determined grin, facing left"
+        },
+        "normal": {
+          "name": "判別式熔爐魔像",
+          "prompt": "a massive volcanic-slate and molten-amber forge golem with a glowing triangular crystal gem window in its broad chest radiating bright golden sparks and two chunky crystal forge-hammers at its sides, stern brows, facing left"
+        },
+        "hard": {
+          "name": "公式解聖殿巨龍",
+          "prompt": "a radiant gold-and-royal-purple arcane temple dragon adorned with floating luminous geometric rings, twin crystal prisms, and a blazing sun-disc crest behind its head, majestic wings spread, facing left"
+        }
+      }
+    },
+    {
+      "unit": "g8-4-3",
+      "grade": 8,
+      "title": "4-3 應用問題",
+      "dir": "/raid/g8-4-3",
+      "generate": true,
+      "bosses": {
+        "easy": {
+          "name": "花圃迷宮小妖",
+          "prompt": "a cute mossy-green and blossom-pink garden sprite slime wearing a tiny miniature brick-walled hedge courtyard crown topped with colorful flowers and holding a warm glowing wooden lantern, mischievous cheerful smile, facing left"
+        },
+        "normal": {
+          "name": "工匠齒輪巨像",
+          "prompt": "a sturdy sandstone-and-copper mechanical architect golem carrying a glowing golden drafting-compass staff and miniature stone-arch bridge blocks stacked on its armored shoulders, thick cartoon eyebrows, facing left"
+        },
+        "hard": {
+          "name": "軌跡星穹魔龍",
+          "prompt": "a dramatic midnight-blue and golden comet dragon soaring along a graceful glowing parabolic arc ribbon of starlight dust, with sparkling golden trails streaming off its spread wings, cartoon-heroic boss, facing left"
+        }
+      }
+    },
+    {
+      "unit": "g8-5",
+      "grade": 8,
+      "title": "5 統計資料處理",
+      "dir": "/raid/g8-5",
+      "generate": true,
+      "bosses": {
+        "easy": {
+          "name": "長條圖方塊怪",
+          "prompt": "a cute pastel-coral, lemon-yellow, and sky-blue stepped jelly creature made of four bouncy vertical rounded bar pillars of varied heights fused together, with bright playful cartoon eyes on the tallest bar and a cheeky grin, facing left"
+        },
+        "normal": {
+          "name": "累積折線晶像",
+          "prompt": "a chunky amethyst-and-cyan crystal golem with a bright rising stepped zigzag lightning-crystal ridge glowing diagonally upward across its armored back and broad prism shoulders, heavy and stern, facing left"
+        },
+        "hard": {
+          "name": "數據星盤魔龍",
+          "prompt": "a sleek teal-and-gold celestial dragon whose spread wings shimmer like glowing concentric radar webs and colorful segmented circular pie-gem medallions (purely abstract geometric shapes, zero numbers or letters), wings spread, facing left"
+        }
+      }
+    },
+    {
+      "unit": "g9-1-1",
+      "grade": 9,
+      "title": "1-1 連比例",
+      "dir": "/raid/g9-1-1",
+      "generate": true,
+      "bosses": {
+        "easy": {
+          "name": "三色連環史萊姆",
+          "prompt": "three adorable little glossy jelly slimes (cherry red, sunny yellow, sky blue) stacked and linked in a bouncy graduated trio chain of small, medium, and large sizes wearing tiny matching golden crowns, mischievous cute smiles, facing left"
+        },
+        "normal": {
+          "name": "黃金比例天秤魔像",
+          "prompt": "a sturdy marble-and-gold temple guardian golem balancing a triple-pan glowing golden beam across its broad shoulders holding three differently sized luminous sapphire crystals in neat proportion, stern cartoon brows, facing left"
+        },
+        "hard": {
+          "name": "連比星環晶龍",
+          "prompt": "a majestic rose-gold and deep-indigo celestial dragon encircled by three nested glowing planetary rings of increasing diameters with radiant crystal gems spaced evenly along the rings, wings spread, facing left"
+        }
+      }
+    },
+    {
+      "unit": "g9-1-2",
+      "grade": 9,
+      "title": "1-2 比例線段",
+      "dir": "/raid/g9-1-2",
+      "generate": true,
+      "bosses": {
+        "easy": {
+          "name": "平行條紋小怪",
+          "prompt": "a cute mint-and-coral striped caterpillar-slime creature wearing three glowing parallel golden laser-ribbon rings evenly spaced around its round bouncy body, cheeky cartoon grin, facing left"
+        },
+        "normal": {
+          "name": "截線鐵壁魔像",
+          "prompt": "a heavy basalt-and-cyan armored golem whose broad triangular shield and stone chest plate are crossed by three gleaming parallel golden energy bars dividing the armor into neat proportional tiers, stern eyebrows, facing left"
+        },
+        "hard": {
+          "name": "平行光束飛龍",
+          "prompt": "a dramatic emerald-and-gold crystal dragon whose broad angular wings are illuminated by crisp parallel beams of golden light slicing evenly across faceted triangular wing plates, wings spread, facing left"
+        }
+      }
+    },
+    {
+      "unit": "g9-1-3",
+      "grade": 9,
+      "title": "1-3 縮放與相似",
+      "dir": "/raid/g9-1-3",
+      "generate": true,
+      "bosses": {
+        "easy": {
+          "name": "望遠鏡放大怪",
+          "prompt": "a cute round glossy cobalt-blue and sunny-yellow jelly creature wearing cute brass explorer goggles on its forehead (no crown, no cape, no square-root symbol), peering playfully through a glowing golden magnifying glass that projects a tiny shimmering glowing holographic mini-copy of itself right beside it, cheerful mischievous smile, facing left"
+        },
+        "normal": {
+          "name": "投影菱鏡巨像",
+          "prompt": "a chunky crystal-and-silver prism golem radiating diverging beams of rainbow-cyan light from a glowing chest lens, projecting a smaller matching crystal silhouette beside its massive arm, stern cartoon brows, facing left"
+        },
+        "hard": {
+          "name": "全息疊影魔龍",
+          "prompt": "a dazzling amethyst-and-cyan crystal dragon trailed by two translucent glowing miniature echo-silhouettes of itself radiating outward from a single bright perspective star behind its spread wings, heroic cartoon boss, facing left"
+        }
+      }
+    },
+    {
+      "unit": "g9-1-4",
+      "grade": 9,
+      "title": "1-4 相似三角形的應用",
+      "dir": "/raid/g9",
+      "generate": false,
+      "bosses": {
+        "easy": { "name": "縮放史萊姆" },
+        "normal": { "name": "影長巨像" },
+        "hard": { "name": "相似三角龍" }
+      }
+    },
+    {
+      "unit": "g9-2-1",
+      "grade": 9,
+      "title": "2-1 點、直線與圓",
+      "dir": "/raid/g9-2-1",
+      "generate": true,
+      "bosses": {
+        "easy": {
+          "name": "切線滾輪史萊姆",
+          "prompt": "a cute glowing sky-blue orb-slime perched neatly on top of a glowing golden straight energy beam that kisses its round belly at one bright sparkling golden contact point, mischievous cute smile, facing left"
+        },
+        "normal": {
+          "name": "圓環要塞巨像",
+          "prompt": "a chunky slate-and-gold guardian golem built from concentric spinning metallic armor rings around a glowing sapphire core orb, holding a gleaming straight golden spear touching the rim of its circular ring shield, stern expression, facing left"
+        },
+        "hard": {
+          "name": "星環光輪魔龍",
+          "prompt": "a grand midnight-violet and luminous-gold celestial dragon framed by a huge glowing golden circular halo ring intersected by sharp radiant straight light beams, wings spread, heroic cartoon boss, facing left"
+        }
+      }
+    },
+    {
+      "unit": "g9-2-2",
+      "grade": 9,
+      "title": "2-2 圓心角、圓周角與弧",
+      "dir": "/raid/g9-2-2",
+      "generate": true,
+      "bosses": {
+        "easy": {
+          "name": "弦月光弧精靈",
+          "prompt": "a cute glowing golden-yellow and aqua crescent-arc jelly sprite riding a shimmering curved rainbow-glass arc bow with a tiny glowing star gem hovering at its center, cheerful mischievous grin, facing left"
+        },
+        "normal": {
+          "name": "圓心日晷巨像",
+          "prompt": "a massive bronze-and-turquoise astronomical stone golem with a glowing circular sundial astrolabe shield on its chest showing crisp radiant wedge beams fanning from center to rim, chunky and stern, facing left"
+        },
+        "hard": {
+          "name": "蒼穹弧光巨龍",
+          "prompt": "a magnificent deep-sapphire and radiant-magenta celestial dragon whose sweeping wings curve into glowing circular arcs laced with bright starlight chord beams and luminous crystalline angle rays, wings spread, facing left"
+        }
+      }
+    },
+    {
+      "unit": "g9-3-1",
+      "grade": 9,
+      "title": "3-1 證明與推理",
+      "dir": "/raid/g9-3-1",
+      "generate": true,
+      "bosses": {
+        "easy": {
+          "name": "偵探邏輯史萊姆",
+          "prompt": "a cute warm-teal jelly slime wearing a tiny plaid deerstalker detective hat and holding a glowing golden magnifying glass with a tiny sparkling glowing lightbulb floating beside its head, clever mischievous grin, facing left"
+        },
+        "normal": {
+          "name": "骨牌推理石像",
+          "prompt": "a sturdy ivory-and-indigo stone sentinel golem armored in cascading glowing domino-like crystal slabs (abstract dots only, no numbers or text) and carrying a radiant golden lock-and-key shield, calm stern eyebrows, facing left"
+        },
+        "hard": {
+          "name": "真理星鑰魔龍",
+          "prompt": "a regal pearl-white, royal-blue, and gold crystal dragon crowned with a luminous diamond crest and surrounded by floating glowing chain-link sigil rings (purely abstract geometric shapes, no letters or symbols), wings spread, facing left"
+        }
+      }
+    },
+    {
+      "unit": "g9-3-2",
+      "grade": 9,
+      "title": "3-2 三角形的外心、內心與重心",
+      "dir": "/raid/g9-3-2",
+      "generate": true,
+      "bosses": {
+        "easy": {
+          "name": "平衡陀螺小怪",
+          "prompt": "a cute ruby-red and gold triangular jelly spinning-top creature balancing effortlessly on a single glowing golden point beneath its center, sparkling playful starry cartoon eyes and happy grin, facing left"
+        },
+        "normal": {
+          "name": "三心結晶魔像",
+          "prompt": "a powerful obsidian-and-emerald crystal golem shaped with a grand triangular fortress torso cradling three radiant colored orbs (a sapphire outer-halo gem, a ruby inner-circle gem, and a golden center-balance gem), stern cartoon brows, facing left"
+        },
+        "hard": {
+          "name": "三心聖環巨龍",
+          "prompt": "an awe-inspiring iridescent gold, teal, and violet crystal dragon whose spread wings form a grand glowing triangle inscribed with a luminous inner ring, framed by a glowing outer halo ring, with a blazing triple-star core on its chest, facing left"
+        }
+      }
+    }
+  ]
+}

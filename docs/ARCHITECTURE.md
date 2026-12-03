@@ -61,7 +61,7 @@ v0.1 的正式資料存於 `classroom_state` JSON payload，透過 atomic compar
 | `DELETE /api/sessions/:id` | 教師 | 刪除場次與其作答 |
 | `GET /api/backup` | 教師 | 下載排除驗證憑證的備份 |
 | `POST /api/restore` | 教師 | `{backup}` 驗證並還原 |
-| `POST /api/ai` | 教師 | `lesson-review`／`response-summary` |
+| `POST /api/ai` | 教師 | `lesson-review`／`response-summary`（單題）／`session-summary`（全堂選擇＋數值＋手寫＋測驗迷思整理） |
 | `GET /api/realtime?sessionId=...` | 有權限使用者 | 本版回傳 polling transport 與 2,000ms 間隔 |
 | `/api/practice/*` | 老師／學生 | 數感練功坊（Worker＋D1，不進 Durable Object 佇列），見 [PRACTICE.md](PRACTICE.md) |
 

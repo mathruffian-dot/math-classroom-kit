@@ -2643,66 +2643,6 @@
         }
       },
       "notes": "收件後按「AI 批改」，覆核後發回；挑「用展開檢查」的做法投影，連結下一堂。"
-    },
-    {
-      "id": "a-exit",
-      "phase": "出場券",
-      "eyebrow": "12 / 用自己的話說",
-      "title": "怎麼判斷 B 是不是 A 的因式？",
-      "body": "用一兩句話說明步驟，並舉一個例子。",
-      "source": "自編出場券，對應課本 3-1 p.114–116",
-      "figures": [
-        {
-          "src": "g8-3-1/divide-conclusion.png",
-          "alt": "課本 p.114 結論"
-        }
-      ],
-      "activity": {
-        "id": "a-exit-q",
-        "type": "short",
-        "prompt": "怎麼判斷多項式 B 是不是多項式 A 的因式？舉一個例子。",
-        "aiAllowed": true,
-        "rubric": {
-          "criteria": [
-            {
-              "id": "rule",
-              "label": "判別方法",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有說明或說錯"
-                },
-                {
-                  "score": 1,
-                  "description": "只說要做除法，沒有說明如何由結果判斷"
-                },
-                {
-                  "score": 2,
-                  "description": "完整說明如何用多項式除法的結果判斷因式"
-                }
-              ]
-            },
-            {
-              "id": "example",
-              "label": "舉例",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有例子或例子錯誤"
-                },
-                {
-                  "score": 2,
-                  "description": "舉出正確的例子，除法結果與判斷一致"
-                }
-              ]
-            }
-          ],
-          "reference": "計算 A÷B：餘式為 0，B 就是 A 的因式；餘式不為 0 就不是。例如 (x²−4x＋3)÷(x−3)＝x−1，餘式 0，所以 x−3 是因式；除以 x＋2 餘式 15，所以 x＋2 不是因式。",
-          "graderNotes": "rule 只說「用除的」、沒提到餘式給 1 分；說明算 A÷B、餘式為 0 才是因式給滿分。example 舉不是因式的例子也可以，只要餘式與判斷一致。"
-        }
-      }
     }
   ]
 }

@@ -888,16 +888,16 @@ META = {
     'g9-1-4a': dict(title='1-4(1) 簡易測量與對應高', lesson=LESSON_A, perf=['s-IV-10'], cont=['S-9-2'],
                     source=f'{TEXTBOOK} p.62–65（PDF 第 1–4 頁；頁邊「學習內容 S-9-2」標於 p.63 例 1、p.64 例 2、p.65 例 3）；學習表現依數學領綱「對應學習表現」，敘述抄自數學領綱。題目自編，答案已用 SymPy 核算',
                     links={'a-warmup': ['q1'], 'a-predict': ['q2'], 'a-shadow': ['q2'], 'a-ex1': ['q2'], 'a-ex1-practice': ['q4'],
-                           'a-ex2': ['q5'], 'a-ex2-practice': ['q6'], 'a-ex3': ['q7'], 'a-ex3-practice': ['q8'], 'a-error': ['q9'], 'a-exit': ['q2']}),
+                           'a-ex2': ['q5'], 'a-ex2-practice': ['q6'], 'a-ex3': ['q7'], 'a-ex3-practice': ['q8'], 'a-error': ['q9']}),
     'g9-1-4b': dict(title='1-4(2) 面積與邊長、中點連線', lesson=LESSON_B, perf=['s-IV-10'], cont=['S-9-2'],
                     source=f'{TEXTBOOK} p.66–68（PDF 第 5–7 頁；頁邊「學習內容 S-9-2」標於 p.67 例 4）；學習表現依數學領綱「對應學習表現」，敘述抄自數學領綱。題目自編，答案已用 SymPy 核算',
                     links={'b-warmup': ['q1'], 'b-predict': ['q2'], 'b-explore': ['q2'], 'b-area': ['q2'], 'b-ex4': ['q3'], 'b-ex4-practice': ['q5'],
-                           'b-midpoint': ['q6'], 'b-midpoint-practice': ['q7'], 'b-mixed': ['q9'], 'b-error': ['q9', 'q3'], 'b-exit': ['q2']}),
+                           'b-midpoint': ['q6'], 'b-midpoint-practice': ['q7'], 'b-mixed': ['q9'], 'b-error': ['q9', 'q3']}),
     'g9-1-4c': dict(title='1-4(3) 相似直角三角形與 sin、cos、tan', lesson=LESSON_C, perf=['s-IV-12'], cont=['S-9-4'],
                     source=f'{TEXTBOOK} p.69–76（PDF 第 8–15 頁；頁邊「學習內容 S-9-4」標於 p.71 例 5、p.72 例 6 隨堂、p.74 例 7 隨堂、p.75 例 8）；學習表現依數學領綱「對應學習表現」，敘述抄自數學領綱。題目自編，答案已用 SymPy 核算',
                     links={'c-warmup': ['q1'], 'c-def': ['q2'], 'c-ex5': ['q3'], 'c-ex5-practice': ['q3'], 'c-ex6': ['q7'], 'c-ex6-practice': ['q7'],
                            'c-special': ['q9'], 'c-ex7': ['q8'], 'c-ex7-practice': ['q9'], 'c-ex8': ['q10'], 'c-ex8-practice': ['q10'],
-                           'c-error': ['q3', 'q2'], 'c-summary': ['q3']}),
+                           'c-error': ['q3', 'q2']}),
 }
 
 TRIG = ('sin', 'cos', 'tan')

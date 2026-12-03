@@ -396,15 +396,15 @@ ITEM_LINKS = {
 }
 ACTS = {
     'g8-4-2a': {'a-recall': ['q5'], 'a-predict': ['q1'], 'a-square': ['q5'], 'a-sqrt': ['q1', 'q5'], 'a-ex1': ['q2'], 'a-ex1-faded': ['q2'], 'a-ex1-practice': ['q1', 'q3', 'q2'],
-                'a-ex2': ['q4', 'q6'], 'a-ex2-faded': ['q6'], 'a-ex2-practice': ['q4', 'q6'], 'a-error': ['q5'], 'a-exit': ['q7']},
+                'a-ex2': ['q4', 'q6'], 'a-ex2-faded': ['q6'], 'a-ex2-practice': ['q4', 'q6'], 'a-error': ['q5']},
     'g8-4-2b': {'b-recall': ['q1', 'q3'], 'b-predict': ['q1'], 'b-tiles': ['q7'], 'b-def': ['q1', 'q4'], 'b-ex3': ['q1', 'q2', 'q3'], 'b-ex3-faded': ['q2'], 'b-ex3-practice': ['q1', 'q2', 'q3'],
-                'b-rule': ['q1', 'q2'], 'b-rule-practice': ['q1', 'q4', 'q3'], 'b-mix': ['q6', 'q5', 'q8'], 'b-error': ['q1'], 'b-exit': ['q7']},
+                'b-rule': ['q1', 'q2'], 'b-rule-practice': ['q1', 'q4', 'q3'], 'b-mix': ['q6', 'q5', 'q8'], 'b-error': ['q1']},
     'g8-4-2c': {'c-predict': ['q1'], 'c-balance': ['q9'], 'c-method': ['q1', 'q2'], 'c-ex4': ['q1', 'q2'], 'c-ex4-faded': ['q2'], 'c-ex4-practice': ['q2', 'q3'], 'c-ex5': ['q1', 'q5'],
-                'c-ex5-practice': ['q5'], 'c-ex6': ['q6'], 'c-ex6-practice': ['q7', 'q6'], 'c-error': ['q9'], 'c-exit': ['q2']},
+                'c-ex5-practice': ['q5'], 'c-ex6': ['q6'], 'c-ex6-practice': ['q7', 'q6'], 'c-error': ['q9']},
     'g8-4-2d': {'d-predict': ['q1'], 'd-divide': ['q1'], 'd-ex7': ['q1', 'q2'], 'd-ex7-faded': ['q2'], 'd-ex7-practice': ['q2', 'q3'], 'd-cases': ['q6'], 'd-ex8': ['q4', 'q1'],
-                'd-ex8-practice': ['q4', 'q6'], 'd-mix': ['q7', 'q2', 'q9'], 'd-error': ['q2'], 'd-exit': ['q6']},
+                'd-ex8-practice': ['q4', 'q6'], 'd-mix': ['q7', 'q2', 'q9'], 'd-error': ['q2']},
     'g8-4-2e': {'e-recall': ['q2'], 'e-predict': ['q6'], 'e-cases': ['q10'], 'e-formula': ['q2'], 'e-ex9': ['q4', 'q2', 'q3'], 'e-ex9-faded': ['q3'], 'e-ex9-practice': ['q3', 'q4'],
-                'e-mix': ['q7', 'q2'], 'e-error': ['q1'], 'e-exit': ['q9']},
+                'e-mix': ['q7', 'q2'], 'e-error': ['q1']},
     'g8-4-2f': {'f-recall': ['q1', 'q4'], 'f-predict': ['q3'], 'f-scale': ['q4'], 'f-ex10': ['q1', 'q2'], 'f-ex10-practice': ['q1', 'q2'], 'f-ex11': ['q4'], 'f-ex11-faded': ['q4'],
                 'f-ex11-practice': ['q3', 'q5', 'q6'], 'f-mix': ['q8'], 'f-error': ['q3']},
 }

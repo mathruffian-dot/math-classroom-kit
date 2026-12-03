@@ -7,6 +7,7 @@ import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { isForbiddenMathShortExit } from './lesson-rules.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const strict = process.argv.includes('--strict');
@@ -263,6 +264,10 @@ for (const file of files) {
     const lesson = validateLesson(raw);
     if (ids.has(lesson.id)) throw new Error(`課程 ID「${lesson.id}」與 ${ids.get(lesson.id)} 重複`);
     ids.set(lesson.id, file);
+    // 數學科專案教材停用「出場券／用自己的話說（short）」打字題（老師 2026-12-03 規定）；平台引擎仍保留 short 供他科使用。
+    const badShortExit = lesson.slides.find((s) => isForbiddenMathShortExit(lesson, s));
+    if (badShortExit)
+      throw new Error(`數學科教材停用短答出場券／用自己的話說（${badShortExit.id}「${badShortExit.title}」），請改以選擇題、數值題或手寫畫布題整理全班迷思`);
     const warnings = lint(raw);
     warned += warnings.length;
     console.log(`${warnings.length ? '△' : '✓'} ${file}（${lesson.id}，${lesson.slides.length} 頁${warmupNote}${makeNote}${duelNote}${practiceNote}${writtenNote}${quizNote}${raidNote}）`);

@@ -2820,64 +2820,6 @@
         }
       },
       "notes": "常見迷思：把 DE＝½BC 記反（課本 p.35 自我檢核 3）。收件後按「AI 批改」，覆核後發回。挑一兩份典型的寫法投影出來，請全班說出「哪一行、為什麼、怎麼改」。"
-    },
-    {
-      "id": "c-exit",
-      "phase": "出場券",
-      "eyebrow": "11 / 出場券",
-      "title": "用自己的話說",
-      "body": "回想拖拉與兩個說明，用自己的話回答。",
-      "source": "對應課本 1-2 p.30 Key point（自編出場券）",
-      "activity": {
-        "id": "c-exit-q",
-        "type": "short",
-        "prompt": "自訂 △ABC 的三邊長（不要用課本或今天的數字），D、E 是 AB、AC 的中點：求 DE 和 △ADE 的周長，並寫出每一步用到的性質。",
-        "aiAllowed": true,
-        "rubric": {
-          "criteria": [
-            {
-              "id": "calc",
-              "label": "自訂數字計算",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有自訂數字，或只抄課本的例子"
-                },
-                {
-                  "score": 1,
-                  "description": "有自訂數字，但其中一個長度算錯"
-                },
-                {
-                  "score": 2,
-                  "description": "自訂數字，算對連線段長與小三角形周長"
-                }
-              ]
-            },
-            {
-              "id": "order",
-              "label": "用到的性質",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有寫性質，或只抄性質的公式、沒有用在自己的數字上"
-                },
-                {
-                  "score": 1,
-                  "description": "把性質用在自己的數字上算出連線段長，但沒有交代周長怎麼由各邊得到"
-                },
-                {
-                  "score": 2,
-                  "description": "寫出求連線段長用的性質，直接引用課本的性質或自己由比例推出都可以，並交代周長怎麼由各邊得到"
-                }
-              ]
-            }
-          ],
-          "reference": "例：AB＝8、AC＝6、BC＝10：由中點連線段性質 DE＝½BC＝5；AD＝½AB＝4、AE＝½AC＝3，周長＝4＋3＋5＝12。（也可以先由 AD：DB＝AE：EC＝1：1 判斷 DE // BC，再由性質② DE：BC＝AD：AB＝1：2 求 DE。）",
-          "graderNotes": "三邊要能成三角形；不能成三角形的數字 calc 最多 1。題目沒有要求證明平行：直接引用中點連線段性質求 DE，order 可以給 2。【舉例】「只寫「DE＝½BC」」→ calc 0、order 0【舉例】「AB＝8、AC＝6、BC＝10，DE＝5，周長＝12」→ calc 2、order 0【舉例】「AB＝8、AC＝6、BC＝10，DE＝5，周長＝24」→ calc 1、order 0【舉例】「AB＝8、AC＝6、BC＝10，比例 1：1 所以平行，再用性質② DE＝5，AD、AE 是兩邊的一半，周長＝4＋3＋5＝12」→ calc 2、order 2【舉例】「AB＝8、AC＝6、BC＝10，由中點連線段性質 DE＝½×10＝5，AD＝4、AE＝3 是兩邊的一半，周長＝4＋3＋5＝12」→ calc 2、order 2【舉例】「AB＝8、AC＝6、BC＝10，中點連線段性質 DE＝5，周長＝12」→ calc 2、order 1"
-        }
-      }
     }
   ]
 }

@@ -1085,7 +1085,7 @@ LESSONS = {
             'a-predict': ['q2'], 'a-terms': ['q10'], 'a-terms-practice': ['q10'], 'a-explore': ['q4'],
             'a-formula': ['q1'], 'a-ex1': ['q1', 'q2', 'q3'], 'a-ex1-practice': ['q1', 'q2', 'q3'],
             'a-ex2': ['q4', 'q5'], 'a-ex2-practice': ['q4', 'q5'], 'a-ex3': ['q7', 'q9'], 'a-ex3-practice': ['q8', 'q9'],
-            'a-error': ['q2'], 'a-exit': ['q1', 'q2'],
+            'a-error': ['q2'],
         },
     ),
     'g9-2-1b': dict(
@@ -1099,7 +1099,7 @@ LESSONS = {
         activities={
             'b-predict': ['q3'], 'b-point': ['q1'], 'b-point-practice': ['q2'], 'b-line': ['q3', 'q4'], 'b-tangent': ['q5'],
             'b-line-practice': ['q3'], 'b-ex4': ['q3', 'q10'], 'b-ex4-practice': ['q9'], 'b-ex5': ['q6'], 'b-ex5-practice': ['q7'],
-            'b-error': ['q3'], 'b-exit': ['q4', 'q5'],
+            'b-error': ['q3'],
         },
     ),
     'g9-2-1c': dict(
@@ -1113,7 +1113,7 @@ LESSONS = {
         activities={
             'c-predict': ['q3'], 'c-tangent': ['q3'], 'c-ex6': ['q3', 'q4'], 'c-ex6-practice': ['q4'], 'c-chord': ['q6'],
             'c-ex7': ['q5'], 'c-ex7-practice': ['q6'], 'c-ex8': ['q8'], 'c-ex8-practice': ['q9'], 'c-ex9': ['q10'], 'c-ex9-practice': ['q10'],
-            'c-error': ['q7'], 'c-summary': ['q3', 'q5'],
+            'c-error': ['q7'],
         },
     ),
 }

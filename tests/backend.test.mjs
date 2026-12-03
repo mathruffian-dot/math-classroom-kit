@@ -246,8 +246,13 @@ test('AI mock is explicit and sensitive activity cannot reach provider',async()=
   const mock=await f.call('/api/ai','POST',{task:'lesson-review',lessonId:lesson.id});assert.equal(mock.body.mode,'mock');assert.match(mock.body.text,/未呼叫 AI/);
   const restricted=lesson.slides.find(s=>s.activity?.aiAllowed===false).activity;
   assert.equal((await f.call('/api/ai','POST',{task:'response-summary',sessionId:session.id,activityId:restricted.id})).status,403);
-  const short=lesson.slides.find(s=>s.activity?.type==='short').activity;
-  assert.equal((await f.call('/api/ai','POST',{task:'response-summary',sessionId:session.id,activityId:short.id})).body.mode,'mock');
+  const allowed=lesson.slides.find(s=>s.activity?.aiAllowed===true).activity;
+  assert.equal((await f.call('/api/ai','POST',{task:'response-summary',sessionId:session.id,activityId:allowed.id})).body.mode,'mock');
+  // 平台仍保留 short 題型與單題 response-summary 供非數學科目使用
+  const otherSubj={...lesson,id:'chinese-demo',subject:'國文・八年級',slides:[{id:'s1',phase:'出場券',eyebrow:'01 / 用自己的話說',title:'用一句話說出文章主旨',body:'寫下你的想法',activity:{id:'ch-q',type:'short',prompt:'作者想傳達什麼？',aiAllowed:true,rubric:{criteria:[{id:'c1',label:'主旨',points:2,levels:[{score:0,description:'空白'},{score:2,description:'完整'}]}],reference:'核心觀點'}}}]};
+  assert.equal((await f.call('/api/lessons/chinese-demo','PUT',{lesson:otherSubj})).status,200);
+  const chSess=(await f.call('/api/sessions','POST',{lessonId:'chinese-demo',classId:session.classId})).body.session;
+  assert.equal((await f.call('/api/ai','POST',{task:'response-summary',sessionId:chSess.id,activityId:'ch-q'})).body.mode,'mock');
 });
 
 test('Supabase adapter honors revisions, secret apikey semantics and CAS conflicts',async()=>{
@@ -411,8 +416,8 @@ test('DurableStore chunks multi-megabyte snapshots and rolls back a partial fail
 test('authenticated teacher restores a generated backup larger than the normal command cap',async()=>{
   const {f,lesson,session}=await setup();
   const backup=(await f.call('/api/backup')).body;
-  const activity=lesson.slides.find(s=>s.activity?.type==='short').activity;
-  backup.sessions[0].answers=Array.from({length:650},(_,i)=>({id:`answer-${i}`,submissionId:`submission-${i}`,userId:'ignored',seat:1,activityId:activity.id,value:'r'.repeat(1900),submittedAt:new Date().toISOString()}));
+  const activity=lesson.slides.find(s=>s.activity?.type==='canvas').activity;
+  backup.sessions[0].answers=Array.from({length:650},(_,i)=>({id:`answer-${i}`,submissionId:`submission-${i}`,userId:'ignored',seat:1,activityId:activity.id,value:{strokes:[],text:'r'.repeat(1900)},submittedAt:new Date().toISOString()}));
   backup.sessions[0].session.id='restore-large-test';
   assert(JSON.stringify(backup).length>1048576);
   const result=await f.call('/api/restore','POST',{backup});assert.equal(result.status,200);
@@ -3763,4 +3768,228 @@ test('課前暖身與課後後設認知自評頁禁止規則（含正規化、�
   // legacy 還原允許保留舊課程
   assert.equal(validateLesson(badWarm1,{legacy:true}).slides.length,2);
   assert.equal(validateLesson(badScale,{legacy:true}).slides.length,2);
+});
+
+test('全堂 AI 整理全班迷思（session-summary）：彙整選擇／數值／手寫作答、未確認不外傳自由文字、36KB 總預算、異圖同題幹分離、跨教師 403，且舊版遷移不覆寫自訂或還原課程',async()=>{
+  const {f,lesson,session}=await setup();
+  // 1) 驗證 GET /api/dashboard：
+  // (a) 新版未遭修改的目錄課程（即使 updatedAt 不同）會自動同步
+  const origTitle=f.data.lessons[lesson.id].title;
+  const curCatalogHash = f.data.catalog[lesson.id];
+  f.data.lessons[lesson.id] = { ...f.data.lessons[lesson.id], updatedAt: '2026-10-01T00:00:00.000Z' };
+  f.data.catalog[lesson.id] = 'stale-hash';
+  const synced=await f.call('/api/dashboard?lite=1');
+  assert.equal(synced.status,200);
+  assert.equal(synced.body.lessons.find(l=>l.id===lesson.id).title,origTitle);
+  assert.equal(f.data.catalog[lesson.id],curCatalogHash,'新版未遭修改的目錄課程（排除 updatedAt）會自動同步最新雜湊');
+
+  // (b) 實際模擬從舊版 d2e2618（無 catalogLessonHash、帶舊 updatedAt、尚含 a-exit 短答出場券）升級：
+  //     改讀固定 fixture（tests/fixtures/legacy-g8-1-1a-d2e2618.json），不依賴 git 歷史，確保淺層 CI checkout 也能通過！
+  const { readFile } = await import('node:fs/promises');
+  const oldG811aRaw = JSON.parse(await readFile(resolve('tests/fixtures/legacy-g8-1-1a-d2e2618.json'), 'utf8'));
+  const contentHashLocal = (txt) => { let h = 0x811c9dc5; for (let i = 0; i < txt.length; i++) h = Math.imul(h ^ txt.charCodeAt(i), 0x01000193); return (h >>> 0).toString(16); };
+  const oldCatHash = contentHashLocal(JSON.stringify(oldG811aRaw));
+  const oldValidated = validateLesson(oldG811aRaw, { legacy: true });
+  oldValidated.updatedAt = '2026-10-01T00:00:00.000Z';
+  assert.ok(oldValidated.slides.some((s) => s.id === 'a-exit'), 'd2e2618 舊版 g8-1-1a 原本含有 a-exit');
+  f.data.lessons['g8-1-1a'] = { ...oldValidated, ownerId: 'teacher' };
+  f.data.catalog['g8-1-1a'] = oldCatHash;
+  delete f.data.catalogLessonHash['g8-1-1a'];
+  const upgraded = await f.call('/api/dashboard?lite=1');
+  assert.equal(upgraded.status, 200);
+  assert.ok(!f.data.lessons['g8-1-1a'].slides.some((s) => s.id === 'a-exit'), '未修改之 d2e2618 舊版課程應成功自動升級並移除 a-exit');
+  assert.ok(f.data.catalogLessonHash['g8-1-1a'], '升級後應寫入新版 catalogLessonHash');
+
+  // (c) 模擬舊版升級遷移：state.catalog[id] 仍殘留、沒有 catalogLessonHash，但課程曾被教師手動改過標題 → 不得覆寫！
+  f.data.lessons[lesson.id]={...f.data.lessons[lesson.id],title:'舊版已手動編輯標題'};
+  f.data.catalog[lesson.id]='legacy-stale-hash';
+  delete f.data.catalogLessonHash[lesson.id];
+  const afterLegacyEdited=await f.call('/api/dashboard?lite=1');
+  assert.equal(afterLegacyEdited.body.lessons.find(l=>l.id===lesson.id).title,'舊版已手動編輯標題','舊版殘留 catalog 標記之自訂課程絕不被覆寫');
+
+  // 教師自行編輯（PUT）同 ID 課程後，不再被目錄自動覆寫
+  const customEdited={...lesson,title:'教師自訂修改版'};
+  assert.equal((await f.call(`/api/lessons/${lesson.id}`,'PUT',{lesson:customEdited})).status,200);
+  assert.equal(f.data.catalog[lesson.id],undefined);
+  const afterCustom=await f.call('/api/dashboard?lite=1');
+  assert.equal(afterCustom.body.lessons.find(l=>l.id===lesson.id).title,'教師自訂修改版','教師自訂課程不被 syncCatalog 覆寫');
+
+  // 還原備份（POST /api/restore）後，還原的課程即使同 ID 也不會被 GET /api/dashboard 覆寫
+  const bak=(await f.call('/api/backup')).body;
+  const targetInBak=bak.lessons.find(l=>l.id===lesson.id);
+  targetInBak.title='備份還原舊版標題';
+  assert.equal((await f.call('/api/restore','POST',{backup:bak})).status,200);
+  const afterRestore=await f.call('/api/dashboard?lite=1');
+  assert.equal(afterRestore.body.lessons.find(l=>l.id===lesson.id).title,'備份還原舊版標題','剛還原的課程不被 syncCatalog 覆寫');
+
+  // 2) 建立含選擇、未授權數值、已授權數值、未授權拍照數值、已授權手寫、敏感題、未授權手寫、未授權短答的課程
+  const rub={criteria:[{id:'c1',label:'作法',points:2,levels:[{score:0,description:'無'},{score:2,description:'正確'}]}],reference:'正確解法'};
+  const mixLesson={
+    schemaVersion:1,id:'mix-summary-test',title:'全堂迷思測試課',description:'測試',subject:'數學',duration:45,objectives:['測試'],
+    slides:[
+      {id:'p1',phase:'預測',eyebrow:'01 / 預測',title:'面積選擇',body:'選一項',activity:{id:'q-single',type:'single',prompt:'(a+b)² 展開有幾項？',options:['2 項','3 項','4 項'],correct:[1]}},
+      {id:'p2',phase:'隨堂練習',eyebrow:'02 / 隨堂未授權',title:'未授權數值',body:'算一算',activity:{id:'q-num-noai',type:'numeric',prompt:'計算 11²',answer:'121',aiAllowed:false}},
+      {id:'p2b',phase:'隨堂練習',eyebrow:'02b / 隨堂授權',title:'已授權數值',body:'算一算',activity:{id:'q-num-ai',type:'numeric',prompt:'計算 13²',answer:'169',aiAllowed:true}},
+      {id:'p3',phase:'隨堂練習',eyebrow:'03 / 未授權拍照',title:'未授權拍照數值',body:'算一算',activity:{id:'q-photo-noai',type:'numeric',prompt:'計算 12²',answer:'144',photoWork:{},rubric:rub,aiAllowed:false}},
+      {id:'p4',phase:'錯誤分析',eyebrow:'04 / 手寫',title:'手寫理由',body:'寫出理由',activity:{id:'q-canvas',type:'canvas',prompt:'說明錯在哪裡',aiAllowed:true,rubric:rub}},
+      {id:'p5',phase:'錯誤分析',eyebrow:'05 / 敏感',title:'敏感回饋',body:'敏感',activity:{id:'q-sens',type:'canvas',prompt:'私密回饋',sensitive:true,aiAllowed:true,rubric:rub}},
+      {id:'p6',phase:'錯誤分析',eyebrow:'06 / 禁止AI',title:'禁止 AI 手寫',body:'不送 AI',activity:{id:'q-noai',type:'canvas',prompt:'不傳 AI',aiAllowed:false,rubric:rub}},
+      {id:'p7',phase:'概念整理',eyebrow:'07 / 禁止AI短答',title:'禁止 AI 短答',body:'不送 AI',activity:{id:'q-short-noai',type:'short',prompt:'不傳 AI',aiAllowed:false}},
+    ],
+  };
+  assert.equal((await f.call('/api/lessons/mix-summary-test','PUT',{lesson:mixLesson})).status,200);
+  const s2=(await f.call('/api/sessions','POST',{lessonId:'mix-summary-test',classId:session.classId})).body.session;
+  assert.equal((await f.call('/api/ai','POST',{task:'session-summary',sessionId:s2.id},'student')).status,403);
+  const emptyRes=await f.call('/api/ai','POST',{task:'session-summary',sessionId:s2.id});
+  assert.equal(emptyRes.status,200);
+  assert.match(emptyRes.body.text,/尚未收到任何學生作答/);
+  // 空場次帶偽造憑證與 confirmedTexts 亦直接回 400
+  assert.equal((await f.call('/api/ai','POST',{task:'session-summary',sessionId:s2.id,confirmedTexts:['偷渡'],confirmToken:'bad.tok'})).status,400);
+
+  // 僅有敏感題／未授權手寫與短答作答時，回報「目前沒有可供 AI 分析的作答」
+  for (const [idx,actId,val] of [[5,'q-sens',{text:'PRIVATE_SENSITIVE_TEXT'}],[6,'q-noai',{text:'DISALLOWED_CANVAS_TEXT'}],[7,'q-short-noai','DISALLOWED_SHORT_TEXT']]) {
+    await f.call(`/api/sessions/${s2.id}/control`,'POST',{action:'slide',index:idx});
+    await f.call(`/api/sessions/${s2.id}/control`,'POST',{action:'activity',value:true});
+    assert.equal((await f.call(`/api/sessions/${s2.id}/answers`,'POST',{submissionId:`sub-ex-${idx}`,activityId:actId,value:val},'student')).status,200);
+  }
+  const allExcluded=await f.call('/api/ai','POST',{task:'session-summary',sessionId:s2.id});
+  assert.equal(allExcluded.status,200);
+  assert.match(allExcluded.body.text,/目前沒有可供 AI 分析的作答/);
+
+  // 補上選擇、未授權數值（輸入單人原始數值 111）、已授權數值（輸入 155 與 8 位數字學號 11203456）、已授權手寫（含未標註姓名「陳大文」與 PII）
+  for (const [idx,actId,val] of [[0,'q-single',0],[1,'q-num-noai','111'],[2,'q-num-ai','155'],[4,'q-canvas',{text:'陳大文寫的：漏掉 2ab，test@school.edu.tw',work:'10+1=11'}]]) {
+    await f.call(`/api/sessions/${s2.id}/control`,'POST',{action:'slide',index:idx});
+    await f.call(`/api/sessions/${s2.id}/control`,'POST',{action:'activity',value:true});
+    assert.equal((await f.call(`/api/sessions/${s2.id}/answers`,'POST',{submissionId:`sub-ok-${idx}`,activityId:actId,value:val},'student')).status,200);
+  }
+  const st2=f.data.sessions[s2.id];
+  // 已授權數值題補：座號 2 也答錯 155（使 155 達 count >= 2）、座號 3 單人錯答 149（count=1 應被抑制）、座號 4 與 5 皆輸入帶連字號市話 02-2345-6789（應被排除）與 8 位學號 11203456（應被排除）
+  st2.answers.push({id:'ans-num-dup',submissionId:'sub-ndup',userId:'demo-class-2',seat:2,activityId:'q-num-ai',value:'155',correct:false,submittedAt:new Date().toISOString()});
+  st2.answers.push({id:'ans-num-solo',submissionId:'sub-nsolo',userId:'demo-class-3',seat:3,activityId:'q-num-ai',value:'149',correct:false,submittedAt:new Date().toISOString()});
+  st2.answers.push({id:'ans-num-tel1',submissionId:'sub-ntel1',userId:'demo-class-4',seat:4,activityId:'q-num-ai',value:'02-2345-6789',correct:false,submittedAt:new Date().toISOString()});
+  st2.answers.push({id:'ans-num-tel2',submissionId:'sub-ntel2',userId:'demo-class-5',seat:5,activityId:'q-num-ai',value:'02-2345-6789',correct:false,submittedAt:new Date().toISOString()});
+  st2.answers.push({id:'ans-num-id',submissionId:'sub-nid',userId:'demo-class-6',seat:6,activityId:'q-num-ai',value:'11203456',correct:false,submittedAt:new Date().toISOString()});
+  st2.answers.push({id:'ans-photo-noai',submissionId:'sub-pnoai',userId:'demo-class-1',seat:1,activityId:'q-photo-noai',value:{strokes:[],imageId:'SECRET_IMG_1',ocr:'SECRET_OCR_NOAI',work:'SECRET_WORK_NOAI'},correct:false,submittedAt:new Date().toISOString()});
+  st2.grades={...(st2.grades||{}),'ans-photo-noai':{answerId:'ans-photo-noai',mode:'mock',scores:[],total:0,max:1,correct:false,feedback:'錯',finals:['UNPARSED_FREE_TEXT_FINALS'],gradedAt:new Date().toISOString()}};
+  st2.answers.push({id:'ans-canvas-imgonly',submissionId:'sub-cimg',userId:'demo-class-2',seat:2,activityId:'q-canvas',value:{strokes:[],imageId:'SECRET_IMAGE_ID_99',ocr:'raw_ocr_email@example.com'},submittedAt:new Date().toISOString()});
+
+  // 模擬同題幹、同選項、但附圖與正解不同的兩場測驗 → 不得合併！
+  const makeUnitRun=(id,stem,opts,answer,figure)=>({
+    id,mode:'class',unit:true,startedAt:Date.now(),seconds:60,endedAt:Date.now()-500,graceUntil:Date.now()-500,
+    paper:{picks:[{variant:0,order:[0,1]}]},
+    bank:{section:'1-1',title:'總測驗',slots:[{id:'slot-1',topic:'t1',variants:[{stem,options:opts,answer,figure}]}]},
+  });
+  st2.quizRuns=[
+    makeUnitRun('run-1','如圖，求角度 x',['30°','60°'],0,'<svg>fig-A</svg>'),
+    makeUnitRun('run-2','如圖，求角度 x',['30°','60°'],1,'<svg>fig-B</svg>'),
+  ];
+  st2.quizSheets={
+    'run-1':{'1':{answers:[1],startedAt:Date.now(),submittedAt:Date.now()}},
+    'run-2':{'1':{answers:[0],startedAt:Date.now(),submittedAt:Date.now()}},
+  };
+
+  const mockSum=await f.call('/api/ai','POST',{task:'session-summary',sessionId:s2.id});
+  assert.equal(mockSum.status,200);
+  assert.equal(mockSum.body.mode,'mock');
+  assert.match(mockSum.body.text,/選擇題 1 題、數值題 3 題、手寫／拍照題 1 題/);
+  assert.match(mockSum.body.text,/2 題課後測驗統計/);
+
+  const origFetch=globalThis.fetch;
+  let capturedBody='';
+  let fetchCalls=0;
+  try {
+    f.env.AI_API_KEY='test-key';
+    f.env.AI_MODEL='test-model';
+    f.env.AI_BASE_URL='https://provider.example/v1';
+    globalThis.fetch=async(_u,init)=>{
+      fetchCalls++;
+      capturedBody=String(init?.body||'');
+      return Response.json({choices:[{message:{content:'全班迷思整理結果'}}]});
+    };
+
+    // 跨教師存取 session-summary → 403 且絕不呼叫供應商
+    f.data.sessions['foreign-sess']={...structuredClone(st2),ownerId:'other-teacher',session:{...st2.session,id:'foreign-sess'}};
+    const crossRes=await f.call('/api/ai','POST',{task:'session-summary',sessionId:'foreign-sess'});
+    assert.equal(crossRes.status,403);
+    assert.equal(fetchCalls,0,'跨教師 403 不得呼叫 AI 供應商');
+
+    // 單題數值 response-summary：排除帶連字號電話與低頻單人錯答（149），只保留 count>=2 的純數學值（155）
+    const singleNum=await f.call('/api/ai','POST',{task:'response-summary',sessionId:s2.id,activityId:'q-num-ai'});
+    assert.equal(singleNum.status,200);
+    const singleNumPayload=JSON.parse(JSON.parse(capturedBody).messages.find(m=>m.role==='user').content);
+    assert.deepEqual(singleNumPayload.answerDistribution,[{answer:'155',count:2}]);
+    assert.doesNotMatch(capturedBody,/02-2345-6789|11203456|"149"/);
+
+    // response-summary 含自由文字時未確認直接回 confirm 預覽＋confirmToken（不呼叫供應商、不洩漏 imageId/ocr）
+    const callsBeforeConfirm=fetchCalls;
+    const singleConfirm=await f.call('/api/ai','POST',{task:'response-summary',sessionId:s2.id,activityId:'q-canvas'});
+    assert.equal(singleConfirm.status,200);
+    assert.equal(singleConfirm.body.mode,'confirm');
+    assert.ok(singleConfirm.body.confirmToken,'應核發伺服器短效確認憑證');
+    assert.equal(fetchCalls,callsBeforeConfirm,'未確認自由文字前不得呼叫供應商');
+    assert.doesNotMatch(JSON.stringify(singleConfirm.body),/SECRET_IMAGE_ID_99|raw_ocr_email@example\.com|test@school\.edu\.tw/);
+    // 偽造／缺少 confirmToken 送出 confirmedTexts → 400 且 0 呼叫、不扣額度
+    const usageBeforeBad=Object.values(f.data.aiUsage)[0]||0;
+    const badTokRes=await f.call('/api/ai','POST',{task:'response-summary',sessionId:s2.id,activityId:'q-canvas',confirmedTexts:['未經預覽的文字'],confirmToken:'forged.token'});
+    assert.equal(badTokRes.status,400);
+    assert.equal(fetchCalls,callsBeforeConfirm);
+    assert.equal(Object.values(f.data.aiUsage)[0]||0,usageBeforeBad);
+    // 教師刪除姓名後帶合法 confirmToken 確認送出 → 呼叫供應商且只含確認後文字
+    const singleLive=await f.call('/api/ai','POST',{task:'response-summary',sessionId:s2.id,activityId:'q-canvas',confirmedTexts:['漏掉 2ab'],confirmToken:singleConfirm.body.confirmToken});
+    assert.equal(singleLive.status,200);
+    assert.equal(singleLive.body.mode,'live');
+    assert.equal(fetchCalls,callsBeforeConfirm+1);
+    assert.match(capturedBody,/漏掉 2ab/);
+    assert.doesNotMatch(capturedBody,/陳大文|SECRET_IMAGE_ID_99|raw_ocr_email@example\.com/);
+
+    // session-summary 預設（未帶 confirmedTexts）只送匿名統計，絕不送出未經教師確認之自由文字、未授權數值原值、單人低頻值或電話／學號
+    const liveStatsOnly=await f.call('/api/ai','POST',{task:'session-summary',sessionId:s2.id});
+    assert.equal(liveStatsOnly.status,200);
+    assert.equal(liveStatsOnly.body.mode,'live');
+    const userPayload=JSON.parse(JSON.parse(capturedBody).messages.find(m=>m.role==='user').content);
+    assert.equal(userPayload.quiz.length,2,'同題幹同選項但異圖異解之兩題不得合併');
+    assert.equal(userPayload.numeric.find(x=>x.slide==='未授權數值').topWrong,undefined,'未授權數值題不得送出個別填答值');
+    assert.deepEqual(userPayload.numeric.find(x=>x.slide==='已授權數值').topWrong,[{answer:'155',count:2}],'已授權數值題排除電話／學號與單人低頻值，只保留 count>=2 純數學值');
+    assert.doesNotMatch(capturedBody,/陳大文|漏掉 2ab|PRIVATE_SENSITIVE_TEXT|DISALLOWED_CANVAS_TEXT|DISALLOWED_SHORT_TEXT|UNPARSED_FREE_TEXT_FINALS|SECRET_IMG_1|SECRET_OCR_NOAI|SECRET_WORK_NOAI|SECRET_IMAGE_ID_99|raw_ocr_email@example\.com|02-2345-6789|11203456|"149"|demo-class-1/);
+    assert.doesNotMatch(JSON.stringify(userPayload.numeric),/"111"/);
+
+    // session-summary 未取憑證直接帶 confirmedTexts → 400 且不呼叫供應商
+    const callsBeforeSessBad=fetchCalls;
+    assert.equal((await f.call('/api/ai','POST',{task:'session-summary',sessionId:s2.id,confirmedTexts:['偷渡文字']})).status,400);
+    assert.equal(fetchCalls,callsBeforeSessBad);
+
+    // session-summary 預覽模式回 confirm＋confirmToken（不扣額度、不呼叫供應商），教師去姓名後帶 confirmToken 送出
+    const prevRes=await f.call('/api/ai','POST',{task:'session-summary',sessionId:s2.id,preview:true});
+    assert.equal(prevRes.status,200);
+    assert.equal(prevRes.body.mode,'confirm');
+    assert.ok(prevRes.body.confirmToken);
+    assert.equal(fetchCalls,callsBeforeSessBad);
+    const liveWithConfirmed=await f.call('/api/ai','POST',{task:'session-summary',sessionId:s2.id,confirmedTexts:['漏掉 2ab'],confirmToken:prevRes.body.confirmToken});
+    assert.equal(liveWithConfirmed.status,200);
+    assert.match(capturedBody,/漏掉 2ab/);
+    assert.doesNotMatch(capturedBody,/陳大文/);
+
+    // 驗證純基礎選擇題超大課程（40 頁長題幹長選項）也嚴格受 36,000 UTF-8 位元組上限控管，且無合格手寫題時帶 confirmedTexts 會被拒 400
+    const hugeSlides=Array.from({length:40},(_,i)=>({
+      id:`hc-${i}`,phase:'預測',eyebrow:`0${i+1}`,title:`很長的選擇題標題第${i+1}頁`.repeat(4),body:'選',
+      activity:{id:`hc-q-${i}`,type:'single',prompt:`這是一段很長的數學選擇題題幹說明第${i+1}題`.repeat(6),options:['很長選項一'.repeat(12),'很長選項二'.repeat(12),'很長選項三'.repeat(12),'很長選項四'.repeat(12)],correct:[0]},
+    }));
+    const hugeLesson={schemaVersion:1,id:'huge-choice-test',title:'超大選擇題測試',description:'測試',subject:'數學',duration:45,objectives:['測試'],slides:hugeSlides};
+    assert.equal((await f.call('/api/lessons/huge-choice-test','PUT',{lesson:hugeLesson})).status,200);
+    const sHuge=(await f.call('/api/sessions','POST',{lessonId:'huge-choice-test',classId:session.classId})).body.session;
+    const hugeStore=f.data.sessions[sHuge.id];
+    for (let i=0;i<40;i++) hugeStore.answers.push({id:`ha-${i}`,submissionId:`hs-${i}`,userId:'demo-class-1',seat:1,activityId:`hc-q-${i}`,value:1,correct:false,submittedAt:new Date().toISOString()});
+    assert.equal((await f.call('/api/ai','POST',{task:'session-summary',sessionId:sHuge.id,confirmedTexts:['無手寫題不應接受']})).status,400);
+    const hugeSum=await f.call('/api/ai','POST',{task:'session-summary',sessionId:sHuge.id});
+    assert.equal(hugeSum.status,200);
+    assert.equal(hugeSum.body.truncated,true);
+    const hugeUserMsg=JSON.parse(capturedBody).messages.find(m=>m.role==='user').content;
+    assert.ok(Buffer.byteLength(hugeUserMsg,'utf8')<=36_000,`基礎統計本身也必須 <= 36,000 bytes，實際 ${Buffer.byteLength(hugeUserMsg,'utf8')}B`);
+    assert.equal(JSON.parse(hugeUserMsg).samplesTruncated,true);
+  } finally {
+    globalThis.fetch=origFetch;
+    delete f.env.AI_API_KEY;
+    delete f.env.AI_MODEL;
+    delete f.env.AI_BASE_URL;
+  }
 });

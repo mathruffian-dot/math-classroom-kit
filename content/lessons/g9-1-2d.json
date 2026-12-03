@@ -3161,64 +3161,6 @@
         }
       },
       "notes": "課本 p.38 挑錯題。常見迷思：把平行線上的線段當成截線上的線段來列比例。收件後按「AI 批改」，覆核後發回。挑一兩份典型的寫法投影出來，請全班說出「哪一行、為什麼、怎麼改」。"
-    },
-    {
-      "id": "d-exit",
-      "phase": "出場券",
-      "eyebrow": "13 / 出場券",
-      "title": "用自己的話說",
-      "body": "回想今天的截線性質、例 5 與作圖，用自己的話回答。",
-      "source": "對應課本 1-2 p.31–33（自編出場券）",
-      "activity": {
-        "id": "d-exit-q",
-        "type": "short",
-        "prompt": "自訂一個梯形 ABCD（AD // BC）的上底、下底，E 在 AB 上，自訂 AE：EB（不要用課本或今天的數字）；過 E 作底邊的平行線交 CD 於 F，求 EF。寫出你作的輔助線、它分出的圖形（例如兩個三角形，或一個平行四邊形和一個三角形），以及每一段用到的性質。",
-        "aiAllowed": true,
-        "rubric": {
-          "criteria": [
-            {
-              "id": "calc",
-              "label": "自訂數字求線段",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有自訂數字，或只抄課本的例子"
-                },
-                {
-                  "score": 1,
-                  "description": "有自訂數字，但缺少分段計算或其中一段算錯"
-                },
-                {
-                  "score": 2,
-                  "description": "自訂數字，寫出兩段的算式並算對合計"
-                }
-              ]
-            },
-            {
-              "id": "aux",
-              "label": "輔助線與性質",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有輔助線，或只寫出輔助線的名稱"
-                },
-                {
-                  "score": 1,
-                  "description": "寫出輔助線與它分出的圖形，但沒有寫各段用到的性質"
-                },
-                {
-                  "score": 2,
-                  "description": "寫出輔助線，並說明各段在哪一個圖形裡用了哪一個性質"
-                }
-              ]
-            }
-          ],
-          "reference": "例：AD＝4、BC＝10、AE：EB＝1：1：連 AC 交 EF 於 G，△ABC 中 EG＝10×1/2＝5，△CAD 中 GF＝4×1/2＝2，EF＝7。另一種作法：作 DN // AB 交 EF 於 M、交 BC 於 N，ABND 是平行四邊形，EM＝AD＝4、NC＝10－4＝6；△DNC 中 MF：NC＝DF：DC＝1：2，MF＝3，EF＝4＋3＝7。",
-          "graderNotes": "兩段的比例要用到不同的頂點：EG 用 AE：AB，GF 用 CF：CD。作 DN // AB 的作法（平行四邊形＋三角形）同樣給滿分。【舉例】「只寫「連 AC」」→ calc 0、aux 0【舉例】「AD＝4、BC＝10、1：1，EF＝7」→ calc 1、aux 0【舉例】「AD＝4、BC＝10、1：1，連 AC 分成 △ABC、△CAD，EG＝10×½＝5、GF＝4×½＝2，EF＝5＋2＝7，兩個三角形各用性質②」→ calc 2、aux 2【舉例】「AD＝4、BC＝10、1：1，作 DN // AB，ABND 是平行四邊形所以 EM＝AD＝4，△DNC 中用性質② MF＝6×½＝3，EF＝4＋3＝7」→ calc 2、aux 2【舉例】「AD＝4、BC＝10、1：2，連 AC 分成 △ABC、△CAD，EG＝10×⅓、GF＝4×⅓，EF＝14/3」→ calc 1、aux 1"
-        }
-      }
     }
   ]
 }

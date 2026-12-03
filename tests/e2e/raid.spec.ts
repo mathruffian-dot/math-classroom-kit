@@ -141,3 +141,35 @@ test('raid: the class fights the boss together, shields and ultimates name the s
   await expect(s13.getByTestId('raid-my-result')).toContainText('你的稱號');
   await s13.screenshot({ path: resolve(screenshots, 'raid-student-result.png') });
 });
+
+test('unit-specific raid map (3-2) shows unit boss names, loaded images and non-duplicated section header', async ({ browser }) => {
+  test.setTimeout(60_000);
+  await mkdir(screenshots, { recursive: true });
+  const teacher = await surface(browser, 1440, 900);
+  const tp = teacher.page;
+  await tp.goto('/');
+  await tp.getByLabel('帳號').fill('teacher');
+  await tp.getByLabel('密碼').fill('11235813');
+  await tp.locator('#login-form').getByRole('button', { name: '登入' }).click();
+  await openAllCourses(tp);
+  await tp.getByTestId('lesson-card').filter({ hasText: '3-2 利用十字交乘法因式分解（4）' }).getByRole('button', { name: '開始上課' }).click();
+  await tp.locator('#start-form select').selectOption('demo-class');
+  await tp.locator('#start-form').getByRole('button', { name: '開始上課' }).click();
+  await expect(tp.getByTestId('session-slide')).toBeVisible();
+  const sessionId = tp.url().split('/session/')[1];
+  cleanup.push({ context: teacher.context, id: sessionId });
+  await tp.locator('.slide-dots button').last().click();
+  const mapEl = tp.getByTestId('raid-map');
+  await expect(mapEl).toBeVisible();
+  await expect(mapEl).toContainText('冒險地圖・3-2 十字交乘法：魔王戰');
+  await expect(mapEl).not.toContainText('3-2 3-2');
+  await expect(tp.getByTestId('raid-map-easy')).toContainText('十字交錯史萊姆');
+  await expect(tp.getByTestId('raid-map-normal')).toContainText('交乘齒輪魔像');
+  await expect(tp.getByTestId('raid-map-hard')).toContainText('交叉雙刃魔龍');
+  for (const d of ['easy', 'normal', 'hard'] as const) {
+    const img = tp.getByTestId(`raid-map-${d}`).locator('img[data-raid-art]');
+    await expect(img).toBeVisible();
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(200);
+  }
+  await tp.screenshot({ path: resolve(screenshots, 'raid-map-g8-3-2.png') });
+});

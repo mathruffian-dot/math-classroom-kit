@@ -1421,69 +1421,6 @@
         "explanation": "(a+2b)² 的中間項是 2·a·2b = 4ab；102² = (100+2)² = 10000 + 400 + 4。另外兩個都漏了或算錯中間項 2ab。",
         "aiAllowed": false
       }
-    },
-    {
-      "id": "exit-ticket",
-      "phase": "出場券",
-      "eyebrow": "09 / 用自己的話說",
-      "title": "向沒來上課的同學解釋",
-      "body": "用一到兩句話說明：為什麼 (a+b)² 不等於 a² + b²？可以用面積圖或分配律當理由。",
-      "visual": "steps",
-      "bullets": [
-        "說出差在哪裡",
-        "給一個理由",
-        "舉一個數字例子更好"
-      ],
-      "notes": "出場券（自我解釋）。可用「AI 批改」依規準給回饋，或用「AI 整理回答」看全班迷思分布。",
-      "activity": {
-        "id": "exit-explain",
-        "type": "short",
-        "prompt": "為什麼 (a+b)² 不等於 a² + b²？",
-        "aiAllowed": true,
-        "rubric": {
-          "criteria": [
-            {
-              "id": "concept",
-              "label": "指出差異",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有指出差異，或說明錯誤"
-                },
-                {
-                  "score": 1,
-                  "description": "只說「還有別的項」但沒說是什麼"
-                },
-                {
-                  "score": 2,
-                  "description": "明確指出少了 2ab（兩塊 ab）"
-                }
-              ]
-            },
-            {
-              "id": "reason",
-              "label": "提出理由",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有理由"
-                },
-                {
-                  "score": 1,
-                  "description": "只舉數字例子，沒有一般性的理由"
-                },
-                {
-                  "score": 2,
-                  "description": "用面積圖（四塊）或分配律 (a+b)(a+b) 說明"
-                }
-              ]
-            }
-          ],
-          "reference": "(a+b)² = (a+b)(a+b) = a² + ab + ba + b² = a² + 2ab + b²。面積圖上邊長 a+b 的正方形切成 a²、b² 與兩塊 ab，a² + b² 少算了兩塊長方形 2ab。"
-        }
-      }
     }
   ]
 }

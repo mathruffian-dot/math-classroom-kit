@@ -514,13 +514,13 @@ ITEM_LINKS = {
 }
 ACTS = {
     'g8-1-2a': {'a-predict': ['q1'], 'a-tiles': ['q9'], 'a-define': ['q1', 'q5'], 'a-terms': ['q3', 'q4', 'q5'], 'a-omit': ['q3', 'q6'], 'a-faded': ['q4'],
-                'a-practice': ['q4', 'q6', 'q3'], 'a-error': ['q4'], 'a-exit': ['q4', 'q6']},
+                'a-practice': ['q4', 'q6', 'q3'], 'a-error': ['q4']},
     'g8-1-2b': {'b-predict': ['q2'], 'b-degree': ['q1', 'q2'], 'b-degree-practice': ['q1'], 'b-order': ['q7'], 'b-order-faded': ['q5'], 'b-order-practice': ['q7'],
-                'b-like': ['q8'], 'b-like-practice': ['q9'], 'b-tiles': ['q8'], 'b-error': ['q5'], 'b-exit': ['q2']},
+                'b-like': ['q8'], 'b-like-practice': ['q9'], 'b-tiles': ['q8'], 'b-error': ['q5']},
     'g8-1-2c': {'c-recall': ['q1'], 'c-predict': ['q7'], 'c-link': ['q3'], 'c-ex1': ['q3'], 'c-ex1-faded': ['q3'], 'c-ex1-practice': ['q3'], 'c-ex2': ['q4'], 'c-ex2-faded': ['q5'],
-                'c-ex2-practice': ['q4'], 'c-self': ['q5', 'q3'], 'c-error': ['q7'], 'c-exit': ['q5']},
+                'c-ex2-practice': ['q4'], 'c-self': ['q5', 'q3'], 'c-error': ['q7']},
     'g8-1-2d': {'d-recall': ['q1'], 'd-predict': ['q1'], 'd-rule': ['q1'], 'd-ex3': ['q3'], 'd-ex3-faded': ['q3'], 'd-ex3-practice': ['q3'], 'd-ex4': ['q4'], 'd-ex4-practice': ['q4'],
-                'd-ex5': ['q6'], 'd-ex5-practice': ['q6'], 'd-inverse': ['q7'], 'd-error': ['q8'], 'd-exit': ['q8']},
+                'd-ex5': ['q6'], 'd-ex5-practice': ['q6'], 'd-inverse': ['q7'], 'd-error': ['q8']},
 }
 
 

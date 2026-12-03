@@ -99,7 +99,8 @@ test('step-by-step visualizations: every ＝ chain in a lesson evaluates to the 
   assert.ok(chains >= 15, `只檢查到 ${chains} 條算式鏈`);
 });
 
-test('catalog contains no forbidden pre-class warmup or post-class self-rating slides', async () => {
+test('catalog contains no forbidden pre-class warmup, post-class self-rating, or math short exit-ticket slides', async () => {
+  const { isForbiddenMathShortExit } = await import('../scripts/lesson-rules.mjs');
   const catalog = JSON.parse(await readFile(join(root, 'content/catalog.generated.json'), 'utf8'));
   assert.ok(Array.isArray(catalog.lessons) && catalog.lessons.length >= 80);
   for (const lesson of catalog.lessons) {
@@ -107,8 +108,21 @@ test('catalog contains no forbidden pre-class warmup or post-class self-rating s
       const phase = String(slide.phase || '');
       const eyebrow = String(slide.eyebrow || '');
       const title = String(slide.title || '');
-      assert.ok(phase !== '暖身' && !eyebrow.includes('暖身 /') && !title.includes('哪一個不一樣'), `${lesson.id}/${slide.id}: 不得含課前暖身提問頁`);
+      const hasKey = !!(slide.activity?.correct?.length || slide.activity?.answer !== undefined || slide.activity?.items?.length);
+      assert.ok(phase !== '暖身' && !eyebrow.includes('暖身 /') && (hasKey || !title.includes('哪一個不一樣')), `${lesson.id}/${slide.id}: 不得含課前暖身提問頁`);
       assert.ok(phase !== '後設認知' && !eyebrow.includes('給自己打分數') && !title.includes('掌握了多少'), `${lesson.id}/${slide.id}: 不得含課後後設認知自評頁`);
+      assert.ok(!isForbiddenMathShortExit(lesson, slide), `${lesson.id}/${slide.id}: 數學科教材不得含短答出場券／用自己的話說`);
     }
   }
+  // 規則邊界正反例：空白繞過、標題寫「用自己的話說」應阻擋；課中普通數學 short 與非數學出場券應放行
+  const mathL = { subject: '國中數學・八年級' };
+  const zhL = { subject: '國文・八年級' };
+  assert.equal(isForbiddenMathShortExit(mathL, { phase: ' 出場券 ', eyebrow: '10', title: '小結', activity: { type: 'short' } }), true);
+  assert.equal(isForbiddenMathShortExit(mathL, { phase: '用自己的話說', eyebrow: '10', title: '小結', activity: { type: 'short' } }), true);
+  assert.equal(isForbiddenMathShortExit(mathL, { phase: '總結', eyebrow: '10', title: '用自己的話說說看', activity: { type: 'short' } }), true);
+  assert.equal(isForbiddenMathShortExit(mathL, { phase: '概念整理', eyebrow: '10 / 用 自己 的 話', title: '整理', activity: { type: 'short' } }), true);
+  assert.equal(isForbiddenMathShortExit(mathL, { phase: '總結', eyebrow: '10 / 檢核', title: '今日回顧', activity: { type: 'short', prompt: '請用自己的話說明今天學會的概念' } }), true);
+  assert.equal(isForbiddenMathShortExit(mathL, { phase: '工作範例', eyebrow: '06 / 想一想', title: '為什麼不能同除以 x？', activity: { type: 'short', prompt: '同除以 x 需要什麼條件？' } }), false);
+  assert.equal(isForbiddenMathShortExit(mathL, { phase: '出場券', eyebrow: '10 / 尺規作圖', title: '用自己的話畫出來', activity: { type: 'canvas' } }), false);
+  assert.equal(isForbiddenMathShortExit(zhL, { phase: '出場券', eyebrow: '10 / 用自己的話說', title: '用自己的話說出主旨', activity: { type: 'short', prompt: '用自己的話說說看' } }), false);
 });

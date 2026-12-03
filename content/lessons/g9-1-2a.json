@@ -3486,64 +3486,6 @@
         }
       },
       "notes": "常見迷思：比例式交叉相乘時搭錯項。收件後按「AI 批改」，覆核後發回。挑一兩份典型的寫法投影出來，請全班說出「哪一行、為什麼、怎麼改」。"
-    },
-    {
-      "id": "a-exit",
-      "phase": "出場券",
-      "eyebrow": "13 / 出場券",
-      "title": "用自己的話說",
-      "body": "回想拖拉、問題探索與例 2，用自己的話回答：圖在紙上畫，短答欄填你的數字、算式和推理。",
-      "source": "對應課本 1-2 p.20–23 Key point（自編出場券）",
-      "activity": {
-        "id": "a-exit-q",
-        "type": "short",
-        "prompt": "在紙上畫一個 △ABC 和 DE // BC，自訂 AD、DB、AE 的長（不要用課本或今天的數字），算出 EC；再用你的數字寫出 △ADE、△BDE、△CDE 之間的面積比，說明為什麼可以這樣算。",
-        "aiAllowed": true,
-        "rubric": {
-          "criteria": [
-            {
-              "id": "calc",
-              "label": "自訂數字求線段",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有自訂數字，或只抄課本的例子"
-                },
-                {
-                  "score": 1,
-                  "description": "有自訂數字，但沒有寫比例式、比例式對應錯或計算錯"
-                },
-                {
-                  "score": 2,
-                  "description": "自訂數字、寫出對應正確的比例式並算出結果"
-                }
-              ]
-            },
-            {
-              "id": "why",
-              "label": "用面積說明",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有說明，或只寫出性質的名稱"
-                },
-                {
-                  "score": 1,
-                  "description": "用自己的數字寫出其中一組面積比"
-                },
-                {
-                  "score": 2,
-                  "description": "用自己的數字寫出兩組面積比，並說明哪兩個三角形面積相等、為什麼"
-                }
-              ]
-            }
-          ],
-          "reference": "例：AD＝4、DB＝7、AE＝8，4：7＝8：EC，EC＝14。△ADE：△BDE＝4：7、△ADE：△CDE＝8：14＝4：7，△BDE＝△CDE（同底 DE、DE // BC 使高相等），所以 AD：DB＝AE：EC。",
-          "graderNotes": "用到 6、9、4（例 2）或 12、18、6（隨堂）等今天出現過的數字，calc 給 0。【舉例】「只寫「AD：DB＝AE：EC」」→ calc 0、why 0【舉例】「AD＝4、DB＝7、AE＝8，EC＝14」→ calc 1、why 0【舉例】「AD＝4、DB＝7、AE＝8，4：7＝8：EC，EC＝14；△ADE：△BDE＝4：7，△ADE：△CDE＝8：14，△BDE＝△CDE 因為同底 DE、高相等」→ calc 2、why 2【舉例】「AD＝4、DB＝7、AE＝8，4：11＝8：EC，EC＝22；△ADE：△BDE＝4：7」→ calc 1、why 1"
-        }
-      }
     }
   ]
 }

@@ -1463,69 +1463,6 @@
           "reference": "2/(√3+1) ＝ 2(√3−1)/[(√3+1)(√3−1)] ＝ 2(√3−1)/2 ＝ √3−1。要乘 √3−1，分母才會變成 3−1＝2。"
         }
       }
-    },
-    {
-      "id": "d-summary",
-      "phase": "出場券",
-      "eyebrow": "11 / 重點回顧",
-      "title": "2-2 根式的運算：一張圖整理",
-      "body": "看課本重點回顧，用一句話寫下你最容易出錯的地方與提醒自己的方法。",
-      "source": "對應課本 2-2 p.89（題目數字同課本）",
-      "figures": [
-        {
-          "src": "g8-2-2/keybox-summary.png",
-          "alt": "課本 p.89 重點回顧"
-        }
-      ],
-      "activity": {
-        "id": "d-exit-q",
-        "type": "short",
-        "prompt": "根式運算中，我最容易出錯的是＿＿，我會提醒自己＿＿。",
-        "aiAllowed": true,
-        "rubric": {
-          "criteria": [
-            {
-              "id": "error",
-              "label": "具體指出錯誤類型",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有寫"
-                },
-                {
-                  "score": 1,
-                  "description": "寫得很籠統（例如「粗心」）"
-                },
-                {
-                  "score": 2,
-                  "description": "指出具體錯誤（如不同類方根相加、有理化後沒約分）"
-                }
-              ]
-            },
-            {
-              "id": "strategy",
-              "label": "提出可行方法",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有方法"
-                },
-                {
-                  "score": 1,
-                  "description": "方法不具體"
-                },
-                {
-                  "score": 2,
-                  "description": "提出可檢查的做法（如先化簡再合併、用估算檢查）"
-                }
-              ]
-            }
-          ],
-          "reference": "例：我容易把 √2＋√3 寫成 √5；我會先化成最簡根式，只合併同類方根，並用估算檢查答案。"
-        }
-      }
     }
   ]
 }

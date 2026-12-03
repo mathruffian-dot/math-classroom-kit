@@ -52,15 +52,41 @@ const HERO_ICON: Record<RaidRole, string> = { knight: '🛡️', mage: '🔮', a
 const BOSS_ICON = { easy: '🐲', normal: '👹', hard: '💀' } as const;
 type BossSet = { dir: string; name: Record<keyof typeof BOSS_ICON, string> };
 /**
- * 魔王的圖與名字依魔王戰所屬年級（課程 id 的前綴，例如 g9-）切換；沒有自己一套的年級用原本的根號魔王。
- * 九年級的圖放在 public/raid/g9/（生成指示見 scripts/raid-art/PROMPT-g9.md）；圖還沒放進去時一樣顯示圖示。
+ * 魔王的圖與名字依魔王戰所屬單元（課程 id 去掉末尾堂次字母，例如 g8-3-2d -> g8-3-2）切換；
+ * 各單元圖檔由 Codex CLI `$imagegen` 生成於 public/raid/<unit>/（g8-2-2 沿用 /raid、g9-1-4 沿用 /raid/g9），
+ * 圖還沒放進去或載入失敗時以預設圖示代替。
  */
-const BOSSES: Record<'default' | 'g9', BossSet> = {
-  default: { dir: '/raid', name: { easy: '根號史萊姆王', normal: '無理數魔像', hard: '混沌根式龍' } },
-  g9: { dir: '/raid/g9', name: { easy: '縮放史萊姆', normal: '影長巨像', hard: '相似三角龍' } },
+const BOSSES: Record<string, BossSet> = {
+  'g8-1-1': { dir: '/raid/g8-1-1', name: { easy: '展開方塊史萊姆', normal: '平方差石魔像', hard: '完全平方炎龍' } },
+  'g8-1-2': { dir: '/raid/g8-1-2', name: { easy: '同類項雙子史萊姆', normal: '降冪積木魔像', hard: '多項式拼接龍' } },
+  'g8-1-3': { dir: '/raid/g8-1-3', name: { easy: '分配律泡泡怪', normal: '長除法鐵甲巨像', hard: '餘式風暴魔龍' } },
+  'g8-2-1': { dir: '/raid/g8-2-1', name: { easy: '完全平方豆丁怪', normal: '逼近法天平魔像', hard: '正負雙影魔龍' } },
+  'g8-2-2': { dir: '/raid', name: { easy: '根號史萊姆王', normal: '無理數魔像', hard: '混沌根式龍' } },
+  'g8-2-3': { dir: '/raid/g8-2-3', name: { easy: '直角磚塊小怪', normal: '商高巨岩魔像', hard: '斜邊星辰飛龍' } },
+  'g8-3-1': { dir: '/raid/g8-3-1', name: { easy: '公因式黏黏球', normal: '拆解鎖鏈巨像', hard: '分組裂變晶龍' } },
+  'g8-3-2': { dir: '/raid/g8-3-2', name: { easy: '十字交錯史萊姆', normal: '交乘齒輪魔像', hard: '交叉雙刃魔龍' } },
+  'g8-4-1': { dir: '/raid/g8-4-1', name: { easy: '零點泡泡史萊姆', normal: '雙根守門巨像', hard: '歸零雙翼魔龍' } },
+  'g8-4-2': { dir: '/raid/g8-4-2', name: { easy: '補方塊精靈史萊姆', normal: '判別式熔爐魔像', hard: '公式解聖殿巨龍' } },
+  'g8-4-3': { dir: '/raid/g8-4-3', name: { easy: '花圃迷宮小妖', normal: '工匠齒輪巨像', hard: '軌跡星穹魔龍' } },
+  'g8-5': { dir: '/raid/g8-5', name: { easy: '長條圖方塊怪', normal: '累積折線晶像', hard: '數據星盤魔龍' } },
+  'g9-1-1': { dir: '/raid/g9-1-1', name: { easy: '三色連環史萊姆', normal: '黃金比例天秤魔像', hard: '連比星環晶龍' } },
+  'g9-1-2': { dir: '/raid/g9-1-2', name: { easy: '平行條紋小怪', normal: '截線鐵壁魔像', hard: '平行光束飛龍' } },
+  'g9-1-3': { dir: '/raid/g9-1-3', name: { easy: '望遠鏡放大怪', normal: '投影菱鏡巨像', hard: '全息疊影魔龍' } },
+  'g9-1-4': { dir: '/raid/g9', name: { easy: '縮放史萊姆', normal: '影長巨像', hard: '相似三角龍' } },
+  'g9-2-1': { dir: '/raid/g9-2-1', name: { easy: '切線滾輪史萊姆', normal: '圓環要塞巨像', hard: '星環光輪魔龍' } },
+  'g9-2-2': { dir: '/raid/g9-2-2', name: { easy: '弦月光弧精靈', normal: '圓心日晷巨像', hard: '蒼穹弧光巨龍' } },
+  'g9-3-1': { dir: '/raid/g9-3-1', name: { easy: '偵探邏輯史萊姆', normal: '骨牌推理石像', hard: '真理星鑰魔龍' } },
+  'g9-3-2': { dir: '/raid/g9-3-2', name: { easy: '平衡陀螺小怪', normal: '三心結晶魔像', hard: '三心聖環巨龍' } },
 };
+export function bossUnitKey(lessonId: string | undefined): string {
+  if (!lessonId) return 'g8-2-2';
+  if (BOSSES[lessonId]) return lessonId;
+  const trimmed = lessonId.replace(/[a-z]+$/, '');
+  if (BOSSES[trimmed]) return trimmed;
+  return lessonId.startsWith('g9-') ? 'g9-1-4' : 'g8-2-2';
+}
 export function bossOf(lessonId: string | undefined, d: keyof typeof BOSS_ICON) {
-  const set = lessonId?.startsWith('g9-') ? BOSSES.g9 : BOSSES.default;
+  const set = BOSSES[bossUnitKey(lessonId)] || BOSSES['g8-2-2'];
   return { name: set.name[d], src: `${set.dir}/boss-${d}.webp` };
 }
 const ROLE_SKILL: Record<RaidRole, string> = { knight: '揮劍斬擊', mage: '火球魔法', archer: '連射箭雨' };
@@ -162,7 +188,8 @@ export function raidMapHtml(map: NonNullable<import('../shared/types').SessionVi
     })
     .join('<i class="raid-map-path"></i>');
   const done = order.filter((d) => map.wins[d]).length;
-  return `<div class="raid-board raid-map" data-testid="raid-map"><div class="raid-map-head"><strong>🗺 冒險地圖・${H.esc(map.section || '')} ${H.esc(map.title)}</strong><small>全班已擊敗 ${done}／3 位魔王｜在右邊選難度和時間，按「開戰」</small></div><div class="raid-map-nodes">${nodes}</div><p class="raid-map-tip">記憶題＝普通攻擊・理解題＝存防護罩・應用題＝大招（越多人一起做越強）</p></div>`;
+  const headTitle = map.section && !map.title.startsWith(map.section) ? `${map.section} ${map.title}` : map.title;
+  return `<div class="raid-board raid-map" data-testid="raid-map"><div class="raid-map-head"><strong>🗺 冒險地圖・${H.esc(headTitle)}</strong><small>全班已擊敗 ${done}／3 位魔王｜在右邊選難度和時間，按「開戰」</small></div><div class="raid-map-nodes">${nodes}</div><p class="raid-map-tip">記憶題＝普通攻擊・理解題＝存防護罩・應用題＝大招（越多人一起做越強）</p></div>`;
 }
 
 /* ───────── 老師：大螢幕戰場 ───────── */

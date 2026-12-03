@@ -187,15 +187,25 @@ function toast(message: string, error = false) {
   clearTimeout((toast as unknown as { t?: number }).t);
   (toast as unknown as { t?: number }).t = window.setTimeout(() => (el.className = ''), 4400);
 }
+/** 目前作用中的 AI 分析對話框序號：關閉視窗、切頁或發起新分析時遞增，讓晚到的回應直接作廢。 */
+let aiModalToken = 0;
 function modal(title: string, body: string, size: '' | 'wide' | 'full' = '') {
+  aiModalToken++;
   modalReturnFocus = document.activeElement as HTMLElement;
   document.querySelector('#modal-root')!.innerHTML =
     `<div class="modal-backdrop"><section class="modal ${size}" role="dialog" aria-modal="true" aria-labelledby="modal-title"><header><h2 id="modal-title">${title}</h2>${btn('關閉', 'close-modal', 'icon-btn', 'close', 'aria-label="關閉對話框"')}</header><div class="modal-body">${body}</div></section></div>`;
   document.querySelector<HTMLElement>('.modal input, .modal textarea, .modal select, .modal button')?.focus();
 }
-/** 對話框開著時換頁失敗退回：先不重畫，關掉對話框後補畫，畫面才和目前的頁一致。 */
+/** 若目前開著單題 AI 分析視窗且已切換到不同題目（本機翻頁或另一教師分頁推送），立即關閉並作廢在途請求。 */
+function closeStaleSingleAiModal() {
+  const cur = document.querySelector<HTMLElement>('#modal-root .modal[data-ai-task="response-summary"]');
+  if (!cur) return;
+  const nowAct = view?.lesson.slides[view.session.slideIndex]?.activity?.id || '';
+  if ((cur.dataset.aiActivity || '') !== nowAct) closeModal();
+}
 let renderStale = false;
 function closeModal() {
+  aiModalToken++;
   document.querySelector('#modal-root')!.innerHTML = '';
   modalReturnFocus?.focus();
   if (renderStale) {
@@ -1561,7 +1571,7 @@ function teacherPanel(a: Activity | undefined, screen: boolean) {
   const s = view!.session;
   const gradable = a && a.rubric && (a.type === 'canvas' || a.type === 'short' || (a.type === 'numeric' && !!a.photoWork));
   const activity = a
-    ? `<section class="teacher-activity"><div class="activity-top">${tag(TYPE_LABEL[a.type])}<span id="answer-count" class="count-pill">${view!.aggregate.submitted} / ${view!.aggregate.total}</span></div><h2>${md(a.prompt)}</h2><div class="activity-actions" id="activity-actions">${activityActions(a)}</div><div id="aggregate">${aggregateHtml(view!)}</div><div id="practice-board">${practiceBoard(a)}</div>${screen ? '' : `<div id="responses">${responsesHtml(a)}</div>`}${!screen && a.aiAllowed && ['short', 'numeric', 'canvas'].includes(a.type) ? btn('AI 整理全班迷思', 'summarize', 'quiet full', 'spark') : ''}</section>`
+    ? `<section class="teacher-activity"><div class="activity-top">${tag(TYPE_LABEL[a.type])}<span id="answer-count" class="count-pill">${view!.aggregate.submitted} / ${view!.aggregate.total}</span></div><h2>${md(a.prompt)}</h2><div class="activity-actions" id="activity-actions">${activityActions(a)}</div><div id="aggregate">${aggregateHtml(view!)}</div><div id="practice-board">${practiceBoard(a)}</div>${screen ? '' : `<div id="responses">${responsesHtml(a)}</div>`}${!screen && a.aiAllowed && ['short', 'numeric', 'canvas', 'single', 'multiple'].includes(a.type) ? btn('AI 整理本題迷思', 'summarize', 'quiet full', 'spark') : ''}</section>`
     : `<div class="quiet-moment">${icon('sigma')}<h2>這一頁沒有題目</h2><p>可以用畫筆在圖上標示，或抽籤請同學說明。</p></div>`;
   // 課後檢核・PK 戰在最後另外一頁；測驗或配對進行中時，其他頁也留著控制區（才能結束）
   const onQuizPage = !!view!.lesson.slides[s.slideIndex]?.quizPage || !!view!.lesson.slides[s.slideIndex]?.unitQuizPage;
@@ -1582,7 +1592,7 @@ function teacherPanel(a: Activity | undefined, screen: boolean) {
     s.slideIndex === 0 && sp && !s.quiz && !s.pkLobby && !s.raid && !s.ended
       ? `<section class="quiz-tools spaced-tools" data-testid="spaced-panel"><header><strong>${icon('target')}間隔複習（約 3 分鐘）</strong></header><p class="muted small-text">上一課〈${esc(sp.title)}〉全班錯最多的 ${sp.topics.length} 個題型：${sp.topics.map(esc).join('、')}。每題換數字，答完馬上看到對錯與解析。</p>${btn('派間隔複習', 'quiz-spaced', 'primary', 'target', 'data-testid="quiz-spaced"')}</section>`
       : '';
-  return `<div class="panel-scroll">${spacedSection}${crossSection}${duelSection}${raidSection}${quizSection}${onQuizPage || onRaidPage || onDuelPage || onCrossPage ? '' : activity}<section class="seat-map" id="seat-map" data-testid="seat-map">${seatMapInner()}</section>${gradable && !screen ? gradingBar(a!) : ''}<section class="class-tools">${screen && a ? drawFilterBar() : ''}<div class="tool-row">${btn(drawLabel(a), 'draw', 'secondary', 'dice', 'data-testid="draw-seat"')}${btn('搶答', 'buzz-open', 'secondary', 'bolt', 'data-testid="buzz-open"')}</div><div id="danmaku-tools">${danmakuTools()}</div><div id="class-events">${eventsHtml()}</div></section>${screen ? '' : `<section class="room-options">${btn(s.followTeacher ? '同步翻頁中' : '學生自主瀏覽', 'toggle-follow', 'quiet', s.followTeacher ? 'screen' : 'book', s.ended ? 'disabled' : '')}${btn('學生加入', 'join-info', 'quiet', 'users')}${btn('派發作業', 'hw-plan-session', 'quiet', 'pen', 'data-testid="hw-plan-open"')}${btn('結束課堂', 'end-session', 'quiet danger', 'logout', s.ended ? 'disabled' : '')}</section>${view!.lesson.slides[s.slideIndex]?.notes ? `<details class="teacher-notes"><summary>教師備註（學生看不到）</summary><p>${esc(view!.lesson.slides[s.slideIndex].notes)}</p></details>` : ''}`}</div>`;
+  return `<div class="panel-scroll">${spacedSection}${crossSection}${duelSection}${raidSection}${quizSection}${onQuizPage || onRaidPage || onDuelPage || onCrossPage ? '' : activity}<section class="seat-map" id="seat-map" data-testid="seat-map">${seatMapInner()}</section>${gradable && !screen ? gradingBar(a!) : ''}<section class="class-tools">${screen && a ? drawFilterBar() : ''}<div class="tool-row">${btn(drawLabel(a), 'draw', 'secondary', 'dice', 'data-testid="draw-seat"')}${btn('搶答', 'buzz-open', 'secondary', 'bolt', 'data-testid="buzz-open"')}</div><div id="danmaku-tools">${danmakuTools()}</div><div id="class-events">${eventsHtml()}</div></section>${screen ? '' : `<section class="room-options">${btn(s.followTeacher ? '同步翻頁中' : '學生自主瀏覽', 'toggle-follow', 'quiet', s.followTeacher ? 'screen' : 'book', s.ended ? 'disabled' : '')}${btn('學生加入', 'join-info', 'quiet', 'users')}${btn('AI 整理全班迷思', 'summarize-session', 'quiet', 'spark', 'data-testid="summarize-session"')}${btn('派發作業', 'hw-plan-session', 'quiet', 'pen', 'data-testid="hw-plan-open"')}${btn('結束課堂', 'end-session', 'quiet danger', 'logout', s.ended ? 'disabled' : '')}</section>${view!.lesson.slides[s.slideIndex]?.notes ? `<details class="teacher-notes"><summary>教師備註（學生看不到）</summary><p>${esc(view!.lesson.slides[s.slideIndex].notes)}</p></details>` : ''}`}</div>`;
 }
 /* ───────────── 作答限時與補救練習 ───────────── */
 const TIME_LIMITS: [number, string][] = [
@@ -3144,6 +3154,8 @@ async function applyViewNow(next: SessionView | { session: null }, route: string
       // 學生：換了課堂、同步翻頁中、或剛從同步切成自主瀏覽，都從老師目前的頁開始（開著畫布或對話框沒重畫時也一樣）
       if (user.role === 'student' && (n.session.id !== view.session.id || n.session.followTeacher || view.session.followTeacher)) studentSlide = n.session.slideIndex;
       view = n;
+      if (changedSlide) closeStaleSingleAiModal();
+      const stillBusy = !!(document.querySelector('.sketch-overlay') || document.querySelector('.modal'));
       if (changedSlide) {
         draft = [];
         editing = false;
@@ -3159,7 +3171,7 @@ async function applyViewNow(next: SessionView | { session: null }, route: string
         quizFlash = '';
       }
       if (user.role === 'student' && n.practice?.entries.length && !view.practice?.entries.length) studentTab = 'answer';
-      if (!busy) renderSession();
+      if (!stillBusy) renderSession();
       else renderStale = true; // 關掉對話框、畫布後補畫（學生：老師換頁了，畫面和可翻範圍要跟上）
     } else {
       const gradesChanged = gradesSignature(n) !== gradesSignature(view);
@@ -3307,8 +3319,8 @@ async function loadStudent() {
 }
 async function renderRoute() {
   const version = ++routeVersion;
-  // 遊戲區開魔王戰的確認框不跟著換頁（按下去的是舊的狀態）
-  if (document.querySelector('#modal-root [data-testid="game-raid-confirm"]')) closeModal();
+  // 遊戲區開魔王戰確認框與 AI 分析視窗不跟著換頁（避免舊頁面狀態或晚到回應留在新頁面）
+  if (document.querySelector('#modal-root [data-testid="game-raid-confirm"], #modal-root [data-ai-token]')) closeModal();
   currentRoute = location.hash.slice(1) || '/dashboard';
   clearTimeout(poll);
   // 離開作業頁（QR code 連結）：停掉輪詢、中止在途請求，晚到的回覆不會畫回來
@@ -3571,18 +3583,89 @@ async function startSketch(a: Activity, photo?: File) {
 }
 
 /* ───────────── AI ───────────── */
-async function analyze(task: 'lesson-review' | 'response-summary', lessonId?: string) {
-  modal('AI 教學助手', `<div class="ai-loading">${icon('spark')}正在分析…</div>`);
+async function analyze(
+  task: 'lesson-review' | 'response-summary' | 'session-summary',
+  lessonId?: string,
+  extra?: { statsOnly?: boolean; confirmedTexts?: string[]; confirmToken?: string; skipPreview?: boolean },
+) {
+  const rv = routeVersion,
+    owner = user?.id || '',
+    sid = view?.session.id || '',
+    actId = task === 'response-summary' ? view?.lesson.slides[view.session.slideIndex]?.activity?.id || '' : '';
+  const reuse = extra && document.querySelector<HTMLElement>('#modal-root .modal[data-ai-token]');
+  let token: number;
+  if (reuse) {
+    token = ++aiModalToken;
+    reuse.dataset.aiToken = String(token);
+    reuse.dataset.aiTask = task;
+    reuse.dataset.aiActivity = actId;
+    const b = reuse.querySelector<HTMLElement>('.modal-body');
+    if (b) b.innerHTML = `<div class="ai-loading">${icon('spark')}正在分析…</div>`;
+  } else {
+    modal('AI 教學助手', `<div class="ai-loading">${icon('spark')}正在分析…</div>`);
+    token = aiModalToken;
+    const dlg = document.querySelector<HTMLElement>('#modal-root .modal');
+    if (dlg) {
+      dlg.dataset.aiToken = String(token);
+      dlg.dataset.aiTask = task;
+      dlg.dataset.aiActivity = actId;
+    }
+  }
+  const stillValid = () => {
+    if (token !== aiModalToken || rv !== routeVersion || owner !== (user?.id || '')) return false;
+    if (task !== 'lesson-review' && (view?.session.id || '') !== sid) return false;
+    if (task === 'response-summary' && (view?.lesson.slides[view.session.slideIndex]?.activity?.id || '') !== actId) return false;
+    return !!document.querySelector(`#modal-root .modal[data-ai-token="${token}"]`);
+  };
+  const patchAiModal = (title: string, bodyHtml: string, wide = false) => {
+    const cur = document.querySelector<HTMLElement>(`#modal-root .modal[data-ai-token="${token}"]`);
+    if (!cur) return;
+    cur.classList.toggle('wide', wide);
+    const h = cur.querySelector<HTMLElement>('#modal-title');
+    if (h) h.textContent = title;
+    const b = cur.querySelector<HTMLElement>('.modal-body');
+    if (b) b.innerHTML = bodyHtml;
+  };
   try {
-    const result = await api('/ai', 'POST', {
+    const payload: Record<string, unknown> = {
       task,
       lessonId,
-      sessionId: view?.session.id,
-      activityId: view?.lesson.slides[view.session.slideIndex].activity?.id,
-    });
-    modal('AI 教學助手', `${tag(result.mode === 'mock' ? '模擬分析・未呼叫 AI' : 'AI 分析草稿')}<div class="ai-output">${esc(result.text)}</div><p class="muted small-text">請以教材與學生原始作答為依據，覆核後再採用。</p>`, 'wide');
+      sessionId: sid || undefined,
+      ...(task === 'response-summary' ? { activityId: actId || undefined } : {}),
+      ...(task === 'session-summary' && !extra?.skipPreview && !extra?.confirmedTexts ? { preview: true } : {}),
+      ...(extra?.statsOnly ? { statsOnly: true } : {}),
+      ...(extra?.confirmedTexts ? { confirmedTexts: extra.confirmedTexts, confirmToken: extra.confirmToken } : {}),
+    };
+    const result = await api<{ mode: string; text?: string; preview?: string[]; confirmToken?: string; truncated?: boolean }>('/ai', 'POST', payload);
+    if (!stillValid()) return;
+    if (result.mode === 'confirm' && Array.isArray(result.preview)) {
+      const joined = result.preview.join('\n');
+      const confirmToken = result.confirmToken || '';
+      patchAiModal(
+        'AI 送出前個資確認',
+        `<p>${esc(result.text || '請先確認以下文字已無學生姓名或個資後再送交 AI。')}</p><textarea id="ai-confirm-texts" rows="10" style="width:100%;font-family:inherit;line-height:1.5">${esc(joined)}</textarea><div class="form-actions" style="margin-top:12px"><button type="button" class="btn secondary" id="ai-send-stats">僅用匿名統計分析</button><button type="button" class="btn primary" id="ai-send-confirmed">確認已去個資，送交 AI 分析</button></div>`,
+        true,
+      );
+      document.querySelector('#ai-send-stats')?.addEventListener('click', () => {
+        void analyze(task, lessonId, { statsOnly: true, skipPreview: true });
+      });
+      document.querySelector('#ai-send-confirmed')?.addEventListener('click', () => {
+        const raw = (document.querySelector<HTMLTextAreaElement>('#ai-confirm-texts')?.value || '')
+          .split(/\r?\n/)
+          .map((x) => x.trim())
+          .filter(Boolean);
+        void analyze(task, lessonId, { confirmedTexts: raw, confirmToken, skipPreview: true });
+      });
+      return;
+    }
+    patchAiModal(
+      'AI 教學助手',
+      `${tag(result.mode === 'mock' ? '模擬分析・未呼叫 AI' : 'AI 分析草稿')}${result.truncated ? ` ${tag('資料已依上限截斷', 'warn')}` : ''}<div class="ai-output">${esc(result.text || '')}</div><p class="muted small-text">請以教材與學生原始作答為依據，覆核後再採用。</p>`,
+      true,
+    );
   } catch (e) {
-    modal('AI 暫時無法使用', `<p>${esc((e as Error).message)}</p><p class="muted">其他課堂功能不受影響。</p>`);
+    if (!stillValid()) return;
+    patchAiModal('AI 暫時無法使用', `<p>${esc((e as Error).message)}</p><p class="muted">其他課堂功能不受影響。</p>`);
   }
 }
 async function chooseFile(handler: (data: any) => Promise<void>, maxBytes = 1_048_000) {
@@ -4381,6 +4464,8 @@ async function action(el: HTMLElement) {
       return submitAnswer();
     case 'summarize':
       return analyze('response-summary');
+    case 'summarize-session':
+      return analyze('session-summary');
     case 'grade-all':
       if (!a) return;
       enqueueGrades(workAnswers(view, a).filter((x) => needsGrading(x.id)).map((x) => x.id));
@@ -4577,11 +4662,13 @@ function finishSlideSync() {
   const f = srv?.fields ?? rawSlide.get(view.session);
   const s = view.session;
   if (f && !SLIDE_KEYS.every((k) => JSON.stringify(s[k] ?? null) === JSON.stringify(f[k] ?? null))) {
-    if (f.slideIndex !== s.slideIndex) {
+    const movedBack = f.slideIndex !== s.slideIndex;
+    if (movedBack) {
       draft = [];
       editing = false;
     }
     Object.assign(s, f);
+    if (movedBack) closeStaleSingleAiModal();
     if (document.querySelector('.modal')) renderStale = true;
     else return renderSession();
   }
@@ -4596,6 +4683,7 @@ function teacherMoveSlide(index: number) {
   p.index = index;
   p.seq = ++slideSeq;
   mirrorMoveSlide(s, index);
+  closeStaleSingleAiModal();
   draft = [];
   editing = false;
   renderSession(); // 會先把舊頁白板的待存筆跡交給存檔佇列

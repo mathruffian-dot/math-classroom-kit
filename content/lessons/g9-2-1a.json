@@ -6914,68 +6914,6 @@
         }
       },
       "notes": "收件後按「AI 批改」，覆核後發回；可對照具體操作頁：弧長和面積是不同的量。"
-    },
-    {
-      "id": "a-exit",
-      "phase": "出場券",
-      "eyebrow": "14 / 用自己的話說",
-      "title": "為什麼都要乘以 x/360？",
-      "body": "用一到兩句話說明：弧長和扇形面積的公式，為什麼都要乘以 x/360？",
-      "visual": "steps",
-      "bullets": [
-        "說出圓心角和周角 360° 的關係",
-        "說出弧長是誰的幾分之幾",
-        "說出扇形面積是誰的幾分之幾"
-      ],
-      "activity": {
-        "id": "a-exit-q",
-        "type": "short",
-        "prompt": "弧長和扇形面積的公式，為什麼都要乘以 x/360？",
-        "aiAllowed": true,
-        "rubric": {
-          "criteria": [
-            {
-              "id": "angle",
-              "label": "圓心角與周角",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有提到"
-                },
-                {
-                  "score": 1,
-                  "description": "只說「360 是一圈」"
-                },
-                {
-                  "score": 2,
-                  "description": "說出圓心角 x° 是周角 360° 的 x/360"
-                }
-              ]
-            },
-            {
-              "id": "whole",
-              "label": "對應的整體",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有說明"
-                },
-                {
-                  "score": 1,
-                  "description": "只說到弧長或面積其中一個"
-                },
-                {
-                  "score": 2,
-                  "description": "弧長是圓周長的 x/360、扇形面積是圓面積的 x/360"
-                }
-              ]
-            }
-          ],
-          "reference": "圓心角 x° 是周角 360° 的 x/360，所以它所對的弧長是圓周長 2πr 的 x/360，所夾的扇形面積是圓面積 πr² 的 x/360。"
-        }
-      }
     }
   ]
 }

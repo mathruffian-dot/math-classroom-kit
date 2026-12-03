@@ -3831,64 +3831,6 @@
         "caption": "錯例（自編）：高對高、影對影",
         "seconds": 20.2
       }
-    },
-    {
-      "id": "a-exit",
-      "phase": "出場券",
-      "eyebrow": "11 / 用自己的話說",
-      "title": "為什麼影子可以用來量高度？",
-      "body": "用一到兩句話說明：同一時刻，為什麼人和樹的「高 ÷ 影長」會相等？",
-      "visual": "steps",
-      "bullets": [
-        "說出哪兩個三角形相似",
-        "說出相似的理由（哪兩個角相等）",
-        "寫出比例式"
-      ],
-      "activity": {
-        "id": "a-exit-q",
-        "type": "short",
-        "prompt": "同一時刻，為什麼人和樹的「高 ÷ 影長」會相等？",
-        "aiAllowed": true,
-        "rubric": {
-          "criteria": [
-            {
-              "id": "similar",
-              "label": "說出相似",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有提到相似"
-                },
-                {
-                  "score": 2,
-                  "description": "說出人與影、樹與影形成兩個相似的直角三角形"
-                }
-              ]
-            },
-            {
-              "id": "reason",
-              "label": "相似的理由",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有理由"
-                },
-                {
-                  "score": 1,
-                  "description": "只說角度一樣"
-                },
-                {
-                  "score": 2,
-                  "description": "陽光平行→光線與地面夾角相等，且都是直角（AA）"
-                }
-              ]
-            }
-          ],
-          "reference": "陽光是平行光，同一時刻光線和地面的夾角相同，人和樹都垂直地面，所以兩個直角三角形 AA 相似，對應邊成比例，高÷影長相等。"
-        }
-      }
     }
   ]
 }

@@ -205,7 +205,7 @@ LESSONS = [
      f'八上課本 4-3 p.180–181（解題步驟、例 1、例 2 與隨堂）、p.185 重點回顧、p.186 自我評量第 1、2 題；{GUIDE}；{GUIDE_P} 第 43–44、48–49 頁',
      A_SLOTS,
      {'a-recall': ['q2'], 'a-predict': ['q3'], 'a-steps': ['q3'], 'a-price': ['q2'], 'a-ex1': ['q2'], 'a-ex1-faded': ['q2'], 'a-ex1-practice': ['q9'],
-      'a-consec': ['q6'], 'a-ex2': ['q6'], 'a-ex2-faded': ['q6'], 'a-ex2-practice': ['q5', 'q4'], 'a-mix': ['q8', 'q7', 'q2'], 'a-error': ['q2'], 'a-exit': ['q3']}),
+      'a-consec': ['q6'], 'a-ex2': ['q6'], 'a-ex2-faded': ['q6'], 'a-ex2-practice': ['q5', 'q4'], 'a-mix': ['q8', 'q7', 'q2'], 'a-error': ['q2']}),
     ('g8-4-3b', '4-3(2) 路寬與收費問題',
      f'八上課本 4-3 p.182–183（例 3、例 4 與隨堂）、p.186–187 自我評量第 3、4 題；{GUIDE}；{GUIDE_P} 第 45–46、49–50 頁（會考觀測站 p.264–265）',
      B_SLOTS,
@@ -215,7 +215,7 @@ LESSONS = [
      f'八上課本 4-3 p.184（例 5、計算機按鍵與隨堂）、p.187 自我評量第 5 題；{GUIDE}；{GUIDE_P} 第 47、50 頁',
      C_SLOTS,
      {'c-recall': ['q1'], 'c-predict': ['q2'], 'c-golden': ['q2'], 'c-ex5': ['q2'], 'c-calc': ['q10', 'q6'], 'c-ex5-faded': ['q2'], 'c-ex5-practice': ['q3', 'q5'],
-      'c-mix': ['q6', 'q4'], 'c-error': ['q2'], 'c-exit': ['q4']}),
+      'c-mix': ['q6', 'q4'], 'c-error': ['q2']}),
 ]
 
 

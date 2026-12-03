@@ -1,0 +1,23 @@
+【阻擋（合併前必修）】
+
+1. **開啟儀表板可能覆寫教師自訂或剛還原的教材。** `syncCatalog` 只比對目錄雜湊與擁有者。教師自訂課程若與新增的目錄課程同 ID，缺少目錄雜湊就會被視為待更新，開首頁即寫入覆蓋。唯讀測試確認，雜湊一致時連續開啟首頁寫入 0 次，還原的同 ID 教材也會保留。缺少雜湊時，還原的教材會被覆寫。建議明確記錄教材來源，只自動更新已登記為目錄教材的項目，遇到同 ID 的自訂教材時保留並回報衝突。 [worker/app.ts:827](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/worker/app.ts:827>) · [worker/app.ts:1691](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/worker/app.ts:1691>) · [worker/app.ts:3095](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/worker/app.ts:3095>)
+
+2. **全堂摘要會把未授權拍照題的自由文字送給 AI。** `aiAllowed: false` 的數值拍照題仍會送出 `grades[id].finals`。批改和備份還原都允許 `finals` 存放未通過數值解析的字串，我以合成資料確認這類文字會進入供應商請求。同時，`session-summary` 會送出未授權選擇題的題目與選項統計，以及未授權數值題的逐值錯答頻率，和安全文件的逐題授權規則不一致。建議兩種摘要共用授權判斷。若產品允許未授權題提供匿名統計，應明定例外，並把未授權照片限於已判定的對錯計數。 [worker/app.ts:717](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/worker/app.ts:717>) · [worker/app.ts:3349](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/worker/app.ts:3349>) · [worker/app.ts:3381](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/worker/app.ts:3381>) · [docs/SECURITY.md:23](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/docs/SECURITY.md:23>)
+
+3. **單題摘要仍會送出原始照片欄位，兩種摘要都可能送出可識別文字。** 有照片、辨識稿但沒有 `text` 的合法作答會走到 `response-summary` 的原物件分支。假供應商已收到 `imageId`、原始 `ocr` 和 `work`，包含未遮罩的合成電子郵件。全堂摘要雖挑選了欄位，`redact` 只處理電子郵件、特定手機格式和身分證格式，姓名、座號和學號仍可隨逐筆文字送出。建議以欄位白名單重建請求，去掉照片識別碼和原始 OCR，並在能可靠去識別前，將含自由文字的摘要限制為匿名統計或由教師確認送出內容。 [worker/app.ts:3245](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/worker/app.ts:3245>) · [worker/app.ts:3324](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/worker/app.ts:3324>) · [worker/app.ts:3406](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/worker/app.ts:3406>)
+
+4. **重開單元總測驗會把不同題目的對錯合併。** 單元總測驗每次重新抽題，但每份題庫都把抽中的版本存為 `variant: 0`。全堂摘要用「題位 ID＋版本索引」彙整，重開後同一題位抽到不同題幹時，兩題的作答都會掛在第一題名下。唯讀測試已重現兩道不同題的錯誤選項被併到同一筆。建議按實際題目身分彙整，或先依測驗場次分開。 [worker/quiz.ts:70](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/worker/quiz.ts:70>) · [worker/app.ts:3464](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/worker/app.ts:3464>)
+
+5. **單題取樣上限無法限制全堂請求的總大小。** 以 12 道手寫題、30 名學生及各欄位允許的長度測試，假供應商收到約 122 萬位元組的請求。現有總上限是 800 萬字元，且在扣除每日額度後才檢查。`max_tokens` 限制的是輸出。建議先為整份摘要設定輸入預算，保留每題統計並在剩餘預算內取樣，通過檢查後才扣額度和呼叫供應商。 [worker/app.ts:3406](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/worker/app.ts:3406>) · [worker/app.ts:3641](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/worker/app.ts:3641>) · [worker/ai.ts:154](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/worker/ai.ts:154>)
+
+6. **關閉分析視窗後，晚到的回應會把視窗重新打開。** 目前只比對路由版本與登入者，關閉視窗、再發起一筆分析，或在同一堂課翻到別題，都可能讓舊回應覆蓋畫面。路由切換會擋住晚到的回應，但已開啟的 AI 視窗仍可能留在新頁面。建議讓每次請求綁定目前的對話框與課堂，單題分析再綁定活動 ID，關閉或離開時使請求失效。更新同一個對話框也能保留原本的鍵盤焦點還原目標。 [src/main.ts:190](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/src/main.ts:190>) · [src/main.ts:3308](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/src/main.ts:3308>) · [src/main.ts:3574](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/src/main.ts:3574>)
+
+7. **數學短答出場券可以漏過建置檢查。** 規則只看 `phase` 是否完全等於「出場券」，或 `eyebrow` 是否含「用自己的話」。數學 `short` 頁若把「用自己的話說」寫在標題，或 `phase` 多了一個空格，建置與測試都會放行。建議共用正規化後的判斷，涵蓋階段、眉標和標題，並保留普通數學短答與非數學出場券的正例。 [scripts/build-lessons.mjs:266](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/scripts/build-lessons.mjs:266>) · [tests/content.test.mjs:114](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/tests/content.test.mjs:114>)
+
+【建議／另案處理】
+
+- **補上摘要的邊界測試。** 現有測試跳過敏感題與未授權畫布題的覆蓋有效，但 PII 斷言只查班級 ID。建議解析假供應商收到的 JSON，覆蓋跨教師課堂、未授權 `short`、照片 `finals`、姓名與座號、重開測驗，以及大量作答。所有作答都被排除時，提示可改為「目前沒有可供 AI 分析的作答」。系統提示已要求把學生文字視為資料，仍可加入測試確認學生文字中的指令無法左右摘要格式或產生缺乏統計證據的結論。 [tests/backend.test.mjs:3773](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/tests/backend.test.mjs:3773>) · [worker/app.ts:3267](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/worker/app.ts:3267>) · [worker/app.ts:3487](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/worker/app.ts:3487>)
+
+- **把魔王的完整對應寫進回歸測試。** 已逐一核對 20 個題庫的 `hostLesson`、單元、標題與名稱，60 張 WebP 都能解碼且四角透明。現有測試主要靠名稱、路徑唯一性和檔案大小判斷，兩套素材對調仍可能通過。建議逐單元斷言實際名稱、路徑和標題，並讓產圖腳本拒絕非法的 `--concurrency`，避免負數造成零個工作卻回報成功。 [tests/raid-art.test.mjs:45](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/tests/raid-art.test.mjs:45>) · [scripts/raid-art/generate-units.mjs:11](<C:/Users/User/我的雲端硬碟/2026數學課/math-classroom-kit/scripts/raid-art/generate-units.mjs:11>)
+
+- **驗證範圍。** TypeScript 通過，教材建置以記憶體執行後驗證 86 份課程，產物與工作區一致。119 項後端測試以記憶體載入方式全數通過。77 份教材只移除指定短答頁，66 份作業連結與 18 份 Python 產生器的移除內容逐一相符，未發現失效連結。非數學 `short` 的教材儲存、開課及單題 mock 通過。大屏按鈕隱藏與窄版可換行已由程式碼確認，本次未重跑 Edge E2E、外部 AI 或 Python 完整產生流程。

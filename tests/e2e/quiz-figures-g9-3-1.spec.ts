@@ -129,12 +129,12 @@ for (const L of LESSONS)
     }
   });
 
-// 出場券（IRS 頁）：3-1（1）（2）的出場券是幾何證明，學生作答時要看得到示意圖（老師 2026-11-27）
+// 幾何證明作答頁（IRS 頁）：3-1（1）（2）找錯誤頁為幾何證明，學生作答時要看得到示意圖（原出場券短答已依規範移除）
 for (const X of [
-  { title: '3-1 證明與推理（1）', id: 'a-exit' },
-  { title: '3-1 證明與推理（2）', id: 'b-exit' },
+  { title: '3-1 證明與推理（1）', id: 'a-error' },
+  { title: '3-1 證明與推理（2）', id: 'b-error' },
 ])
-  test(`exit ticket ${X.id}: the student iPad shows the figure next to the question`, async ({ browser }) => {
+  test(`geometry activity ${X.id}: the student iPad shows the figure next to the question`, async ({ browser }) => {
     test.setTimeout(120_000);
     await mkdir(screenshots, { recursive: true });
     const { t, sid } = await teacherStart(browser, X.title);
@@ -147,13 +147,13 @@ for (const X of [
     const i = slides.findIndex((x: { id: string }) => x.id === X.id);
     expect(i).toBeGreaterThan(0);
     await t.page.locator('.slide-dots button').nth(i).click();
-    await expect(st.page.locator('.slide-stage .slide-eyebrow')).toContainText('出場券');
+    await expect(st.page.locator('.slide-stage .slide-eyebrow')).toContainText('找錯誤');
     // 投影片區畫出示意圖（可操作圖的 SVG），作答區同時看得到題目
     const viz = st.page.locator('.slide-stage .viz-host svg').first();
     await expect(viz).toBeVisible();
     const box = await viz.boundingBox();
     expect(box!.width).toBeGreaterThan(200);
-    await expect(st.page.locator('.slide-stage .viz-host')).toContainText('P');
+    await expect(st.page.locator('.slide-stage .viz-host')).toContainText('A');
     await expect(st.page.locator('#student-answer')).toBeVisible();
     await st.page.screenshot({ path: resolve(screenshots, `${X.id}.png`) });
   });

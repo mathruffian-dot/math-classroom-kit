@@ -144,10 +144,10 @@ CODES = {
 PERF = {lid: (['s-IV-10'], {}, ['S-9-3'], {}) for lid in ('g9-1-2a', 'g9-1-2b', 'g9-1-2c', 'g9-1-2d')}
 # 課堂 IRS 頁（slide.id）→ 題位（概念頁、複習頁沒有對應題型就不列）
 ACTS = {
-    'g9-1-2a': {'a-predict': ['q1'], 'a-explore': ['q1'], 'a-key': ['q1'], 'a-ex1': ['q1'], 'a-semi': ['q2'], 'a-ex1-practice': ['q4'], 'a-slide': ['q6'], 'a-why': ['q10'], 'a-ex2': ['q6'], 'a-ex2-practice': ['q7'], 'a-error': ['q6'], 'a-exit': ['q6', 'q10']},
-    'g9-1-2b': {'b-predict': ['q1'], 'b-explore': ['q1'], 'b-derive': ['q1'], 'b-ex3': ['q3'], 'b-semi': ['q3'], 'b-ex3-practice': ['q4'], 'b-converse-explore': ['q5'], 'b-converse': ['q5'], 'b-converse-practice': ['q6'], 'b-trap': ['q7'], 'b-error': ['q1'], 'b-exit': ['q1', 'q5']},
-    'g9-1-2c': {'c-predict': ['q1'], 'c-explore': ['q1'], 'c-midpoint': ['q7'], 'c-ex4': ['q4'], 'c-semi': ['q3'], 'c-ex4-practice': ['q5'], 'c-mid-converse': ['q6'], 'c-mid-practice': ['q6'], 'c-error': ['q3'], 'c-exit': ['q1', 'q3']},
-    'g9-1-2d': {'d-predict': ['q1'], 'd-explore': ['q1'], 'd-transversal': ['q1'], 'd-transversal-practice': ['q2'], 'd-ex5': ['q4'], 'd-semi': ['q4'], 'd-ex5-practice': ['q5'], 'd-ex6': ['q7'], 'd-ex6-practice': ['q8'], 'd-error': ['q10'], 'd-exit': ['q4']},
+    'g9-1-2a': {'a-predict': ['q1'], 'a-explore': ['q1'], 'a-key': ['q1'], 'a-ex1': ['q1'], 'a-semi': ['q2'], 'a-ex1-practice': ['q4'], 'a-slide': ['q6'], 'a-why': ['q10'], 'a-ex2': ['q6'], 'a-ex2-practice': ['q7'], 'a-error': ['q6']},
+    'g9-1-2b': {'b-predict': ['q1'], 'b-explore': ['q1'], 'b-derive': ['q1'], 'b-ex3': ['q3'], 'b-semi': ['q3'], 'b-ex3-practice': ['q4'], 'b-converse-explore': ['q5'], 'b-converse': ['q5'], 'b-converse-practice': ['q6'], 'b-trap': ['q7'], 'b-error': ['q1']},
+    'g9-1-2c': {'c-predict': ['q1'], 'c-explore': ['q1'], 'c-midpoint': ['q7'], 'c-ex4': ['q4'], 'c-semi': ['q3'], 'c-ex4-practice': ['q5'], 'c-mid-converse': ['q6'], 'c-mid-practice': ['q6'], 'c-error': ['q3']},
+    'g9-1-2d': {'d-predict': ['q1'], 'd-explore': ['q1'], 'd-transversal': ['q1'], 'd-transversal-practice': ['q2'], 'd-ex5': ['q4'], 'd-semi': ['q4'], 'd-ex5-practice': ['q5'], 'd-ex6': ['q7'], 'd-ex6-practice': ['q8'], 'd-error': ['q10']},
 }
 ITEM_LINKS = {lid: {} for lid in ACTS}
 RAID_MANUAL = {

@@ -3126,64 +3126,6 @@
         "caption": "錯例（自編）：面積比要平方",
         "seconds": 15
       }
-    },
-    {
-      "id": "b-exit",
-      "phase": "出場券",
-      "eyebrow": "11 / 用自己的話說",
-      "title": "為什麼邊長變 3 倍，面積會變 9 倍？",
-      "body": "用一到兩句話說明，可以用拼圖或面積公式當理由。",
-      "visual": "steps",
-      "bullets": [
-        "說出底怎麼變",
-        "說出高怎麼變",
-        "說出面積怎麼變"
-      ],
-      "activity": {
-        "id": "b-exit-q",
-        "type": "short",
-        "prompt": "為什麼三角形的邊長變 3 倍（相似），面積會變 9 倍？",
-        "aiAllowed": true,
-        "rubric": {
-          "criteria": [
-            {
-              "id": "base",
-              "label": "底與高",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有提到"
-                },
-                {
-                  "score": 1,
-                  "description": "只說邊長變 3 倍"
-                },
-                {
-                  "score": 2,
-                  "description": "說出底和高（對應高）都變 3 倍"
-                }
-              ]
-            },
-            {
-              "id": "area",
-              "label": "面積",
-              "points": 2,
-              "levels": [
-                {
-                  "score": 0,
-                  "description": "沒有說明"
-                },
-                {
-                  "score": 2,
-                  "description": "面積＝½×底×高，所以變 3×3＝9 倍（或拼圖：可切成 9 個小三角形）"
-                }
-              ]
-            }
-          ],
-          "reference": "相似三角形的底和對應高都變 3 倍，面積＝½×底×高，所以面積變 3×3＝9 倍；也可以把大三角形切成 9 個小三角形。"
-        }
-      }
     }
   ]
 }

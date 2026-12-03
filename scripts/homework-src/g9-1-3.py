@@ -130,9 +130,9 @@ PERF = {
 }
 # 課堂 IRS 頁（slide.id）→ 題位；多小題頁逐小題對應
 ACTS = {
-    'g9-1-3a': {'a-retrieve': ['q6', 'q3'], 'a-predict': ['q3'], 'a-explore': ['q9'], 'a-segment': ['q1'], 'a-seg-practice': ['q10'], 'a-angle': ['q3'], 'a-ex1': ['q4'], 'a-center': ['q9'], 'a-ex2': ['q7', 'q6'], 'a-semi': ['q6'], 'a-ex2-practice': ['q8', 'q7', 'q6'], 'a-error': ['q3'], 'a-exit': ['q8']},
-    'g9-1-3b': {'b-retrieve': ['q3', 'q2'], 'b-predict': ['q8'], 'b-explore': ['q8'], 'b-def': ['q10'], 'b-practice1': ['q3'], 'b-regular': ['q1'], 'b-ex3': ['q8'], 'b-ex3-practice': ['q7'], 'b-ex4': ['q2', 'q3'], 'b-semi': ['q3'], 'b-ex4-practice': ['q9', 'q4'], 'b-error': ['q3'], 'b-exit': ['q8']},
-    'g9-1-3c': {'c-retrieve': ['q4'], 'c-predict': ['q10'], 'c-explore': ['q10'], 'c-aaa': ['q4'], 'c-aa': ['q10'], 'c-ex5': ['q3'], 'c-semi': ['q4'], 'c-ex5-practice': ['q5'], 'c-mix': ['q7'], 'c-error': ['q8'], 'c-exit': ['q10']},
+    'g9-1-3a': {'a-retrieve': ['q6', 'q3'], 'a-predict': ['q3'], 'a-explore': ['q9'], 'a-segment': ['q1'], 'a-seg-practice': ['q10'], 'a-angle': ['q3'], 'a-ex1': ['q4'], 'a-center': ['q9'], 'a-ex2': ['q7', 'q6'], 'a-semi': ['q6'], 'a-ex2-practice': ['q8', 'q7', 'q6'], 'a-error': ['q3']},
+    'g9-1-3b': {'b-retrieve': ['q3', 'q2'], 'b-predict': ['q8'], 'b-explore': ['q8'], 'b-def': ['q10'], 'b-practice1': ['q3'], 'b-regular': ['q1'], 'b-ex3': ['q8'], 'b-ex3-practice': ['q7'], 'b-ex4': ['q2', 'q3'], 'b-semi': ['q3'], 'b-ex4-practice': ['q9', 'q4'], 'b-error': ['q3']},
+    'g9-1-3c': {'c-retrieve': ['q4'], 'c-predict': ['q10'], 'c-explore': ['q10'], 'c-aaa': ['q4'], 'c-aa': ['q10'], 'c-ex5': ['q3'], 'c-semi': ['q4'], 'c-ex5-practice': ['q5'], 'c-mix': ['q7'], 'c-error': ['q8']},
     'g9-1-3d': {'d-retrieve': ['q6'], 'd-predict': ['q7'], 'd-explore': ['q8'], 'd-sas': ['q8'], 'd-ex6': ['q2'], 'd-semi': ['q3'], 'd-ex6-practice': ['q10'], 'd-sss': ['q6'], 'd-ex7': ['q5'], 'd-ex7-practice': ['q4'], 'd-mix': ['q7'], 'd-error': ['q9'], 'd-check': ['q7']},
 }
 ITEM_LINKS = {

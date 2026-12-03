@@ -1,0 +1,13 @@
+Use the `$imagegen` skill (built-in `image_gen` tool, do NOT use CLI fallback) to create 3 images for a classroom math boss-battle game (Taiwan junior high, grade 8, students age 13–14). These are the bosses for unit 1-2 多項式的加減.
+
+The 3 attached reference images are ONLY a **style reference** for matching outline thickness, cel shading, saturation, proportions, and cartoon game art finish. Create 3 brand-new, completely different characters tailored to unit 1-2 多項式的加減.
+
+Save each generated image as a PNG file with a genuinely transparent background in the current working directory (`boss-easy.png`, `boss-normal.png`, `boss-hard.png`) by copying the generated files from `$CODEX_HOME/generated_images/...`. Do not leave any opaque background or cloudy edge aura that fills the corners.
+
+Shared style for all 3 images: bright, friendly 2D cartoon game art matching the attached reference style, thick clean dark outlines, soft cel shading, saturated colors, cute and heroic (not scary or gory), no text, no letters, no numbers, no logos, no watermarks. Characters face the viewer at a slight 3/4 angle facing left, full body, centered, with generous empty margin, fully transparent background.
+
+1. `boss-easy.png` — 同類項雙子史萊姆: two cheerful twin jelly slimes snuggled side-by-side and partially merged (warm sunny yellow and bright coral orange) with matching little glowing leaf sprouts on their heads, juggling matching pairs of little glowing color beads, mischievous cute grin, facing left, fully transparent background, clean silhouette with generous empty margin around the edges.
+2. `boss-normal.png` — 降冪積木魔像: a sturdy stepped-tower golem built from neatly descending stacks of colorful glossy blocks (tall emerald pillar torso, medium sapphire shoulders, small amber fists stepping down from big to small), chunky and heavy, determined cartoon glare, facing left, fully transparent background, clean silhouette with generous empty margin around the edges.
+3. `boss-hard.png` — 多項式拼接龍: a vibrant violet-and-gold fantasy crystal dragon whose segmented body is assembled from glowing faceted prism blocks graduating from a large chest core to medium torso gems to a small sparkling tail crystal, glowing energy rings linking each segment, wings spread, facing left, fully transparent background, clean silhouette with generous empty margin around the edges.
+
+Generate all 3 images directly, copy them to `boss-easy.png`, `boss-normal.png`, `boss-hard.png` in the current working directory, verify each PNG has alpha min 0 and transparent corners, and print their file names and sizes. Do not create any other files.

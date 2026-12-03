@@ -497,7 +497,7 @@ A_LINKS = dict(
     activities={
         'a-notation': ['q1', 'q2'], 'a-predict': ['q3'], 'a-ex1': ['q3', 'q4'], 'a-ex1-practice': ['q3', 'q4', 'q6'],
         'a-ex2': ['q7'], 'a-ex2-practice': ['q7'], 'a-ex3': ['q8', 'q9'], 'a-ex3-practice': ['q8', 'q9'],
-        'a-error': ['q4', 'q10'], 'a-exit': ['q5'],
+        'a-error': ['q4', 'q10'],
     },
     duelFamilies={'√a × √b（乘起來是完全平方數）': 'q5', '√a × √b': 'q3', '√a ÷ √b': 'q8', 'a√b × c√d': 'q4'},
 )

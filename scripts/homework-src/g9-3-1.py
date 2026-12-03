@@ -987,11 +987,11 @@ ITEM_LINKS = {
 }
 ACTS = {
     'g9-3-1a': {'a-retrieve': ['q10'], 'a-predict': ['q8'], 'a-explore': ['q8'], 'a-given': ['q1'], 'a-analyze': ['q4'], 'a-write': ['q5'], 'a-game': ['q2'], 'a-ex1': ['q2'],
-                'a-ex1-practice': ['q4'], 'a-error': ['q9'], 'a-exit': ['q8']},
-    'g9-3-1b': {'b-retrieve': ['q4', 'q1', 'q9'], 'b-predict': ['q2'], 'b-explore': ['q2'], 'b-ex2': ['q3'], 'b-ex2-practice': ['q4'], 'b-ex3': ['q5'], 'b-ex3-practice': ['q7'], 'b-error': ['q9'], 'b-exit': ['q3']},
-    'g9-3-1c': {'c-retrieve': ['q5', 'q3'], 'c-predict': ['q1'], 'c-explore': ['q2'], 'c-ex4': ['q1'], 'c-ex4-practice': ['q4'], 'c-fold': ['q6'], 'c-ex5': ['q7'], 'c-ex5-practice': ['q8'], 'c-error': ['q10'], 'c-exit': ['q9']},
-    'g9-3-1d': {'d-retrieve': ['q5', 'q2'], 'd-predict': ['q10'], 'd-explore': ['q2'], 'd-parity': ['q1'], 'd-sum': ['q4'], 'd-ex6': ['q5'], 'd-ex6-practice': ['q6'], 'd-mix': ['q3'], 'd-error': ['q10'], 'd-exit': ['q4']},
-    'g9-3-1e': {'e-retrieve': ['q1', 'q3'], 'e-predict': ['q6'], 'e-ex7': ['q2'], 'e-ex7-practice': ['q3'], 'e-ex8': ['q5'], 'e-ex8-practice': ['q7'], 'e-check': ['q6'], 'e-error': ['q10'], 'e-exit': ['q5']},
+                'a-ex1-practice': ['q4'], 'a-error': ['q9']},
+    'g9-3-1b': {'b-retrieve': ['q4', 'q1', 'q9'], 'b-predict': ['q2'], 'b-explore': ['q2'], 'b-ex2': ['q3'], 'b-ex2-practice': ['q4'], 'b-ex3': ['q5'], 'b-ex3-practice': ['q7'], 'b-error': ['q9']},
+    'g9-3-1c': {'c-retrieve': ['q5', 'q3'], 'c-predict': ['q1'], 'c-explore': ['q2'], 'c-ex4': ['q1'], 'c-ex4-practice': ['q4'], 'c-fold': ['q6'], 'c-ex5': ['q7'], 'c-ex5-practice': ['q8'], 'c-error': ['q10']},
+    'g9-3-1d': {'d-retrieve': ['q5', 'q2'], 'd-predict': ['q10'], 'd-explore': ['q2'], 'd-parity': ['q1'], 'd-sum': ['q4'], 'd-ex6': ['q5'], 'd-ex6-practice': ['q6'], 'd-mix': ['q3'], 'd-error': ['q10']},
+    'g9-3-1e': {'e-retrieve': ['q1', 'q3'], 'e-predict': ['q6'], 'e-ex7': ['q2'], 'e-ex7-practice': ['q3'], 'e-ex8': ['q5'], 'e-ex8-practice': ['q7'], 'e-check': ['q6'], 'e-error': ['q10']},
 }
 # 魔王戰（g9-3-1e，涵蓋整節）分析題的 topic 對不回題位：手動對到最接近的題型
 RAID_MANUAL = {

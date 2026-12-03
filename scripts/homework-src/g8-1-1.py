@@ -334,19 +334,19 @@ LESSONS = [
     ('g8-1-1a', '1-1(1) 分配律', f'八上課本 1-1 p.8–11（分配律、隨堂、衣服搭配、探索活動、例 1 與隨堂）、p.19 重點回顧、p.20 自我評量第 1 題；{GUIDE}；{GUIDE_P} 第 10–13 頁（課本 p.8「對應學習內容 A-8-1」）',
      A_SLOTS,
      {'a-recall': ['q1'], 'a-area': ['q1', 'q2'], 'a-p9': ['q2', 'q1'], 'a-outfit': ['q5'], 'a-explore': ['q6'], 'a-formula': ['q4'], 'a-ex1': ['q7'], 'a-ex1b': ['q8'],
-      'a-faded': ['q7'], 'a-practice': ['q7', 'q8'], 'a-error': ['q8'], 'a-exit': ['q4']}),
+      'a-faded': ['q7'], 'a-practice': ['q7', 'q8'], 'a-error': ['q8']}),
     ('g8-1-1b', '1-1(2) 和的平方公式', f'八上課本 1-1 p.12–13（探索活動、和的平方公式、例 2 與隨堂）、p.21 自我評量第 3 題 (1)(2)；{GUIDE}；{GUIDE_P} 第 14–15 頁',
      B_SLOTS,
      {'b-recall': ['q5'], 'b-explore': ['q4'], 'b-schema': ['q5'], 'b-derive': ['q3'], 'b-ex2': ['q1'], 'b-ex2b': ['q2'], 'b-faded': ['q6'], 'b-practice': ['q9', 'q2'], 'b-mix': ['q9', 'q2'],
-      'b-error': ['q1'], 'b-exit': ['q9']}),
+      'b-error': ['q1']}),
     ('g8-1-1c', '1-1(3) 差的平方公式', f'八上課本 1-1 p.14–15（剪色紙、差的平方公式、例 3 與隨堂）、p.20 自我評量第 2 題 (1)、p.21 第 3 題 (3)(4)；{GUIDE}；{GUIDE_P} 第 16–17 頁（含 p.63 會考觀測站）',
      C_SLOTS,
      {'c-recall': ['q3'], 'c-explore': ['q8'], 'c-schema': ['q8', 'q1'], 'c-derive': ['q4'], 'c-ex3': ['q3'], 'c-ex3b': ['q2'], 'c-faded': ['q1'], 'c-practice': ['q3', 'q2'],
-      'c-mix': ['q9'], 'c-error': ['q1'], 'c-exit': ['q4']}),
+      'c-mix': ['q9'], 'c-error': ['q1']}),
     ('g8-1-1d', '1-1(4) 平方差公式', f'八上課本 1-1 p.16–18（探索活動、平方差公式、例 4、例 5、Thinking 與隨堂）、p.19 重點回顧、p.20–21 自我評量；{GUIDE}；{GUIDE_P} 第 18–23 頁（含 p.64–66、p.69 會考觀測站）',
      D_SLOTS,
      {'d-recall': ['q2'], 'd-explore': ['q2'], 'd-derive': ['q1'], 'd-ex4': ['q4'], 'd-think': ['q3'], 'd-practice': ['q1', 'q7'], 'd-ex5': ['q5'], 'd-faded': ['q2'],
-      'd-ex5-practice': ['q6', 'q10'], 'd-mix': ['q1', 'q2'], 'd-error': ['q1'], 'd-exit': ['q3']}),
+      'd-ex5-practice': ['q6', 'q10'], 'd-mix': ['q1', 'q2'], 'd-error': ['q1']}),
 ]
 
 

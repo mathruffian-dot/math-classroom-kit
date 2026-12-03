@@ -400,17 +400,17 @@ ITEM_LINKS = {
 }
 ACTS = {
     'g8-1-3a': {'a-predict': ['q1'], 'a-tiles': ['q1'], 'a-rule': ['q1'], 'a-ex1': ['q2', 'q3', 'q4'], 'a-ex1-faded': ['q4'], 'a-ex1-practice': ['q2', 'q3', 'q4'], 'a-ex2': ['q7', 'q8'],
-                'a-ex2-faded': ['q7'], 'a-ex2-practice': ['q7'], 'a-error': ['q6'], 'a-exit': ['q6']},
+                'a-ex2-faded': ['q7'], 'a-ex2-practice': ['q7'], 'a-error': ['q6']},
     'g8-1-3b': {'b-recall': ['q9', 'q8'], 'b-predict': ['q1'], 'b-align': ['q4'], 'b-ex3': ['q2'], 'b-ex3-faded': ['q2'], 'b-ex3-practice': ['q2'], 'b-formula': ['q9', 'q8'], 'b-ex4': ['q9', 'q8'],
-                'b-ex4-faded': ['q9'], 'b-ex4-practice': ['q9', 'q8'], 'b-error': ['q7'], 'b-exit': ['q4']},
+                'b-ex4-faded': ['q9'], 'b-ex4-practice': ['q9', 'q8'], 'b-error': ['q7']},
     'g8-1-3c': {'c-recall': ['q9'], 'c-ex5': ['q1', 'q2'], 'c-ex5-practice': ['q1', 'q2'], 'c-predict': ['q6'], 'c-area': ['q8'], 'c-ex6': ['q4', 'q5'], 'c-ex6-faded': ['q5'], 'c-ex6-practice': ['q4', 'q5'],
-                'c-terms': ['q7'], 'c-error': ['q5'], 'c-exit': ['q4']},
+                'c-terms': ['q7'], 'c-error': ['q5']},
     'g8-1-3d': {'d-predict': ['q8'], 'd-tiles': ['q5'], 'd-steps': ['q1'], 'd-ex7': ['q1'], 'd-ex7-practice': ['q3', 'q2'], 'd-ex8': ['q6'], 'd-ex8-faded': ['q6'], 'd-ex8-practice': ['q6', 'q7'],
-                'd-error': ['q5'], 'd-exit': ['q8']},
+                'd-error': ['q5']},
     'g8-1-3e': {'e-predict': ['q4'], 'e-frac': ['q3'], 'e-ex9': ['q1', 'q2'], 'e-ex9-faded': ['q1', 'q2'], 'e-ex9-practice': ['q1', 'q2', 'q3'], 'e-ex10': ['q10'], 'e-ex10-faded': ['q4'],
-                'e-ex10-practice': ['q4', 'q10'], 'e-error': ['q8'], 'e-exit': ['q5']},
+                'e-ex10-practice': ['q4', 'q10'], 'e-error': ['q8']},
     'g8-1-3f': {'f-predict': ['q1'], 'f-identity': ['q5'], 'f-relation': ['q5'], 'f-ex11': ['q1'], 'f-ex11-faded': ['q1'], 'f-ex11-practice': ['q2'], 'f-ex12': ['q3'], 'f-ex12-faded': ['q4'],
-                'f-ex12-practice': ['q4', 'q3'], 'f-error': ['q1'], 'f-exit': ['q5']},
+                'f-ex12-practice': ['q4', 'q3'], 'f-error': ['q1']},
 }
 LESSONS = [
     ('g8-1-3a', '1-3(1) 單項式的乘法與一次式相乘', f'八上課本 1-3 p.34–35（例 1、例 2 與隨堂）、p.48 自我評量第 1 題 (1)(2)；{GUIDE}；{GUIDE_P} 第 37–38 頁（會考觀測站）', A_SLOTS),

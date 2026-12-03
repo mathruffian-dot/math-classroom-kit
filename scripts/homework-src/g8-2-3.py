@@ -934,7 +934,7 @@ LESSONS = [
      A_SLOTS,
      {'a-warmup': ['q4', 'q5'], 'a-intro': ['q1', 'q8'], 'a-predict': ['q4'], 'a-grid': ['q3'], 'a-proof': ['q2', 'q3'], 'a-theorem': ['q2'],
       'a-ex1': ['q4', 'q5'], 'a-ex1-practice': ['q4'], 'a-ex2': ['q6', 'q7'], 'a-ex2-practice': ['q9'], 'a-which': ['q4', 'q7'],
-      'a-error': ['q6'], 'a-exit': ['q4', 'q6']}),
+      'a-error': ['q6']}),
     ('g8-2-3b', '2-3(2) 畢氏定理的應用',
      f'八上課本 2-3 p.97–100（例 3–例 6 與隨堂）；{GUIDE} p.30–31（2-3 教學活動連結分析表：學習表現 s-IV-7、學習內容 S-8-6）、'
      'p.28–29（2-2：n-IV-5、N-8-1，用於化成最簡根式、分母有理化的題型）；備課用書 03-115國中數學2上-備課-L02(115f231511).pdf p.159–162（課本 p.97–100）',
@@ -946,7 +946,7 @@ LESSONS = [
      'p.28–29（2-2：n-IV-5、N-8-1，用於化成最簡根式的題型）；備課用書 03-115國中數學2上-備課-L02(115f231511).pdf p.163（課本 p.101「對應學習內容 G-8-1」）',
      C_SLOTS,
      {'c-warmup': ['q1', 'q2'], 'c-predict': ['q5'], 'c-ex7': ['q1', 'q2', 'q3'], 'c-ex7-practice': ['q1', 'q2', 'q3'], 'c-explore': ['q4'],
-      'c-formula': ['q4'], 'c-ex8': ['q5', 'q7'], 'c-ex8-practice': ['q6', 'q7'], 'c-error': ['q7'], 'c-summary': ['q4']}),
+      'c-formula': ['q4'], 'c-ex8': ['q5', 'q7'], 'c-ex8-practice': ['q6', 'q7'], 'c-error': ['q7']}),
 ]
 
 

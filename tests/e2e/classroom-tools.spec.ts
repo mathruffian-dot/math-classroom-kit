@@ -111,4 +111,14 @@ test('seat map, online-only draw, centered buzz button and larger answer panel',
   await shot(teacher.page, 'teacher-buzz-result');
   await teacher.page.getByTestId('buzz-result').getByRole('button', { name: '重設搶答' }).click();
   await expect(s31.getByTestId('buzz-result')).toHaveCount(0);
+
+  // 4) 全堂 AI 整理全班迷思：彙整全堂已收作答（未設 AI 時顯示明確的規則示範分析）
+  await teacher.page.getByTestId('summarize-session').click();
+  const aiDialog = teacher.page.getByRole('dialog');
+  await expect(aiDialog).toBeVisible();
+  await expect(aiDialog).toContainText('AI 教學助手');
+  await expect(aiDialog).toContainText('規則示範分析，未呼叫 AI');
+  await expect(aiDialog).toContainText('數值題 1 題');
+  await aiDialog.getByRole('button', { name: '關閉' }).click();
+  await expect(aiDialog).toHaveCount(0);
 });

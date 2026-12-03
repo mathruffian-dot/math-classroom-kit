@@ -542,17 +542,17 @@ ITEM_LINKS = {
 }
 ACTS = {
     'g8-2-1a': {'a-def': ['q1', 'q3'], 'a-def-practice': ['q1', 'q2'], 'a-ex1': ['q3', 'q4'], 'a-ex1-faded': ['q4'], 'a-ex1-practice': ['q3', 'q4', 'q5'],
-                'a-compare': ['q8'], 'a-compare-practice': ['q6', 'q7'], 'a-error': ['q7'], 'a-exit': ['q1'], 'a-explore': ['q1'], 'a-predict': ['q1']},
+                'a-compare': ['q8'], 'a-compare-practice': ['q6', 'q7'], 'a-error': ['q7'], 'a-explore': ['q1'], 'a-predict': ['q1']},
     'g8-2-1b': {'b-predict': ['q1'], 'b-square': ['q7'], 'b-def': ['q1', 'q2'], 'b-ex2': ['q1', 'q3'], 'b-ex2-faded': ['q3'], 'b-ex2-practice': ['q2', 'q5', 'q8'],
-                'b-neg': ['q4'], 'b-perfect': ['q6'], 'b-perfect-practice': ['q5'], 'b-go': ['q7'], 'b-error': ['q8'], 'b-exit': ['q1']},
+                'b-neg': ['q4'], 'b-perfect': ['q6'], 'b-perfect-practice': ['q5'], 'b-go': ['q7'], 'b-error': ['q8']},
     'g8-2-1c': {'c-predict': ['q2'], 'c-group': ['q4'], 'c-method': ['q1'], 'c-ex3': ['q2', 'q1', 'q3'], 'c-ex3-faded': ['q6'], 'c-ex3-practice': ['q2', 'q1', 'q3'],
-                'c-mix': ['q2', 'q9'], 'c-error': ['q3'], 'c-exit': ['q2']},
+                'c-mix': ['q2', 'q9'], 'c-error': ['q3']},
     'g8-2-1d': {'d-recall': ['q1'], 'd-predict': ['q4'], 'd-explore': ['q2'], 'd-table': ['q2'], 'd-steps': ['q4'], 'd-faded': ['q4'], 'd-practice': ['q1', 'q2', 'q4'],
-                'd-calc': ['q6', 'q10'], 'd-error': ['q4'], 'd-exit': ['q4']},
+                'd-calc': ['q6', 'q10'], 'd-error': ['q4']},
     'g8-2-1e': {'e-predict': ['q1'], 'e-explore': ['q1'], 'e-def': ['q7', 'q2'], 'e-judge': ['q6'], 'e-rule': ['q2'], 'e-ex4': ['q2', 'q1', 'q5'], 'e-ex4-faded': ['q4'],
-                'e-ex4-practice': ['q1', 'q5'], 'e-mix': ['q4', 'q10'], 'e-error': ['q8'], 'e-exit': ['q1']},
+                'e-ex4-practice': ['q1', 'q5'], 'e-mix': ['q4', 'q10'], 'e-error': ['q8']},
     'g8-2-1f': {'f-predict': ['q2'], 'f-explore': ['q4'], 'f-ex5': ['q1', 'q4'], 'f-ex5-faded': ['q3'], 'f-ex5-practice': ['q2', 'q3', 'q5'],
-                'f-review': ['q6'], 'f-mix': ['q8', 'q7'], 'f-error': ['q4'], 'f-exit': ['q2']},
+                'f-review': ['q6'], 'f-mix': ['q8', 'q7'], 'f-error': ['q4']},
 }
 P5, C1 = ['n-IV-5'], ['N-8-1']
 PD, CD = ['n-IV-6', 'n-IV-9'], ['N-8-2']
